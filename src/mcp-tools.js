@@ -25,6 +25,7 @@ const CONTENT = {
   items: { type: 'array', items: { type: 'object' }, description: 'The repeated items of a list component, each an object of its item fields' },
   options: { type: 'object', description: 'Option values by name' },
 };
+const VARIANTS = { variants: { type: 'array', items: { type: 'string' }, description: 'Variant names of the component, from get_site; an empty list for none' } };
 const VALUES = { type: 'object', description: 'Field values by name. Text, date (YYYY-MM-DD), datetime (YYYY-MM-DDTHH:MM), number, yes/no, choice: text. Tags: a list. Rich text: lines, with "# " headings, "- " bullets, **bold** or [text](url) per whole line. Link: { text, href } or an address. Picture: { asset: "<asset path>" }. A field left out keeps its value.' };
 const schema = (properties, required) => ({ type: 'object', properties, required });
 
@@ -164,7 +165,7 @@ function createMcpTools({ sites, operations: ops, t }) {
       ops.write(site, 'pages', { parent: a.parent, name: a.name, template: a.template, title: a.title })
     ),
     onSite('translate_page', WRITE, { ...ADDRESS, language: str('The language tag to make it in, e.g. es') }, ['address', 'language'], (site, a) => ops.write(site, 'page-translate', { address: a.address, language: a.language })),
-    onSite('insert_component', WRITE, { ...ADDRESS, container: str('A container of the page'), index: { type: 'integer', description: 'Its position in the container, 0 first (default)' }, type: str('A component name from get_site'), variants: { type: 'array', items: { type: 'string' } }, ...CONTENT }, ['address', 'container', 'type'], async (site, a) => {
+    onSite('insert_component', WRITE, { ...ADDRESS, container: str('A container of the page'), index: { type: 'integer', description: 'Its position in the container, 0 first (default)' }, type: str('A component name from get_site'), ...VARIANTS, ...CONTENT }, ['address', 'container', 'type'], async (site, a) => {
       const { id } = await ops.write(site, 'insert', { address: a.address, container: a.container, index: a.index || 0, type: a.type, variants: a.variants || [] });
       if (a.fields || a.items || a.options) {
         const components = await catalogOf(site);
@@ -174,7 +175,7 @@ function createMcpTools({ sites, operations: ops, t }) {
       }
       return { id };
     }),
-    onSite('update_component', WRITE, { ...ADDRESS, id: str('The component\'s id, from get_page'), variants: { type: 'array', items: { type: 'string' } }, ...CONTENT }, ['address', 'id'], async (site, a) => {
+    onSite('update_component', WRITE, { ...ADDRESS, id: str('The component\'s id, from get_page'), ...VARIANTS, ...CONTENT }, ['address', 'id'], async (site, a) => {
       const [raw, components] = await Promise.all([rawPage(site, a.address), catalogOf(site)]);
       const block = findBlock(raw.containers, a.id);
       if (!block) throw refused('not_found', `component ${a.id}`);
@@ -187,7 +188,7 @@ function createMcpTools({ sites, operations: ops, t }) {
       await ops.write(site, 'text', { address: a.address, id: a.id, paragraphs: textToParagraphs(a.text) });
       return {};
     }),
-    onSite('move_component', WRITE, { ...ADDRESS, id: str('The component\'s id'), container: str('The container it goes into'), index: { type: 'integer' } }, ['address', 'id', 'container'], (site, a) =>
+    onSite('move_component', WRITE, { ...ADDRESS, id: str('The component\'s id'), container: str('The container it goes into'), index: { type: 'integer', description: 'Its position in that container, 0 first (default)' } }, ['address', 'id', 'container'], (site, a) =>
       ops.write(site, 'move', { address: a.address, id: a.id, container: a.container, index: a.index || 0 })
     ),
     onSite('set_layout', WRITE, { ...ADDRESS, id: str('The component\'s id'), spans: { type: 'object', description: 'Columns (1-12) per screen size, by breakpoint name from get_site, e.g. { "md": 6 }' } }, ['address', 'id', 'spans'], async (site, a) => {
@@ -204,7 +205,7 @@ function createMcpTools({ sites, operations: ops, t }) {
     onSite('save_tag', WRITE, { key: str('The tag\'s slug, e.g. hiking or region/peru'), title: str('Its title'), titles: { type: 'object', description: 'Its title per language tag, e.g. { "pt-BR": "Trilhas" }' }, created: { type: 'boolean', description: 'true for a new tag: refused when it exists' } }, ['key'], (site, a) => ops.write(site, 'tag', { tag: { key: a.key, title: a.title, titles: a.titles || {} }, created: Boolean(a.created) })),
     onSite('save_policy', WRITE, { name: str('The policy\'s name; one with this name is replaced'), allowed: { type: 'array', items: { type: 'string' }, description: 'The component names a container with this policy takes' } }, ['name', 'allowed'], (site, a) => ops.write(site, 'policy', { name: a.name, allowed: a.allowed })),
     onSite('create_fragment', WRITE, { folder: str('A folder of fragments, empty for the top'), name: str('Its name, which makes its key') }, ['name'], (site, a) => ops.write(site, 'fragments', { folder: a.folder || '', name: a.name })),
-    onSite('set_template_container', WRITE, { name: str('A template name from get_site'), container: str('One of its editable containers'), policy: str('A policy name from get_site (the components it allows); empty: any component'), variants: { type: 'array', items: { type: 'string' } } }, ['name', 'container'], async (site, a) => {
+    onSite('set_template_container', WRITE, { name: str('A template name from get_site'), container: str('One of its editable containers'), policy: str('A policy name from get_site (the components it allows); empty: any component'), ...VARIANTS }, ['name', 'container'], async (site, a) => {
       const { structure } = await ops.read(site, 'template', { name: a.name });
       const node = structure.find((n) => n.id === a.container && n.editable);
       if (!node) throw refused('not_found', `container ${a.container}`);

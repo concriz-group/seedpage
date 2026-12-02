@@ -47,6 +47,7 @@ test('mcp tools: each described in English, with its arguments, and whether it r
   for (const tool of list) {
     assert.ok(tool.description && !tool.description.startsWith('mcp.'), tool.name);
     assert.strictEqual(tool.inputSchema.type, 'object');
+    for (const [arg, spec] of Object.entries(tool.inputSchema.properties)) assert.ok(spec.description, `${tool.name} ${arg} says what it is`);
     if (tool.name !== 'list_sites') assert.ok(tool.inputSchema.required.includes('site'), tool.name);
   }
   const hints = Object.fromEntries(list.map((x) => [x.name, x.annotations]));

@@ -7,7 +7,7 @@
  * `docs` template. Pages it wrote before and no longer writes are removed; hand-written pages
  * are never touched.
  *
- *   npm run docs -- --out <site folder> [--library <address of the component library>]
+ *   npm run docs -- --out <site folder> [--library <address of the component library>] [--library-dir <the library, built>]
  */
 
 const fs = require('fs');
@@ -16,7 +16,7 @@ const crypto = require('crypto');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
 const { cliTranslator } = require('./cli');
-const { docsPages } = require('./docs-pages');
+const { docsPages, exampleHtml } = require('./docs-pages');
 const { shippedLanguages } = require('./locales');
 const { createMcpTools } = require('./mcp-tools');
 
@@ -90,6 +90,17 @@ function starterUses(dir = STARTERS, demos = DEMOS) {
   return uses;
 }
 
+/** libraryExamples(dir, names) -> { name: html } from a built component library, for the components it has */
+function libraryExamples(dir, names) {
+  const examples = {};
+  for (const name of names) {
+    const file = path.join(dir, 'components', name, 'index.html');
+    const html = fs.existsSync(file) ? exampleHtml(fs.readFileSync(file, 'utf8')) : null;
+    if (html) examples[name] = html;
+  }
+  return examples;
+}
+
 function writeJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
@@ -122,10 +133,10 @@ function writeDocs(site, pages, language = 'en') {
 function main(argv = process.argv.slice(2), log = console.log) {
   const arg = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : null);
   const out = arg('--out');
-  if (!out) throw new Error('npm run docs -- --out <site folder> [--library <address>]');
+  if (!out) throw new Error('npm run docs -- --out <site folder> [--library <address>] [--library-dir <built library>]');
   const t = cliTranslator({ locale: 'en', env: {} });
   const entries = siteCatalog({ components: siteComponents().components });
-  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS, languages: languageNames(shippedLanguages()), mcpTools: createMcpTools({ sites: () => [], operations: {}, t }), componentFiles: Object.fromEntries(entries.map((e) => [e.base, componentFiles(e.base)])), uses: starterUses() }), 'en');
+  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS, languages: languageNames(shippedLanguages()), mcpTools: createMcpTools({ sites: () => [], operations: {}, t }), componentFiles: Object.fromEntries(entries.map((e) => [e.base, componentFiles(e.base)])), uses: starterUses(), examples: arg('--library-dir') ? libraryExamples(arg('--library-dir'), entries.map((e) => e.name)) : {} }), 'en');
   log(`${result.written.length} pages written${result.removed.length ? `, ${result.removed.length} removed` : ''}`);
   return result;
 }
@@ -139,4 +150,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { writeDocs, pageModel, languageNames, componentFiles, starterUses, main };
+module.exports = { writeDocs, pageModel, languageNames, componentFiles, starterUses, libraryExamples, main };

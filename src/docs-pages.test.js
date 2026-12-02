@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, exampleHtml, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -318,4 +318,29 @@ test('starterUses: one place per starter, its pages first by address, then fragm
   assert.deepStrictEqual(uses.breadcrumb, [{ starter: 'Cafe', page: null, href: 'https://cafe.demo.test/en/' }]);
   assert.strictEqual(uses.search, undefined, 'the page-not-found page is not a use');
   assert.ok(Object.keys(starterUses()).includes('hero'), 'the shipped starters use components');
+});
+
+test('exampleHtml: the first component after the heading, its indentation off, long ones cut', () => {
+  const page = (inner) => `<header><div class="col-12">no</div></header><main><div class="row">\n  <div class="col-12">\n    <div class="text"><h1>x</h1></div>\n  </div>\n  <div class="col-12">\n${inner}\n  </div>\n  <div class="col-12">after</div></main>`;
+  assert.strictEqual(exampleHtml(page('    <div class="steps">\n      <div class="steps__step">One</div>\n    </div>')), '<div class="steps">\n  <div class="steps__step">One</div>\n</div>');
+  const long = exampleHtml(page(Array.from({ length: 50 }, (_, i) => `    <p>${i}</p>`).join('\n'))).split('\n');
+  assert.strictEqual(long.length, 41);
+  assert.strictEqual(long.at(-1), '<!-- and more -->');
+  assert.strictEqual(exampleHtml('<main><div class="col-12">only</div></main>'), null);
+  assert.strictEqual(exampleHtml('<p>no main</p>'), null);
+});
+
+test('componentPage and libraryExamples: the example\'s HTML under markup, read from a built library', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { libraryExamples, componentFiles } = require('./build-docs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'library-'));
+  fs.mkdirSync(path.join(dir, 'components', 'steps'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'components', 'steps', 'index.html'), '<main><div class="col-12">h</div><div class="col-12"><ol class="steps"></ol></div></main>');
+  const examples = libraryExamples(dir, ['steps', 'gone']);
+  assert.deepStrictEqual(examples, { steps: '<ol class="steps"></ol>' });
+  const page = componentPage(entry('steps'), t, { library: LIBRARY, componentFiles: { steps: componentFiles('steps') }, examples });
+  const code = page.content[page.content.findIndex((b) => b.h2 === 'Markup and classes') + 4];
+  assert.deepStrictEqual(code.rows, [['code', [{ text: '<ol class="steps"></ol>' }]], ['language', 'html']]);
 });

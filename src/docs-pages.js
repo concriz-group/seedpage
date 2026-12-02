@@ -286,7 +286,7 @@ const TEXTS = {
         ['starters', 'Builds the gallery of starter sites, with a demo of each.', null],
         ['starter-repos', 'Writes a repository per starter site, ready to be published as a GitHub template.', null],
         ['thumbs', 'Takes the pictures of each starter that the setup wizard shows. Needs Chrome.', 'npm run thumbs [-- --only <starter>]'],
-        ['docs', 'Writes the generated pages of this documentation (components and reference) into a folder site.', 'npm run docs -- --out <site folder> [--library <address of the component library>]'],
+        ['docs', 'Writes the generated pages of this documentation (components and reference) into a folder site. With the component library built (npm run library), each component page shows the HTML its example writes.', 'npm run docs -- --out <site folder> [--library <address of the component library>] [--library-dir <the library, built>]'],
         ['docs:shots', 'Takes the documentation’s screenshots of the console, with numbered marks. Needs Chrome.', 'npm run docs:shots -- --out <folder> [--only <screen>] [--starter <name>]'],
         ['check-links', 'Checks every link of a built site: pages that exist and parts of pages that exist. Fails when one is broken.', 'npm run check-links -- <built folder> [--origin https://example.com]'],
         ['lighthouse', 'Builds the starter sites and measures their pages with Lighthouse. Fails under 100 in any category.', 'npm run lighthouse [-- --out <folder>] [--only <starter>]'],
@@ -325,6 +325,8 @@ const TEXTS = {
     usesIntro: 'The starter sites that use it, each at a page that shows it:',
     usesHome: 'on every page',
     markup: 'Markup and classes',
+    htmlIntro: 'The HTML the example above writes, as the component library builds it in the default theme:',
+    htmlMore: '<!-- and more -->',
     markupIntro: 'What the component writes takes these classes, for a theme’s CSS: the component’s own name, name__part for its parts and name--variant for each variant (the variant’s plain name is there too).',
     markupColumns: ['Class', 'What it marks'],
     markupKinds: { block: 'The component', part: 'A part of it', variant: 'A variant', state: 'Added by the component itself: a setting, or what its script does' },
@@ -429,8 +431,36 @@ function sourceFacts(entry, files, messages = {}) {
   return { classes: [[base, 'block'], ...parts.map((c) => [c, 'part']), ...variants.map((c) => [c, 'variant']), ...states.map((c) => [c, 'state'])], texts, files: Object.keys(files) };
 }
 
-function sourceBlocks(facts, messages, x, language) {
+const MAX_HTML_LINES = 40;
+
+/**
+ * exampleHtml(pageHtml) -> the markup of the example on a component library page (the first component after its
+ * heading), its indentation taken off, long ones cut after MAX_HTML_LINES lines; null when the page has none.
+ */
+function exampleHtml(pageHtml) {
+  const main = pageHtml.indexOf('<main');
+  const cells = [];
+  for (let at = pageHtml.indexOf('<div class="col-12">', main); main >= 0 && at >= 0 && cells.length < 2; at = pageHtml.indexOf('<div class="col-12">', at + 1)) cells.push(at);
+  if (cells.length < 2) return null;
+  const start = cells[1] + '<div class="col-12">'.length;
+  let depth = 1;
+  let end = start;
+  for (const m of pageHtml.slice(start).matchAll(/<div\b|<\/div>/g)) {
+    depth += m[0] === '</div>' ? -1 : 1;
+    if (depth === 0) {
+      end = start + m.index;
+      break;
+    }
+  }
+  const lines = pageHtml.slice(start, end).split('\n').filter((l) => l.trim());
+  const indent = Math.min(...lines.map((l) => l.match(/^ */)[0].length));
+  const out = lines.map((l) => l.slice(indent));
+  return out.length > MAX_HTML_LINES ? [...out.slice(0, MAX_HTML_LINES), TEXTS.en.htmlMore].join('\n') : out.join('\n');
+}
+
+function sourceBlocks(facts, messages, x, language, html) {
   const out = [{ h2: x.markup }, { p: x.markupIntro }, { name: 'table', rows: [x.markupColumns, ...facts.classes.map(([c, kind]) => [{ text: c }, x.markupKinds[kind]])] }];
+  if (html) out.push({ p: x.htmlIntro }, code(html, 'html'));
   if (facts.texts.length) out.push({ h2: x.textsUsed }, { p: [`${x.textsUsedIntro} `, { link: x.textsUsedLink, href: ref(pageFile(language, 'reference/visitor-texts')) }, '.'] }, { name: 'table', rows: [x.visitorTextsColumns, ...facts.texts.map((k) => [{ text: k }, shownText(messages[k])])] });
   out.push({ h2: x.extending }, { p: x.extendingIntro }, { ul: facts.files.map((f) => [f]) });
   if (facts.files.some((f) => f.endsWith('.client.js'))) out.push({ p: x.scriptText });
@@ -452,7 +482,7 @@ function docsTableBlocks(entry, table, t, x) {
 const usesBlocks = (uses, x) => (uses.length ? [{ h2: x.uses }, { p: x.usesIntro }, { ul: uses.map((u) => [{ link: `${u.starter}: ${u.page || x.usesHome}`, href: u.href }]) }] : []);
 
 /** componentPage(entry, t, { language, library }) -> { slug, title, description, content } */
-function componentPage(entry, t, { language = 'en', library, componentFiles, messages = {}, uses = {} }) {
+function componentPage(entry, t, { language = 'en', library, componentFiles, messages = {}, uses = {}, examples = {} }) {
   const x = TEXTS[language];
   const files = componentFiles?.[entry.base];
   const table = clipboardTable(entry, t).text;
@@ -474,7 +504,7 @@ function componentPage(entry, t, { language = 'en', library, componentFiles, mes
       { h2: x.file },
       { p: x.fileIntro },
       code(JSON.stringify(block, null, 2), 'JSON'),
-      ...(files ? sourceBlocks(sourceFacts(entry, files, messages), messages, x, language) : []),
+      ...(files ? sourceBlocks(sourceFacts(entry, files, messages), messages, x, language, examples[entry.name]) : []),
     ],
   };
 }
@@ -672,4 +702,4 @@ function docsPages(entries, t, options) {
   return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options)), referenceIndex(reference, options), ...reference, ...screens];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, exampleHtml, referenceIndex, variantLabel, TEXTS, WRITTEN };

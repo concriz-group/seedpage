@@ -359,4 +359,6 @@ Each round of the work adds a line here (newest last).
 - Phase 2: interface texts reference live: a first page and 15 screen pages with
   sections, every author.* and wizard.* text once (94 pages, Lighthouse 100, no build
   warning). Next: keyboard shortcuts.
+- Phase 2: keyboard shortcuts reference live (95 pages, Lighthouse 100). Next: CLI
+  commands, then MCP tools and the Docs table per component.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

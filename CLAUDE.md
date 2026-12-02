@@ -24,6 +24,7 @@ the local service) or, on Drive, in Google Docs. It is meant to become a CMS pro
 - Basic edition (installer, setup wizard, starter sites): `docs/design/basic-edition.md`
 - Forms (field components, Sheet-defined forms, where answers go): `docs/design/forms.md`
 - In-context editing on the preview (edit mode, dialogs, drag and drop into Drive): `docs/design/in-context-editing.md`
+- Documentation plan (seedpage.uk/docs, page by page): `docs/design/documentation.md`
 - Distribution, tenancy and Google access (open decisions): `docs/design/distribution.md`
 - Storage layer (Drive or Git behind one interface, "DAO"): `docs/design/storage.md`
 - Sample site "Senda" (WKND design replica, gap list): `docs/design/sample-site.md`

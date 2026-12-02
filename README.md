@@ -23,6 +23,8 @@ npm install
 npm start
 ```
 
+Starter sites, live: [Navalha](https://concriz-group.github.io/seedpage/barber/) · [Field Notes](https://concriz-group.github.io/seedpage/blog/) · [Clear Accounts](https://concriz-group.github.io/seedpage/business/) · [Folha](https://concriz-group.github.io/seedpage/menu/) · [Rio Vivo](https://concriz-group.github.io/seedpage/ngo/) · [Studio Norte](https://concriz-group.github.io/seedpage/portfolio/) · [Orbit](https://concriz-group.github.io/seedpage/product/) · [Bistro Verde](https://concriz-group.github.io/seedpage/restaurant/) · [Barro Studio](https://concriz-group.github.io/seedpage/shop/) · [Ama Studio](https://concriz-group.github.io/seedpage/wellness/).
+
 SeedPage opens in your browser. Choose a starter (restaurant, shop, blog, portfolio and
 more), keep the site on Google Drive, on GitHub or in a folder, write its pages, and press
 Publish. On macOS, Windows and Linux you can also double-click `start.command`,

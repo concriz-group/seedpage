@@ -1,0 +1,33 @@
+{
+  "title": "Your calendar, in sync",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Your calendar, in sync"
+    },
+    {
+      "name": "image",
+      "rows": [
+        [
+          {
+            "image": "calendar.png",
+            "alt": "The {site.name} calendar"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "Tasks with a date now show up in Google Calendar and Outlook. Move a task in your calendar and its deadline changes in {site.name} too."
+    },
+    {
+      "p": "Turn it on in Settings, under Calendar. It takes a minute."
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

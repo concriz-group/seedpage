@@ -1,0 +1,48 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "project"
+    ],
+    [
+      "description",
+      "A weekend house that opens completely to the valley."
+    ],
+    [
+      "tags",
+      "Residential"
+    ],
+    [
+      "date",
+      "2024-10-01"
+    ],
+    [
+      "og_image",
+      "vale-1.jpg"
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ]
+  ]
+}

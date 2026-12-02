@@ -1,0 +1,118 @@
+{
+  "title": "Casa do Vale",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Casa do Vale"
+    },
+    {
+      "p": "Uma casa de fim de semana que se abre inteira para o vale."
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "specs"
+      ],
+      "rows": [
+        [
+          "Cliente",
+          "Cliente particular"
+        ],
+        [
+          "Ano",
+          "2024"
+        ],
+        [
+          "Local",
+          "Sintra"
+        ],
+        [
+          "Área",
+          "260 m²"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "vale-1.jpg",
+            "alt": "Casa do Vale"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Dois volumes, um para estar e outro para dormir, ligados por um terraço coberto."
+    },
+    {
+      "p": "Todos os cômodos olham para as árvores."
+    },
+    {
+      "name": "gallery",
+      "variants": [
+        "stack"
+      ],
+      "rows": [
+        [
+          {
+            "image": "vale-2.jpg",
+            "alt": "Casa do Vale"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Mais projetos"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "projects"
+      ],
+      "rows": [
+        [
+          "projects"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "2"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

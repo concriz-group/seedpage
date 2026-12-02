@@ -1,0 +1,197 @@
+{
+  "title": "Cardápio",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Cardápio"
+    },
+    {
+      "p": "Nosso cardápio muda com as estações. Fale das suas alergias: adaptamos qualquer prato com prazer. Preços com impostos."
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Entradas"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "category = Entradas"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Prato, Descrição, Preço"
+        ]
+      ],
+      "id": "menu"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Principais"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "category = Principais"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Prato, Descrição, Preço"
+        ]
+      ],
+      "id": "menu-2"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Sobremesas"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "category = Sobremesas"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Prato, Descrição, Preço"
+        ]
+      ],
+      "id": "menu-3"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Bebidas"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "category = Bebidas"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Prato, Descrição, Preço"
+        ]
+      ],
+      "id": "menu-4"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Reserve sua mesa",
+            "text": "Ligue ou mande uma mensagem. Sempre guardamos algumas mesas para quem chega sem reserva."
+          },
+          {
+            "link": "Como chegar",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

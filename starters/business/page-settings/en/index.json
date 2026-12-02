@@ -1,0 +1,50 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: accounting, taxes and advice for small businesses and freelancers, explained in plain words."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "top",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "band",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ],
+    [
+      "container",
+      "band-2",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Drinks",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "poster",
+        "short"
+      ],
+      "rows": [
+        [
+          {
+            "image": "drinks.jpg",
+            "alt": "Drinks"
+          },
+          {
+            "title": "Drinks",
+            "level": 1,
+            "text": "Coffee from a small roaster, juices squeezed when you order."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "sheet",
+        "index"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "menu = drinks"
+        ]
+      ]
+    },
+    {
+      "p": "Tell us about any allergy before you order. Prices in euros, VAT included."
+    }
+  ]
+}

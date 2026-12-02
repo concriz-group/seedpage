@@ -1,0 +1,81 @@
+{
+  "title": "The mill bend is clean",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "The mill bend is clean"
+    },
+    {
+      "p": "Three clean-ups, 1.2 tonnes of rubbish and the bend by the old mill is clear again."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "bags.jpg",
+            "alt": "The mill bend is clean"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "The bend by the old mill collects everything the river carries. It took us three Saturdays, but it is clean."
+    },
+    {
+      "h2": "What we found"
+    },
+    {
+      "p": "Mostly plastic bottles and bags, two bicycles and a shopping trolley."
+    },
+    {
+      "name": "container",
+      "variants": [
+        "river"
+      ],
+      "id": "river",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "€ 10 a month equips 20 volunteers",
+            "text": "Gloves, bags and tools for a whole clean-up. You can stop whenever you like."
+          },
+          {
+            "link": "Give monthly",
+            "page": "en/donate"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

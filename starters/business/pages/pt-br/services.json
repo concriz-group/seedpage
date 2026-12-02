@@ -1,0 +1,174 @@
+{
+  "title": "Serviços",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Serviços"
+    },
+    {
+      "p": "Cada cliente tem uma pessoa que conhece o seu negócio. Escolha o que precisa; dá para mudar quando quiser."
+    },
+    {
+      "name": "teaser",
+      "rows": [
+        [
+          "image",
+          {
+            "image": "service-books.jpg",
+            "alt": "Contabilidade"
+          }
+        ],
+        [
+          "pretitle",
+          "Todo mês"
+        ],
+        [
+          "title",
+          "Contabilidade"
+        ],
+        [
+          "text",
+          "Lançamos suas vendas e despesas, conciliamos o banco e enviamos um resumo de uma página por mês."
+        ],
+        [
+          "link",
+          {
+            "link": "Peça um orçamento",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "teaser",
+      "rows": [
+        [
+          "image",
+          {
+            "image": "service-tax.jpg",
+            "alt": "Impostos"
+          }
+        ],
+        [
+          "pretitle",
+          "Todo ano"
+        ],
+        [
+          "title",
+          "Impostos"
+        ],
+        [
+          "text",
+          "Declarações da empresa e pessoais, folha de pagamento e um calendário do que vence, para nada atrasar."
+        ],
+        [
+          "link",
+          {
+            "link": "Peça um orçamento",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "teaser",
+      "rows": [
+        [
+          "image",
+          {
+            "image": "service-advice.jpg",
+            "alt": "Consultoria"
+          }
+        ],
+        [
+          "pretitle",
+          "Quando precisar"
+        ],
+        [
+          "title",
+          "Consultoria"
+        ],
+        [
+          "text",
+          "Abrir uma empresa, escolher o regime de impostos, planejar uma compra grande ou uma contratação."
+        ],
+        [
+          "link",
+          {
+            "link": "Marcar reunião",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "Como trabalhamos"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "stats"
+      ],
+      "rows": [
+        [
+          "Uma primeira conversa, grátis, por telefone ou no escritório",
+          "01"
+        ],
+        [
+          "Uma proposta clara: o que fazemos e quanto custa, por escrito",
+          "02"
+        ],
+        [
+          "Todo mês, o seu resumo, e uma ligação quando algo precisa de decisão",
+          "03"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "A primeira reunião é grátis",
+            "text": "Conte sobre o seu negócio e mostramos, no papel, como podemos ajudar."
+          },
+          {
+            "link": "Marcar reunião",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

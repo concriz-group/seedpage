@@ -1,0 +1,28 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "Tasks with dates now appear in the calendar you already use, and moving them there moves them here."
+    ],
+    [
+      "tags",
+      "Release"
+    ],
+    [
+      "date",
+      "2026-11-10"
+    ],
+    [
+      "og_image",
+      "calendar.png"
+    ]
+  ]
+}

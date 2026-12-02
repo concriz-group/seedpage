@@ -1,0 +1,133 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "1",
+        "display"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Calm spaces for the people who live in them",
+            "level": 1
+          }
+        ]
+      ]
+    },
+    {
+      "p": "{site.name} is an architecture and interiors studio in Lisbon. We design homes, offices and places to eat, with natural materials and a lot of light."
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "projects"
+      ],
+      "rows": [
+        [
+          "projects"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "All projects",
+            "page": "en/projects/index"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "What we do"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "index"
+      ],
+      "rows": [
+        [
+          "Architecture",
+          "New houses and renovations, from the first sketch to the keys."
+        ],
+        [
+          "Interiors",
+          "Rooms, kitchens and bathrooms: layout, materials, light and furniture."
+        ],
+        [
+          "Workplaces",
+          "Offices people want to come back to."
+        ],
+        [
+          "Restaurants and shops",
+          "Places that are good to be in, and easy to run."
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "rows": [
+        [
+          "text",
+          "They listened more than they talked, and the house feels like it was always ours."
+        ],
+        [
+          "name",
+          "Inês and Rui"
+        ],
+        [
+          "roles",
+          "Casa Pedra, 2025"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "giant"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Have a space in mind?",
+            "text": "Tell us about it: a room, a house or a whole floor. The first conversation is on us."
+          },
+          {
+            "link": "Let's talk",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

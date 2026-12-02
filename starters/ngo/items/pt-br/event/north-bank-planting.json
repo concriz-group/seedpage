@@ -1,0 +1,45 @@
+{
+  "title": "Plantio na margem norte",
+  "content": [
+    {
+      "name": "event",
+      "rows": [
+        [
+          "title",
+          "Plantio na margem norte"
+        ],
+        [
+          "summary",
+          "Duzentas mudas nativas onde a margem perdeu as árvores nas enchentes."
+        ],
+        [
+          "image",
+          {
+            "image": "seedlings.jpg",
+            "alt": "Plantio na margem norte"
+          }
+        ],
+        [
+          "start",
+          "2027-01-10"
+        ],
+        [
+          "place",
+          "Margem norte, depois da passarela"
+        ],
+        [
+          "meeting",
+          "Estacionamento da margem norte, 8h30"
+        ],
+        [
+          "activity",
+          "planting"
+        ],
+        [
+          "description",
+          "Salgueiros e amieiros perto da água, carvalhos mais acima. Cavamos, plantamos, tutoramos e regamos; a equipe do viveiro mostra como antes de começar."
+        ]
+      ]
+    }
+  ]
+}

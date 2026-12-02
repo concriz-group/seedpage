@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "News from {site.name}."
+    ]
+  ]
+}

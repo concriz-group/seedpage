@@ -1,0 +1,54 @@
+{
+  "title": "Primeiros passos",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Primeiros passos"
+    },
+    {
+      "p": "Seu primeiro projeto em dez minutos. Siga estes passos e depois deixe tudo do seu jeito."
+    },
+    {
+      "name": "toc",
+      "rows": [],
+      "id": "toc"
+    },
+    {
+      "h2": "Crie um projeto"
+    },
+    {
+      "p": "Clique em Novo projeto, dê um nome e escolha quem pode ver. Um projeto pode ser um lançamento, um cliente ou a semana de uma equipe."
+    },
+    {
+      "h2": "Convide a equipe"
+    },
+    {
+      "p": "Abra Membros e digite os e-mails. Cada pessoa recebe um link para entrar; ninguém precisa de senha para ver o que você compartilha."
+    },
+    {
+      "h2": "Crie as tarefas"
+    },
+    {
+      "p": "Escreva uma tarefa por linha em A fazer. Dê a cada uma uma pessoa e uma data. Arraste a tarefa para a próxima coluna quando a situação mudar."
+    },
+    {
+      "h2": "Planeje as datas"
+    },
+    {
+      "p": "Abra Calendário para ver todas as datas do projeto. Arraste uma tarefa para outro dia para mudar o prazo."
+    },
+    {
+      "h2": "Acompanhe o andamento"
+    },
+    {
+      "p": "Os relatórios mostram o que foi feito em cada semana e o que está em risco. Compartilhe a página com quem precisa saber."
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

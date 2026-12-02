@@ -1,0 +1,66 @@
+{
+  "name": "clean",
+  "version": "1.0.0",
+  "extends": "base",
+  "styles": [
+    {
+      "id": "layout",
+      "src": "css/layout.css"
+    },
+    {
+      "id": "variants",
+      "src": "css/variants.css"
+    }
+  ],
+  "tokens": {
+    "color-dark": "#1d1f1e",
+    "color-accent": "#f0c75e"
+  },
+  "contrast": [["#ffffff", "color-dark", 4.5], ["color-dark", "#ffffff", 4.5]],
+  "variants": {
+    "container": [
+      "band-dark",
+      "band-soft",
+      "band-accent"
+    ],
+    "hero": [
+      "cover"
+    ],
+    "facts": [
+      "stats",
+      "band-soft",
+      "band-dark"
+    ],
+    "cards": [
+      "quotes",
+      "band-soft",
+      "band-dark"
+    ],
+    "teaser": [
+      "band-dark",
+      "band-soft"
+    ],
+    "cta": [
+      "band-accent",
+      "band-dark"
+    ],
+    "title": [
+      "section",
+      "band-soft",
+      "band-dark"
+    ],
+    "columns": [
+      "band-soft",
+      "band-dark"
+    ],
+    "fragment": [
+      "dark"
+    ],
+    "nav": [
+      "last-button"
+    ],
+    "image": [
+      "wide"
+    ]
+  }
+}

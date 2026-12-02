@@ -1,0 +1,46 @@
+{
+  "site": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "name",
+      "{site.name}"
+    ],
+    [
+      "default_language",
+      "en"
+    ],
+    [
+      "other_languages",
+      "pt-BR"
+    ],
+    [
+      "title_template",
+      "{title} · {site}"
+    ],
+    [
+      "default_og_image",
+      "shop.jpg"
+    ],
+    [
+      "theme",
+      "brass"
+    ],
+    [
+      "container_mode",
+      "nested"
+    ]
+  ],
+  "theme": [
+    [
+      "token",
+      "value"
+    ],
+    [
+      "color-accent",
+      "#c29b47"
+    ]
+  ]
+}

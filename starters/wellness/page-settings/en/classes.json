@@ -1,0 +1,50 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "The {site.name} timetable: yoga, pilates and meditation every day."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "week",
+      "",
+      "",
+      "",
+      "band",
+      "surface"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "band",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

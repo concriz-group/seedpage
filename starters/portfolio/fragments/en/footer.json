@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Architecture and interiors, Lisbon."
+          },
+          {
+            "title": "E-mail",
+            "text": "hello@example.com"
+          },
+          {
+            "title": "Instagram",
+            "text": "@studionorte"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Photos: Unsplash. Replace them with your own work."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

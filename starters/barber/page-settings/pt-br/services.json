@@ -1,0 +1,50 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Serviços e preços na {site.name}: cabelo, barba, rosto e combos."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "dishes",
+      "prices",
+      "10",
+      "",
+      "md:1",
+      "",
+      ""
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "band",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "Sixty volunteers, one bank of the river and a lot of mud: our biggest planting day so far."
+    ],
+    [
+      "tags",
+      "Planting"
+    ],
+    [
+      "date",
+      "2026-11-08"
+    ],
+    [
+      "og_image",
+      "planting.jpg"
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

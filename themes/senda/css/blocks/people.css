@@ -1,0 +1,33 @@
+.profile__photo { width: 12rem; background: var(--color-surface); }
+
+.profile__initials { font-family: var(--font-heading); color: var(--color-fg); }
+
+.profile__name { font-size: 1.5rem; }
+
+.profile__roles { color: var(--color-muted); font-weight: 600; letter-spacing: 0.05em; }
+
+.profile__link {
+  display: inline-block;
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: hidden;
+  color: transparent;
+}
+
+.profile__link[data-network]::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-fg);
+  mask: center / 1.25rem no-repeat;
+}
+
+.profile__link[data-network="instagram"]::before { mask-image: url("../../images/instagram.svg"); }
+.profile__link[data-network="facebook"]::before { mask-image: url("../../images/facebook.svg"); }
+.profile__link[data-network="x"]::before { mask-image: url("../../images/x.svg"); }
+.profile__link[data-network="linkedin"]::before { mask-image: url("../../images/linkedin.svg"); }
+
+.profile__link:not([data-network]) { width: auto; height: auto; color: inherit; }
+
+.profiles { margin-block: var(--space-lg) calc(var(--space-lg) * 1.5); }

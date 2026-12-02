@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Translate SeedPage</title>
+  <link rel="icon" href="/seedpage/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/seedpage/author.css">
+</head>
+<body class="console">
+  <header class="topbar">
+    <div class="topbar__start">
+      <a class="brand" href="/"><img class="brand__mark" src="/seedpage/logo.svg" alt=""><span data-text="author.product"></span></a>
+    </div>
+    <div class="topbar__end anchor">
+      <button type="button" class="icon-button user" id="user" aria-haspopup="menu" aria-expanded="false" data-label="author.user.menu" data-icon="user"></button>
+      <div class="menu menu--right" id="user-menu" role="menu" hidden></div>
+    </div>
+  </header>
+
+  <main class="console__main translate">
+    <section class="view">
+      <div class="titlebar">
+        <h1 class="view__title" data-text="author.translate.title"></h1>
+        <div class="titlebar__actions">
+          <a class="button button--quiet" id="download" data-text="author.translate.download" hidden></a>
+          <button type="button" class="button" id="install" data-text="author.translate.install" hidden></button>
+        </div>
+      </div>
+      <div class="translate__intro">
+        <p data-text="author.translate.intro"></p>
+        <form class="translate__pick" id="pick">
+          <label><span data-text="author.translate.language"></span> <select id="translate-language"></select></label>
+          <label id="code-row" hidden><span data-text="author.translate.code"></span> <input id="code" class="text" maxlength="35" autocomplete="off" spellcheck="false" placeholder="fr, de, it, ja"></label>
+          <button type="submit" class="button" data-text="author.translate.open"></button>
+        </form>
+        <p class="field__hint"><span data-text="author.translate.share"></span> <a id="guide" target="_blank" rel="noopener" data-text="author.translate.guide"></a></p>
+      </div>
+      <div class="translate__work" id="work" hidden>
+        <div class="translate__filters">
+          <p class="translate__progress" id="progress" role="status"></p>
+          <label><span data-text="author.translate.part"></span> <select id="area"></select></label>
+          <input id="find" type="search" class="text" data-label="author.translate.find" data-placeholder="author.translate.find">
+          <label class="menu__check"><input type="checkbox" id="only-missing"> <span data-text="author.translate.onlyMissing"></span></label>
+          <label class="menu__check"><input type="checkbox" id="only-problems"> <span data-text="author.translate.onlyProblems"></span></label>
+        </div>
+        <div class="listview">
+          <table class="tree-table translate__table">
+            <thead id="head"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <p class="translate__more"><button type="button" class="button button--quiet" id="more" data-text="author.translate.more" hidden></button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <script src="/seedpage/icons.js"></script>
+  <script src="/seedpage/model.js"></script>
+  <script src="/seedpage/api.js"></script>
+  <script src="/seedpage/shell.js"></script>
+  <script src="/seedpage/translate.js"></script>
+</body>
+</html>

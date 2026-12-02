@@ -1,0 +1,47 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "variants": [
+        "last-button"
+      ],
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Menu",
+                "page": "en/menu"
+              },
+              {
+                "link": "About us",
+                "page": "en/about"
+              },
+              {
+                "link": "Book a table",
+                "page": "en/contact"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

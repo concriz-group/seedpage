@@ -1,0 +1,47 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "p": "Frete grátis acima de R$ 300 · Feito à mão, em pequenos lotes"
+    },
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Loja",
+                "page": "pt-br/shop"
+              },
+              {
+                "link": "Sobre",
+                "page": "pt-br/about"
+              },
+              {
+                "link": "Ajuda",
+                "page": "pt-br/help"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Seja voluntário no {site.name}: os próximos mutirões e como se inscrever."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

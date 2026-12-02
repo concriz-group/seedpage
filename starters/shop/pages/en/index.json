@@ -1,0 +1,210 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "arch"
+      ],
+      "rows": [
+        [
+          {
+            "image": "hands.jpg",
+            "alt": "Made by hand, for every day"
+          },
+          {
+            "title": "Made by hand, for every day",
+            "level": 1,
+            "text": "Bowls, cups and vases from a small studio. Each piece is thrown, glazed and fired by us, a few at a time."
+          },
+          {
+            "link": "Shop the collection",
+            "page": "en/shop"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "lead",
+      "variants": [
+        "strip"
+      ],
+      "rows": [
+        [
+          "Handmade · Small batches · Lead-free glazes · Ships in 3 days"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "New this season"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "rows": [
+        [
+          "source",
+          "products"
+        ],
+        [
+          "filter",
+          "featured = yes"
+        ],
+        [
+          "limit",
+          "5"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ],
+      "variants": [
+        "featured"
+      ]
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "See everything",
+            "page": "en/shop"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "workshop.jpg",
+            "alt": "Our shelves, before the kiln"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "From clay to your table"
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "steps"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Thrown on the wheel",
+            "text": "Every piece starts as a ball of clay and two hands."
+          },
+          {
+            "title": "Glazed by hand",
+            "text": "Dipped one by one, so no two are quite the same."
+          },
+          {
+            "title": "Fired twice",
+            "text": "Strong enough for the dishwasher, made to last years."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "rows": [
+        [
+          "text",
+          "The bowls are even more beautiful in person. We use them every single day."
+        ],
+        [
+          "name",
+          "Clara M."
+        ],
+        [
+          "roles",
+          "Bought the serving bowl"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Good to know"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "How do I pay?",
+          "Press Buy: you pay on a secure payment page (Mercado Pago, Stripe or PayPal). We never see your card."
+        ],
+        [
+          "Can I order on WhatsApp?",
+          "Yes. Press Order on WhatsApp and send us the message that opens: we answer the same day."
+        ],
+        [
+          "How long does shipping take?",
+          "We ship within 3 working days. Delivery takes 2 to 7 days depending on where you live."
+        ]
+      ],
+      "id": "faq"
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "All questions",
+            "page": "en/help"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

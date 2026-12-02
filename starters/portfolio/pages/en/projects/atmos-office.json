@@ -1,0 +1,122 @@
+{
+  "title": "Atmos Office",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Atmos Office"
+    },
+    {
+      "p": "A software company's floor, with room to focus and room to meet."
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "specs"
+      ],
+      "rows": [
+        [
+          "Client",
+          "Atmos"
+        ],
+        [
+          "Year",
+          "2025"
+        ],
+        [
+          "Location",
+          "Porto"
+        ],
+        [
+          "Area",
+          "420 m²"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "atmos-1.jpg",
+            "alt": "Atmos Office"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Glass rooms for calls, a long table for lunch and desks by the windows."
+    },
+    {
+      "p": "Warm wood keeps a technical place from feeling like one."
+    },
+    {
+      "name": "gallery",
+      "variants": [
+        "stack"
+      ],
+      "rows": [
+        [
+          {
+            "image": "atmos-2.jpg",
+            "alt": "Atmos Office"
+          },
+          {
+            "image": "atmos-3.jpg",
+            "alt": "Atmos Office"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "More projects"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "projects"
+      ],
+      "rows": [
+        [
+          "projects"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "2"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

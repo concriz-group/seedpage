@@ -1,0 +1,44 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Artigos",
+                "page": "pt-br/posts/index"
+              },
+              {
+                "link": "Sobre",
+                "page": "pt-br/about"
+              }
+            ]
+          }
+        ],
+        [
+          "depth",
+          "0"
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

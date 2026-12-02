@@ -1,0 +1,23 @@
+{
+  "title": "signup",
+  "content": [
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Sign up on WhatsApp",
+            "text": "Send us your name and the date you want to come. We answer the same day."
+          },
+          {
+            "link": "Sign up",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20volunteer%20at%20the%20next%20clean-up."
+          }
+        ]
+      ]
+    }
+  ]
+}

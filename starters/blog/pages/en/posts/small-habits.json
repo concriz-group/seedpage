@@ -1,0 +1,136 @@
+{
+  "title": "Small habits, big results",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Small habits, big results",
+      "id": "text"
+    },
+    {
+      "p": "Five tiny routines that made our weeks calmer and more productive."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-habits.jpg",
+            "alt": "Small habits, big results"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Big changes rarely last. Small ones, done every day, quietly become who you are.",
+      "id": "text-2"
+    },
+    {
+      "h2": "Why it matters"
+    },
+    {
+      "p": "A habit small enough to do on a bad day is a habit you will still have next year."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "A habit small enough to do on a bad day is a habit you will still have next year."
+        ],
+        [
+          "name",
+          "Ben Okoro"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "End with something your readers can do today.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Written by"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ben Okoro",
+            "fragment": "en/ben"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Read next"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

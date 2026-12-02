@@ -1,0 +1,50 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: barbershop and men's grooming. Cuts, fades, beards and hot towel shaves, booked on WhatsApp."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "top",
+      "",
+      "",
+      "",
+      "band",
+      "dark"
+    ],
+    [
+      "dishes",
+      "prices",
+      "10",
+      "",
+      "md:1",
+      "",
+      ""
+    ],
+    [
+      "container",
+      "band",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

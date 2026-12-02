@@ -1,0 +1,48 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "project"
+    ],
+    [
+      "description",
+      "Um apartamento pequeno que parece ter o dobro do tamanho."
+    ],
+    [
+      "tags",
+      "Residencial"
+    ],
+    [
+      "date",
+      "2024-04-01"
+    ],
+    [
+      "og_image",
+      "claro-1.jpg"
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ]
+  ]
+}

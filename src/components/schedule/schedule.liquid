@@ -1,0 +1,8 @@
+<div class="{{ classes }}">
+{% for d in days %}  <section class="schedule__day" id="{{ d.id }}">
+    {% if d.name != "" %}<h3 class="schedule__name">{{ d.name }}</h3>{% endif %}
+    <ul class="schedule__list">
+{% for c in d.items %}      <li class="schedule__item">{% if c.time != "" %}<span class="schedule__time">{{ c.time }}</span>{% endif %}<span class="schedule__class">{{ c.name }}</span>{% if c.detail != "" %}<span class="schedule__detail">{{ c.detail }}</span>{% endif %}{% if c.tag != "" %}<span class="schedule__tag">{{ c.tag }}</span>{% endif %}{% if c.href != "" %}<a class="schedule__book" href="{{ c.href }}">{{ c.label }}</a>{% endif %}</li>
+{% endfor %}    </ul>
+  </section>
+{% endfor %}</div>

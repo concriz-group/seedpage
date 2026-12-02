@@ -1,0 +1,51 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "variants": [
+        "last-button"
+      ],
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Aulas",
+                "page": "pt-br/classes"
+              },
+              {
+                "link": "Planos",
+                "page": "pt-br/plans"
+              },
+              {
+                "link": "Professoras",
+                "page": "pt-br/teachers"
+              },
+              {
+                "link": "Agendar aula",
+                "page": "pt-br/contact"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

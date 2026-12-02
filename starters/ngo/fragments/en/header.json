@@ -1,0 +1,55 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "variants": [
+        "last-button"
+      ],
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "What we do",
+                "page": "en/what-we-do"
+              },
+              {
+                "link": "Volunteer",
+                "page": "en/volunteer"
+              },
+              {
+                "link": "News",
+                "page": "en/news/index"
+              },
+              {
+                "link": "About",
+                "page": "en/about"
+              },
+              {
+                "link": "Donate",
+                "page": "en/donate"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<ul class="{{ classes }}">
+{% for item in items %}    <li class="cards__item">
+      {{ item.media }}
+      {{ item.body }}
+      {{ item.action }}
+    </li>{% unless forloop.last %}
+{% endunless %}{% endfor %}
+</ul>

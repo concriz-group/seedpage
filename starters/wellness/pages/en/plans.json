@@ -1,0 +1,109 @@
+{
+  "title": "Plans and prices",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Plans and prices"
+    },
+    {
+      "p": "No sign-up fee and no contracts: monthly plans stop whenever you like."
+    },
+    {
+      "name": "products",
+      "variants": [
+        "plans"
+      ],
+      "rows": [
+        [
+          "source",
+          "plans"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Massage"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "variants": [
+        "plans"
+      ],
+      "rows": [
+        [
+          "source",
+          "massages"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "oil.jpg",
+            "alt": "Massage"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Good to know"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "How do people book? (for the studio)",
+          "This site is an example: every Book button opens WhatsApp with a message ready. Change the number in the Link column of the classes and plans collections, in Data, or paste a payment link there (Mercado Pago, Stripe or PayPal). Then delete this question."
+        ],
+        [
+          "Is the first class really free?",
+          "Yes, one class of your choice, with no commitment."
+        ],
+        [
+          "Can I pause my plan?",
+          "Yes, for holidays or illness. Just tell us."
+        ],
+        [
+          "Do I need to bring anything?",
+          "Comfortable clothes and water. We have mats, blocks and towels."
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

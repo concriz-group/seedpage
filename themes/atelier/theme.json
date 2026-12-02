@@ -1,0 +1,43 @@
+{
+  "name": "atelier",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#efece6",
+    "color-bg": "#121212",
+    "color-muted": "#8f8b84",
+    "color-line": "#2c2b29",
+    "color-primary": "#ff6a3d",
+    "color-on-primary": "#121212",
+    "color-surface": "#1c1b1a",
+    "color-dark": "#0b0b0b",
+    "color-accent": "#ff6a3d",
+    "font-body": "Manrope, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "\"Space Grotesk\", system-ui, sans-serif",
+    "max-width": "84rem",
+    "radius": "2px"
+  },
+  "palettes": [
+    {"name": "orange", "label": {"en": "Orange", "pt-BR": "Laranja"}, "tokens": {"color-primary": "#ff6a3d", "color-accent": "#ff6a3d"}},
+    {"name": "lime", "label": {"en": "Lime", "pt-BR": "Lima"}, "tokens": {"color-primary": "#c6f04a", "color-accent": "#c6f04a"}},
+    {"name": "blue", "label": {"en": "Electric blue", "pt-BR": "Azul elétrico"}, "tokens": {"color-primary": "#5b95ff", "color-accent": "#5b95ff"}},
+    {"name": "pink", "label": {"en": "Pink", "pt-BR": "Rosa"}, "tokens": {"color-primary": "#ff5fa2", "color-accent": "#ff5fa2"}},
+    {"name": "yellow", "label": {"en": "Yellow", "pt-BR": "Amarelo"}, "tokens": {"color-primary": "#ffd23f", "color-accent": "#ffd23f"}}
+  ],
+  "contrast": [["color-on-primary", "color-accent", 3], ["color-accent", "color-bg", 4.5]],
+  "fonts": [
+    { "id": "manrope", "src": "fonts/manrope-latin-variable.woff2" },
+    { "id": "space-grotesk", "src": "fonts/space-grotesk-latin-variable.woff2" }
+  ],
+  "variants": {
+    "title": ["display"],
+    "list-pages": ["projects"],
+    "facts": ["index", "specs"],
+    "gallery": ["stack"],
+    "cta": ["giant"]
+  },
+  "styles": [
+    { "id": "fonts", "src": "css/fonts.css" },
+    { "id": "atelier", "src": "css/atelier.css" }
+  ]
+}

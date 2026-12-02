@@ -1,0 +1,9 @@
+<div class="{{ classes }}" data-messages="{{ messages }}" data-index="{{ index }}">
+  <form class="search__form" role="search" method="get">
+    <label class="visually-hidden" for="q">{{ label }}</label>
+    <input type="search" id="q" name="q" placeholder="{{ placeholder }}" autocomplete="off">
+    <button type="submit" class="button">{{ submit }}</button>
+  </form>
+  <p class="search__status" role="status" aria-live="polite"></p>
+  <ul class="search__results"></ul>
+</div>

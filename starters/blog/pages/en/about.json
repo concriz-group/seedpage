@@ -1,0 +1,96 @@
+{
+  "title": "About",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "About"
+    },
+    {
+      "p": "{site.name} is a small magazine written by two friends, about work, cities and slower ways of living."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "reading.jpg",
+            "alt": "Reading on a Sunday afternoon"
+          },
+          "Reading on a Sunday afternoon"
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "We publish one essay every other Sunday, written slowly and edited twice. Replace this text with your own: what you write about, and for whom."
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Who writes here"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "en/ana"
+          }
+        ],
+        [
+          {
+            "link": "Ben Okoro",
+            "fragment": "en/ben"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "boxed"
+      ],
+      "rows": [
+        [
+          {
+            "title": "A new essay every other Sunday",
+            "text": "No ads, no noise: one long read in your inbox, and nothing else."
+          },
+          {
+            "link": "Subscribe",
+            "page": "en/about"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+<div class="{{ classes }}">
+{% for column in columns %}    <div class="columns__column">{{ column }}</div>{% unless forloop.last %}
+{% endunless %}{% endfor %}
+</div>

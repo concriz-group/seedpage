@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "O planejador para equipes pequenas."
+          },
+          {
+            "title": "Produto",
+            "text": "Recursos · Preços · Guia"
+          },
+          {
+            "title": "Fale conosco",
+            "text": "ola@example.com"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Escreva aqui o seu rodapé."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

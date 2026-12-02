@@ -1,0 +1,33 @@
+{
+  "title": "Seu calendário, sincronizado",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Seu calendário, sincronizado"
+    },
+    {
+      "name": "image",
+      "rows": [
+        [
+          {
+            "image": "calendar.png",
+            "alt": "O calendário do {site.name}"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "Tarefas com data agora aparecem no Google Agenda e no Outlook. Mova uma tarefa no seu calendário e o prazo muda no {site.name} também."
+    },
+    {
+      "p": "Ative em Configurações, em Calendário. Leva um minuto."
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

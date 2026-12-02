@@ -1,0 +1,8 @@
+<div class="teaser teaser--featured">
+<div class="teaser__body">
+{% if label != "" %}<p class="teaser__pretitle">{{ label }}</p>{% endif %}
+<h3 class="teaser__title">{{ title }}</h3>
+<div class="teaser__text">{{ text }}</div>
+{% if link %}<div class="teaser__actions">{{ link.html }}</div>{% endif %}
+</div>
+</div>

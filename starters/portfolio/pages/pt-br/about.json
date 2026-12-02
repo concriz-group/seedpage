@@ -1,0 +1,116 @@
+{
+  "title": "Estúdio",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Estúdio"
+    },
+    {
+      "p": "Somos um estúdio pequeno: dois arquitetos, uma designer de interiores e muitas maquetes na mesa."
+    },
+    {
+      "name": "teaser",
+      "rows": [
+        [
+          "image",
+          {
+            "image": "architect.jpg",
+            "alt": "Tomás Reis, fundador"
+          }
+        ],
+        [
+          "title",
+          "Tomás Reis, fundador"
+        ],
+        [
+          "text",
+          "Tomás Reis fundou o {site.name} em 2015, depois de dez anos em escritórios grandes. Ele ainda desenha cada projeto à mão primeiro. Escreva aqui a sua história."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "studio.jpg",
+            "alt": "Tomás Reis no estúdio"
+          },
+          "Tomás Reis no estúdio"
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "O que fazemos"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "index"
+      ],
+      "rows": [
+        [
+          "Arquitetura",
+          "Casas novas e reformas, do primeiro desenho à entrega das chaves."
+        ],
+        [
+          "Interiores",
+          "Salas, cozinhas e banheiros: planta, materiais, luz e mobiliário."
+        ],
+        [
+          "Escritórios",
+          "Lugares de trabalho para onde as pessoas querem voltar."
+        ],
+        [
+          "Restaurantes e lojas",
+          "Lugares bons de estar e fáceis de operar."
+        ]
+      ]
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "giant"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Tem um espaço em mente?",
+            "text": "Conte para nós: um cômodo, uma casa ou um andar inteiro. A primeira conversa é por nossa conta."
+          },
+          {
+            "link": "Vamos conversar",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

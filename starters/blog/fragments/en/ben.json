@@ -1,0 +1,25 @@
+{
+  "title": "ben",
+  "content": [
+    {
+      "name": "profile",
+      "rows": [
+        [
+          "photo",
+          {
+            "image": "ben.jpg",
+            "alt": "Ben Okoro"
+          }
+        ],
+        [
+          "name",
+          "Ben Okoro"
+        ],
+        [
+          "roles",
+          "Writes about work and cities"
+        ]
+      ]
+    }
+  ]
+}

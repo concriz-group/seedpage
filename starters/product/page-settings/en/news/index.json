@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "What is new in {site.name}: releases, improvements and stories from teams."
+    ]
+  ]
+}

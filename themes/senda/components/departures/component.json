@@ -1,0 +1,5 @@
+{
+  "fields": ["title"],
+  "items": ["date", "trip", "places", "link:link"],
+  "description": "Upcoming departures, one row per date"
+}

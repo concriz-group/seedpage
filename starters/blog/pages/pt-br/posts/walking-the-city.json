@@ -1,0 +1,136 @@
+{
+  "title": "O que aprendemos andando pela cidade",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "O que aprendemos andando pela cidade",
+      "id": "text"
+    },
+    {
+      "p": "Doze bairros, uma regra: sem ônibus, sem mapa, só os pés e a próxima esquina."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-city.jpg",
+            "alt": "O que aprendemos andando pela cidade"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Uma cidade se mostra a quatro quilômetros por hora. Lojas por onde passamos de carro durante anos viram padarias, oficinas, um cinema pequenininho.",
+      "id": "text-2"
+    },
+    {
+      "h2": "A regra"
+    },
+    {
+      "p": "Vire onde a rua parecer mais viva. Na dúvida, siga o cheiro de pão."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "Uma cidade se mostra a quatro quilômetros por hora."
+        ],
+        [
+          "name",
+          "Ben Okoro"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "Termine com algo que os leitores possam fazer neste fim de semana.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Escrito por"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ben Okoro",
+            "fragment": "pt-br/ben"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Leia também"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Where {site.name} is, opening hours and how to book."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "facts",
+      "hours",
+      "8",
+      "6",
+      "md:2, lg:3",
+      "",
+      ""
+    ],
+    [
+      "facts",
+      "hours-2",
+      "8",
+      "6",
+      "md:2, lg:3",
+      "",
+      ""
+    ],
+    [
+      "container",
+      "band",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

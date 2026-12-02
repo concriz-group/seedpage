@@ -1,0 +1,57 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "Three clean-ups, 1.2 tonnes of rubbish and the bend by the old mill is clear again."
+    ],
+    [
+      "tags",
+      "Clean-ups"
+    ],
+    [
+      "date",
+      "2026-10-04"
+    ],
+    [
+      "og_image",
+      "bags.jpg"
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

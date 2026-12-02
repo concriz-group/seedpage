@@ -1,0 +1,29 @@
+{
+  "name": "product",
+  "title": "Orbit",
+  "kind": "Software product or app",
+  "segment": "software",
+  "description": "A software product or app: the product's screens on a dark cover, features, prices, a getting started guide and news.",
+  "language": "en",
+  "images": {
+    "board.png": {
+      "credit": "Made for SeedPage: screens of a made-up app"
+    },
+    "calendar.png": {
+      "credit": "Made for SeedPage: screens of a made-up app"
+    },
+    "reports.png": {
+      "credit": "Made for SeedPage: screens of a made-up app"
+    },
+    "phone.png": {
+      "credit": "Made for SeedPage: screens of a made-up app"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Orbit",
+      "kind": "Produto de software ou app",
+      "description": "Um produto de software ou app: as telas do produto numa capa escura, recursos, preços, um guia de primeiros passos e novidades."
+    }
+  }
+}

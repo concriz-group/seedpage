@@ -1,0 +1,442 @@
+[
+  {
+    "Menu": "breakfast",
+    "Section": "Toasts",
+    "Name": "Avocado toast",
+    "Description": "Lemon, chilli flakes and toasted seeds.",
+    "Price": "€ 8.50",
+    "Tags": "vegan, popular"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Toasts",
+    "Name": "Eggs on toast",
+    "Description": "Two soft eggs and herb butter.",
+    "Price": "€ 7.90",
+    "Tags": "vegetarian"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Toasts",
+    "Name": "Smoked salmon toast",
+    "Description": "Cream cheese, dill and capers.",
+    "Price": "€ 10.50",
+    "Tags": "new"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Toasts",
+    "Name": "Tomato toast",
+    "Description": "Grated tomato, olive oil and sea salt.",
+    "Price": "€ 4.90",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Bowls",
+    "Name": "Yogurt and granola",
+    "Description": "House granola, fruit of the season and honey.",
+    "Price": "€ 6.90",
+    "Tags": "vegetarian"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Bowls",
+    "Name": "Açaí bowl",
+    "Description": "Banana, berries and coconut.",
+    "Price": "€ 8.90",
+    "Tags": "vegan, gluten-free"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Bowls",
+    "Name": "Overnight oats",
+    "Description": "Oats, chia, cocoa and peanut butter.",
+    "Price": "€ 6.50",
+    "Tags": "vegan, new"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Pancakes and eggs",
+    "Name": "Buttermilk pancakes",
+    "Description": "Maple syrup and berries.",
+    "Price": "€ 8.90",
+    "Tags": "vegetarian, popular"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Pancakes and eggs",
+    "Name": "Shakshuka",
+    "Description": "Eggs baked in a spiced tomato sauce, with bread.",
+    "Price": "€ 10.90",
+    "Tags": "vegetarian, spicy"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Pancakes and eggs",
+    "Name": "Breakfast burrito",
+    "Description": "Scrambled eggs, beans, avocado and salsa.",
+    "Price": "€ 9.90",
+    "Tags": "spicy"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Extras",
+    "Name": "",
+    "Description": "Add to any dish.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Extras",
+    "Name": "Poached egg",
+    "Description": "",
+    "Price": "€ 1.80",
+    "Tags": ""
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Extras",
+    "Name": "Half an avocado",
+    "Description": "",
+    "Price": "€ 2.50",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Extras",
+    "Name": "Gluten-free bread",
+    "Description": "",
+    "Price": "€ 1.50",
+    "Tags": "vegan, gluten-free"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "To share",
+    "Name": "",
+    "Description": "Good for the table while you choose.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "lunch",
+    "Section": "To share",
+    "Name": "Hummus with pistachio",
+    "Description": "Warm flatbread on the side.",
+    "Price": "€ 6.50",
+    "Tags": "vegan, popular"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "To share",
+    "Name": "Crispy potatoes",
+    "Description": "With a truffle mayonnaise.",
+    "Price": "€ 5.90",
+    "Tags": "vegetarian"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "To share",
+    "Name": "Charred broccoli",
+    "Description": "Tahini, lemon and chilli.",
+    "Price": "€ 6.90",
+    "Tags": "vegan, gluten-free, new"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "To share",
+    "Name": "Halloumi fries",
+    "Description": "Fried halloumi with honey and thyme.",
+    "Price": "€ 7.50",
+    "Tags": "vegetarian"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Market plates",
+    "Name": "",
+    "Description": "Your main with two sides of your choice.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Market plates",
+    "Name": "Grilled chicken",
+    "Description": "Lemon, garlic and herbs.",
+    "Price": "€ 12.90",
+    "Tags": "gluten-free, popular"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Market plates",
+    "Name": "Salmon teriyaki",
+    "Description": "Glazed salmon with sesame.",
+    "Price": "€ 15.90",
+    "Tags": ""
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Market plates",
+    "Name": "Falafel",
+    "Description": "Baked falafel with tahini sauce.",
+    "Price": "€ 11.90",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Market plates",
+    "Name": "Steak with chimichurri",
+    "Description": "Grass-fed beef, cooked the way you like.",
+    "Price": "€ 17.90",
+    "Tags": "gluten-free, spicy"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Bowls",
+    "Name": "Market bowl",
+    "Description": "Grains, roasted vegetables and a soft egg.",
+    "Price": "€ 12.50",
+    "Tags": "vegetarian, popular"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Bowls",
+    "Name": "Spicy tofu bowl",
+    "Description": "Rice, kimchi, cucumber and sesame.",
+    "Price": "€ 12.90",
+    "Tags": "vegan, spicy"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Bowls",
+    "Name": "Green goddess",
+    "Description": "Kale, avocado, quinoa and seeds.",
+    "Price": "€ 11.90",
+    "Tags": "vegan, gluten-free, new"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Bowls",
+    "Name": "Chicken caesar bowl",
+    "Description": "Romaine, parmesan, croutons and our dressing.",
+    "Price": "€ 12.90",
+    "Tags": ""
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Sides",
+    "Name": "Sweet potato fries",
+    "Description": "",
+    "Price": "€ 4.50",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Sides",
+    "Name": "Green salad",
+    "Description": "",
+    "Price": "€ 3.90",
+    "Tags": "vegan, gluten-free"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Sides",
+    "Name": "Brown rice",
+    "Description": "",
+    "Price": "€ 3.50",
+    "Tags": "vegan, gluten-free"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Sides",
+    "Name": "Roasted vegetables",
+    "Description": "",
+    "Price": "€ 4.50",
+    "Tags": "vegan, gluten-free"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Coffee",
+    "Name": "",
+    "Description": "Oat, almond or soy milk at no extra cost.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Coffee",
+    "Name": "Espresso",
+    "Description": "",
+    "Price": "€ 1.80",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Coffee",
+    "Name": "Flat white",
+    "Description": "",
+    "Price": "€ 3.20",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Coffee",
+    "Name": "Cappuccino",
+    "Description": "",
+    "Price": "€ 3.20",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Coffee",
+    "Name": "Iced latte",
+    "Description": "",
+    "Price": "€ 3.90",
+    "Tags": "popular"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Coffee",
+    "Name": "Matcha latte",
+    "Description": "",
+    "Price": "€ 4.20",
+    "Tags": "new"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Juices and smoothies",
+    "Name": "Orange juice",
+    "Description": "Squeezed when you order.",
+    "Price": "€ 3.90",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Juices and smoothies",
+    "Name": "Green juice",
+    "Description": "Apple, cucumber, spinach and ginger.",
+    "Price": "€ 4.90",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Juices and smoothies",
+    "Name": "Berry smoothie",
+    "Description": "Berries, banana and oat milk.",
+    "Price": "€ 5.50",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Cold drinks",
+    "Name": "Sparkling water",
+    "Description": "",
+    "Price": "€ 2.50",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Cold drinks",
+    "Name": "Homemade lemonade",
+    "Description": "",
+    "Price": "€ 3.50",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Cold drinks",
+    "Name": "Kombucha",
+    "Description": "Ask for today's flavour.",
+    "Price": "€ 4.25",
+    "Tags": "vegan, new"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Cold drinks",
+    "Name": "Iced tea",
+    "Description": "",
+    "Price": "€ 3.20",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Wine and beer",
+    "Name": "",
+    "Description": "Only for guests over 18.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Wine and beer",
+    "Name": "House red, glass",
+    "Description": "",
+    "Price": "€ 4.50",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Wine and beer",
+    "Name": "House white, glass",
+    "Description": "",
+    "Price": "€ 4.50",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Wine and beer",
+    "Name": "Craft beer",
+    "Description": "",
+    "Price": "€ 4.90",
+    "Tags": ""
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Cakes",
+    "Name": "Carrot cake",
+    "Description": "With cream cheese frosting.",
+    "Price": "€ 4.50",
+    "Tags": "vegetarian, popular"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Cakes",
+    "Name": "Chocolate layer cake",
+    "Description": "",
+    "Price": "€ 4.90",
+    "Tags": "vegetarian"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Cakes",
+    "Name": "Lemon tart",
+    "Description": "",
+    "Price": "€ 4.50",
+    "Tags": "vegetarian, new"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Small things",
+    "Name": "Chocolate chip cookie",
+    "Description": "",
+    "Price": "€ 2.90",
+    "Tags": "vegetarian"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Small things",
+    "Name": "Banana bread",
+    "Description": "",
+    "Price": "€ 3.20",
+    "Tags": "vegan"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Small things",
+    "Name": "Protein ball",
+    "Description": "Dates, cocoa and peanut.",
+    "Price": "€ 2.20",
+    "Tags": "vegan, gluten-free"
+  }
+]

@@ -1,0 +1,288 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "variants": [
+        "wave-foot"
+      ],
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "current"
+      ],
+      "rows": [
+        [
+          {
+            "image": "team.jpg",
+            "alt": "Vamos devolver a vida ao nosso rio"
+          },
+          {
+            "title": "Vamos devolver a vida ao nosso rio",
+            "level": 1,
+            "text": "Todo mês, voluntários limpam as margens, plantam árvores e ensinam crianças a cuidar da água. Venha com a gente."
+          },
+          {
+            "link": "Doar",
+            "page": "pt-br/donate"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "lead",
+      "rows": [
+        [
+          "O {site.name} é um grupo de vizinhos que decidiu cuidar do rio que atravessa a nossa cidade. Desde 2018, mais de 2.000 pessoas já vieram com a gente."
+        ]
+      ],
+      "id": "lead"
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "impact"
+      ],
+      "rows": [
+        [
+          "toneladas de lixo tiradas do rio",
+          "38"
+        ],
+        [
+          "árvores nativas plantadas nas margens",
+          "4.200"
+        ],
+        [
+          "crianças nas nossas aulas no rio",
+          "1.150"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "O que fazemos"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "programs"
+      ],
+      "rows": [
+        [
+          {
+            "image": "bottle.jpg",
+            "alt": "Mutirões de limpeza"
+          },
+          {
+            "title": "Mutirões de limpeza",
+            "text": "Uma vez por mês percorremos um trecho do rio e tiramos tudo o que não deveria estar lá."
+          },
+          {
+            "link": "Como funciona",
+            "page": "pt-br/what-we-do"
+          }
+        ],
+        [
+          {
+            "image": "kids-forest.jpg",
+            "alt": "Escola no rio"
+          },
+          {
+            "title": "Escola no rio",
+            "text": "Aulas ao ar livre: as crianças aprendem de onde vem a água e para onde ela vai."
+          },
+          {
+            "link": "Como funciona",
+            "page": "pt-br/what-we-do"
+          }
+        ],
+        [
+          {
+            "image": "planting.jpg",
+            "alt": "Replantio das margens"
+          },
+          {
+            "title": "Replantio das margens",
+            "text": "Árvores nativas seguram a terra, fazem sombra na água e trazem os pássaros de volta."
+          },
+          {
+            "link": "Como funciona",
+            "page": "pt-br/what-we-do"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "story"
+      ],
+      "rows": [
+        [
+          "text",
+          "Vim a um mutirão para fazer companhia a uma amiga. Dois anos depois, coordeno o grupo de sábado. É a melhor parte da minha semana."
+        ],
+        [
+          "name",
+          "Júlia Santos"
+        ],
+        [
+          "roles",
+          "Voluntária desde 2022"
+        ],
+        [
+          "photo",
+          {
+            "image": "smile.jpg",
+            "alt": "Júlia Santos"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "river"
+      ],
+      "id": "river",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "R$ 30 por mês equipam 20 voluntários",
+            "text": "Luvas, sacos e ferramentas para um mutirão inteiro. Você pode parar quando quiser."
+          },
+          {
+            "link": "Doar todo mês",
+            "page": "pt-br/donate"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Como você pode ajudar"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "actions"
+      ],
+      "rows": [
+        [
+          "",
+          {
+            "title": "Doe",
+            "text": "Cada real vai para o campo: ferramentas, mudas e aulas."
+          },
+          {
+            "link": "Doar",
+            "page": "pt-br/donate"
+          }
+        ],
+        [
+          "",
+          {
+            "title": "Seja voluntário",
+            "text": "Uma manhã de sábado por mês já basta. Não precisa de experiência."
+          },
+          {
+            "link": "Ver as próximas datas",
+            "page": "pt-br/volunteer"
+          }
+        ],
+        [
+          "",
+          {
+            "title": "Conte para alguém",
+            "text": "Compartilhe as nossas notícias. A maioria dos voluntários veio porque alguém contou."
+          },
+          {
+            "link": "Ler as notícias",
+            "page": "pt-br/news/index"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Notícias"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards"
+      ],
+      "rows": [
+        [
+          "news"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "Todas as notícias",
+            "page": "pt-br/news/index"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

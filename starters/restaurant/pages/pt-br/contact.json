@@ -1,0 +1,82 @@
+{
+  "title": "Como chegar",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Como chegar"
+    },
+    {
+      "p": "Para reservar, ligue ou mande um e-mail com o dia, o horário e quantas pessoas."
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Horários"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "hours"
+      ],
+      "rows": [
+        [
+          "Terça a sexta",
+          "12h – 15h · 19h – 23h"
+        ],
+        [
+          "Sábado e domingo",
+          "12h – 23h"
+        ],
+        [
+          "Segunda",
+          "Fechado"
+        ]
+      ],
+      "id": "hours"
+    },
+    {
+      "name": "facts",
+      "rows": [
+        [
+          "Endereço",
+          "Rua das Flores, 12, Centro"
+        ],
+        [
+          "Telefone",
+          "+55 11 5555-0100"
+        ],
+        [
+          "E-mail",
+          "ola@example.com"
+        ],
+        [
+          "Horário",
+          "Terça a domingo, a partir do meio-dia"
+        ]
+      ]
+    },
+    {
+      "name": "embed",
+      "rows": [
+        [
+          "https://www.google.com/maps?q=Centro%20Hist%C3%B3rico%2C%20S%C3%A3o%20Paulo&output=embed",
+          "Mapa"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

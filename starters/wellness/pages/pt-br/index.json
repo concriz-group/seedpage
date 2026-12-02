@@ -1,0 +1,224 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "glass"
+      ],
+      "rows": [
+        [
+          {
+            "image": "class.jpg",
+            "alt": "Tempo para respirar"
+          },
+          {
+            "title": "Tempo para respirar",
+            "level": 1,
+            "text": "Yoga, pilates e massagem num estúdio tranquilo no meio da cidade. A primeira aula é grátis."
+          },
+          {
+            "link": "Agendar a primeira aula",
+            "href": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20a%20minha%20primeira%20aula%20gr%C3%A1tis."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "lead",
+      "rows": [
+        [
+          "Um estúdio pequeno, turmas de até dez pessoas e professoras que sabem o seu nome."
+        ]
+      ],
+      "id": "lead"
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "pills"
+      ],
+      "rows": [
+        [
+          {
+            "image": "yoga.jpg",
+            "alt": "Yoga"
+          },
+          {
+            "title": "Yoga",
+            "text": "Vinyasa, hatha e yin, para todo corpo e todo nível."
+          },
+          {
+            "link": "Ver a grade",
+            "page": "pt-br/classes"
+          }
+        ],
+        [
+          {
+            "image": "pilates.jpg",
+            "alt": "Pilates"
+          },
+          {
+            "title": "Pilates",
+            "text": "Solo e reformer, para fortalecer e alongar."
+          },
+          {
+            "link": "Ver a grade",
+            "page": "pt-br/classes"
+          }
+        ],
+        [
+          {
+            "image": "massage.jpg",
+            "alt": "Massagem"
+          },
+          {
+            "title": "Massagem",
+            "text": "Relaxante ou terapêutica, com hora marcada."
+          },
+          {
+            "link": "Ver a grade",
+            "page": "pt-br/classes"
+          }
+        ],
+        [
+          {
+            "image": "meditation.jpg",
+            "alt": "Meditação"
+          },
+          {
+            "title": "Meditação",
+            "text": "Trinta minutos de silêncio para acalmar a cabeça."
+          },
+          {
+            "link": "Ver a grade",
+            "page": "pt-br/classes"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Esta semana"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "week",
+      "rows": []
+    },
+    {
+      "name": "schedule",
+      "variants": [
+        "week"
+      ],
+      "rows": [
+        [
+          "source",
+          "classes"
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "soft"
+      ],
+      "rows": [
+        [
+          "text",
+          "Vim por causa das costas e fiquei pela calma. É a melhor hora da minha semana."
+        ],
+        [
+          "name",
+          "Clara M."
+        ],
+        [
+          "roles",
+          "Aluna desde 2023"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Planos"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "variants": [
+        "plans"
+      ],
+      "rows": [
+        [
+          "source",
+          "plans"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "A primeira aula é grátis",
+            "text": "Conte qual aula quer experimentar e reservamos um tapete para você."
+          },
+          {
+            "link": "Agendar pelo WhatsApp",
+            "href": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20a%20minha%20primeira%20aula%20gr%C3%A1tis."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

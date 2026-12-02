@@ -1,0 +1,147 @@
+{
+  "title": "Recursos",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Recursos"
+    },
+    {
+      "p": "Ferramentas simples, do jeito que equipes pequenas já trabalham."
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "image": "calendar.png",
+            "alt": "O calendário do {site.name} com uma semana de reuniões"
+          },
+          {
+            "title": "Todas as datas num calendário",
+            "text": "Prazos, reuniões e dias de lançamento numa visão da semana. Arraste uma tarefa para outro dia e todos veem a mudança."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Saiba onde você está",
+            "text": "Planejado contra concluído, semana a semana. Perceba um projeto escorregando antes que ele atrase."
+          },
+          {
+            "image": "reports.png",
+            "alt": "Os relatórios do {site.name} com tarefas concluídas por semana"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "image": "phone.png",
+            "alt": "O {site.name} num celular mostrando as tarefas do dia"
+          },
+          {
+            "title": "O seu dia no bolso",
+            "text": "O app abre no que importa hoje. Marque uma tarefa e o quadro se atualiza para todos."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "features"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Quadros",
+            "text": "Mova as tarefas de A fazer para Feito e veja onde o trabalho travou."
+          }
+        ],
+        [
+          {
+            "title": "Calendário",
+            "text": "Prazos e reuniões lado a lado, para a equipe inteira."
+          }
+        ],
+        [
+          {
+            "title": "Relatórios",
+            "text": "O que foi feito na semana e o que vai atrasar, num relance."
+          }
+        ],
+        [
+          {
+            "title": "No celular",
+            "text": "Veja as tarefas do dia no caminho e marque como feitas na volta."
+          }
+        ],
+        [
+          {
+            "title": "Arquivos no lugar",
+            "text": "Cada arquivo junto da tarefa a que pertence. Chega de procurar."
+          }
+        ],
+        [
+          {
+            "title": "Privado por padrão",
+            "text": "Seus projetos só aparecem para quem você convidar."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [],
+      "id": "band"
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Pronto quando você estiver",
+            "text": "Comece grátis hoje. Sem cartão, cancele quando quiser."
+          },
+          {
+            "link": "Ver os planos",
+            "page": "pt-br/pricing"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

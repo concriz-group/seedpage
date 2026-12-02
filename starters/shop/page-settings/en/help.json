@@ -1,0 +1,32 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Payments, shipping, returns and care at {site.name}."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "accordion",
+      "faq",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ]
+  ]
+}

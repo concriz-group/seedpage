@@ -1,0 +1,28 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "Toda segunda-feira, um e-mail curto com o que foi feito na semana passada e o que vem pela frente."
+    ],
+    [
+      "tags",
+      "Melhoria"
+    ],
+    [
+      "date",
+      "2026-10-21"
+    ],
+    [
+      "og_image",
+      "reports.png"
+    ]
+  ]
+}

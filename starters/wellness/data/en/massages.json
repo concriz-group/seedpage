@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "Relaxing massage · 60 min",
+    "Price": "€ 65",
+    "Description": "Warm oils, slow hands, nothing to think about.",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20know%20more%20about%3A%20Relaxing%20massage%20%C2%B7%2060%20min.",
+    "Action": "Book on WhatsApp"
+  },
+  {
+    "Name": "Therapeutic massage · 60 min",
+    "Price": "€ 75",
+    "Description": "For a tired back, stiff shoulders or sore legs.",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20know%20more%20about%3A%20Therapeutic%20massage%20%C2%B7%2060%20min.",
+    "Action": "Book on WhatsApp"
+  },
+  {
+    "Name": "Long massage · 90 min",
+    "Price": "€ 95",
+    "Description": "Time for the whole body, head to feet.",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20know%20more%20about%3A%20Long%20massage%20%C2%B7%2090%20min.",
+    "Action": "Book on WhatsApp"
+  }
+]

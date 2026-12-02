@@ -1,0 +1,3 @@
+<ul class="profile__links">
+{% for l in links %}{% if l.network != "" %}<li><a class="profile__link" href="{{ l.href }}" data-network="{{ l.network }}" aria-label="{{ l.label }}">{{ l.label }}</a></li>{% else %}<li><a class="profile__link" href="{{ l.href }}">{{ l.text }}</a></li>{% endif %}
+{% endfor %}</ul>

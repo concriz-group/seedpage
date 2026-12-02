@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Barbearia e estética masculina desde 2013. Rua do Comércio, 45."
+          },
+          {
+            "title": "Horários",
+            "text": "Ter a sex, das 10h às 20h · Sáb, das 9h às 18h"
+          },
+          {
+            "title": "Siga a gente",
+            "text": "Instagram @navalha.barbearia"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Pode vir sem hora marcada."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

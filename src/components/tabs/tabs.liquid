@@ -1,0 +1,4 @@
+<div class="{{ classes }}" data-tabs>
+{% for panel in panels %}<h3 class="tabs__label" id="{{ id }}-label-{{ forloop.index }}">{{ panel.label }}</h3>
+<div class="tabs__panel" id="{{ id }}-panel-{{ forloop.index }}">{{ panel.content }}</div>
+{% endfor %}</div>

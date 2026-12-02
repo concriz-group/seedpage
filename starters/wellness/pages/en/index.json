@@ -1,0 +1,224 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "glass"
+      ],
+      "rows": [
+        [
+          {
+            "image": "class.jpg",
+            "alt": "Make time to breathe"
+          },
+          {
+            "title": "Make time to breathe",
+            "level": 1,
+            "text": "Yoga, pilates and massage in a quiet studio in the middle of the city. Your first class is free."
+          },
+          {
+            "link": "Book your first class",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20my%20first%20free%20class."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "lead",
+      "rows": [
+        [
+          "A small studio, classes of up to ten people and teachers who know your name."
+        ]
+      ],
+      "id": "lead"
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "pills"
+      ],
+      "rows": [
+        [
+          {
+            "image": "yoga.jpg",
+            "alt": "Yoga"
+          },
+          {
+            "title": "Yoga",
+            "text": "Vinyasa, hatha and yin, for every body and every level."
+          },
+          {
+            "link": "See the timetable",
+            "page": "en/classes"
+          }
+        ],
+        [
+          {
+            "image": "pilates.jpg",
+            "alt": "Pilates"
+          },
+          {
+            "title": "Pilates",
+            "text": "Mat and reformer, to strengthen and lengthen."
+          },
+          {
+            "link": "See the timetable",
+            "page": "en/classes"
+          }
+        ],
+        [
+          {
+            "image": "massage.jpg",
+            "alt": "Massage"
+          },
+          {
+            "title": "Massage",
+            "text": "Relaxing or therapeutic, by appointment."
+          },
+          {
+            "link": "See the timetable",
+            "page": "en/classes"
+          }
+        ],
+        [
+          {
+            "image": "meditation.jpg",
+            "alt": "Meditation"
+          },
+          {
+            "title": "Meditation",
+            "text": "Thirty quiet minutes to calm the mind."
+          },
+          {
+            "link": "See the timetable",
+            "page": "en/classes"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "This week"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "week",
+      "rows": []
+    },
+    {
+      "name": "schedule",
+      "variants": [
+        "week"
+      ],
+      "rows": [
+        [
+          "source",
+          "classes"
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "soft"
+      ],
+      "rows": [
+        [
+          "text",
+          "I came for my back and stayed for the calm. It is the best hour of my week."
+        ],
+        [
+          "name",
+          "Clara M."
+        ],
+        [
+          "roles",
+          "Student since 2023"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Plans"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "variants": [
+        "plans"
+      ],
+      "rows": [
+        [
+          "source",
+          "plans"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Your first class is free",
+            "text": "Tell us which class you would like to try and we keep you a mat."
+          },
+          {
+            "link": "Book on WhatsApp",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20my%20first%20free%20class."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

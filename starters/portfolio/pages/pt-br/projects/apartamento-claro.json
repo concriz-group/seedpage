@@ -1,0 +1,122 @@
+{
+  "title": "Apartamento Claro",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Apartamento Claro"
+    },
+    {
+      "p": "Um apartamento pequeno que parece ter o dobro do tamanho."
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "specs"
+      ],
+      "rows": [
+        [
+          "Cliente",
+          "Um casal jovem"
+        ],
+        [
+          "Ano",
+          "2024"
+        ],
+        [
+          "Local",
+          "Lisboa"
+        ],
+        [
+          "Área",
+          "95 m²"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "claro-1.jpg",
+            "alt": "Apartamento Claro"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Tiramos duas paredes e todas as portas que não precisavam estar ali."
+    },
+    {
+      "p": "Branco, linho e madeira clara: a luz faz o resto."
+    },
+    {
+      "name": "gallery",
+      "variants": [
+        "stack"
+      ],
+      "rows": [
+        [
+          {
+            "image": "claro-2.jpg",
+            "alt": "Apartamento Claro"
+          },
+          {
+            "image": "claro-3.jpg",
+            "alt": "Apartamento Claro"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Mais projetos"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "projects"
+      ],
+      "rows": [
+        [
+          "projects"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "2"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

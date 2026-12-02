@@ -1,0 +1,136 @@
+{
+  "title": "As ferramentas que usamos de verdade",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "As ferramentas que usamos de verdade",
+      "id": "text"
+    },
+    {
+      "p": "Uma lista curta e sincera do que está nas nossas mesas, e do que paramos de pagar."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-tools.jpg",
+            "alt": "As ferramentas que usamos de verdade"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Testamos de tudo. O que ficou é sem graça: um caderno, uma boa cadeira, uma agenda em que confiamos e um único aplicativo para escrever.",
+      "id": "text-2"
+    },
+    {
+      "h2": "O que deixamos de usar"
+    },
+    {
+      "p": "Tudo o que mandava notificação sobre si mesmo."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "O que ficou é sem graça, e é justamente esse o ponto."
+        ],
+        [
+          "name",
+          "Ana Ruiz"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "Escreva aqui as ferramentas que você recomendaria.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Escrito por"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "pt-br/ana"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Leia também"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

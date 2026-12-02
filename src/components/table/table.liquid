@@ -1,0 +1,9 @@
+<div class="{{ classes }}">
+<table class="table__grid">
+  <thead><tr>{% for cell in head %}<th scope="col">{{ cell }}</th>{% endfor %}</tr></thead>
+  <tbody>
+{% for row in body %}    <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% unless forloop.last %}
+{% endunless %}{% endfor %}
+  </tbody>
+</table>
+</div>

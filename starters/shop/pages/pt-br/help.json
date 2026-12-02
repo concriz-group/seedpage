@@ -1,0 +1,70 @@
+{
+  "title": "Ajuda",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Ajuda"
+    },
+    {
+      "p": "Pagamentos, envio, trocas e cuidados. Qualquer outra coisa, escreva para nós."
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Como configurar os pagamentos? (para quem tem a loja)",
+          "Esta loja é um exemplo: todo botão Comprar leva para cá. Crie um link de pagamento para cada produto no Mercado Pago, Stripe ou PayPal e cole na coluna Link da coleção de produtos, em Dados. Coloque o seu número de WhatsApp no componente de produtos. Depois apague esta pergunta."
+        ],
+        [
+          "Como eu pago?",
+          "Toque em Comprar: você paga numa página de pagamento segura (Mercado Pago, Stripe ou PayPal). Nós nunca vemos o seu cartão."
+        ],
+        [
+          "Posso pedir pelo WhatsApp?",
+          "Pode. Toque em Pedir pelo WhatsApp e envie a mensagem que abrir: respondemos no mesmo dia."
+        ],
+        [
+          "Quanto tempo demora o envio?",
+          "Enviamos em até 3 dias úteis. A entrega leva de 2 a 7 dias, conforme onde você mora."
+        ],
+        [
+          "Posso devolver uma peça?",
+          "Sim, em até 7 dias, sem uso. Escreva para nós e explicamos como."
+        ],
+        [
+          "Como cuido das peças?",
+          "Podem ir à lava-louças e ao micro-ondas. Peças de barro cru: só lavar à mão."
+        ],
+        [
+          "Vocês fazem peças por encomenda?",
+          "Para restaurantes e presentes, sim. Conte o que precisa pelo WhatsApp."
+        ]
+      ],
+      "id": "faq"
+    },
+    {
+      "name": "facts",
+      "rows": [
+        [
+          "WhatsApp",
+          "+1 555 0100"
+        ],
+        [
+          "E-mail",
+          "ola@example.com"
+        ],
+        [
+          "Ateliê",
+          "Aberto aos sábados, das 10h às 14h"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

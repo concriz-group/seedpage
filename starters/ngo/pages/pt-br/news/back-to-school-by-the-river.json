@@ -1,0 +1,81 @@
+{
+  "title": "De volta às aulas, na beira do rio",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "De volta às aulas, na beira do rio"
+    },
+    {
+      "p": "As nossas aulas recomeçaram este mês, com quatro escolas novas."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "kids-play.jpg",
+            "alt": "De volta às aulas, na beira do rio"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Duzentas crianças vão passar uma manhã no rio neste semestre, procurando insetos que só vivem em água limpa."
+    },
+    {
+      "h2": "Por que funciona"
+    },
+    {
+      "p": "Uma criança que viu um rio voltar à vida não joga lixo nele."
+    },
+    {
+      "name": "container",
+      "variants": [
+        "river"
+      ],
+      "id": "river",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "R$ 30 por mês equipam 20 voluntários",
+            "text": "Luvas, sacos e ferramentas para um mutirão inteiro. Você pode parar quando quiser."
+          },
+          {
+            "link": "Doar todo mês",
+            "page": "pt-br/donate"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

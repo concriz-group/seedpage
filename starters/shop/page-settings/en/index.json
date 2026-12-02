@@ -1,0 +1,50 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: handmade ceramics for every day. Bowls, cups and vases in small batches."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "quote",
+      "quote",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ],
+    [
+      "accordion",
+      "faq",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ]
+  ]
+}

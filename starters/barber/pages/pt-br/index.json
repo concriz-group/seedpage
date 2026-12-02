@@ -1,0 +1,300 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "barber"
+      ],
+      "rows": [
+        [
+          {
+            "image": "style.jpg",
+            "alt": "Corte afiado, toalha quente e boa conversa"
+          },
+          {
+            "title": "Corte afiado, toalha quente e boa conversa",
+            "level": 1,
+            "text": "Barbearia e estética masculina desde 2013. Escolha o serviço e agende em um minuto pelo WhatsApp."
+          },
+          {
+            "link": "Ver serviços e preços",
+            "page": "pt-br/services"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "rating"
+      ],
+      "rows": [
+        [
+          "no Google, com 1.200 avaliações",
+          "4,9"
+        ],
+        [
+          "clientes por mês",
+          "600+"
+        ],
+        [
+          "anos nesta esquina",
+          "12"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "O que fazemos"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "frames"
+      ],
+      "rows": [
+        [
+          {
+            "image": "cut.jpg",
+            "alt": "Cabelo"
+          },
+          {
+            "title": "Cabelo",
+            "text": "Cortes clássicos, degradês e coloração."
+          },
+          {
+            "link": "Preços",
+            "page": "pt-br/services"
+          }
+        ],
+        [
+          {
+            "image": "beard.jpg",
+            "alt": "Barba"
+          },
+          {
+            "title": "Barba",
+            "text": "Barba, contorno e a toalha quente."
+          },
+          {
+            "link": "Preços",
+            "page": "pt-br/services"
+          }
+        ],
+        [
+          {
+            "image": "towel.jpg",
+            "alt": "Rosto e cuidados"
+          },
+          {
+            "title": "Rosto e cuidados",
+            "text": "Limpeza de pele, máscaras e sobrancelha."
+          },
+          {
+            "link": "Preços",
+            "page": "pt-br/services"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "Os mais pedidos"
+        ]
+      ]
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "prices"
+      ],
+      "rows": [
+        [
+          "source",
+          "services"
+        ],
+        [
+          "filter",
+          "tags = Favorito"
+        ]
+      ],
+      "id": "prices"
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "Tabela completa",
+            "page": "pt-br/services"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "O que dizem os clientes"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "reviews"
+      ],
+      "rows": [
+        [
+          "",
+          {
+            "title": "Lucas P.",
+            "text": "O melhor degradê da cidade. O Rafa faz com calma e dá para ver."
+          }
+        ],
+        [
+          "",
+          {
+            "title": "Marco T.",
+            "text": "A barba com toalha quente é a meia hora mais relaxante do meu mês."
+          }
+        ],
+        [
+          "",
+          {
+            "title": "André S.",
+            "text": "Levei meu filho para o primeiro corte: paciência, carinho e rapidez."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Dê um vale-presente",
+            "text": "Um corte, uma barba ou o ritual completo, para quem merece."
+          },
+          {
+            "link": "Pedir pelo WhatsApp",
+            "href": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20um%20vale-presente."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "A equipe"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "barbers"
+      ],
+      "rows": [
+        [
+          {
+            "image": "barber-theo.jpg",
+            "alt": "Theo"
+          },
+          {
+            "title": "Theo",
+            "text": "Fundador. Cortes clássicos e barba com toalha quente."
+          },
+          {
+            "link": "Agendar com Theo",
+            "href": "https://wa.me/15550100?text=Agendar%20com%20Theo."
+          }
+        ],
+        [
+          {
+            "image": "barber-rafa.jpg",
+            "alt": "Rafa"
+          },
+          {
+            "title": "Rafa",
+            "text": "Degradês, texturas e cortes modernos."
+          },
+          {
+            "link": "Agendar com Rafa",
+            "href": "https://wa.me/15550100?text=Agendar%20com%20Rafa."
+          }
+        ],
+        [
+          {
+            "image": "cut.jpg",
+            "alt": "Bruno"
+          },
+          {
+            "title": "Bruno",
+            "text": "Barbas, coloração e o ritual completo."
+          },
+          {
+            "link": "Agendar com Bruno",
+            "href": "https://wa.me/15550100?text=Agendar%20com%20Bruno."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

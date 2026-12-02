@@ -1,0 +1,9 @@
+<h2 class="departures__title">{{ title }}</h2>
+<ul class="departures__list">
+{% for d in items %}<li class="departures__item">
+<span class="departures__date">{{ d.date }}</span>
+<strong class="departures__trip">{{ d.trip }}</strong>
+<span class="departures__places">{{ d.places }}</span>
+{% if d.link %}{{ d.link.html }}{% endif %}
+</li>
+{% endfor %}</ul>

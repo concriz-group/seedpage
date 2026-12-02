@@ -1,0 +1,65 @@
+{
+  "title": "Shop",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Shop"
+    },
+    {
+      "p": "What we use on your beard and hair, to take home. Ask for it at the counter or order on WhatsApp and pick it up on your next visit."
+    },
+    {
+      "name": "products",
+      "variants": [
+        "shelf"
+      ],
+      "rows": [
+        [
+          "source",
+          "shop"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Give a gift card",
+            "text": "A cut, a shave or the full ritual, for someone who deserves it."
+          },
+          {
+            "link": "Ask on WhatsApp",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20a%20gift%20card."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

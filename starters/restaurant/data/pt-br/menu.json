@@ -1,0 +1,82 @@
+[
+  {
+    "Name": "Sopa de abóbora",
+    "Description": "Abóbora assada, gengibre, feta e sementes tostadas.",
+    "Price": "R$ 28",
+    "Category": "Entradas",
+    "Image": "soup.jpg",
+    "Favourite": ""
+  },
+  {
+    "Name": "Burrata",
+    "Description": "Burrata cremosa, tomates da feira, azeite de manjericão e pão.",
+    "Price": "R$ 42",
+    "Category": "Entradas",
+    "Image": "burrata.jpg",
+    "Favourite": "yes"
+  },
+  {
+    "Name": "Salada da horta",
+    "Description": "Folhas, rabanete, pera e molho de limão.",
+    "Price": "R$ 30",
+    "Category": "Entradas",
+    "Image": "",
+    "Favourite": ""
+  },
+  {
+    "Name": "Risoto de cogumelos",
+    "Description": "Cogumelos, parmesão curado e tomilho.",
+    "Price": "R$ 62",
+    "Category": "Principais",
+    "Image": "risotto.jpg",
+    "Favourite": "yes"
+  },
+  {
+    "Name": "Peixe do dia",
+    "Description": "Grelhado inteiro, com limão, batatas e molho verde.",
+    "Price": "R$ 78",
+    "Category": "Principais",
+    "Image": "fish.jpg",
+    "Favourite": "yes"
+  },
+  {
+    "Name": "Frango assado",
+    "Description": "Meio frango caipira, alho e alecrim, com batata frita.",
+    "Price": "R$ 64",
+    "Category": "Principais",
+    "Image": "",
+    "Favourite": ""
+  },
+  {
+    "Name": "Torta de limão",
+    "Description": "Creme de limão sob uma nuvem de merengue tostado.",
+    "Price": "R$ 26",
+    "Category": "Sobremesas",
+    "Image": "tart.jpg",
+    "Favourite": ""
+  },
+  {
+    "Name": "Mousse de chocolate",
+    "Description": "Chocolate amargo, flor de sal e azeite.",
+    "Price": "R$ 26",
+    "Category": "Sobremesas",
+    "Image": "",
+    "Favourite": ""
+  },
+  {
+    "Name": "Vinho tinto da casa, taça",
+    "Description": "De um pequeno produtor que visitamos todo ano.",
+    "Price": "R$ 24",
+    "Category": "Bebidas",
+    "Image": "",
+    "Favourite": ""
+  },
+  {
+    "Name": "Limonada",
+    "Description": "Limão, hortelã e um pouco de mel.",
+    "Price": "R$ 14",
+    "Category": "Bebidas",
+    "Image": "",
+    "Favourite": ""
+  }
+]

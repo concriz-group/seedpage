@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Marque uma primeira reunião grátis com a {site.name}: endereço, telefone, e-mail e horário."
+    ]
+  ]
+}

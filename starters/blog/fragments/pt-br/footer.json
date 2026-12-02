@@ -1,0 +1,17 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "p": "© {site.name}."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

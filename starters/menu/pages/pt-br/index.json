@@ -1,0 +1,138 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "poster"
+      ],
+      "rows": [
+        [
+          {
+            "image": "cover.jpg",
+            "alt": "Comida boa, o dia todo"
+          },
+          {
+            "title": "Comida boa, o dia todo",
+            "level": 1,
+            "text": "Escolha um cardápio, peça no balcão e nós levamos até a sua mesa."
+          },
+          {
+            "link": "Ver o cardápio de hoje",
+            "page": "pt-br/lunch"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Escolha um cardápio"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "posters"
+      ],
+      "rows": [
+        [
+          {
+            "image": "breakfast.jpg",
+            "alt": "Um prato de ovos na torrada"
+          },
+          {
+            "title": "Café da manhã",
+            "text": "Todos os dias até as 12h"
+          },
+          {
+            "link": "Ver o cardápio",
+            "page": "pt-br/breakfast"
+          }
+        ],
+        [
+          {
+            "image": "lunch.jpg",
+            "alt": "Um bowl de grãos e legumes"
+          },
+          {
+            "title": "Almoço e jantar",
+            "text": "Das 12h às 23h"
+          },
+          {
+            "link": "Ver o cardápio",
+            "page": "pt-br/lunch"
+          }
+        ],
+        [
+          {
+            "image": "drinks.jpg",
+            "alt": "Café gelado sendo servido"
+          },
+          {
+            "title": "Bebidas",
+            "text": "Café, sucos e vinho, o dia todo"
+          },
+          {
+            "link": "Ver o cardápio",
+            "page": "pt-br/drinks"
+          }
+        ],
+        [
+          {
+            "image": "sweets.jpg",
+            "alt": "Uma fatia de bolo em camadas"
+          },
+          {
+            "title": "Doces",
+            "text": "Bolos e docinhos"
+          },
+          {
+            "link": "Ver o cardápio",
+            "page": "pt-br/sweets"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Bom saber"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "rows": [
+        [
+          "Wi-Fi",
+          "Folha-Clientes · peça a senha no balcão"
+        ],
+        [
+          "Cozinha",
+          "Todos os dias, das 8h às 23h"
+        ],
+        [
+          "Alergias",
+          "Pergunte: sabemos o que vai em cada prato"
+        ]
+      ]
+    },
+    {
+      "p": "Avise sobre qualquer alergia antes de pedir. Preços em reais."
+    }
+  ]
+}

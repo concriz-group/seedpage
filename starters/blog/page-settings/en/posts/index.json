@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Every article in {site.name}, newest first, by subject."
+    ]
+  ]
+}

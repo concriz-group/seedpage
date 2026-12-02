@@ -1,0 +1,61 @@
+{
+  "name": "business",
+  "title": "Clear Accounts",
+  "kind": "Office or consultancy",
+  "segment": "services",
+  "description": "An accounting or consulting office: a photo across the top, services, why clients choose you, what they say and how to book a first meeting.",
+  "language": "en",
+  "images": {
+    "hero.jpg": {
+      "credit": "Photo by @mainermedia on Unsplash",
+      "source": "https://unsplash.com/photos/KdeqA3aTnBY"
+    },
+    "team.jpg": {
+      "credit": "Photo by @silverkblack on Unsplash",
+      "source": "https://unsplash.com/photos/5V6KbvRcnV8"
+    },
+    "service-books.jpg": {
+      "credit": "Photo by @jakubzerdzicki on Unsplash",
+      "source": "https://unsplash.com/photos/8wLZi9OhsWU"
+    },
+    "service-tax.jpg": {
+      "credit": "Photo by @kellysikkema on Unsplash",
+      "source": "https://unsplash.com/photos/X2soeHdvkLY"
+    },
+    "service-advice.jpg": {
+      "credit": "Photo by @krakenimages on Unsplash",
+      "source": "https://unsplash.com/photos/376KN_ISplE"
+    },
+    "office.jpg": {
+      "credit": "Photo by @silverkblack on Unsplash",
+      "source": "https://unsplash.com/photos/1ZrHX1Kj594"
+    },
+    "marta.jpg": {
+      "credit": "Photo by @wocintechchat on Unsplash",
+      "source": "https://unsplash.com/photos/Zpzf7TLj_gA"
+    },
+    "joao.jpg": {
+      "credit": "Photo by @willsouzabr on Unsplash",
+      "source": "https://unsplash.com/photos/p5BoBF0XJUA"
+    },
+    "lena.jpg": {
+      "credit": "Photo by @wocintechchat on Unsplash",
+      "source": "https://unsplash.com/photos/0Zx1bDv5BNY"
+    },
+    "rita.jpg": {
+      "credit": "Photo by @michaeldam on Unsplash",
+      "source": "https://unsplash.com/photos/mEZ3PoFGs_k"
+    },
+    "paulo.jpg": {
+      "credit": "Photo by @juricakoletic on Unsplash",
+      "source": "https://unsplash.com/photos/7YVZYZeITc8"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Contas Claras",
+      "kind": "Escritório ou consultoria",
+      "description": "Um escritório de contabilidade ou consultoria: foto no topo, serviços, por que os clientes escolhem você, o que eles dizem e como marcar uma primeira reunião."
+    }
+  }
+}

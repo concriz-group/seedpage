@@ -1,0 +1,49 @@
+{
+  "name": "seedpage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A CMS with nothing to hack: pages in Google Docs or its own editor, published as static HTML on GitHub Pages or Cloudflare Pages.",
+  "license": "MIT",
+  "homepage": "https://seedpage.uk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/concriz-group/seedpage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/concriz-group/seedpage/issues"
+  },
+  "main": "src/pipeline.js",
+  "scripts": {
+    "test": "node --test \"src/**/*.test.js\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude='fixtures/**' --test-coverage-exclude='src/**/*.test.js' --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=90 \"src/**/*.test.js\"",
+    "build": "node src/build-site.js",
+    "build:demo": "node src/build-site.js --demo --out dist",
+    "build:all": "node src/build-all.js",
+    "preview": "node src/preview.js > preview.html",
+    "serve": "node src/serve.js",
+    "serve:local": "node scripts/serve-local.js",
+    "library": "node src/build-library.js",
+    "start": "node src/start.js",
+    "starters": "node src/build-starters.js",
+    "google": "node src/google-access.js",
+    "wizard": "node src/wizard.js",
+    "author:demo": "node src/author-demo.js",
+    "migrate": "node src/migrate.js",
+    "lighthouse": "node scripts/lighthouse.js",
+    "thumbs": "node scripts/starter-thumbs.js",
+    "bench:build": "node scripts/build-bench.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.4.0",
+    "@noble/hashes": "1.8.0",
+    "better-sqlite3": "13.2.0",
+    "googleapis": "^185.0.0",
+    "isomorphic-git": "1.44.18",
+    "liquidjs": "^10.30.0",
+    "liteque": "0.10.0",
+    "sharp": "^0.33.5"
+  }
+}

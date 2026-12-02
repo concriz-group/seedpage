@@ -1,0 +1,86 @@
+/* The starter sites' theme: the page at a reading width, the logo and the menu on one line,
+   a quiet footer, and room between the parts of a page. Colours and fonts are tokens. */
+
+/* the logo on the left, the menu and the languages on the right */
+.fragment-header {
+  border-bottom: 1px solid var(--color-line);
+  border-top: 4px solid var(--color-primary);
+}
+.fragment-header > .row {
+  align-items: center;
+  gap: 0.5rem var(--space-lg);
+  padding-block: var(--space);
+  /* its own width, centred when the header is a band */
+  margin-inline: auto;
+}
+.fragment-header > .row > * { width: auto; flex: 0 1 auto; padding-inline: 0; }
+.fragment-header > .row > :first-child { margin-inline-end: auto; }
+.fragment-header .site-logo { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; color: var(--color-fg); text-decoration: none; }
+.fragment-header .nav__list { gap: 0.25rem 1.25rem; }
+.fragment-header .nav__link { text-decoration: none; color: var(--color-fg); }
+.fragment-header .nav__link[aria-current="page"] { color: var(--color-primary); font-weight: 600; }
+
+.fragment-footer {
+  margin-top: var(--space-lg);
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+.fragment-footer p { margin: 0; }
+
+/* a heading sits close to what it introduces */
+main h2 { margin-top: var(--space-lg); }
+main .row > :has(> h2) + * > :first-child { margin-top: 0; }
+
+/* a plain teaser: its picture beside its text on wide screens */
+@media (min-width: 48rem) {
+  .teaser:not(.teaser--hero):not(.teaser--featured):has(.teaser__media) {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+  .teaser.teaser--image-right:not(.teaser--hero):not(.teaser--featured):has(.teaser__media) { grid-template-columns: 3fr 2fr; }
+}
+.teaser__title { font-size: 1.4rem; margin-top: 0.25em; }
+
+/* the paragraph under a page's title opens the page: larger and wider */
+main .text > h1 + p { font-size: 1.25rem; line-height: 1.55; max-width: 44rem; }
+
+/* the menu on a phone (below the grid's md): the logo, the languages and the Menu button on one
+   line; the menu opens as a panel across the screen under the header */
+@media (max-width: 767.98px) {
+  .fragment-header { position: relative; }
+  .fragment-header > .row { flex-wrap: nowrap; gap: 0.75rem; }
+  .fragment-header > .row > :has(.nav) { order: 3; }
+  .fragment-header .nav--enhanced .nav__list {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    z-index: 20;
+    gap: 0;
+    padding: 0.5rem 1.5rem 1.5rem;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  }
+  .fragment-header .nav--enhanced .nav__item { border-bottom: 1px solid var(--color-line); }
+  .fragment-header .nav--enhanced .nav__link { display: block; padding: 0.9rem 0; font-size: 1.15rem; }
+  .fragment-header .nav--enhanced.last-button .nav__item:last-child { border-bottom: 0; padding-top: 1rem; }
+  .fragment-header .nav--enhanced.last-button .nav__item:last-child .nav__link { text-align: center; padding: 0.8rem 1rem; }
+  .fragment-header .nav__toggle { border-radius: 999px; }
+}
+
+/* columns of text, each under its own heading */
+.columns { gap: var(--space-lg); }
+.columns strong { display: block; font-family: var(--font-heading); font-weight: 400; font-size: 1.4rem; margin-bottom: 0.25rem; }
+
+/* a gallery fills its row: its photos share the width */
+.gallery { grid-template-columns: repeat(auto-fit, minmax(min(40%, 12rem), 1fr)); gap: var(--space); margin-block: var(--space) var(--space-lg); }
+.gallery img { aspect-ratio: 4 / 5; }
+
+/* a header menu is one line of sections: a page's own subpages are not shown under it */
+.fragment-header .nav__sublist { display: none; }

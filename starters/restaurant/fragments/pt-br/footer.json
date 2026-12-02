@@ -1,0 +1,70 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "cards",
+      "variants": [
+        "tiles"
+      ],
+      "rows": [
+        [
+          {
+            "image": "plating.jpg",
+            "alt": "Nossa cozinha"
+          },
+          {
+            "title": "Nossa cozinha",
+            "text": "Nossa cozinha"
+          },
+          {
+            "link": "Conhecer",
+            "page": "pt-br/about"
+          }
+        ],
+        [
+          {
+            "image": "bread.jpg",
+            "alt": "Nosso cardápio"
+          },
+          {
+            "title": "Nosso cardápio",
+            "text": "Nosso cardápio"
+          },
+          {
+            "link": "Ver o cardápio",
+            "page": "pt-br/menu"
+          }
+        ],
+        [
+          {
+            "image": "dining-room.jpg",
+            "alt": "Visite-nos"
+          },
+          {
+            "title": "Visite-nos",
+            "text": "Visite-nos"
+          },
+          {
+            "link": "Como chegar",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "Rua das Flores, 12, Centro · +55 11 5555-0100 · ola@example.com"
+    },
+    {
+      "p": "© {site.name}. Escreva aqui o seu rodapé."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

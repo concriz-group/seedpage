@@ -1,0 +1,137 @@
+{
+  "title": "Aulas e horários",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Aulas e horários"
+    },
+    {
+      "p": "Turmas de até dez pessoas, para a professora ver você. Tapetes, blocos e mantas estão aqui: traga só água."
+    },
+    {
+      "name": "container",
+      "id": "week",
+      "rows": []
+    },
+    {
+      "name": "schedule",
+      "variants": [
+        "week"
+      ],
+      "rows": [
+        [
+          "source",
+          "classes"
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Nossas aulas"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Vinyasa yoga",
+          "Uma aula fluida que une respiração e movimento. Enérgica, aquece, ótima para começar o dia."
+        ],
+        [
+          "Hatha yoga",
+          "Posturas clássicas mantidas um pouco mais, com tempo para ajustar e respirar."
+        ],
+        [
+          "Yin yoga",
+          "Posturas longas e quietas no chão, que soltam as articulações. Suave e profunda."
+        ],
+        [
+          "Slow flow",
+          "Uma aula longa e sem pressa aos sábados, para todos os níveis."
+        ],
+        [
+          "Pilates solo",
+          "Força do centro, postura e controle, no tapete. Um bom começo para quem nunca fez pilates."
+        ],
+        [
+          "Pilates reformer",
+          "Pilates no aparelho, em turmas de até seis pessoas. Preciso e exigente."
+        ],
+        [
+          "Meditação",
+          "Trinta minutos guiados, sentados. Grátis para alunos, aberta a todos."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "studio.jpg",
+            "alt": "Aulas e horários"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "A primeira aula é grátis",
+            "text": "Conte qual aula quer experimentar e reservamos um tapete para você."
+          },
+          {
+            "link": "Agendar pelo WhatsApp",
+            "href": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20a%20minha%20primeira%20aula%20gr%C3%A1tis."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "River clean-ups, classes for schools and native trees: what {site.name} does."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

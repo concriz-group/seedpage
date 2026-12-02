@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Your first project in {site.name}, step by step: invite the team, add tasks, plan the dates."
+    ]
+  ]
+}

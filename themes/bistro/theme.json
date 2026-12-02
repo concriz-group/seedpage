@@ -1,0 +1,79 @@
+{
+  "name": "bistro",
+  "version": "2.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#2f3a33",
+    "color-bg": "#ffffff",
+    "color-muted": "#6c756f",
+    "color-line": "#e7e3da",
+    "color-primary": "#56735f",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#f4f2ee",
+    "color-dark": "#415647",
+    "color-accent": "#d4a548",
+    "font-body": "Jost, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "Marcellus, Georgia, serif",
+    "max-width": "70rem",
+    "radius": "6px"
+  },
+  "palettes": [
+    {"name": "green-gold", "label": {"en": "Green and gold", "pt-BR": "Verde e dourado"}, "tokens": {"color-primary": "#56735f", "color-dark": "#415647", "color-accent": "#d4a548"}},
+    {"name": "navy-brass", "label": {"en": "Navy and brass", "pt-BR": "Azul-marinho e latão"}, "tokens": {"color-primary": "#2e4a62", "color-dark": "#2e4a62", "color-accent": "#c9a25a"}},
+    {"name": "wine-cream", "label": {"en": "Wine and cream", "pt-BR": "Vinho e creme"}, "tokens": {"color-primary": "#7a2e3a", "color-dark": "#7a2e3a", "color-accent": "#e6c79c"}},
+    {"name": "graphite-terracotta", "label": {"en": "Graphite and terracotta", "pt-BR": "Grafite e terracota"}, "tokens": {"color-primary": "#3d4246", "color-dark": "#3d4246", "color-accent": "#d9895a"}},
+    {"name": "olive-mustard", "label": {"en": "Olive and mustard", "pt-BR": "Oliva e mostarda"}, "tokens": {"color-primary": "#56623a", "color-dark": "#56623a", "color-accent": "#e2b84b"}}
+  ],
+  "contrast": [["color-fg", "color-accent", 3], ["#ffffff", "color-dark", 4.5], ["color-accent", "color-dark", 3]],
+  "fonts": [
+    {
+      "id": "jost",
+      "src": "fonts/jost-latin-variable-normal.woff2"
+    },
+    {
+      "id": "jost-italic",
+      "src": "fonts/jost-latin-variable-italic.woff2"
+    },
+    {
+      "id": "marcellus",
+      "src": "fonts/marcellus-latin-400-normal.woff2"
+    }
+  ],
+  "variants": {
+    "hero": [
+      "panel"
+    ],
+    "separator": [
+      "frieze"
+    ],
+    "title": [
+      "statement",
+      "eyebrow"
+    ],
+    "gallery": [
+      "pair"
+    ],
+    "table": [
+      "menu"
+    ],
+    "facts": [
+      "hours"
+    ],
+    "cards": [
+      "tiles"
+    ],
+    "quote": [
+      "centered"
+    ]
+  },
+  "styles": [
+    {
+      "id": "fonts",
+      "src": "css/fonts.css"
+    },
+    {
+      "id": "bistro",
+      "src": "css/bistro.css"
+    }
+  ]
+}

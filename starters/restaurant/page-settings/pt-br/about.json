@@ -1,0 +1,62 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "A história do {site.name}: nossa cozinha, nossos fornecedores e nossos vinhos."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full"
+    ],
+    [
+      "lead",
+      "lead",
+      "8",
+      "",
+      "md:2",
+      ""
+    ],
+    [
+      "gallery",
+      "gallery",
+      "8",
+      "",
+      "md:2",
+      ""
+    ],
+    [
+      "quote",
+      "quote",
+      "8",
+      "",
+      "md:2",
+      ""
+    ],
+    [
+      "container",
+      "band",
+      "",
+      "",
+      "",
+      "band"
+    ]
+  ]
+}

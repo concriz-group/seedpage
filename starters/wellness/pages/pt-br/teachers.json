@@ -1,0 +1,101 @@
+{
+  "title": "Nossas professoras",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Nossas professoras"
+    },
+    {
+      "p": "Três professoras, cada uma com anos de prática e o seu jeito de ensinar. Todas continuam fazendo aula."
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "team"
+      ],
+      "rows": [
+        [
+          {
+            "image": "teacher-lia.jpg",
+            "alt": "Lia Moreira"
+          },
+          {
+            "title": "Lia Moreira",
+            "text": "Vinyasa e yin yoga. Ensina desde 2012, formada em Lisboa e em Mysore."
+          }
+        ],
+        [
+          {
+            "image": "teacher-nina.jpg",
+            "alt": "Nina Alves"
+          },
+          {
+            "title": "Nina Alves",
+            "text": "Pilates solo e reformer. Fisioterapeuta apaixonada por costas fortes."
+          }
+        ],
+        [
+          {
+            "image": "teacher-sofia.jpg",
+            "alt": "Sofia Ramos"
+          },
+          {
+            "title": "Sofia Ramos",
+            "text": "Hatha, slow flow e meditação. Voz calma, mãos precisas."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "soft"
+      ],
+      "rows": [
+        [
+          "text",
+          "Vim por causa das costas e fiquei pela calma. É a melhor hora da minha semana."
+        ],
+        [
+          "name",
+          "Clara M."
+        ],
+        [
+          "roles",
+          "Aluna desde 2023"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "stretch.jpg",
+            "alt": "Nossas professoras"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "title": "Donate",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Donate"
+    },
+    {
+      "p": "{site.name} lives on small, regular gifts. Choose an amount: you pay on a secure payment page and we tell you every year what it paid for."
+    },
+    {
+      "name": "products",
+      "variants": [
+        "tiers"
+      ],
+      "rows": [
+        [
+          "source",
+          "donations"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Where your money goes"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "stats"
+      ],
+      "rows": [
+        [
+          "field projects: clean-ups and planting",
+          "72%"
+        ],
+        [
+          "education in schools",
+          "18%"
+        ],
+        [
+          "running costs",
+          "10%"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "seedlings.jpg",
+            "alt": "Where your money goes"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "How do I set up donations? (for the organisation)",
+          "This site is an example: every Donate button leads here. Create a payment link for each amount on Mercado Pago, Stripe or PayPal (most offer monthly payments) and paste it in the Link column of the donations collection, in Data. Then delete this question."
+        ],
+        [
+          "Can I give another amount?",
+          "Yes: choose One-off gift and write the amount you want."
+        ],
+        [
+          "Can I stop a monthly gift?",
+          "Whenever you like, from the e-mail of the payment provider, or by writing to us."
+        ],
+        [
+          "Will I get a receipt?",
+          "Yes, by e-mail, for every payment."
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

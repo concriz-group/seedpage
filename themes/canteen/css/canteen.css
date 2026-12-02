@@ -1,0 +1,91 @@
+/* Canteen: a menu read on a phone at the table. Heavy grotesque headings, white sheets on a warm
+   page, photo posters with big titles, and one bright accent for what is new. */
+
+body { font-size: 1rem; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -0.025em; line-height: 1.02; }
+h1 { font-size: clamp(2.4rem, 1.6rem + 4vw, 4.5rem); }
+h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem); }
+.button { border-radius: 999px; font-weight: 700; }
+
+/* header: the menus as chips, in one line that scrolls sideways */
+.fragment-header { border: 0; background: color-mix(in srgb, var(--color-bg) 90%, transparent); backdrop-filter: blur(10px); }
+.fragment-header > .row { padding-block: 0.75rem; }
+.fragment-header .site-logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.04em; }
+.nav.chips .nav__toggle { display: none !important; }
+.nav.chips .nav__list { display: flex !important; flex-direction: row !important; flex-wrap: nowrap; position: static !important; transform: none !important; width: auto !important; overflow-x: auto; gap: 0.4rem; padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; scrollbar-width: none; }
+.nav.chips .nav__list::-webkit-scrollbar { display: none; }
+.nav.chips .nav__item { flex: none; border: 0 !important; }
+.fragment-header .nav.chips .nav__link { display: block; padding: 0.4em 1em !important; border: 1.5px solid var(--color-fg); border-radius: 999px; font-size: 0.95rem !important; font-weight: 600; white-space: nowrap; }
+.fragment-header .nav.chips .nav__link[aria-current="page"] { background: var(--color-fg); color: var(--color-bg); }
+@media (max-width: 767.98px) {
+  .fragment-header > .row { flex-wrap: wrap; row-gap: 0.6rem; }
+  .fragment-header > .row > :has(.nav.chips) { order: 3; flex: 1 0 100%; min-width: 0; }
+  .fragment-header .nav.chips .nav__link { padding: 0.35em 0.8em !important; font-size: 0.88rem !important; }
+  .nav.chips .nav__list { gap: 0.3rem; }
+}
+
+/* hero (poster): the photo fills a rounded card, the title in huge capitals at its foot */
+main:has(> .row:first-child .hero.poster) { padding-top: 0; }
+.hero.poster { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr; align-items: end; justify-items: center; min-height: min(78svh, 46rem); margin-block: var(--space) 0; padding: clamp(1.5rem, 5vw, 3.5rem); border-radius: var(--radius); overflow: hidden; color: #fff; text-align: center; }
+.hero.poster.short { min-height: min(46svh, 26rem); }
+.hero.poster .hero__media { position: absolute; inset: 0; z-index: -1; }
+.hero.poster .hero__media img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.hero.poster .hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 30%, rgba(0, 0, 0, 0.6) 100%); }
+.hero.poster h1, .hero.poster h2 { margin: 0; color: #fff; text-transform: uppercase; font-size: clamp(3rem, 1.4rem + 8vw, 8rem); line-height: 0.88; letter-spacing: -0.035em; }
+.hero.poster.short h1, .hero.poster.short h2 { font-size: clamp(2.6rem, 1.4rem + 6vw, 6rem); }
+.hero.poster p { margin: 0.9rem auto 0; max-width: 34rem; color: rgba(255, 255, 255, 0.92); font-weight: 600; }
+.hero.poster .button { background: var(--color-accent); color: var(--color-fg); margin-top: 1.25rem; }
+
+/* cards (posters): each menu as a tall photo with its name on it; the whole card is the link */
+.cards.posters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.cards.posters .cards__item { container-type: inline-size; position: relative; isolation: isolate; aspect-ratio: 4 / 5; justify-content: flex-end; gap: 0.25rem; padding: 1.25rem; border: 0; overflow: hidden; color: #fff; background: var(--color-dark); }
+.cards.posters .cards__item img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; border-radius: 0; transition: transform 0.4s ease; }
+.cards.posters .cards__item::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.65)); }
+.cards.posters .cards__item:hover img { transform: scale(1.04); }
+.cards.posters .cards__body p { margin: 0; color: rgba(255, 255, 255, 0.9); }
+.cards.posters .cards__body strong { display: block; font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.6rem, 12cqi, 3rem); line-height: 0.9; letter-spacing: -0.035em; text-transform: uppercase; color: #fff; margin-bottom: 0.35rem; }
+.cards.posters .cards__body { flex: 0 0 auto; }
+.cards.posters .cards__item .button { align-self: flex-start; border-radius: 999px; margin-top: 0.5rem; padding: 0.45em 1.1em; background: var(--color-accent); color: var(--color-fg); font-size: 0.9rem; }
+.cards.posters .cards__item a::after { content: ""; position: absolute; inset: 0; }
+
+/* dishes (sheet): the menu printed on a white sheet, two columns on a wide screen */
+.dishes.sheet { padding: clamp(1.25rem, 4vw, 3rem); background: var(--color-surface); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06); }
+@media (min-width: 56rem) {
+  .dishes.sheet, .dishes.night { columns: 2; column-gap: clamp(2rem, 5vw, 4rem); }
+  .dishes.sheet > :is(.dishes__index, .dishes__legend), .dishes.night > :is(.dishes__index, .dishes__legend) { column-span: all; }
+}
+.dishes__heading { font-family: var(--font-heading); font-size: 1.45rem; text-transform: uppercase; letter-spacing: -0.02em; }
+.dishes__heading::after { content: "."; }
+.dishes__section { padding-top: 0.25rem; }
+.dishes__item { border-bottom-style: dashed; }
+.dishes__name { text-transform: uppercase; font-size: 0.9rem; letter-spacing: 0.01em; font-weight: 700; }
+.dishes__price { font-weight: 700; }
+.dishes__badge { border: 0; background: var(--color-line); }
+.dishes__badge--new { background: var(--color-accent); color: var(--color-fg); }
+.dishes__badge--popular { background: var(--color-fg); color: var(--color-bg); }
+.dishes__index a { flex: none; background: var(--color-bg); border: 0; font-weight: 600; }
+/* the section links only on a phone, where the menu is one long column: a solid strip across the
+   sheet that stays on top while reading; a wide screen shows the whole menu at once */
+@media (min-width: 56rem) { .dishes__index { display: none; } }
+@media (max-width: 55.99rem) {
+  .dishes__index { position: sticky; top: 0; z-index: 5; flex-wrap: wrap; gap: 0.35rem; margin: -0.5rem calc(-1 * clamp(1.25rem, 4vw, 3rem)) var(--space); padding: 0.6rem clamp(1.25rem, 4vw, 3rem); background: var(--color-surface); border-bottom: 1px solid var(--color-line); }
+  .dishes__index a { padding: 0.3em 0.75em; font-size: 0.85rem; }
+  .dishes__section { scroll-margin-top: 6rem; }
+}
+
+
+/* dishes (night): the same sheet in black, for desserts or the bar */
+.dishes.night { padding: clamp(1.25rem, 4vw, 3rem); background: var(--color-dark); color: #f2efe8; border-radius: var(--radius); }
+.dishes.night .dishes__description, .dishes.night .dishes__note, .dishes.night .dishes__legend { color: rgba(242, 239, 232, 0.7); }
+.dishes.night .dishes__item { border-color: rgba(255, 255, 255, 0.18); }
+.dishes.night .dishes__badge { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.dishes.night .dishes__badge--new { background: var(--color-accent); color: var(--color-fg); }
+.dishes.night .dishes__index { background: var(--color-dark); border-color: rgba(255, 255, 255, 0.18); }
+.dishes.night .dishes__index a { background: rgba(255, 255, 255, 0.12); color: #fff; }
+
+/* the notes under a menu: small print */
+main .text:has(> p:only-child) p { font-size: 0.9rem; color: var(--color-muted); }
+
+/* footer: black, the venue's details in columns */
+.fragment-footer.fragment--dark { color: rgba(242, 239, 232, 0.72); }
+.fragment--dark .columns strong { font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; font-size: 1.1rem; }

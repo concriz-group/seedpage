@@ -1,0 +1,32 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: architecture and interiors studio in Lisbon. Houses, apartments, offices and cafés."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "quote",
+      "quote",
+      "9",
+      "",
+      "",
+      "",
+      ""
+    ]
+  ]
+}

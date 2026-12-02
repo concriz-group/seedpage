@@ -1,0 +1,5 @@
+{
+  "extends": "teaser",
+  "variants": ["wide"],
+  "defaults": { "action": "See trip" }
+}

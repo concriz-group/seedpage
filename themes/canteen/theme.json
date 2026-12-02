@@ -1,0 +1,42 @@
+{
+  "name": "canteen",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#151614",
+    "color-bg": "#f2efe8",
+    "color-muted": "#5e605a",
+    "color-line": "#e2ded4",
+    "color-primary": "#151614",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#ffffff",
+    "color-dark": "#151614",
+    "color-accent": "#d8f36a",
+    "font-body": "Figtree, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "\"Bricolage Grotesque\", system-ui, sans-serif",
+    "max-width": "72rem",
+    "radius": "14px"
+  },
+  "palettes": [
+    {"name": "lime", "label": {"en": "Black and lime", "pt-BR": "Preto e lima"}, "tokens": {"color-accent": "#d8f36a"}},
+    {"name": "orange", "label": {"en": "Black and orange", "pt-BR": "Preto e laranja"}, "tokens": {"color-accent": "#ff9b54"}},
+    {"name": "sky", "label": {"en": "Black and sky blue", "pt-BR": "Preto e azul-céu"}, "tokens": {"color-accent": "#8fd3ff"}},
+    {"name": "pink", "label": {"en": "Black and pink", "pt-BR": "Preto e rosa"}, "tokens": {"color-accent": "#ffb3c7"}},
+    {"name": "yellow", "label": {"en": "Black and yellow", "pt-BR": "Preto e amarelo"}, "tokens": {"color-accent": "#ffd23f"}}
+  ],
+  "contrast": [["color-bg", "color-fg", 4.5], ["color-fg", "color-accent", 3], ["#ffffff", "color-dark", 4.5], ["#f2efe8", "color-dark", 4.5]],
+  "fonts": [
+    { "id": "figtree", "src": "fonts/figtree-latin-variable.woff2" },
+    { "id": "bricolage-grotesque", "src": "fonts/bricolage-grotesque-latin-variable.woff2" }
+  ],
+  "variants": {
+    "hero": ["poster", "short"],
+    "cards": ["posters"],
+    "dishes": ["sheet", "night"],
+    "nav": ["chips"]
+  },
+  "styles": [
+    { "id": "fonts", "src": "css/fonts.css" },
+    { "id": "canteen", "src": "css/canteen.css" }
+  ]
+}

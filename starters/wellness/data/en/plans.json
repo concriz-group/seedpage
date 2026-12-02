@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "Single class",
+    "Price": "€ 18",
+    "Description": "Come whenever you like.",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20know%20more%20about%3A%20Single%20class.",
+    "Action": "Book on WhatsApp"
+  },
+  {
+    "Name": "Four classes · monthly",
+    "Price": "€ 60",
+    "Description": "One class a week, any style.",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20know%20more%20about%3A%20Four%20classes%20%C2%B7%20monthly.",
+    "Action": "Book on WhatsApp"
+  },
+  {
+    "Name": "Unlimited · monthly",
+    "Price": "€ 110",
+    "Description": "Every class you want, meditation included.",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20know%20more%20about%3A%20Unlimited%20%C2%B7%20monthly.",
+    "Action": "Book on WhatsApp"
+  }
+]

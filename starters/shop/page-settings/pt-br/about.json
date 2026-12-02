@@ -1,0 +1,41 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Sobre o {site.name}: quem somos e como trabalhamos."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "quote",
+      "quote",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ]
+  ]
+}

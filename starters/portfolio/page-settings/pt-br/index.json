@@ -1,0 +1,32 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: estúdio de arquitetura e interiores em Lisboa. Casas, apartamentos, escritórios e cafés."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "quote",
+      "quote",
+      "9",
+      "",
+      "",
+      "",
+      ""
+    ]
+  ]
+}

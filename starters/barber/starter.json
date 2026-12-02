@@ -1,0 +1,73 @@
+{
+  "name": "barber",
+  "title": "Navalha",
+  "kind": "Barbershop or beauty salon",
+  "segment": "beauty",
+  "description": "A barbershop, beauty salon or aesthetics studio: services by category with duration, price and a Book button, the team, reviews, products for sale and opening hours.",
+  "language": "en",
+  "images": {
+    "shop.jpg": {
+      "credit": "Photo by @bgoodpic on Unsplash",
+      "source": "https://unsplash.com/photos/AXurvQTtO3Y"
+    },
+    "chair.jpg": {
+      "credit": "Photo by @andrereispt on Unsplash",
+      "source": "https://unsplash.com/photos/1_DAlXy0wng"
+    },
+    "cut.jpg": {
+      "credit": "Photo by @salaheregouane on Unsplash",
+      "source": "https://unsplash.com/photos/8HkPnJhC5Ic"
+    },
+    "fade.jpg": {
+      "credit": "Photo by @tafocandofotoefilme on Unsplash",
+      "source": "https://unsplash.com/photos/YDOc9F6HUFA"
+    },
+    "clipper.jpg": {
+      "credit": "Photo by @mitchorr on Unsplash",
+      "source": "https://unsplash.com/photos/xO8OpsasyZA"
+    },
+    "beard.jpg": {
+      "credit": "Photo by @onatecan on Unsplash",
+      "source": "https://unsplash.com/photos/fE42nRlBcG8"
+    },
+    "razor.jpg": {
+      "credit": "Photo by @agustinfernandez on Unsplash",
+      "source": "https://unsplash.com/photos/1Pmp9uxK8X8"
+    },
+    "towel.jpg": {
+      "credit": "Photo by @theshuttervision on Unsplash",
+      "source": "https://unsplash.com/photos/Nh-A851W2ro"
+    },
+    "barber-theo.jpg": {
+      "credit": "Photo by @eugenechystiakov on Unsplash",
+      "source": "https://unsplash.com/photos/taZSJ6xmt48"
+    },
+    "barber-rafa.jpg": {
+      "credit": "Photo by @mitchorr on Unsplash",
+      "source": "https://unsplash.com/photos/X03HwElKqfM"
+    },
+    "beard-oil.jpg": {
+      "credit": "Photo by @peej18 on Unsplash",
+      "source": "https://unsplash.com/photos/TH54a0VhDpM"
+    },
+    "products.jpg": {
+      "credit": "Photo by @apothecary87 on Unsplash",
+      "source": "https://unsplash.com/photos/5faV3178KnA"
+    },
+    "oil-drop.jpg": {
+      "credit": "Photo by @officialvikramsen on Unsplash",
+      "source": "https://unsplash.com/photos/msEYjkwbTZw"
+    },
+    "style.jpg": {
+      "credit": "Photo by @ebadi__ahmad on Unsplash",
+      "source": "https://unsplash.com/photos/S3GxGKyGPWM"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Navalha",
+      "kind": "Barbearia ou salão de beleza",
+      "description": "Uma barbearia, salão de beleza ou estúdio de estética: serviços por categoria com duração, preço e botão Agendar, a equipe, avaliações, produtos à venda e horários."
+    }
+  }
+}

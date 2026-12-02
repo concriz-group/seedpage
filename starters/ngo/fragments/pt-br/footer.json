@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Uma associação comunitária que cuida do nosso rio desde 2018."
+          },
+          {
+            "title": "Fale com a gente",
+            "text": "ola@example.com · WhatsApp +1 555 0100"
+          },
+          {
+            "title": "Siga a gente",
+            "text": "Instagram @riovivo"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. As doações são processadas pelo provedor de pagamento."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

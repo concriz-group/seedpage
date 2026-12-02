@@ -1,0 +1,96 @@
+{
+  "title": "Sobre",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Sobre"
+    },
+    {
+      "p": "{site.name} é uma pequena revista escrita por dois amigos, sobre trabalho, cidades e jeitos mais calmos de viver."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "reading.jpg",
+            "alt": "Lendo numa tarde de domingo"
+          },
+          "Lendo numa tarde de domingo"
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Publicamos um ensaio a cada dois domingos, escrito devagar e revisado duas vezes. Troque este texto pelo seu: sobre o que você escreve, e para quem."
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Quem escreve aqui"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "pt-br/ana"
+          }
+        ],
+        [
+          {
+            "link": "Ben Okoro",
+            "fragment": "pt-br/ben"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "boxed"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Um ensaio novo a cada dois domingos",
+            "text": "Sem anúncios, sem barulho: uma leitura longa na sua caixa de entrada, e mais nada."
+          },
+          {
+            "link": "Assinar",
+            "page": "pt-br/about"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

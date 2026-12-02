@@ -1,0 +1,41 @@
+{
+  "name": "menu",
+  "title": "Folha",
+  "kind": "Digital menu for a QR code",
+  "segment": "food",
+  "description": "A menu to open from a QR code on the table: one page per menu, dishes from a table with prices, badges and diet marks, and the Wi-Fi and opening hours.",
+  "language": "en",
+  "images": {
+    "cover.jpg": {
+      "credit": "Photo by @monazme on Unsplash",
+      "source": "https://unsplash.com/photos/qk6EjQHVLkY"
+    },
+    "lunch.jpg": {
+      "credit": "Photo by @clark_douglas on Unsplash",
+      "source": "https://unsplash.com/photos/VepJDAuitQ4"
+    },
+    "breakfast.jpg": {
+      "credit": "Photo by @dbtownsend on Unsplash",
+      "source": "https://unsplash.com/photos/IQSDSFO9UuI"
+    },
+    "drinks.jpg": {
+      "credit": "Photo by @tabithaturnervisuals on Unsplash",
+      "source": "https://unsplash.com/photos/F0Wd4djYvSA"
+    },
+    "sweets.jpg": {
+      "credit": "Photo by @thony_espi on Unsplash",
+      "source": "https://unsplash.com/photos/6iqpLKqeaE0"
+    },
+    "salad.jpg": {
+      "credit": "Photo by @annapelzer on Unsplash",
+      "source": "https://unsplash.com/photos/IGfIGP5ONV0"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Folha",
+      "kind": "Cardápio digital com QR code",
+      "description": "Um cardápio para abrir pelo QR code da mesa: uma página por cardápio, pratos de uma tabela com preços, selos e marcas de dieta, e o Wi-Fi e os horários."
+    }
+  }
+}

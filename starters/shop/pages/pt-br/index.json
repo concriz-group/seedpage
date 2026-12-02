@@ -1,0 +1,210 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "arch"
+      ],
+      "rows": [
+        [
+          {
+            "image": "hands.jpg",
+            "alt": "Feito à mão, para todo dia"
+          },
+          {
+            "title": "Feito à mão, para todo dia",
+            "level": 1,
+            "text": "Tigelas, xícaras e vasos de um ateliê pequeno. Cada peça é torneada, esmaltada e queimada por nós, poucas de cada vez."
+          },
+          {
+            "link": "Ver a coleção",
+            "page": "pt-br/shop"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "lead",
+      "variants": [
+        "strip"
+      ],
+      "rows": [
+        [
+          "Feito à mão · Pequenos lotes · Esmaltes sem chumbo · Envio em 3 dias"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Novidades da estação"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "rows": [
+        [
+          "source",
+          "products"
+        ],
+        [
+          "filter",
+          "featured = yes"
+        ],
+        [
+          "limit",
+          "5"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ],
+      "variants": [
+        "featured"
+      ]
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "Ver tudo",
+            "page": "pt-br/shop"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "workshop.jpg",
+            "alt": "Nossas prateleiras, antes do forno"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Do barro para a sua mesa"
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "steps"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Torneado à mão",
+            "text": "Cada peça começa como uma bola de barro e duas mãos."
+          },
+          {
+            "title": "Esmaltado à mão",
+            "text": "Mergulhada uma a uma, então nenhuma sai igual."
+          },
+          {
+            "title": "Queimado duas vezes",
+            "text": "Resistente à lava-louças, feito para durar anos."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "rows": [
+        [
+          "text",
+          "As tigelas são ainda mais bonitas pessoalmente. Usamos todos os dias."
+        ],
+        [
+          "name",
+          "Clara M."
+        ],
+        [
+          "roles",
+          "Comprou a saladeira"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Bom saber"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Como eu pago?",
+          "Toque em Comprar: você paga numa página de pagamento segura (Mercado Pago, Stripe ou PayPal). Nós nunca vemos o seu cartão."
+        ],
+        [
+          "Posso pedir pelo WhatsApp?",
+          "Pode. Toque em Pedir pelo WhatsApp e envie a mensagem que abrir: respondemos no mesmo dia."
+        ],
+        [
+          "Quanto tempo demora o envio?",
+          "Enviamos em até 3 dias úteis. A entrega leva de 2 a 7 dias, conforme onde você mora."
+        ]
+      ],
+      "id": "faq"
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "Todas as perguntas",
+            "page": "pt-br/help"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "title": "Onde estamos",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Onde estamos"
+    },
+    {
+      "p": "A dois minutos da praça do mercado. Procure a tesoura dourada em cima da porta."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "shop.jpg",
+            "alt": "Onde estamos"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "Horários"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "week"
+      ],
+      "rows": [
+        [
+          "Segunda",
+          "Fechado"
+        ],
+        [
+          "Terça a sexta",
+          "10h às 20h"
+        ],
+        [
+          "Sábado",
+          "9h às 18h"
+        ],
+        [
+          "Domingo",
+          "Fechado"
+        ]
+      ],
+      "id": "hours"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "Endereço e contato"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "week"
+      ],
+      "rows": [
+        [
+          "Endereço",
+          "Rua do Comércio, 45"
+        ],
+        [
+          "WhatsApp",
+          "+1 555 0100"
+        ],
+        [
+          "Pagamento",
+          "Cartão, dinheiro e Pix"
+        ]
+      ],
+      "id": "hours-2"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Reserve a sua cadeira",
+            "text": "Diga o serviço e o horário que prefere. Confirmamos pelo WhatsApp."
+          },
+          {
+            "link": "Agendar pelo WhatsApp",
+            "href": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Posso ir sem agendar?",
+          "Pode. Quem agendou tem prioridade, depois atendemos por ordem de chegada."
+        ],
+        [
+          "Aceitam cartão?",
+          "Cartão, dinheiro e Pix."
+        ],
+        [
+          "E se eu me atrasar?",
+          "Esperamos 10 minutos. Depois disso talvez seja preciso remarcar."
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

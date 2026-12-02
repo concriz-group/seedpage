@@ -1,0 +1,50 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: voluntários limpando o rio, plantando as margens e ensinando crianças a cuidar dele."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "top",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ],
+    [
+      "lead",
+      "lead",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

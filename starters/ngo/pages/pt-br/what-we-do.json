@@ -1,0 +1,118 @@
+{
+  "title": "O que fazemos",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "O que fazemos"
+    },
+    {
+      "p": "Três programas, um rio. Tudo é feito por voluntários, com o apoio de quem doa todo mês."
+    },
+    {
+      "name": "teaser",
+      "variants": [
+        "side"
+      ],
+      "rows": [
+        [
+          "image",
+          {
+            "image": "bottle.jpg",
+            "alt": "Mutirões de limpeza"
+          }
+        ],
+        [
+          "title",
+          "Mutirões de limpeza"
+        ],
+        [
+          "text",
+          "Uma vez por mês, num sábado de manhã, escolhemos um trecho do rio e limpamos as duas margens. Levamos luvas, sacos e café; você traz um sapato bom. Tudo o que tiramos é pesado e, quando dá, reciclado."
+        ]
+      ]
+    },
+    {
+      "name": "teaser",
+      "variants": [
+        "side"
+      ],
+      "rows": [
+        [
+          "image",
+          {
+            "image": "kids-play.jpg",
+            "alt": "Escola no rio"
+          }
+        ],
+        [
+          "title",
+          "Escola no rio"
+        ],
+        [
+          "text",
+          "Com as escolas da cidade fazemos aulas na beira da água: como um rio funciona, o que vive nele e o que o prejudica. As crianças voltam para casa e explicam para os pais."
+        ]
+      ]
+    },
+    {
+      "name": "teaser",
+      "variants": [
+        "side"
+      ],
+      "rows": [
+        [
+          "image",
+          {
+            "image": "shovels.jpg",
+            "alt": "Replantio das margens"
+          }
+        ],
+        [
+          "title",
+          "Replantio das margens"
+        ],
+        [
+          "text",
+          "Todo inverno plantamos árvores nativas nas margens. Elas seguram a terra quando o rio sobe, fazem sombra na água no verão e trazem de volta pássaros e peixes."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "river"
+      ],
+      "id": "river",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Venha ao próximo mutirão",
+            "text": "Não precisa de experiência: explicamos tudo no dia."
+          },
+          {
+            "link": "Ver as próximas datas",
+            "page": "pt-br/volunteer"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

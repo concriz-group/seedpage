@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "Beard oil",
+    "Price": "€ 16",
+    "Description": "Softens the beard and the skin under it. Cedar and orange.",
+    "Image": "beard-oil.jpg"
+  },
+  {
+    "Name": "Grooming set",
+    "Price": "€ 45",
+    "Description": "Oil, balm, pomade and a comb, in a box ready to give.",
+    "Image": "products.jpg"
+  },
+  {
+    "Name": "Beard serum",
+    "Price": "€ 19",
+    "Description": "A few drops a day for a fuller, softer beard.",
+    "Image": "oil-drop.jpg"
+  }
+]

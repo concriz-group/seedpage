@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Author</title>
+  <link rel="icon" href="/seedpage/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/seedpage/author.css">
+</head>
+<body class="console">
+  <header class="topbar">
+    <div class="topbar__start">
+      <nav class="brand" data-label="author.hub.path">
+        <a class="brand__link" href="/seedpage/sites" data-title="author.hub.back"><img class="brand__mark" src="/seedpage/logo.svg" alt=""><span data-text="author.product"></span></a>
+        <span class="brand__sep" aria-hidden="true">/</span>
+        <a class="brand__link brand__site" href="#pages" id="home"><span id="site-name"></span></a>
+      </nav>
+    </div>
+    <div class="topbar__end anchor">
+      <button type="button" class="icon-button user" id="user" aria-haspopup="menu" aria-expanded="false" data-label="author.user.menu" data-icon="user"></button>
+      <div class="menu menu--right" id="user-menu" role="menu" hidden></div>
+    </div>
+  </header>
+
+  <div class="console__body">
+    <nav class="rail" data-label="author.console.nav">
+      <p class="rail__heading" data-text="author.console.nav"></p>
+      <a class="rail__item" href="#pages" id="nav-pages" data-icon="sites" data-text="author.console.pages"></a>
+      <a class="rail__item" href="#templates" id="nav-templates" data-advanced data-icon="templates" data-text="author.console.templates"></a>
+      <a class="rail__item" href="#fragments" id="nav-fragments" data-icon="fragment" data-text="author.console.fragments"></a>
+      <a class="rail__item" href="#tags" id="nav-tags" data-icon="list" data-text="author.console.tags"></a>
+      <a class="rail__item" href="#assets" id="nav-assets" data-icon="image" data-text="author.assets.title"></a>
+      <a class="rail__item" href="#content" id="nav-content" data-icon="list" data-text="author.content.title"></a>
+      <a class="rail__item" href="#data" id="nav-data" data-icon="table" data-text="author.data.title"></a>
+      <a class="rail__item" href="#settings" id="nav-settings" data-icon="wrench" data-text="author.settings.title"></a>
+      <a class="rail__item" href="#agents" id="nav-agents" data-icon="sparkle" data-text="author.agents.title"></a>
+    </nav>
+
+    <main class="console__main">
+      <section id="pages" class="view" hidden>
+        <div class="titlebar" id="sites-title">
+          <h1 class="view__title" data-text="author.console.pages"></h1>
+          <div class="titlebar__actions">
+            <div class="viewswitch" role="group" data-label="author.console.view">
+              <button type="button" class="icon-button" id="view-columns" aria-pressed="true" data-label="author.console.columnView" data-icon="columns"></button>
+              <button type="button" class="icon-button" id="view-list" aria-pressed="false" data-label="author.console.listView" data-icon="list"></button>
+            </div>
+            <button type="button" class="button" id="new-page" data-icon="plus" data-text="author.console.create"></button>
+          </div>
+        </div>
+        <div class="selectionbar" id="sites-selection" hidden>
+          <button type="button" class="action" id="create-missing" data-icon="plus" data-text="author.console.createMissing" hidden></button>
+          <button type="button" class="action" id="open-page" data-icon="edit" data-text="author.console.edit"></button>
+          <button type="button" class="action" id="page-properties" data-icon="properties" data-text="author.console.properties"></button>
+          <button type="button" class="action" id="new-child" data-icon="plus" data-text="author.console.createChild"></button>
+          <button type="button" class="action" id="move-page" data-icon="move" data-text="author.console.move"></button>
+          <button type="button" class="action" id="copy-page" data-icon="copy" data-text="author.console.copy"></button>
+          <button type="button" class="action" id="delete-page" data-icon="trash" data-text="author.console.delete"></button>
+          <span class="selectionbar__count"><span data-text="author.console.selected"></span><button type="button" class="icon-button" id="clear-selection" data-label="author.console.clear" data-icon="close"></button></span>
+        </div>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="columns" id="columns"></div>
+        <div class="listview" id="listview" hidden>
+          <table class="tree-table">
+            <thead><tr><th class="tree-table__check"></th><th data-text="author.console.title"></th><th data-text="author.console.address"></th><th data-text="author.console.template"></th></tr></thead>
+            <tbody id="page-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="templates" class="view" hidden>
+        <div class="titlebar" id="templates-title">
+          <h1 class="view__title" data-text="author.console.templates"></h1>
+          <div class="titlebar__actions"><div class="viewswitch" role="group" data-label="author.console.view"><button type="button" class="icon-button" id="templates-view-columns" aria-pressed="true" data-label="author.console.columnView" data-icon="columns"></button><button type="button" class="icon-button" id="templates-view-list" aria-pressed="false" data-label="author.console.listView" data-icon="list"></button></div><button type="button" class="button" id="new-template" data-icon="plus" data-text="author.templates.new"></button></div>
+        </div>
+        <div class="selectionbar" id="templates-selection" hidden>
+          <button type="button" class="action" id="open-template" data-icon="edit" data-text="author.console.edit"></button>
+          <button type="button" class="action" id="copy-template" data-icon="copy" data-text="author.console.copy"></button>
+          <button type="button" class="action" id="delete-template" data-icon="trash" data-text="author.console.delete"></button>
+          <span class="selectionbar__count"><span data-text="author.console.selected"></span><button type="button" class="icon-button" id="clear-template" data-label="author.console.clear" data-icon="close"></button></span>
+        </div>
+        <div class="crumbs" id="templates-crumbs"></div>
+        <div class="browser" id="templates-browser"></div>
+      </section>
+      <section id="fragments" class="view" hidden>
+        <div class="titlebar" id="fragments-title">
+          <h1 class="view__title" data-text="author.console.fragments"></h1>
+          <div class="titlebar__actions">
+            <div class="viewswitch" role="group" data-label="author.console.view"><button type="button" class="icon-button" id="fragments-view-columns" aria-pressed="true" data-label="author.console.columnView" data-icon="columns"></button><button type="button" class="icon-button" id="fragments-view-list" aria-pressed="false" data-label="author.console.listView" data-icon="list"></button></div>
+            <button type="button" class="action" id="new-fragment-folder" data-icon="folderPlus" data-text="author.fragments.newFolder"></button>
+            <button type="button" class="button" id="new-fragment" data-icon="plus" data-text="author.fragments.new"></button>
+          </div>
+        </div>
+        <div class="selectionbar" id="fragments-selection" hidden>
+          <button type="button" class="action" id="open-fragment" data-icon="edit" data-text="author.console.edit"></button>
+          <button type="button" class="action" id="delete-fragment" data-icon="trash" data-text="author.console.delete"></button>
+          <span class="selectionbar__count"><span data-text="author.console.selected"></span><button type="button" class="icon-button" id="clear-fragment" data-label="author.console.clear" data-icon="close"></button></span>
+        </div>
+        <div class="crumbs" id="fragments-crumbs"></div>
+        <div class="browser" id="fragments-browser"></div>
+      </section>
+      <section id="tags" class="view" hidden>
+        <div class="titlebar" id="tags-title">
+          <h1 class="view__title" data-text="author.console.tags"></h1>
+          <div class="titlebar__actions">
+            <div class="viewswitch" role="group" data-label="author.console.view"><button type="button" class="icon-button" id="tags-view-columns" aria-pressed="true" data-label="author.console.columnView" data-icon="columns"></button><button type="button" class="icon-button" id="tags-view-list" aria-pressed="false" data-label="author.console.listView" data-icon="list"></button></div>
+            <button type="button" class="button" id="new-tag" data-icon="plus" data-text="author.tags.new"></button>
+          </div>
+        </div>
+        <div class="selectionbar" id="tags-selection" hidden>
+          <button type="button" class="action" id="new-subtag" data-icon="plus" data-text="author.tags.newUnder"></button>
+          <button type="button" class="action" id="edit-tag" data-icon="edit" data-text="author.console.edit"></button>
+          <button type="button" class="action" id="delete-tag" data-icon="trash" data-text="author.console.delete"></button>
+          <span class="selectionbar__count"><span data-text="author.console.selected"></span><button type="button" class="icon-button" id="clear-tag" data-label="author.console.clear" data-icon="close"></button></span>
+        </div>
+        <div class="crumbs" id="tags-crumbs"></div>
+        <div class="browser" id="tags-browser"></div>
+      </section>
+      <section id="assets" class="view" hidden>
+        <div class="titlebar" id="assets-title">
+          <h1 class="view__title" data-text="author.assets.title"></h1>
+          <div class="titlebar__actions">
+            <label class="visually-hidden" for="asset-filter" data-text="author.assets.filter"></label>
+            <input id="asset-filter" class="filter filter--bar" type="search" data-placeholder="author.assets.filter">
+            <div class="viewswitch" role="group" data-label="author.console.view"><button type="button" class="icon-button" id="assets-view-grid" aria-pressed="true" data-label="author.console.gridView" data-icon="image"></button><button type="button" class="icon-button" id="assets-view-list" aria-pressed="false" data-label="author.console.listView" data-icon="list"></button></div>
+            <button type="button" class="button button--quiet" id="new-folder" data-icon="folderPlus" data-text="author.assets.newFolder"></button>
+            <button type="button" class="button" id="upload" data-icon="upload" data-text="author.assets.upload"></button>
+            <input type="file" id="upload-input" multiple hidden>
+          </div>
+        </div>
+        <div class="selectionbar" id="assets-selection" hidden>
+          <button type="button" class="action" id="delete-asset" data-icon="trash" data-text="author.console.delete"></button>
+          <span class="selectionbar__count"><span data-text="author.console.selected"></span><button type="button" class="icon-button" id="clear-asset" data-label="author.console.clear" data-icon="close"></button></span>
+        </div>
+        <div class="crumbs" id="asset-crumbs"></div>
+        <div class="listview" id="asset-grid">
+          <div class="asset-grid asset-grid--console" id="asset-list"></div>
+        </div>
+        <div class="browser" id="assets-browser" hidden></div>
+      </section>
+      <section id="content" class="view" hidden>
+        <div class="titlebar">
+          <h1 class="view__title" data-text="author.content.title"></h1>
+          <div class="titlebar__actions">
+            <a class="button button--quiet" id="content-preview" target="_blank" rel="noopener" data-text="author.content.preview" hidden></a>
+            <button type="button" class="button button--quiet" id="content-remove" data-text="author.content.remove" hidden></button>
+            <button type="button" class="button button--quiet" id="content-new" data-icon="plus" data-text="author.content.create"></button>
+            <button type="button" class="button" id="content-save" data-text="author.data.save" disabled></button>
+          </div>
+        </div>
+        <div class="crumbs"><span data-text="author.content.about"></span></div>
+        <div class="data">
+          <nav class="data__list" id="content-list" data-label="author.content.title"></nav>
+          <div class="data__editor" id="content-editor"></div>
+        </div>
+      </section>
+      <section id="data" class="view" hidden>
+        <div class="titlebar">
+          <h1 class="view__title" data-text="author.data.title"></h1>
+          <div class="titlebar__actions">
+            <button type="button" class="button button--quiet" id="data-new" data-icon="plus" data-text="author.data.new"></button>
+            <button type="button" class="button" id="data-save" data-text="author.data.save" disabled></button>
+          </div>
+        </div>
+        <div class="crumbs"><span data-text="author.data.about"></span></div>
+        <div class="data">
+          <nav class="data__list" id="data-list" data-label="author.data.title"></nav>
+          <div class="data__editor" id="data-editor"></div>
+        </div>
+      </section>
+      <section id="settings" class="view" hidden>
+        <div class="titlebar">
+          <h1 class="view__title" data-text="author.settings.title"></h1>
+          <div class="titlebar__actions">
+            <a class="button button--quiet" id="settings-sheet" data-advanced target="_blank" rel="noopener" data-icon="open" data-text="author.settings.openSheet"></a>
+            <button type="button" class="button" id="settings-save" data-text="author.settings.save"></button>
+          </div>
+        </div>
+        <div class="crumbs"></div>
+        <div class="listview" id="settings-form"></div>
+      </section>
+      <section id="agents" class="view" hidden>
+        <div class="titlebar">
+          <h1 class="view__title" data-text="author.agents.title"></h1>
+        </div>
+        <div class="crumbs"></div>
+        <div class="listview chat-view">
+          <div id="chat-box"></div>
+          <details class="chat__more" id="agents-more" data-advanced>
+            <summary data-text="author.chat.forTechnical"></summary>
+            <div id="agents-box"></div>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="dialog">
+    <form method="dialog" class="dialog__form" id="dialog-form">
+      <header class="dialog__header">
+        <h2 class="dialog__title" id="dialog-title"></h2>
+        <button type="button" class="icon-button" id="dialog-close" data-label="author.dialog.close" data-icon="close"></button>
+      </header>
+      <div class="dialog__tabs" id="dialog-tabs" role="tablist"></div>
+      <div class="dialog__body" id="dialog-body"></div>
+      <footer class="dialog__footer">
+        <button type="button" class="button button--quiet" id="dialog-cancel" data-text="author.dialog.cancel"></button>
+        <button type="submit" class="button" id="dialog-done" data-text="author.dialog.done"></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/seedpage/icons.js"></script>
+  <script src="/seedpage/model.js"></script>
+  <script src="/seedpage/api.js"></script>
+  <script src="/seedpage/shell.js"></script>
+  <script src="/seedpage/dialogs.js"></script>
+  <script src="/seedpage/settings.js"></script>
+  <script src="/seedpage/data.js"></script>
+  <script src="/seedpage/model-editor.js"></script>
+  <script src="/seedpage/content.js"></script>
+  <script src="/seedpage/agents.js"></script>
+  <script src="/seedpage/chat.js"></script>
+  <script src="/seedpage/browser.js"></script>
+  <script src="/seedpage/publish.js"></script>
+  <script src="/seedpage/sync.js"></script>
+  <script src="/seedpage/console.js"></script>
+</body>
+</html>

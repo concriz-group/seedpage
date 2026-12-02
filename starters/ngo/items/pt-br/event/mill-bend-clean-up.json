@@ -1,0 +1,45 @@
+{
+  "title": "Mutirão na curva do moinho",
+  "content": [
+    {
+      "name": "event",
+      "rows": [
+        [
+          "title",
+          "Mutirão na curva do moinho"
+        ],
+        [
+          "summary",
+          "Três horas rio abaixo, onde a correnteza deixa o que a cidade joga fora."
+        ],
+        [
+          "image",
+          {
+            "image": "river.jpg",
+            "alt": "Mutirão na curva do moinho"
+          }
+        ],
+        [
+          "start",
+          "2026-12-05"
+        ],
+        [
+          "place",
+          "Rio abaixo, no moinho velho"
+        ],
+        [
+          "meeting",
+          "Ponte do moinho, 9h"
+        ],
+        [
+          "activity",
+          "clean-up"
+        ],
+        [
+          "description",
+          "Trabalhamos em equipes de quatro ao longo da margem: um recolhe, um separa, dois carregam. Sacos, luvas e pinças são por nossa conta. Terminamos com café na ponte."
+        ]
+      ]
+    }
+  ]
+}

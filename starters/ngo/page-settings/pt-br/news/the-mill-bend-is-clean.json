@@ -1,0 +1,57 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "Três mutirões, 1,2 tonelada de lixo e a curva do moinho velho está limpa de novo."
+    ],
+    [
+      "tags",
+      "Mutirões"
+    ],
+    [
+      "date",
+      "2026-10-04"
+    ],
+    [
+      "og_image",
+      "bags.jpg"
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

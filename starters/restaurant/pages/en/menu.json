@@ -1,0 +1,197 @@
+{
+  "title": "Menu",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Menu"
+    },
+    {
+      "p": "Our menu changes with the seasons. Ask us about allergies: we are happy to adapt any dish. Prices include taxes."
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Starters"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "category = Starters"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Dish, Description, Price"
+        ]
+      ],
+      "id": "menu"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Mains"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "category = Mains"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Dish, Description, Price"
+        ]
+      ],
+      "id": "menu-2"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Desserts"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "category = Desserts"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Dish, Description, Price"
+        ]
+      ],
+      "id": "menu-3"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Drinks"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "category = Drinks"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Dish, Description, Price"
+        ]
+      ],
+      "id": "menu-4"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Book a table",
+            "text": "Call us or send a message. We always keep a few tables for walk-ins."
+          },
+          {
+            "link": "How to find us",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

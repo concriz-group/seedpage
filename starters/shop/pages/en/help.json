@@ -1,0 +1,70 @@
+{
+  "title": "Help",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Help"
+    },
+    {
+      "p": "Payments, shipping, returns and care. Anything else, write to us."
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "How do I set up payments? (for the shop owner)",
+          "This shop is an example: every Buy button leads here. Create a payment link for each product on Mercado Pago, Stripe or PayPal, and paste it in the Link column of the products collection, in Data. Put your WhatsApp number in the products component. Then delete this question."
+        ],
+        [
+          "How do I pay?",
+          "Press Buy: you pay on a secure payment page (Mercado Pago, Stripe or PayPal). We never see your card."
+        ],
+        [
+          "Can I order on WhatsApp?",
+          "Yes. Press Order on WhatsApp and send us the message that opens: we answer the same day."
+        ],
+        [
+          "How long does shipping take?",
+          "We ship within 3 working days. Delivery takes 2 to 7 days depending on where you live."
+        ],
+        [
+          "Can I return a piece?",
+          "Yes, within 14 days, unused. Write to us and we tell you how."
+        ],
+        [
+          "How do I care for it?",
+          "Dishwasher and microwave safe. Raw clay pieces: hand wash only."
+        ],
+        [
+          "Do you make pieces to order?",
+          "For restaurants and gifts, yes. Tell us what you need on WhatsApp."
+        ]
+      ],
+      "id": "faq"
+    },
+    {
+      "name": "facts",
+      "rows": [
+        [
+          "WhatsApp",
+          "+1 555 0100"
+        ],
+        [
+          "E-mail",
+          "hello@example.com"
+        ],
+        [
+          "Studio",
+          "Open on Saturdays, 10:00 to 14:00"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

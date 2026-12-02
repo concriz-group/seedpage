@@ -1,0 +1,11 @@
+<ul class="{{ classes }}"{% if filter %} data-filter data-tag-labels="{{ filter.tag_labels }}" data-messages="{{ filter.messages }}"{% endif %}{% if dated %} data-dated="{{ dated.op }}" data-limit="{{ dated.limit }}"{% endif %}>
+{% for item in items %}{% case mode %}{% when "plain" %}    <li{% if item.when %} data-when="{{ item.when }}"{% endif %}{% if item.later %} hidden{% endif %}><a href="{{ item.href }}">{{ item.title }}</a>{% if item.has_summary %} <span class="list-pages__summary">{{ item.summary }}</span>{% endif %}</li>{% when "dates" %}<li class="list-pages__item"{% if item.when %} data-when="{{ item.when }}"{% endif %}{% if item.later %} hidden{% endif %}><a href="{{ item.href }}">{{ item.title }}</a>{% if item.date %} <time class="list-pages__date" datetime="{{ item.date }}">{{ item.date_text }}</time>{% endif %}</li>{% when "teasers" %}<li class="list-pages__item"{% if filter %} data-tags="{{ item.tags }}"{% endif %}{% if item.when %} data-when="{{ item.when }}"{% endif %}{% if item.later %} hidden{% endif %}>
+{{ item.teaser }}
+</li>{% else %}<li class="list-pages__item"{% if filter %} data-tags="{{ item.tags }}"{% endif %}{% if item.when %} data-when="{{ item.when }}"{% endif %}{% if item.later %} hidden{% endif %}>{% if item.image %}
+{{ item.image.html }}{% endif %}{% if item.kicker != "" or item.date %}
+<p class="list-pages__meta">{% if item.kicker != "" %}<span class="list-pages__kicker">{{ item.kicker }}</span>{% endif %}{% if item.date %}<time class="list-pages__date" datetime="{{ item.date }}">{{ item.date_text }}</time>{% endif %}</p>{% endif %}
+<h3 class="list-pages__title"><a href="{{ item.href }}">{{ item.title }}</a></h3>{% if item.has_summary %}
+<p class="list-pages__summary">{{ item.summary }}</p>{% endif %}
+</li>{% endcase %}{% unless forloop.last %}
+{% endunless %}{% endfor %}
+</ul>

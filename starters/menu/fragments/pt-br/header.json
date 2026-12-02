@@ -1,0 +1,51 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "variants": [
+        "chips"
+      ],
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Café da manhã",
+                "page": "pt-br/breakfast"
+              },
+              {
+                "link": "Almoço e jantar",
+                "page": "pt-br/lunch"
+              },
+              {
+                "link": "Bebidas",
+                "page": "pt-br/drinks"
+              },
+              {
+                "link": "Doces",
+                "page": "pt-br/sweets"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

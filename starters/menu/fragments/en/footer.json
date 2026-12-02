@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "12 Market Street, by the old station."
+          },
+          {
+            "title": "Opening hours",
+            "text": "Every day, 8:00 to 23:00. Kitchen closes at 22:30."
+          },
+          {
+            "title": "Follow us",
+            "text": "Instagram @folha.kitchen"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Prices include VAT."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

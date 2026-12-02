@@ -1,0 +1,133 @@
+{
+  "title": "The team",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "The team"
+    },
+    {
+      "p": "Three barbers, three styles, one standard. Book with the one you like, or with whoever is free."
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "barbers"
+      ],
+      "rows": [
+        [
+          {
+            "image": "barber-theo.jpg",
+            "alt": "Theo"
+          },
+          {
+            "title": "Theo",
+            "text": "Founder. Classic cuts and hot towel shaves."
+          },
+          {
+            "link": "Book with Theo",
+            "href": "https://wa.me/15550100?text=Book%20with%20Theo."
+          }
+        ],
+        [
+          {
+            "image": "barber-rafa.jpg",
+            "alt": "Rafa"
+          },
+          {
+            "title": "Rafa",
+            "text": "Fades, textures and modern styles."
+          },
+          {
+            "link": "Book with Rafa",
+            "href": "https://wa.me/15550100?text=Book%20with%20Rafa."
+          }
+        ],
+        [
+          {
+            "image": "cut.jpg",
+            "alt": "Bruno"
+          },
+          {
+            "title": "Bruno",
+            "text": "Beards, colour and the full ritual."
+          },
+          {
+            "link": "Book with Bruno",
+            "href": "https://wa.me/15550100?text=Book%20with%20Bruno."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "What clients say"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "reviews"
+      ],
+      "rows": [
+        [
+          "",
+          {
+            "title": "Lucas P.",
+            "text": "Best fade in town. Rafa takes his time and it shows."
+          }
+        ],
+        [
+          "",
+          {
+            "title": "Marco T.",
+            "text": "The hot towel shave is the most relaxing half hour of my month."
+          }
+        ],
+        [
+          "",
+          {
+            "title": "André S.",
+            "text": "Took my son for his first cut: patient, kind and quick."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "fade.jpg",
+            "alt": "The team"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

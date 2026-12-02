@@ -1,0 +1,45 @@
+{
+  "name": "serene",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#2e2433",
+    "color-bg": "#f8f5f2",
+    "color-muted": "#6f6475",
+    "color-line": "#e6dde7",
+    "color-primary": "#5b3b63",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#efe8f2",
+    "color-dark": "#3b2942",
+    "color-accent": "#cdb8e6",
+    "font-body": "\"Albert Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "Fraunces, Georgia, serif",
+    "max-width": "74rem",
+    "radius": "24px"
+  },
+  "palettes": [
+    {"name": "plum-lavender", "label": {"en": "Plum and lavender", "pt-BR": "Ameixa e lavanda"}, "tokens": {"color-primary": "#5b3b63", "color-dark": "#3b2942", "color-accent": "#cdb8e6", "color-surface": "#efe8f2"}},
+    {"name": "sage", "label": {"en": "Sage", "pt-BR": "Sálvia"}, "tokens": {"color-primary": "#4f6b55", "color-dark": "#2f4034", "color-accent": "#c9dcc3", "color-surface": "#e9efe7"}},
+    {"name": "ocean", "label": {"en": "Ocean", "pt-BR": "Oceano"}, "tokens": {"color-primary": "#2f5d73", "color-dark": "#1f3d4b", "color-accent": "#b9dbe6", "color-surface": "#e6f0f3"}},
+    {"name": "clay", "label": {"en": "Clay", "pt-BR": "Argila"}, "tokens": {"color-primary": "#8a4f3d", "color-dark": "#4a2c22", "color-accent": "#ecc7b5", "color-surface": "#f3e8e2"}},
+    {"name": "ink-sand", "label": {"en": "Ink and sand", "pt-BR": "Tinta e areia"}, "tokens": {"color-primary": "#3f4a5a", "color-dark": "#262d38", "color-accent": "#e6d3a8", "color-surface": "#f1ece2"}}
+  ],
+  "contrast": [["#ffffff", "color-primary", 4.5], ["color-primary", "color-surface", 4.5], ["color-dark", "color-accent", 3]],
+  "fonts": [
+    { "id": "albert-sans", "src": "fonts/albert-sans-latin-variable.woff2" },
+    { "id": "fraunces", "src": "fonts/fraunces-latin-variable-normal.woff2" },
+    { "id": "fraunces-italic", "src": "fonts/fraunces-latin-variable-italic.woff2" }
+  ],
+  "variants": {
+    "hero": ["glass"],
+    "title": ["breathe"],
+    "cards": ["pills", "team"],
+    "schedule": ["week"],
+    "products": ["plans"],
+    "quote": ["soft"]
+  },
+  "styles": [
+    { "id": "fonts", "src": "css/fonts.css" },
+    { "id": "serene", "src": "css/serene.css" }
+  ]
+}

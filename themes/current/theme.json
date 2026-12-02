@@ -1,0 +1,48 @@
+{
+  "name": "current",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#11292c",
+    "color-bg": "#fbfaf5",
+    "color-muted": "#55686a",
+    "color-line": "#e3e5dc",
+    "color-primary": "#0e4a52",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#eef3ee",
+    "color-dark": "#0e4a52",
+    "color-accent": "#ffd23f",
+    "font-body": "\"Nunito Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "Outfit, system-ui, sans-serif",
+    "max-width": "74rem",
+    "radius": "20px"
+  },
+  "palettes": [
+    {"name": "teal-yellow", "label": {"en": "Teal and yellow", "pt-BR": "Petróleo e amarelo"}, "tokens": {"color-primary": "#0e4a52", "color-dark": "#0e4a52", "color-accent": "#ffd23f"}},
+    {"name": "forest-lime", "label": {"en": "Forest and lime", "pt-BR": "Floresta e lima"}, "tokens": {"color-primary": "#1f4d2b", "color-dark": "#1f4d2b", "color-accent": "#c8e66a"}},
+    {"name": "navy-coral", "label": {"en": "Navy and coral", "pt-BR": "Azul-marinho e coral"}, "tokens": {"color-primary": "#1d3557", "color-dark": "#1d3557", "color-accent": "#ff8c6b"}},
+    {"name": "plum-peach", "label": {"en": "Plum and peach", "pt-BR": "Ameixa e pêssego"}, "tokens": {"color-primary": "#4a2545", "color-dark": "#4a2545", "color-accent": "#ffc59e"}},
+    {"name": "brick-sand", "label": {"en": "Brick and sand", "pt-BR": "Tijolo e areia"}, "tokens": {"color-primary": "#7a2f1d", "color-dark": "#7a2f1d", "color-accent": "#f2d08a"}}
+  ],
+  "contrast": [["color-fg", "color-accent", 3], ["color-dark", "color-bg", 4.5], ["#f2f7f3", "color-dark", 4.5]],
+  "fonts": [
+    { "id": "nunito-sans", "src": "fonts/nunito-sans-latin-variable-normal.woff2" },
+    { "id": "nunito-sans-italic", "src": "fonts/nunito-sans-latin-variable-italic.woff2" },
+    { "id": "outfit", "src": "fonts/outfit-latin-variable.woff2" }
+  ],
+  "variants": {
+    "container": ["river", "wave-foot"],
+    "hero": ["current"],
+    "facts": ["impact", "river"],
+    "cards": ["programs", "actions"],
+    "cta": ["river"],
+    "quote": ["story"],
+    "title": ["lead"],
+    "products": ["tiers"],
+    "teaser": ["side"]
+  },
+  "styles": [
+    { "id": "fonts", "src": "css/fonts.css" },
+    { "id": "current", "src": "css/current.css" }
+  ]
+}

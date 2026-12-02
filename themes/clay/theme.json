@@ -1,0 +1,43 @@
+{
+  "name": "clay",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#2b2420",
+    "color-bg": "#f3ede4",
+    "color-muted": "#76695f",
+    "color-line": "#e0d5c6",
+    "color-primary": "#9a4f2c",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#fbf8f3",
+    "color-dark": "#3a2a22",
+    "color-accent": "#b5643c",
+    "font-body": "\"DM Sans\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "\"Young Serif\", Georgia, serif",
+    "max-width": "76rem",
+    "radius": "18px"
+  },
+  "palettes": [
+    {"name": "terracotta", "label": {"en": "Terracotta", "pt-BR": "Terracota"}, "tokens": {"color-primary": "#9a4f2c", "color-dark": "#3a2a22", "color-accent": "#b5643c"}},
+    {"name": "sage", "label": {"en": "Sage", "pt-BR": "Sálvia"}, "tokens": {"color-primary": "#4e6a4b", "color-dark": "#2a3328", "color-accent": "#66805f"}},
+    {"name": "indigo", "label": {"en": "Indigo", "pt-BR": "Índigo"}, "tokens": {"color-primary": "#3f4c86", "color-dark": "#23263a", "color-accent": "#4f5d9a"}},
+    {"name": "ochre", "label": {"en": "Ochre", "pt-BR": "Ocre"}, "tokens": {"color-primary": "#7a5c14", "color-dark": "#3a3020", "color-accent": "#97741c"}},
+    {"name": "plum", "label": {"en": "Plum", "pt-BR": "Ameixa"}, "tokens": {"color-primary": "#7a3c5b", "color-dark": "#33212b", "color-accent": "#8e4a6b"}}
+  ],
+  "contrast": [["#ffffff", "color-dark", 4.5], ["#ffffff", "color-accent", 3]],
+  "fonts": [
+    { "id": "dm-sans", "src": "fonts/dm-sans-latin-variable.woff2" },
+    { "id": "young-serif", "src": "fonts/young-serif-latin-400-normal.woff2" }
+  ],
+  "variants": {
+    "hero": ["arch"],
+    "title": ["strip", "center"],
+    "lead": ["strip"],
+    "columns": ["steps"],
+    "products": ["featured"]
+  },
+  "styles": [
+    { "id": "fonts", "src": "css/fonts.css" },
+    { "id": "clay", "src": "css/clay.css" }
+  ]
+}

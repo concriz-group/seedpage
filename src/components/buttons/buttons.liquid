@@ -1,0 +1,4 @@
+<div class="{{ classes }}">
+{% for link in links %}{{ link.html }}{% unless forloop.last %}
+{% endunless %}{% endfor %}
+</div>

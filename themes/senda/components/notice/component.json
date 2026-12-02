@@ -1,0 +1,4 @@
+{
+  "fields": ["label", "title", "text:richtext", "link:link"],
+  "description": "A short notice with a button"
+}

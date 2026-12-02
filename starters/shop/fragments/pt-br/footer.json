@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Cerâmica feita à mão, em pequenos lotes."
+          },
+          {
+            "title": "Fale conosco",
+            "text": "WhatsApp +1 555 0100 · ola@example.com"
+          },
+          {
+            "title": "Siga",
+            "text": "Instagram @atelierbarro"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Os pagamentos acontecem na página do provedor de pagamento."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "Aula avulsa",
+    "Price": "R$ 60",
+    "Description": "Venha quando quiser.",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%3A%20Aula%20avulsa.",
+    "Action": "Agendar pelo WhatsApp"
+  },
+  {
+    "Name": "Quatro aulas · mensal",
+    "Price": "R$ 200",
+    "Description": "Uma aula por semana, qualquer modalidade.",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%3A%20Quatro%20aulas%20%C2%B7%20mensal.",
+    "Action": "Agendar pelo WhatsApp"
+  },
+  {
+    "Name": "Livre · mensal",
+    "Price": "R$ 360",
+    "Description": "Todas as aulas que quiser, meditação incluída.",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%3A%20Livre%20%C2%B7%20mensal.",
+    "Action": "Agendar pelo WhatsApp"
+  }
+]

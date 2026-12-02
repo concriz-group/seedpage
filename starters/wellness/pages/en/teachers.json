@@ -1,0 +1,101 @@
+{
+  "title": "Our teachers",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Our teachers"
+    },
+    {
+      "p": "Three teachers, each with years of practice and their own way of teaching. All of them still take classes."
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "team"
+      ],
+      "rows": [
+        [
+          {
+            "image": "teacher-lia.jpg",
+            "alt": "Lia Moreira"
+          },
+          {
+            "title": "Lia Moreira",
+            "text": "Vinyasa and yin yoga. Teaching since 2012, trained in Lisbon and Mysore."
+          }
+        ],
+        [
+          {
+            "image": "teacher-nina.jpg",
+            "alt": "Nina Alves"
+          },
+          {
+            "title": "Nina Alves",
+            "text": "Pilates mat and reformer. A physiotherapist who loves a strong back."
+          }
+        ],
+        [
+          {
+            "image": "teacher-sofia.jpg",
+            "alt": "Sofia Ramos"
+          },
+          {
+            "title": "Sofia Ramos",
+            "text": "Hatha, slow flow and meditation. Calm voice, precise hands."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "soft"
+      ],
+      "rows": [
+        [
+          "text",
+          "I came for my back and stayed for the calm. It is the best hour of my week."
+        ],
+        [
+          "name",
+          "Clara M."
+        ],
+        [
+          "roles",
+          "Student since 2023"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "stretch.jpg",
+            "alt": "Our teachers"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

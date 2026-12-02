@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Ceramics made by hand, in small batches."
+          },
+          {
+            "title": "Talk to us",
+            "text": "WhatsApp +1 555 0100 · hello@example.com"
+          },
+          {
+            "title": "Follow",
+            "text": "Instagram @barrostudio"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Payments happen on the payment provider's page."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "credentials": "./service-account.json",
+  "themes": [
+    {
+      "git": "https://github.com/<org>/cms-commons.git",
+      "ref": "v1.0.0"
+    }
+  ],
+  "sites": [
+    {
+      "name": "agrocatanho",
+      "root": "<folderId>",
+      "out": "dist/agrocatanho"
+    },
+    {
+      "name": "agrocatanho-preview",
+      "root": "<folderId>",
+      "out": "dist/preview",
+      "draft": true
+    },
+    {
+      "name": "senda",
+      "root": "<folderId>",
+      "origins": [
+        "https://senda.example",
+        "https://preview.senda.example"
+      ],
+      "targets": {
+        "preview": {
+          "repo": "https://github.com/<org>/senda-site.git",
+          "branch": "preview",
+          "url": "https://preview.senda.example",
+          "noindex": true
+        },
+        "live": {
+          "repo": "https://github.com/<org>/senda-site.git",
+          "branch": "main",
+          "url": "https://senda.example"
+        }
+      }
+    }
+  ]
+}

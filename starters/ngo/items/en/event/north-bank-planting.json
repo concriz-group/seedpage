@@ -1,0 +1,45 @@
+{
+  "title": "Planting on the north bank",
+  "content": [
+    {
+      "name": "event",
+      "rows": [
+        [
+          "title",
+          "Planting on the north bank"
+        ],
+        [
+          "summary",
+          "Two hundred native seedlings where the bank lost its trees to the floods."
+        ],
+        [
+          "image",
+          {
+            "image": "seedlings.jpg",
+            "alt": "Planting on the north bank"
+          }
+        ],
+        [
+          "start",
+          "2027-01-10"
+        ],
+        [
+          "place",
+          "North bank, past the footbridge"
+        ],
+        [
+          "meeting",
+          "North bank car park, 8:30"
+        ],
+        [
+          "activity",
+          "planting"
+        ],
+        [
+          "description",
+          "Willows and alders near the water, oaks higher up. We dig, plant, stake and water; the nursery team shows how before we start."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Fale com o {site.name}: e-mail, telefone e endereço do estúdio."
+    ]
+  ]
+}

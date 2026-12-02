@@ -1,0 +1,6 @@
+# Text files keep Unix line endings on every computer, Windows included
+* text=auto eol=lf
+# cmd.exe reads batch files with Windows line endings
+*.bat text eol=crlf
+# font licences, kept byte for byte as their authors ship them
+themes/*/fonts/*.txt -text

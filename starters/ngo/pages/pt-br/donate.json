@@ -1,0 +1,106 @@
+{
+  "title": "Doar",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Doar"
+    },
+    {
+      "p": "O {site.name} vive de doações pequenas e regulares. Escolha um valor: você paga numa página de pagamento segura e todo ano contamos o que a sua doação pagou."
+    },
+    {
+      "name": "products",
+      "variants": [
+        "tiers"
+      ],
+      "rows": [
+        [
+          "source",
+          "donations"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Para onde vai o dinheiro"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "stats"
+      ],
+      "rows": [
+        [
+          "projetos de campo: mutirões e plantio",
+          "72%"
+        ],
+        [
+          "educação nas escolas",
+          "18%"
+        ],
+        [
+          "custos de funcionamento",
+          "10%"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "seedlings.jpg",
+            "alt": "Para onde vai o dinheiro"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Como configurar as doações? (para a organização)",
+          "Este site é um exemplo: todo botão Doar leva para cá. Crie um link de pagamento para cada valor no Mercado Pago, Stripe ou PayPal (a maioria aceita cobrança mensal) e cole na coluna Link da coleção de doações, em Dados. Depois apague esta pergunta."
+        ],
+        [
+          "Posso doar outro valor?",
+          "Pode: escolha Doação única e escreva o valor que quiser."
+        ],
+        [
+          "Posso parar uma doação mensal?",
+          "Quando quiser, pelo e-mail do provedor de pagamento ou escrevendo para nós."
+        ],
+        [
+          "Recebo comprovante?",
+          "Sim, por e-mail, a cada pagamento."
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

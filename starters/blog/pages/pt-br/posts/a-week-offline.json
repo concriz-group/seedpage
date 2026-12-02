@@ -1,0 +1,136 @@
+{
+  "title": "Uma semana sem celular",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Uma semana sem celular",
+      "id": "text"
+    },
+    {
+      "p": "O que aconteceu quando deixamos o celular numa gaveta por sete dias, e o que continuamos fazendo depois."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-offline.jpg",
+            "alt": "Uma semana sem celular"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "No primeiro dia procuramos o celular quarenta vezes antes do almoço. No terceiro, o reflexo tinha sumido, e no lugar dele veio algo quase esquecido: o tédio, e as ideias que vêm depois dele.",
+      "id": "text-2"
+    },
+    {
+      "h2": "Do que sentimos falta"
+    },
+    {
+      "p": "Do mapa, principalmente. E da câmera. Não sentimos falta das notícias, que chegaram mesmo assim, mais devagar e mais calmas, pelas pessoas."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "No terceiro dia o reflexo tinha sumido, e no lugar dele veio o tédio, e as ideias que vêm depois dele."
+        ],
+        [
+          "name",
+          "Ana Ruiz"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "Escreva aqui o seu artigo: títulos, listas, links e imagens. Use um componente do painel quando precisar de mais do que texto.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Escrito por"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "pt-br/ana"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Leia também"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

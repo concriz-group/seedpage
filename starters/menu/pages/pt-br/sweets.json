@@ -1,0 +1,48 @@
+{
+  "title": "Doces",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "poster",
+        "short"
+      ],
+      "rows": [
+        [
+          {
+            "image": "sweets.jpg",
+            "alt": "Doces"
+          },
+          {
+            "title": "Doces",
+            "level": 1,
+            "text": "Feitos aqui toda manhã. Pergunte o que ainda tem."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "night"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "menu = sweets"
+        ]
+      ]
+    },
+    {
+      "p": "Avise sobre qualquer alergia antes de pedir. Preços em reais."
+    }
+  ]
+}

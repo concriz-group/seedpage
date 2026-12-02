@@ -1,0 +1,30 @@
+[
+  {
+    "Name": "Friend of the river · monthly",
+    "Price": "€ 10",
+    "Description": "Gloves and bags for 20 volunteers at one clean-up.",
+    "Link": "/en/donate/",
+    "Action": "Donate"
+  },
+  {
+    "Name": "River keeper · monthly",
+    "Price": "€ 25",
+    "Description": "A morning class by the river for a whole school group.",
+    "Link": "/en/donate/",
+    "Action": "Donate"
+  },
+  {
+    "Name": "Guardian of the banks · monthly",
+    "Price": "€ 50",
+    "Description": "Ten native trees planted and cared for during their first year.",
+    "Link": "/en/donate/",
+    "Action": "Donate"
+  },
+  {
+    "Name": "One-off gift",
+    "Price": "€ 5+",
+    "Description": "Give once, any amount from € 5.",
+    "Link": "/en/donate/",
+    "Action": "Donate"
+  }
+]

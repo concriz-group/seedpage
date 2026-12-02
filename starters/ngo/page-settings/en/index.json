@@ -1,0 +1,50 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: volunteers cleaning the river, planting its banks and teaching children to care for it."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "top",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ],
+    [
+      "lead",
+      "lead",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

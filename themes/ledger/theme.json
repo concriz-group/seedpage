@@ -1,0 +1,51 @@
+{
+  "name": "ledger",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#16201c",
+    "color-bg": "#f7f4ee",
+    "color-muted": "#5d6661",
+    "color-line": "#e3ddd2",
+    "color-primary": "#2f6b55",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#efe9de",
+    "color-dark": "#13201b",
+    "color-accent": "#e7c66b",
+    "font-body": "Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "Newsreader, Georgia, serif",
+    "max-width": "72rem",
+    "radius": "14px"
+  },
+  "palettes": [
+    {"name": "green-gold", "label": {"en": "Green and gold", "pt-BR": "Verde e dourado"}, "tokens": {"color-primary": "#2f6b55", "color-dark": "#13201b", "color-accent": "#e7c66b"}},
+    {"name": "navy-gold", "label": {"en": "Navy and gold", "pt-BR": "Azul-marinho e dourado"}, "tokens": {"color-primary": "#24456b", "color-dark": "#121c2b", "color-accent": "#e7c66b"}},
+    {"name": "burgundy-cream", "label": {"en": "Burgundy and cream", "pt-BR": "Bordô e creme"}, "tokens": {"color-primary": "#7a2f3b", "color-dark": "#22131a", "color-accent": "#e9c9a1"}},
+    {"name": "slate-mint", "label": {"en": "Slate and mint", "pt-BR": "Ardósia e menta"}, "tokens": {"color-primary": "#3f5560", "color-dark": "#161e22", "color-accent": "#9fd0c7"}},
+    {"name": "charcoal-orange", "label": {"en": "Charcoal and orange", "pt-BR": "Carvão e laranja"}, "tokens": {"color-primary": "#3a4148", "color-dark": "#141618", "color-accent": "#f08c5a"}}
+  ],
+  "fonts": [
+    {
+      "id": "inter",
+      "src": "fonts/inter-latin-variable.woff2"
+    },
+    {
+      "id": "serif",
+      "src": "fonts/newsreader-latin-variable-normal.woff2"
+    },
+    {
+      "id": "serif-italic",
+      "src": "fonts/newsreader-latin-variable-italic.woff2"
+    }
+  ],
+  "styles": [
+    {
+      "id": "fonts",
+      "src": "css/fonts.css"
+    },
+    {
+      "id": "ledger",
+      "src": "css/ledger.css"
+    }
+  ]
+}

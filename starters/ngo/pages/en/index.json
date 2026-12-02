@@ -1,0 +1,288 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "variants": [
+        "wave-foot"
+      ],
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "current"
+      ],
+      "rows": [
+        [
+          {
+            "image": "team.jpg",
+            "alt": "Let's bring our river back to life"
+          },
+          {
+            "title": "Let's bring our river back to life",
+            "level": 1,
+            "text": "Every month, volunteers clean the banks, plant trees and teach children to care for the water. Come with us."
+          },
+          {
+            "link": "Donate",
+            "page": "en/donate"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "lead",
+      "rows": [
+        [
+          "{site.name} is a group of neighbours who decided to look after the river that runs through our city. Since 2018, more than 2,000 people have joined us."
+        ]
+      ],
+      "id": "lead"
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "impact"
+      ],
+      "rows": [
+        [
+          "tonnes of rubbish taken out of the river",
+          "38"
+        ],
+        [
+          "native trees planted along the banks",
+          "4,200"
+        ],
+        [
+          "children in our river classes",
+          "1,150"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "What we do"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "programs"
+      ],
+      "rows": [
+        [
+          {
+            "image": "bottle.jpg",
+            "alt": "River clean-ups"
+          },
+          {
+            "title": "River clean-ups",
+            "text": "Once a month we walk a stretch of the river and take out everything that should not be there."
+          },
+          {
+            "link": "How it works",
+            "page": "en/what-we-do"
+          }
+        ],
+        [
+          {
+            "image": "kids-forest.jpg",
+            "alt": "Schools by the river"
+          },
+          {
+            "title": "Schools by the river",
+            "text": "Classes outdoors: children learn where the water comes from and where it goes."
+          },
+          {
+            "link": "How it works",
+            "page": "en/what-we-do"
+          }
+        ],
+        [
+          {
+            "image": "planting.jpg",
+            "alt": "Replanting the banks"
+          },
+          {
+            "title": "Replanting the banks",
+            "text": "Native trees hold the soil, shade the water and bring the birds back."
+          },
+          {
+            "link": "How it works",
+            "page": "en/what-we-do"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "story"
+      ],
+      "rows": [
+        [
+          "text",
+          "I came to one clean-up to keep a friend company. Two years later I lead the Saturday group. It is the best part of my week."
+        ],
+        [
+          "name",
+          "Júlia Santos"
+        ],
+        [
+          "roles",
+          "Volunteer since 2022"
+        ],
+        [
+          "photo",
+          {
+            "image": "smile.jpg",
+            "alt": "Júlia Santos"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "river"
+      ],
+      "id": "river",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "€ 10 a month equips 20 volunteers",
+            "text": "Gloves, bags and tools for a whole clean-up. You can stop whenever you like."
+          },
+          {
+            "link": "Give monthly",
+            "page": "en/donate"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "How you can help"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "actions"
+      ],
+      "rows": [
+        [
+          "",
+          {
+            "title": "Donate",
+            "text": "Every euro goes to the field: tools, trees and classes."
+          },
+          {
+            "link": "Donate",
+            "page": "en/donate"
+          }
+        ],
+        [
+          "",
+          {
+            "title": "Volunteer",
+            "text": "One Saturday morning a month is enough. No experience needed."
+          },
+          {
+            "link": "See the next dates",
+            "page": "en/volunteer"
+          }
+        ],
+        [
+          "",
+          {
+            "title": "Tell a friend",
+            "text": "Share our news. Most of our volunteers came because someone told them."
+          },
+          {
+            "link": "Read the news",
+            "page": "en/news/index"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "News"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards"
+      ],
+      "rows": [
+        [
+          "news"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "All the news",
+            "page": "en/news/index"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

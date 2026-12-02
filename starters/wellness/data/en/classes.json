@@ -1,0 +1,119 @@
+[
+  {
+    "Day": "Monday",
+    "Time": "07:30",
+    "Name": "Vinyasa yoga",
+    "Detail": "With Lia · 60 min",
+    "Tag": "All levels",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Vinyasa%20yoga%20on%20Monday%20at%2007%3A30.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Monday",
+    "Time": "12:15",
+    "Name": "Mat pilates",
+    "Detail": "With Nina · 45 min",
+    "Tag": "Beginners",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Mat%20pilates%20on%20Monday%20at%2012%3A15.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Monday",
+    "Time": "19:00",
+    "Name": "Hatha yoga",
+    "Detail": "With Sofia · 75 min",
+    "Tag": "All levels",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Hatha%20yoga%20on%20Monday%20at%2019%3A00.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Tuesday",
+    "Time": "08:00",
+    "Name": "Reformer pilates",
+    "Detail": "With Nina · 50 min",
+    "Tag": "Up to 6 people",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Reformer%20pilates%20on%20Tuesday%20at%2008%3A00.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Tuesday",
+    "Time": "18:30",
+    "Name": "Yin yoga",
+    "Detail": "With Lia · 75 min",
+    "Tag": "Gentle",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Yin%20yoga%20on%20Tuesday%20at%2018%3A30.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Wednesday",
+    "Time": "07:30",
+    "Name": "Vinyasa yoga",
+    "Detail": "With Lia · 60 min",
+    "Tag": "All levels",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Vinyasa%20yoga%20on%20Wednesday%20at%2007%3A30.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Wednesday",
+    "Time": "19:00",
+    "Name": "Meditation",
+    "Detail": "With Sofia · 30 min",
+    "Tag": "Free for members",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Meditation%20on%20Wednesday%20at%2019%3A00.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Thursday",
+    "Time": "08:00",
+    "Name": "Reformer pilates",
+    "Detail": "With Nina · 50 min",
+    "Tag": "Up to 6 people",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Reformer%20pilates%20on%20Thursday%20at%2008%3A00.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Thursday",
+    "Time": "18:30",
+    "Name": "Hatha yoga",
+    "Detail": "With Sofia · 75 min",
+    "Tag": "All levels",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Hatha%20yoga%20on%20Thursday%20at%2018%3A30.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Friday",
+    "Time": "07:30",
+    "Name": "Vinyasa yoga",
+    "Detail": "With Lia · 60 min",
+    "Tag": "All levels",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Vinyasa%20yoga%20on%20Friday%20at%2007%3A30.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Friday",
+    "Time": "18:00",
+    "Name": "Mat pilates",
+    "Detail": "With Nina · 45 min",
+    "Tag": "Beginners",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Mat%20pilates%20on%20Friday%20at%2018%3A00.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Saturday",
+    "Time": "09:30",
+    "Name": "Slow flow",
+    "Detail": "With Sofia · 90 min",
+    "Tag": "All levels",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Slow%20flow%20on%20Saturday%20at%2009%3A30.",
+    "Action": "Book"
+  },
+  {
+    "Day": "Saturday",
+    "Time": "11:30",
+    "Name": "Yin yoga",
+    "Detail": "With Lia · 75 min",
+    "Tag": "Gentle",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20Yin%20yoga%20on%20Saturday%20at%2011%3A30.",
+    "Action": "Book"
+  }
+]

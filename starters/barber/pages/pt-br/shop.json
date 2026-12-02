@@ -1,0 +1,65 @@
+{
+  "title": "Loja",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Loja"
+    },
+    {
+      "p": "O que usamos na sua barba e no seu cabelo, para levar para casa. Peça no balcão ou pelo WhatsApp e retire na próxima visita."
+    },
+    {
+      "name": "products",
+      "variants": [
+        "shelf"
+      ],
+      "rows": [
+        [
+          "source",
+          "shop"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Dê um vale-presente",
+            "text": "Um corte, uma barba ou o ritual completo, para quem merece."
+          },
+          {
+            "link": "Pedir pelo WhatsApp",
+            "href": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20um%20vale-presente."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

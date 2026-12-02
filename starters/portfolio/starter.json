@@ -1,0 +1,77 @@
+{
+  "name": "portfolio",
+  "title": "Studio Norte",
+  "kind": "Portfolio",
+  "segment": "portfolio",
+  "description": "A portfolio for an architect, designer or photographer: large type, projects in a staggered grid, a page per project with its data and photos.",
+  "language": "en",
+  "images": {
+    "pedra-1.jpg": {
+      "credit": "Photo by @petepxl on Unsplash",
+      "source": "https://unsplash.com/photos/9OKuf13OidA"
+    },
+    "pedra-2.jpg": {
+      "credit": "Photo by @petepxl on Unsplash",
+      "source": "https://unsplash.com/photos/wfMM98Vggn0"
+    },
+    "pedra-3.jpg": {
+      "credit": "Photo by @petepxl on Unsplash",
+      "source": "https://unsplash.com/photos/MkOMgDhLpqU"
+    },
+    "atmos-1.jpg": {
+      "credit": "Photo by @___atmos on Unsplash",
+      "source": "https://unsplash.com/photos/KHeILQy5c-k"
+    },
+    "atmos-2.jpg": {
+      "credit": "Photo by @___atmos on Unsplash",
+      "source": "https://unsplash.com/photos/xaGFrbbJuAo"
+    },
+    "atmos-3.jpg": {
+      "credit": "Photo by @___atmos on Unsplash",
+      "source": "https://unsplash.com/photos/j32x9RlFUkg"
+    },
+    "vale-1.jpg": {
+      "credit": "Photo by @alef_visuals on Unsplash",
+      "source": "https://unsplash.com/photos/d2hYqpR0YS0"
+    },
+    "vale-2.jpg": {
+      "credit": "Photo by @urbanrival on Unsplash",
+      "source": "https://unsplash.com/photos/0n94KqRz6rQ"
+    },
+    "claro-1.jpg": {
+      "credit": "Photo by @spacejoy on Unsplash",
+      "source": "https://unsplash.com/photos/c0JoR_-2x3E"
+    },
+    "claro-2.jpg": {
+      "credit": "Photo by @spacejoy on Unsplash",
+      "source": "https://unsplash.com/photos/EVjqpcn79AM"
+    },
+    "claro-3.jpg": {
+      "credit": "Photo by @prydumanodesign on Unsplash",
+      "source": "https://unsplash.com/photos/vIbxvHj9m9g"
+    },
+    "aurora-1.jpg": {
+      "credit": "Photo by @vanthanh2608 on Unsplash",
+      "source": "https://unsplash.com/photos/ZySumdV9rpw"
+    },
+    "aurora-2.jpg": {
+      "credit": "Photo by @daanelise on Unsplash",
+      "source": "https://unsplash.com/photos/tKN1WXrzQ3s"
+    },
+    "architect.jpg": {
+      "credit": "Photo by @gnhearingglobal on Unsplash",
+      "source": "https://unsplash.com/photos/GaSO3TPOzxs"
+    },
+    "studio.jpg": {
+      "credit": "Photo by @gnhearingglobal on Unsplash",
+      "source": "https://unsplash.com/photos/WUY0W2RSiBw"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Estúdio Norte",
+      "kind": "Portfólio",
+      "description": "Um portfólio de arquiteto, designer ou fotógrafo: tipografia grande, projetos numa grade desencontrada e uma página por projeto com ficha e fotos."
+    }
+  }
+}

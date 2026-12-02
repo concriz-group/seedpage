@@ -1,0 +1,133 @@
+{
+  "title": "A equipe",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "A equipe"
+    },
+    {
+      "p": "Três barbeiros, três estilos, um mesmo cuidado. Agende com quem preferir, ou com quem estiver livre."
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "barbers"
+      ],
+      "rows": [
+        [
+          {
+            "image": "barber-theo.jpg",
+            "alt": "Theo"
+          },
+          {
+            "title": "Theo",
+            "text": "Fundador. Cortes clássicos e barba com toalha quente."
+          },
+          {
+            "link": "Agendar com Theo",
+            "href": "https://wa.me/15550100?text=Agendar%20com%20Theo."
+          }
+        ],
+        [
+          {
+            "image": "barber-rafa.jpg",
+            "alt": "Rafa"
+          },
+          {
+            "title": "Rafa",
+            "text": "Degradês, texturas e cortes modernos."
+          },
+          {
+            "link": "Agendar com Rafa",
+            "href": "https://wa.me/15550100?text=Agendar%20com%20Rafa."
+          }
+        ],
+        [
+          {
+            "image": "cut.jpg",
+            "alt": "Bruno"
+          },
+          {
+            "title": "Bruno",
+            "text": "Barbas, coloração e o ritual completo."
+          },
+          {
+            "link": "Agendar com Bruno",
+            "href": "https://wa.me/15550100?text=Agendar%20com%20Bruno."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "O que dizem os clientes"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "reviews"
+      ],
+      "rows": [
+        [
+          "",
+          {
+            "title": "Lucas P.",
+            "text": "O melhor degradê da cidade. O Rafa faz com calma e dá para ver."
+          }
+        ],
+        [
+          "",
+          {
+            "title": "Marco T.",
+            "text": "A barba com toalha quente é a meia hora mais relaxante do meu mês."
+          }
+        ],
+        [
+          "",
+          {
+            "title": "André S.",
+            "text": "Levei meu filho para o primeiro corte: paciência, carinho e rapidez."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "fade.jpg",
+            "alt": "A equipe"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

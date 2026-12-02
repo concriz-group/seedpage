@@ -1,0 +1,136 @@
+{
+  "title": "Tudo acontece na mesa da cozinha",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Tudo acontece na mesa da cozinha",
+      "id": "text"
+    },
+    {
+      "p": "Lição de casa, planos, discussões e as melhores conversas: por que o móvel mais importante de uma casa é uma mesa."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-kitchen.jpg",
+            "alt": "Tudo acontece na mesa da cozinha"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Contamos: numa semana, nossa mesa da cozinha foi escritório, sala de aula, oficina e, duas vezes por dia, lugar de comer.",
+      "id": "text-2"
+    },
+    {
+      "h2": "Abra espaço para ela"
+    },
+    {
+      "p": "Arrume a mesa toda noite. Uma mesa com espaço livre convida as pessoas a sentar."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "Uma mesa com espaço livre convida as pessoas a sentar."
+        ],
+        [
+          "name",
+          "Ana Ruiz"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "Escreva aqui o que acontece na sua.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Escrito por"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "pt-br/ana"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Leia também"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

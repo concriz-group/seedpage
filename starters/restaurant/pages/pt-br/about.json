@@ -1,0 +1,156 @@
+{
+  "title": "Quem somos",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Quem somos"
+    },
+    {
+      "p": "O {site.name} abriu em 2015 como uma pequena cozinha de família. Dez anos depois, continuamos uma cozinha pequena, com uma mesa maior."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "dining-room.jpg",
+            "alt": "Nosso salão"
+          },
+          "O salão, pronto para a noite."
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "lead",
+      "rows": [
+        [
+          "Um bistrô de bairro onde o cardápio segue a feira, o pão sai do nosso forno toda manhã e o vinho vem de gente que conhecemos."
+        ]
+      ],
+      "id": "lead"
+    },
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "Nossa cozinha",
+            "text": "Cozinhamos o que a estação traz e assamos o pão toda manhã. Escreva aqui como você cozinha."
+          },
+          {
+            "title": "Nossos fornecedores",
+            "text": "Agricultores e pescadores que conhecemos pelo nome, quase todos a menos de uma hora daqui."
+          },
+          {
+            "title": "Nossos vinhos",
+            "text": "De pequenos produtores que visitamos todo ano, muitos deles orgânicos."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "frieze"
+      ],
+      "rows": []
+    },
+    {
+      "name": "gallery",
+      "variants": [
+        "pair"
+      ],
+      "rows": [
+        [
+          {
+            "image": "plating.jpg",
+            "alt": "Um prato sendo montado"
+          },
+          {
+            "image": "bread.jpg",
+            "alt": "Pão do nosso forno"
+          },
+          {
+            "image": "chef.jpg",
+            "alt": "Nosso chef no fogão"
+          },
+          {
+            "image": "wine.jpg",
+            "alt": "Uma taça de vinho tinto"
+          }
+        ]
+      ],
+      "id": "gallery"
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "centered"
+      ],
+      "rows": [
+        [
+          "text",
+          "“Daqueles lugares que a gente guarda para quem ama: um risoto de que ainda falamos e uma mesa sem pressa nenhuma.”"
+        ],
+        [
+          "name",
+          "Maria Costa"
+        ],
+        [
+          "roles",
+          "Jantar a dois, outubro"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Reserve sua mesa",
+            "text": "Ligue ou mande uma mensagem. Sempre guardamos algumas mesas para quem chega sem reserva."
+          },
+          {
+            "link": "Como chegar",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

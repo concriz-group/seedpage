@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Lunch and dinner at {site.name}: plates to share, bowls and market plates."
+    ]
+  ]
+}

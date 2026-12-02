@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Author</title>
+  <link rel="icon" href="/seedpage/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/seedpage/author.css">
+</head>
+<body class="editor">
+  <header class="topbar">
+    <div class="topbar__start">
+      <a class="brand brand__link" id="back" href="/#pages" data-title="author.editor.back"><img class="brand__mark" src="/seedpage/logo.svg" alt=""><span id="site-name"></span></a>
+      <span class="divider" aria-hidden="true"></span>
+      <button type="button" class="icon-button" id="toggle-panel" aria-pressed="true" data-label="author.panel.toggle" aria-controls="panel" data-icon="rail"></button>
+      <span class="anchor">
+        <button type="button" class="icon-button" id="page-info" aria-haspopup="menu" aria-expanded="false" data-label="author.page.info" data-icon="info"></button>
+        <div class="menu menu--left" id="page-menu" role="menu" hidden></div>
+      </span>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="editor-title"><strong id="page-title"></strong><span class="editor-title__address" id="page-address"></span></div>
+    </div>
+    <div class="topbar__end">
+      <span class="anchor">
+        <button type="button" class="button button--quiet modemenu" id="mode-button" aria-haspopup="menu" aria-expanded="false"></button>
+        <div class="menu menu--right" id="mode-menu" role="menu" hidden></div>
+      </span>
+      <span class="divider" aria-hidden="true"></span>
+      <span class="anchor">
+        <button type="button" class="icon-button user" id="user" aria-haspopup="menu" aria-expanded="false" data-label="author.user.menu" data-icon="user"></button>
+        <div class="menu menu--right" id="user-menu" role="menu" hidden></div>
+      </span>
+    </div>
+  </header>
+
+  <div class="emulator" id="emulator" hidden>
+    <span class="emulator__label" data-text="author.device.label"></span>
+    <div class="devices" role="group" data-label="author.device.label" id="devices"></div>
+  </div>
+
+  <div class="workspace">
+    <aside class="panel" id="panel">
+      <div class="panel__tabs" role="tablist">
+        <button type="button" class="tab" role="tab" id="tab-components" aria-selected="true" data-icon="components" data-text="author.components.title"></button>
+        <button type="button" class="tab" role="tab" id="tab-tree" aria-selected="false" data-icon="tree" data-text="author.tree.title"></button>
+        <button type="button" class="tab" role="tab" id="tab-assets" aria-selected="false" data-icon="image" data-text="author.assets.title"></button>
+      </div>
+      <div class="panel__section" id="section-components">
+        <label class="visually-hidden" for="filter" data-text="author.components.filter"></label>
+        <input id="filter" class="filter" type="search" data-placeholder="author.components.filter">
+        <p class="panel__hint" id="panel-hint"></p>
+        <ul class="components" id="components"></ul>
+      </div>
+      <div class="panel__section" id="section-tree" hidden>
+        <ul class="content-tree" id="content-tree"></ul>
+      </div>
+      <div class="panel__section" id="section-assets" hidden>
+        <label class="visually-hidden" for="asset-filter" data-text="author.assets.filter"></label>
+        <input id="asset-filter" class="filter" type="search" data-placeholder="author.assets.filter">
+        <p class="panel__hint" data-text="author.assets.hint"></p>
+        <div class="asset-grid asset-grid--panel" id="assets"></div>
+      </div>
+    </aside>
+
+    <main class="canvas" id="canvas">
+      <div class="stage" id="stage">
+        <iframe id="frame" title="Page" class="frame"></iframe>
+        <div class="overlay" id="overlay" aria-hidden="true"></div>
+      </div>
+      <div class="toolbar" id="toolbar" role="toolbar" hidden></div>
+    </main>
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="dialog">
+    <form method="dialog" class="dialog__form" id="dialog-form">
+      <header class="dialog__header">
+        <h2 class="dialog__title" id="dialog-title"></h2>
+        <button type="button" class="icon-button" id="dialog-close" data-label="author.dialog.close" data-icon="close"></button>
+      </header>
+      <div class="dialog__tabs" id="dialog-tabs" role="tablist"></div>
+      <div class="dialog__body" id="dialog-body"></div>
+      <footer class="dialog__footer">
+        <button type="button" class="button button--quiet" id="dialog-cancel" data-text="author.dialog.cancel"></button>
+        <button type="submit" class="button" id="dialog-done" data-text="author.dialog.done"></button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/seedpage/icons.js"></script>
+  <script src="/seedpage/model.js"></script>
+  <script src="/seedpage/api.js"></script>
+  <script src="/seedpage/shell.js"></script>
+  <script src="/seedpage/canvas.js"></script>
+  <script src="/seedpage/dialogs.js"></script>
+  <script src="/seedpage/browser.js"></script>
+  <script src="/seedpage/publish.js"></script>
+  <script src="/seedpage/sync.js"></script>
+  <script src="/seedpage/author.js"></script>
+</body>
+</html>

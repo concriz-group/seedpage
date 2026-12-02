@@ -1,0 +1,107 @@
+{
+  "title": "Services and prices",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Services and prices"
+    },
+    {
+      "p": "Every service includes a wash and a coffee or a cold beer. Book on WhatsApp, or walk in: if a chair is free, it is yours."
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "prices",
+        "index"
+      ],
+      "rows": [
+        [
+          "source",
+          "services"
+        ]
+      ],
+      "id": "prices"
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "razor.jpg",
+            "alt": "Services and prices"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "How do clients book? (for the shop)",
+          "This site is an example: every Book button opens WhatsApp with the service written in the message. Change the number in the Link column of the services collection, in Data, or paste the link of your booking app there. Then delete this question."
+        ],
+        [
+          "Can I walk in without booking?",
+          "Yes. Booked clients go first, then walk-ins in order of arrival."
+        ],
+        [
+          "Can I pay by card?",
+          "Card, cash and contactless."
+        ],
+        [
+          "What if I am late?",
+          "We wait 10 minutes. After that we may need to move your booking."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Book your chair",
+            "text": "Tell us the service and the time that suits you. We confirm on WhatsApp."
+          },
+          {
+            "link": "Book on WhatsApp",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20a%20visit."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

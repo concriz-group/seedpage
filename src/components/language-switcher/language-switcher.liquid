@@ -1,0 +1,5 @@
+<nav class="{{ classes }}" aria-label="{{ label }}">
+<ul class="language-switcher__list">
+{% for item in items %}<li class="language-switcher__item">{% if item.current %}<span class="language-switcher__link" aria-current="true" lang="{{ item.tag }}"{% if short %} title="{{ item.name }}"{% endif %}>{{ item.text }}</span>{% else %}<a class="language-switcher__link" href="{{ item.href }}" lang="{{ item.tag }}" hreflang="{{ item.tag }}"{% if short %} title="{{ item.name }}"{% endif %}>{{ item.text }}</a>{% endif %}</li>
+{% endfor %}</ul>
+</nav>

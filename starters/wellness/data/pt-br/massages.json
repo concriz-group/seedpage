@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "Massagem relaxante · 60 min",
+    "Price": "R$ 180",
+    "Description": "Óleos mornos, mãos lentas, nada em que pensar.",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%3A%20Massagem%20relaxante%20%C2%B7%2060%20min.",
+    "Action": "Agendar pelo WhatsApp"
+  },
+  {
+    "Name": "Massagem terapêutica · 60 min",
+    "Price": "R$ 210",
+    "Description": "Para costas cansadas, ombros tensos ou pernas doloridas.",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%3A%20Massagem%20terap%C3%AAutica%20%C2%B7%2060%20min.",
+    "Action": "Agendar pelo WhatsApp"
+  },
+  {
+    "Name": "Massagem longa · 90 min",
+    "Price": "R$ 270",
+    "Description": "Tempo para o corpo inteiro, da cabeça aos pés.",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%3A%20Massagem%20longa%20%C2%B7%2090%20min.",
+    "Action": "Agendar pelo WhatsApp"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "name": "blog",
+  "title": "Field Notes",
+  "kind": "Blog or magazine",
+  "segment": "blog",
+  "description": "A blog or magazine: a masthead, the newest article on the front page, sections by subject, authors and a newsletter.",
+  "language": "en",
+  "images": {
+    "post-habits.jpg": {
+      "credit": "Photo by @enginakyurt on Unsplash",
+      "source": "https://unsplash.com/photos/YvW317OlHd0"
+    },
+    "post-tools.jpg": {
+      "credit": "Photo by @themakerjess on Unsplash",
+      "source": "https://unsplash.com/photos/-H2U3ZNI2ME"
+    },
+    "post-start.jpg": {
+      "credit": "Photo by @kellysikkema on Unsplash",
+      "source": "https://unsplash.com/photos/xO6NCQjIWFY"
+    },
+    "post-city.jpg": {
+      "credit": "Photo by @richwilliamsmith on Unsplash",
+      "source": "https://unsplash.com/photos/R1obAiNAD5Y"
+    },
+    "post-kitchen.jpg": {
+      "credit": "Photo by @anna_khromova on Unsplash",
+      "source": "https://unsplash.com/photos/7tRC_qb5bFw"
+    },
+    "post-offline.jpg": {
+      "credit": "Photo by @princeska77 on Unsplash",
+      "source": "https://unsplash.com/photos/6J9sqSWQtcY"
+    },
+    "reading.jpg": {
+      "credit": "Photo by @claybanks on Unsplash",
+      "source": "https://unsplash.com/photos/w_qTfiPbjbg"
+    },
+    "ana.jpg": {
+      "credit": "Photo by @dariusbashar on Unsplash",
+      "source": "https://unsplash.com/photos/D6cgenSS5NY"
+    },
+    "ben.jpg": {
+      "credit": "Photo by @sentidoshumanos on Unsplash",
+      "source": "https://unsplash.com/photos/aMcaLCfTWrA"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Caderno de Campo",
+      "kind": "Blog ou revista",
+      "description": "Um blog ou revista: cabeçalho de jornal, o artigo mais novo na capa, seções por assunto, autores e newsletter."
+    }
+  }
+}

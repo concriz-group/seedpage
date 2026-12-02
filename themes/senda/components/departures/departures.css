@@ -1,0 +1,10 @@
+/* Upcoming departures: one line per date */
+.departures { margin: var(--space-lg) 0; }
+.departures__list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--color-line); }
+.departures__item { display: grid; grid-template-columns: 9rem 1fr auto auto; gap: var(--space); align-items: center; padding: 0.75rem 0; border-bottom: 1px solid var(--color-line); }
+.departures__date { color: var(--color-muted); font-size: 0.9rem; text-transform: uppercase; }
+.departures__places { font-size: 0.9rem; }
+@media (max-width: 40rem) {
+  .departures__item { grid-template-columns: 1fr auto; }
+  .departures__date { grid-column: 1 / -1; }
+}

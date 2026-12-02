@@ -1,0 +1,112 @@
+/* Brass: a barbershop and grooming studio. Navy and brass on bone, a slab serif, photos in black and
+   white with a brass frame, a scissors ornament over the section titles, prices like a salon's list. */
+
+:root {
+  --scissors: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='8' cy='6' r='4.2'/%3E%3Ccircle cx='8' cy='18' r='4.2'/%3E%3Cpath d='M11.5 8.2 46 20.5M11.5 15.8 46 3.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+body { font-size: 1.0625rem; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; }
+h1 { font-size: clamp(2.6rem, 1.8rem + 3.8vw, 4.8rem); }
+h2 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); }
+.button { border-radius: 2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; padding: 1em 1.6em; }
+
+/* header: navy, the logo in slab capitals, Book in brass */
+.fragment-header { border: 0; color: #f3efe6; background: var(--color-dark); }
+.fragment-header .site-logo { color: #fff; text-transform: uppercase; letter-spacing: 0.12em; font-size: 1.4rem; }
+.fragment-header .site-logo::before { content: ""; display: inline-block; width: 1.6em; height: 0.8em; margin-right: 0.5em; vertical-align: -0.05em; background: var(--color-accent); -webkit-mask: var(--scissors) center / contain no-repeat; mask: var(--scissors) center / contain no-repeat; }
+.fragment-header .nav__link, .fragment-header .language-switcher a { color: #e9e4d8; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; font-weight: 600; }
+.fragment-header .nav__link[aria-current="page"] { color: var(--color-accent); }
+.fragment-header .nav__toggle { color: #fff; border-color: rgba(255, 255, 255, 0.4); background: transparent; }
+@media (max-width: 767.98px) { .fragment-header .nav--enhanced .nav__list { background: var(--color-dark); border-color: rgba(255, 255, 255, 0.12); } .fragment-header .nav--enhanced .nav__item { border-color: rgba(255, 255, 255, 0.12); } }
+.nav.last-button .nav__item:last-child .nav__link { background: var(--color-accent); color: var(--color-dark); border-radius: 2px; }
+
+/* black and white photos, warmed a little */
+.hero.barber img, .cards.frames img, .cards.barbers img, .image img { filter: grayscale(1) contrast(1.05) sepia(0.12); }
+
+/* hero (barber): the navy carries on from the header; the photo in black and white on a brass block */
+main:has(> .row:first-child .hero.barber) { padding-top: 0; }
+.hero.barber { color: #f3efe6; padding-block: clamp(2rem, 1rem + 4vw, 5rem) clamp(3rem, 2rem + 4vw, 6rem); }
+.hero.barber h1 { color: #fff; }
+.hero.barber p { font-size: 1.15rem; color: rgba(243, 239, 230, 0.8); max-width: 30rem; }
+.hero.barber .button { background: var(--color-accent); color: var(--color-dark); }
+.hero.barber .hero__media { box-shadow: 16px 16px 0 var(--color-accent); margin-right: 16px; line-height: 0; }
+.hero.barber .hero__media img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 0; }
+
+/* title (ornament): a centred title in capitals under brass scissors, a short brass rule below */
+.title.ornament { margin: clamp(3rem, 2rem + 3vw, 5rem) 0 var(--space-lg); text-align: center; text-transform: uppercase; letter-spacing: 0.06em; font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem); }
+.title.ornament::before { content: ""; display: block; width: 3rem; height: 1.5rem; margin: 0 auto 0.75rem; background: var(--color-accent); -webkit-mask: var(--scissors) center / contain no-repeat; mask: var(--scissors) center / contain no-repeat; }
+.title.ornament::after { content: ""; display: block; width: 4rem; height: 2px; margin: 0.9rem auto 0; background: var(--color-accent); }
+
+/* facts (rating): the numbers people trust, in brass, between thin rules */
+.facts.rating { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin: var(--space-lg) 0; border-block: 1px solid var(--color-line); text-align: center; }
+.facts.rating .facts__item { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1.5rem 1rem; }
+.facts.rating .facts__item + .facts__item { border-left: 1px solid var(--color-line); }
+.facts.rating .facts__value { margin: 0; font-family: var(--font-heading); font-weight: 700; font-size: clamp(2.2rem, 1.8rem + 1.5vw, 3rem); color: var(--color-accent-text); line-height: 1; }
+.facts.rating .facts__term { margin-top: 0.4rem; text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--color-muted); }
+@media (max-width: 40rem) { .facts.rating .facts__item + .facts__item { border-left: 0; border-top: 1px solid var(--color-line); } }
+
+/* facts (week): the opening hours, a dotted line between the day and the time */
+.facts.week { display: block; margin-block: var(--space) var(--space-lg); }
+.facts.week .facts__item { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.55rem 0; }
+.facts.week .facts__term { order: 0; text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--color-fg); font-weight: 700; }
+.facts.week .facts__item::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--color-muted); }
+.facts.week .facts__value { order: 2; margin: 0; font-variant-numeric: tabular-nums; }
+
+/* cards (frames): the services, a black and white photo that takes a brass frame on hover */
+.cards.frames .cards__item { position: relative; isolation: isolate; border: 0; padding: 0; background: none; box-shadow: none; gap: 0.6rem; }
+.cards.frames .cards__item img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; transition: transform 0.25s ease; }
+.cards.frames .cards__item::before { content: ""; position: absolute; top: 0; left: 0; z-index: -1; width: 100%; aspect-ratio: 4 / 5; background: var(--color-accent); opacity: 0; transition: opacity 0.25s ease; }
+.cards.frames .cards__item:hover::before { opacity: 1; }
+.cards.frames .cards__item:hover img { transform: translate(-10px, -10px); }
+@media (max-width: 39.99rem) { .cards.frames .cards__item img, .cards.frames .cards__item::before { aspect-ratio: 4 / 3; } }
+.cards.frames .cards__body { padding: 0; }
+.cards.frames .cards__body strong { display: block; color: var(--color-fg); font-family: var(--font-heading); font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.cards.frames .cards__body p { margin: 0.2rem 0 0; color: var(--color-muted); }
+.cards.frames .button { align-self: flex-start; background: none; color: var(--color-fg); padding: 0; border-bottom: 2px solid var(--color-accent); border-radius: 0; }
+.cards.frames .cards__item a::after { content: ""; position: absolute; inset: 0; }
+
+/* cards (reviews): what clients said, under five brass stars */
+.cards.reviews .cards__item { border: 0; border-top: 3px solid var(--color-accent); border-radius: 2px; background: var(--color-surface); box-shadow: none; padding: 1.5rem; }
+.cards.reviews .cards__body::before { content: "\2605\2605\2605\2605\2605"; display: block; color: var(--color-accent); letter-spacing: 0.15em; margin-bottom: 0.5rem; }
+.cards.reviews .cards__body { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 0; }
+.cards.reviews .cards__body p { margin: 0; }
+.cards.reviews .cards__body strong { color: var(--color-fg); }
+.cards.reviews .cards__body p:has(> strong) { margin-top: 0.75rem; color: var(--color-muted); font-size: 0.95rem; }
+.cards.reviews .cards__body p:not(:has(> strong)) { font-family: var(--font-heading); font-weight: 500; font-size: 1.2rem; line-height: 1.35; }
+.cards.reviews .cards__body::before { order: 3; }
+
+/* cards (barbers): the team, tall portraits in black and white */
+.cards.barbers .cards__item { border: 0; padding: 0; background: none; box-shadow: none; gap: 0.5rem; }
+.cards.barbers .cards__item img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px; }
+.cards.barbers .cards__body { padding: 0; }
+.cards.barbers .cards__body strong { display: block; color: var(--color-fg); font-family: var(--font-heading); font-size: 1.6rem; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.5rem; }
+.cards.barbers .cards__body p { margin: 0.15rem 0 0; color: var(--color-muted); }
+.cards.barbers .button { align-self: flex-start; background: none; color: var(--color-fg); padding: 0.6em 1.1em; border: 1px solid var(--color-fg); }
+
+/* dishes (prices): the price list, one column, a tab for each section, a Book button per service */
+.dishes.prices .dishes__index { gap: 0; border-bottom: 1px solid var(--color-line); margin-bottom: var(--space-lg); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.dishes.prices .dishes__index a { border: 0; border-radius: 0; padding: 0.8em 1.2em; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 700; white-space: nowrap; border-bottom: 3px solid transparent; }
+.dishes.prices .dishes__index a:hover { border-bottom-color: var(--color-accent); }
+.dishes.prices .dishes__section { margin-bottom: var(--space-lg); scroll-margin-top: 1rem; }
+.dishes.prices .dishes__heading { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-accent-text); margin-bottom: 0.5rem; }
+.dishes.prices .dishes__item { padding: 1rem 0; border-bottom: 1px solid var(--color-line); }
+.dishes.prices .dishes__name { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; }
+.dishes.prices .dishes__price { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; }
+.dishes.prices .dishes__book { border: 0; border-radius: 2px; background: var(--color-primary); color: #fff; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; padding: 0.7em 1.1em; }
+.dishes.prices .dishes__badge { border-radius: 2px; background: var(--color-accent); color: var(--color-dark); }
+.dishes.prices .dishes__line { align-items: center; }
+
+/* products (shelf): what we sell at the counter, ordered on WhatsApp */
+.products.shelf { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.products.shelf .products__item { background: var(--color-surface); padding: 1rem; border-radius: 2px; }
+.products.shelf .products__image { aspect-ratio: 1; border-radius: 2px; }
+.products.shelf .products__name { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.products.shelf .products__price { font-family: var(--font-heading); font-size: 1.3rem; color: var(--color-accent-text); }
+.products.shelf .products__chat { background: var(--color-primary); color: #fff; border: 0; }
+
+/* the gift band in brass */
+.cta.band-accent .button { background: var(--color-dark); color: #fff; }
+.cta.band-accent { text-align: center; }
+
+/* footer */
+.fragment--dark .columns strong { text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.15rem; color: var(--color-accent); }

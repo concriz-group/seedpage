@@ -1,0 +1,34 @@
+{
+  "title": "News",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "News"
+    },
+    {
+      "p": "What we have been doing, month by month."
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards"
+      ],
+      "rows": [
+        [
+          "news"
+        ],
+        [
+          "sort",
+          "date"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

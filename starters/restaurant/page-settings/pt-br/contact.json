@@ -1,0 +1,30 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Como chegar ao {site.name}: endereço, telefone, horários e como reservar."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width"
+    ],
+    [
+      "facts",
+      "hours",
+      "8",
+      "6",
+      "md:2, lg:3",
+      ""
+    ]
+  ]
+}

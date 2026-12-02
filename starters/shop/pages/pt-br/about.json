@@ -1,0 +1,94 @@
+{
+  "title": "Sobre",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Sobre"
+    },
+    {
+      "p": "O {site.name} é um ateliê de duas pessoas. Fazemos a louça que nós mesmos queremos usar."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "wheel.jpg",
+            "alt": "Sobre"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "Como começamos",
+            "text": "Escreva aqui a sua história: como aprendeu, onde trabalha, por que faz o que faz."
+          },
+          {
+            "title": "Nosso barro",
+            "text": "Grés de um fornecedor da região, esmaltes misturados no ateliê, sem chumbo."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "gallery",
+      "rows": [
+        [
+          {
+            "image": "clay-vases.jpg",
+            "alt": "Vasos de cerâmica em esmaltes terrosos"
+          },
+          {
+            "image": "morning-mug.jpg",
+            "alt": "Uma caneca de cerâmica com o café da manhã"
+          },
+          {
+            "image": "serving-bowl.jpg",
+            "alt": "Uma travessa larga sobre uma mesa de madeira"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "rows": [
+        [
+          "text",
+          "As tigelas são ainda mais bonitas pessoalmente. Usamos todos os dias."
+        ],
+        [
+          "name",
+          "Clara M."
+        ],
+        [
+          "roles",
+          "Comprou a saladeira"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

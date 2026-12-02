@@ -1,0 +1,74 @@
+[
+  {
+    "Name": "Serving bowl",
+    "Price": "€ 48",
+    "Description": "A wide bowl for salads and pasta, glazed in speckled white.",
+    "Image": "serving-bowl.jpg",
+    "Link": "/en/help/",
+    "Category": "Bowls and plates",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Breakfast bowls, set of 2",
+    "Price": "€ 36",
+    "Description": "For yoghurt, soup or cereal. Stack neatly.",
+    "Image": "breakfast-bowls.jpg",
+    "Link": "/en/help/",
+    "Category": "Bowls and plates",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Pasta plates, set of 2",
+    "Price": "€ 44",
+    "Description": "Deep plates with a soft rim.",
+    "Image": "pasta-plates.jpg",
+    "Link": "/en/help/",
+    "Category": "Bowls and plates",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Dinner plates, set of 2",
+    "Price": "€ 40",
+    "Description": "Everyday plates in matte white.",
+    "Image": "dinner-plates.jpg",
+    "Link": "/en/help/",
+    "Category": "Bowls and plates",
+    "Featured": ""
+  },
+  {
+    "Name": "Morning mug",
+    "Price": "€ 22",
+    "Description": "Unglazed outside, smooth inside. Holds 300 ml.",
+    "Image": "morning-mug.jpg",
+    "Link": "/en/help/",
+    "Category": "Cups",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Espresso cups, set of 4",
+    "Price": "€ 38",
+    "Description": "Small, heavy and warm in the hand.",
+    "Image": "espresso-cups.jpg",
+    "Link": "/en/help/",
+    "Category": "Cups",
+    "Featured": ""
+  },
+  {
+    "Name": "Raw clay vases, set of 3",
+    "Price": "€ 65",
+    "Description": "Three shapes for dried flowers or nothing at all.",
+    "Image": "clay-vases.jpg",
+    "Link": "/en/help/",
+    "Category": "Vases",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Tall jar",
+    "Price": "€ 52",
+    "Description": "For utensils, brushes or a single branch.",
+    "Image": "tall-jar.jpg",
+    "Link": "/en/help/",
+    "Category": "Vases",
+    "Featured": ""
+  }
+]

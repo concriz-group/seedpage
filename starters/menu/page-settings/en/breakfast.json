@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Breakfast at {site.name}, every day until 12:00."
+    ]
+  ]
+}

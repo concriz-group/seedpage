@@ -1,0 +1,49 @@
+{
+  "title": "Almoço e jantar",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "poster",
+        "short"
+      ],
+      "rows": [
+        [
+          {
+            "image": "salad.jpg",
+            "alt": "Almoço e jantar"
+          },
+          {
+            "title": "Almoço e jantar",
+            "level": 1,
+            "text": "Das 12h às 23h. Tudo é feito aqui, todos os dias."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "sheet",
+        "index"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "menu = lunch"
+        ]
+      ]
+    },
+    {
+      "p": "Avise sobre qualquer alergia antes de pedir. Preços em reais."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "title": "What we learned walking the city",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "What we learned walking the city",
+      "id": "text"
+    },
+    {
+      "p": "Twelve neighbourhoods, one rule: no buses, no maps, only our feet and the next corner."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-city.jpg",
+            "alt": "What we learned walking the city"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "A city reveals itself at four kilometres an hour. Shops you have passed for years by car turn out to be bakeries, workshops, a tiny cinema.",
+      "id": "text-2"
+    },
+    {
+      "h2": "The rule"
+    },
+    {
+      "p": "Turn wherever the street looks more alive. When in doubt, follow the smell of bread."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "A city reveals itself at four kilometres an hour."
+        ],
+        [
+          "name",
+          "Ben Okoro"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "End with something your readers can do this weekend.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Written by"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ben Okoro",
+            "fragment": "en/ben"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Read next"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Pagamentos, envio, trocas e cuidados no {site.name}."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "accordion",
+      "faq",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ]
+  ]
+}

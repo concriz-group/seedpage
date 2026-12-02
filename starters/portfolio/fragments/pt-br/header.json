@@ -1,0 +1,44 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Projetos",
+                "page": "pt-br/projects/index"
+              },
+              {
+                "link": "Estúdio",
+                "page": "pt-br/about"
+              },
+              {
+                "link": "Contato",
+                "page": "pt-br/contact"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Lago do parque da cidade",
+  "content": [
+    {
+      "name": "event",
+      "rows": [
+        [
+          "title",
+          "Lago do parque da cidade"
+        ],
+        [
+          "summary",
+          "O lago do portão principal, as margens e o junco onde o lixo se esconde."
+        ],
+        [
+          "image",
+          {
+            "image": "lake.jpg",
+            "alt": "Lago do parque da cidade"
+          }
+        ],
+        [
+          "start",
+          "2026-12-12"
+        ],
+        [
+          "place",
+          "Lago do parque da cidade"
+        ],
+        [
+          "meeting",
+          "Portão principal, 9h"
+        ],
+        [
+          "activity",
+          "clean-up"
+        ],
+        [
+          "description",
+          "Uma boa primeira manhã com a gente: caminhos planos, turnos curtos e tarefas para crianças. Pesamos tudo o que tiramos e publicamos o total no mesmo dia."
+        ]
+      ]
+    }
+  ]
+}

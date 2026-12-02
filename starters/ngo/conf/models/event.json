@@ -1,0 +1,123 @@
+{
+  "model": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "label",
+      "Volunteer day"
+    ],
+    [
+      "label:pt-br",
+      "Mutirão"
+    ],
+    [
+      "template",
+      "event"
+    ],
+    [
+      "date_field",
+      "start"
+    ],
+    [
+      "description_field",
+      "summary"
+    ]
+  ],
+  "fields": [
+    [
+      "name",
+      "type",
+      "label",
+      "label:pt-br",
+      "required",
+      "translated",
+      "options"
+    ],
+    [
+      "title",
+      "text",
+      "Title",
+      "Título",
+      "yes",
+      "",
+      ""
+    ],
+    [
+      "summary",
+      "text",
+      "Summary",
+      "Resumo",
+      "yes",
+      "",
+      ""
+    ],
+    [
+      "image",
+      "image",
+      "Photo",
+      "Foto",
+      "",
+      "",
+      ""
+    ],
+    [
+      "start",
+      "date",
+      "Date",
+      "Data",
+      "yes",
+      "",
+      ""
+    ],
+    [
+      "place",
+      "text",
+      "Place",
+      "Local",
+      "yes",
+      "",
+      ""
+    ],
+    [
+      "meeting",
+      "text",
+      "Where we meet",
+      "Ponto de encontro",
+      "",
+      "",
+      ""
+    ],
+    [
+      "activity",
+      "option",
+      "Activity",
+      "Atividade",
+      "",
+      "",
+      "clean-up, planting, class"
+    ],
+    [
+      "description",
+      "richtext",
+      "What we will do",
+      "O que vamos fazer",
+      "",
+      "",
+      ""
+    ]
+  ],
+  "channels": [
+    [
+      "site",
+      "parent",
+      "canonical"
+    ],
+    [
+      "",
+      "volunteer",
+      "yes"
+    ]
+  ]
+}

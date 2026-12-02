@@ -1,0 +1,49 @@
+{
+  "title": "Bebidas",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "poster",
+        "short"
+      ],
+      "rows": [
+        [
+          {
+            "image": "drinks.jpg",
+            "alt": "Bebidas"
+          },
+          {
+            "title": "Bebidas",
+            "level": 1,
+            "text": "Café de uma torrefação pequena, sucos espremidos na hora."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "sheet",
+        "index"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "menu = drinks"
+        ]
+      ]
+    },
+    {
+      "p": "Avise sobre qualquer alergia antes de pedir. Preços em reais."
+    }
+  ]
+}

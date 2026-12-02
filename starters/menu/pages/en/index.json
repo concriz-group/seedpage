@@ -1,0 +1,138 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "poster"
+      ],
+      "rows": [
+        [
+          {
+            "image": "cover.jpg",
+            "alt": "Good food, all day"
+          },
+          {
+            "title": "Good food, all day",
+            "level": 1,
+            "text": "Pick a menu, order at the counter and we bring it to your table."
+          },
+          {
+            "link": "See today's menu",
+            "page": "en/lunch"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Choose a menu"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "posters"
+      ],
+      "rows": [
+        [
+          {
+            "image": "breakfast.jpg",
+            "alt": "A plate of eggs on toast"
+          },
+          {
+            "title": "Breakfast",
+            "text": "Every day until 12:00"
+          },
+          {
+            "link": "See the menu",
+            "page": "en/breakfast"
+          }
+        ],
+        [
+          {
+            "image": "lunch.jpg",
+            "alt": "A bowl of grains and vegetables"
+          },
+          {
+            "title": "Lunch and dinner",
+            "text": "12:00 to 23:00"
+          },
+          {
+            "link": "See the menu",
+            "page": "en/lunch"
+          }
+        ],
+        [
+          {
+            "image": "drinks.jpg",
+            "alt": "Iced coffee being poured"
+          },
+          {
+            "title": "Drinks",
+            "text": "Coffee, juices and wine, all day"
+          },
+          {
+            "link": "See the menu",
+            "page": "en/drinks"
+          }
+        ],
+        [
+          {
+            "image": "sweets.jpg",
+            "alt": "A slice of layer cake"
+          },
+          {
+            "title": "Sweets",
+            "text": "Cakes and small things"
+          },
+          {
+            "link": "See the menu",
+            "page": "en/sweets"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Good to know"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "rows": [
+        [
+          "Wi-Fi",
+          "Folha-Guests · ask us for the password"
+        ],
+        [
+          "Kitchen",
+          "Every day, 8:00 to 23:00"
+        ],
+        [
+          "Allergies",
+          "Ask us: we know what is in every dish"
+        ]
+      ]
+    },
+    {
+      "p": "Tell us about any allergy before you order. Prices in euros, VAT included."
+    }
+  ]
+}

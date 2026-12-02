@@ -1,0 +1,442 @@
+[
+  {
+    "Menu": "breakfast",
+    "Section": "Torradas",
+    "Name": "Torrada de abacate",
+    "Description": "Limão, pimenta calabresa e sementes tostadas.",
+    "Price": "R$ 38",
+    "Tags": "vegano, mais pedido"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Torradas",
+    "Name": "Ovos na torrada",
+    "Description": "Dois ovos moles e manteiga de ervas.",
+    "Price": "R$ 36",
+    "Tags": "vegetariano"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Torradas",
+    "Name": "Torrada de salmão defumado",
+    "Description": "Cream cheese, endro e alcaparras.",
+    "Price": "R$ 47",
+    "Tags": "novo"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Torradas",
+    "Name": "Torrada de tomate",
+    "Description": "Tomate ralado, azeite e flor de sal.",
+    "Price": "R$ 22",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Tigelas",
+    "Name": "Iogurte com granola",
+    "Description": "Granola da casa, fruta da estação e mel.",
+    "Price": "R$ 31",
+    "Tags": "vegetariano"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Tigelas",
+    "Name": "Tigela de açaí",
+    "Description": "Banana, frutas vermelhas e coco.",
+    "Price": "R$ 40",
+    "Tags": "vegano, sem glúten"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Tigelas",
+    "Name": "Aveia dormida",
+    "Description": "Aveia, chia, cacau e pasta de amendoim.",
+    "Price": "R$ 29",
+    "Tags": "vegano, novo"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Panquecas e ovos",
+    "Name": "Panquecas americanas",
+    "Description": "Xarope de bordo e frutas vermelhas.",
+    "Price": "R$ 40",
+    "Tags": "vegetariano, mais pedido"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Panquecas e ovos",
+    "Name": "Shakshuka",
+    "Description": "Ovos cozidos num molho de tomate temperado, com pão.",
+    "Price": "R$ 49",
+    "Tags": "vegetariano, picante"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Panquecas e ovos",
+    "Name": "Burrito do café da manhã",
+    "Description": "Ovos mexidos, feijão, abacate e salsa.",
+    "Price": "R$ 45",
+    "Tags": "picante"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Extras",
+    "Name": "",
+    "Description": "Para juntar a qualquer prato.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Extras",
+    "Name": "Ovo pochê",
+    "Description": "",
+    "Price": "R$ 8",
+    "Tags": ""
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Extras",
+    "Name": "Meio abacate",
+    "Description": "",
+    "Price": "R$ 11",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "breakfast",
+    "Section": "Extras",
+    "Name": "Pão sem glúten",
+    "Description": "",
+    "Price": "R$ 7",
+    "Tags": "vegano, sem glúten"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Para dividir",
+    "Name": "",
+    "Description": "Para a mesa enquanto vocês escolhem.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Para dividir",
+    "Name": "Homus com pistache",
+    "Description": "Com pão sírio quentinho.",
+    "Price": "R$ 29",
+    "Tags": "vegano, mais pedido"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Para dividir",
+    "Name": "Batatas crocantes",
+    "Description": "Com maionese de trufa.",
+    "Price": "R$ 27",
+    "Tags": "vegetariano"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Para dividir",
+    "Name": "Brócolis tostado",
+    "Description": "Tahine, limão e pimenta.",
+    "Price": "R$ 31",
+    "Tags": "vegano, sem glúten, novo"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Para dividir",
+    "Name": "Palitos de halloumi",
+    "Description": "Halloumi frito com mel e tomilho.",
+    "Price": "R$ 34",
+    "Tags": "vegetariano"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Pratos do mercado",
+    "Name": "",
+    "Description": "O seu prato com dois acompanhamentos à escolha.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Pratos do mercado",
+    "Name": "Frango grelhado",
+    "Description": "Limão, alho e ervas.",
+    "Price": "R$ 58",
+    "Tags": "sem glúten, mais pedido"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Pratos do mercado",
+    "Name": "Salmão teriyaki",
+    "Description": "Salmão glaceado com gergelim.",
+    "Price": "R$ 72",
+    "Tags": ""
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Pratos do mercado",
+    "Name": "Falafel",
+    "Description": "Falafel assado com molho de tahine.",
+    "Price": "R$ 54",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Pratos do mercado",
+    "Name": "Bife com chimichurri",
+    "Description": "Carne de pasto, no ponto que você preferir.",
+    "Price": "R$ 81",
+    "Tags": "sem glúten, picante"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Bowls",
+    "Name": "Bowl do mercado",
+    "Description": "Grãos, legumes assados e um ovo mole.",
+    "Price": "R$ 56",
+    "Tags": "vegetariano, mais pedido"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Bowls",
+    "Name": "Bowl de tofu picante",
+    "Description": "Arroz, kimchi, pepino e gergelim.",
+    "Price": "R$ 58",
+    "Tags": "vegano, picante"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Bowls",
+    "Name": "Green goddess",
+    "Description": "Couve, abacate, quinoa e sementes.",
+    "Price": "R$ 54",
+    "Tags": "vegano, sem glúten, novo"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Bowls",
+    "Name": "Bowl caesar de frango",
+    "Description": "Alface romana, parmesão, croutons e o nosso molho.",
+    "Price": "R$ 58",
+    "Tags": ""
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Acompanhamentos",
+    "Name": "Batata-doce frita",
+    "Description": "",
+    "Price": "R$ 20",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Acompanhamentos",
+    "Name": "Salada verde",
+    "Description": "",
+    "Price": "R$ 18",
+    "Tags": "vegano, sem glúten"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Acompanhamentos",
+    "Name": "Arroz integral",
+    "Description": "",
+    "Price": "R$ 16",
+    "Tags": "vegano, sem glúten"
+  },
+  {
+    "Menu": "lunch",
+    "Section": "Acompanhamentos",
+    "Name": "Legumes assados",
+    "Description": "",
+    "Price": "R$ 20",
+    "Tags": "vegano, sem glúten"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Café",
+    "Name": "",
+    "Description": "Leite de aveia, amêndoa ou soja sem custo extra.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Café",
+    "Name": "Espresso",
+    "Description": "",
+    "Price": "R$ 8",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Café",
+    "Name": "Flat white",
+    "Description": "",
+    "Price": "R$ 14",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Café",
+    "Name": "Cappuccino",
+    "Description": "",
+    "Price": "R$ 14",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Café",
+    "Name": "Latte gelado",
+    "Description": "",
+    "Price": "R$ 18",
+    "Tags": "mais pedido"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Café",
+    "Name": "Matcha latte",
+    "Description": "",
+    "Price": "R$ 19",
+    "Tags": "novo"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Sucos e smoothies",
+    "Name": "Suco de laranja",
+    "Description": "Espremido na hora.",
+    "Price": "R$ 18",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Sucos e smoothies",
+    "Name": "Suco verde",
+    "Description": "Maçã, pepino, espinafre e gengibre.",
+    "Price": "R$ 22",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Sucos e smoothies",
+    "Name": "Smoothie de frutas vermelhas",
+    "Description": "Frutas vermelhas, banana e leite de aveia.",
+    "Price": "R$ 25",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Bebidas geladas",
+    "Name": "Água com gás",
+    "Description": "",
+    "Price": "R$ 11",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Bebidas geladas",
+    "Name": "Limonada da casa",
+    "Description": "",
+    "Price": "R$ 16",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Bebidas geladas",
+    "Name": "Kombucha",
+    "Description": "Pergunte o sabor do dia.",
+    "Price": "R$ 19",
+    "Tags": "vegano, novo"
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Bebidas geladas",
+    "Name": "Chá gelado",
+    "Description": "",
+    "Price": "R$ 14",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Vinho e cerveja",
+    "Name": "",
+    "Description": "Só para maiores de 18 anos.",
+    "Price": "",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Vinho e cerveja",
+    "Name": "Tinto da casa, taça",
+    "Description": "",
+    "Price": "R$ 20",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Vinho e cerveja",
+    "Name": "Branco da casa, taça",
+    "Description": "",
+    "Price": "R$ 20",
+    "Tags": ""
+  },
+  {
+    "Menu": "drinks",
+    "Section": "Vinho e cerveja",
+    "Name": "Cerveja artesanal",
+    "Description": "",
+    "Price": "R$ 22",
+    "Tags": ""
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Bolos",
+    "Name": "Bolo de cenoura",
+    "Description": "Com cobertura de cream cheese.",
+    "Price": "R$ 20",
+    "Tags": "vegetariano, mais pedido"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Bolos",
+    "Name": "Bolo de chocolate em camadas",
+    "Description": "",
+    "Price": "R$ 22",
+    "Tags": "vegetariano"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Bolos",
+    "Name": "Torta de limão",
+    "Description": "",
+    "Price": "R$ 20",
+    "Tags": "vegetariano, novo"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Docinhos",
+    "Name": "Cookie com gotas de chocolate",
+    "Description": "",
+    "Price": "R$ 13",
+    "Tags": "vegetariano"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Docinhos",
+    "Name": "Banana bread",
+    "Description": "",
+    "Price": "R$ 14",
+    "Tags": "vegano"
+  },
+  {
+    "Menu": "sweets",
+    "Section": "Docinhos",
+    "Name": "Bolinha de proteína",
+    "Description": "Tâmaras, cacau e amendoim.",
+    "Price": "R$ 10",
+    "Tags": "vegano, sem glúten"
+  }
+]

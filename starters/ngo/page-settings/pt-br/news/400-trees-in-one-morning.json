@@ -1,0 +1,57 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "Sessenta voluntários, uma margem do rio e muita lama: o nosso maior dia de plantio até agora."
+    ],
+    [
+      "tags",
+      "Plantio"
+    ],
+    [
+      "date",
+      "2026-11-08"
+    ],
+    [
+      "og_image",
+      "planting.jpg"
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

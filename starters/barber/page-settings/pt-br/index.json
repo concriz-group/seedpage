@@ -1,0 +1,50 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: barbearia e estética masculina. Cortes, degradês, barba e toalha quente, com agendamento pelo WhatsApp."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "top",
+      "",
+      "",
+      "",
+      "band",
+      "dark"
+    ],
+    [
+      "dishes",
+      "prices",
+      "10",
+      "",
+      "md:1",
+      "",
+      ""
+    ],
+    [
+      "container",
+      "band",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

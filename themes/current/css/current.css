@@ -1,0 +1,119 @@
+/* Current: a cause that asks you to join. River teal and sun yellow, a friendly geometric sans,
+   waves where the colour changes, photos in rounded river-stone shapes, big numbers for the impact. */
+
+:root {
+  --wave-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 46C180 80 360 80 540 52S900 0 1080 18s300 50 360 44V80H0z'/%3E%3C/svg%3E");
+  --wave-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 34C180 0 360 0 540 28s360 52 540 34 300-50 360-44V0H0z'/%3E%3C/svg%3E");
+  --wave: clamp(28px, 4vw, 64px);
+  --stone: 58% 42% 48% 52% / 46% 52% 48% 54%;
+}
+body { font-size: 1.0625rem; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
+h1 { font-size: clamp(2.5rem, 1.7rem + 3.6vw, 4.4rem); }
+h2 { font-size: clamp(1.8rem, 1.4rem + 1.7vw, 2.7rem); }
+h3 { font-family: var(--font-heading); }
+.button { border-radius: 999px; font-weight: 800; padding: 0.8em 1.5em; }
+
+/* header: the menu, and Donate in yellow as its last item */
+.fragment-header { border-top: 0; border-bottom: 0; }
+.fragment-header .site-logo { font-weight: 800; font-size: 1.55rem; letter-spacing: -0.03em; color: var(--color-dark); }
+.fragment-header .site-logo::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.35em; vertical-align: -0.05em; background: var(--color-accent); border-radius: var(--stone); }
+.fragment-header .nav__link { font-weight: 700; }
+.nav.last-button .nav__item:last-child .nav__link { background: var(--color-accent); color: var(--color-fg); }
+
+/* a container (wave-foot): a river-teal band with a wave at its foot, the hero's ground */
+.container.wave-foot { position: relative; background: var(--color-dark); }
+.container.wave-foot::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 100%; height: var(--wave); background: var(--color-bg); -webkit-mask: var(--wave-up) bottom / 100% 100% no-repeat; mask: var(--wave-up) bottom / 100% 100% no-repeat; }
+
+/* hero (current): on a river-teal band, the photo in a river-stone shape, a wave at its foot */
+main:has(> .row:first-child .hero.current) { padding-top: 0; }
+.hero.current { position: relative; padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) calc(var(--wave) + clamp(2rem, 1rem + 3vw, 4rem)); color: #fff; }
+.hero.current h1 { color: #fff; }
+.hero.current p { font-size: 1.2rem; color: rgba(255, 255, 255, 0.86); max-width: 32rem; }
+.hero.current .button { background: var(--color-accent); color: var(--color-fg); }
+.hero.current .hero__media img { aspect-ratio: 1; object-fit: cover; border-radius: var(--stone); }
+
+/* title (lead): a sentence that says what the organisation is for, large and centred */
+.title.lead, .lead { margin-block: var(--space-lg); text-align: center; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem); font-weight: 600; line-height: 1.25; }
+
+/* facts (impact): the numbers that count, huge, in yellow circles */
+.facts.impact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-lg) var(--space); margin-block: var(--space-lg); text-align: center; }
+.facts.impact .facts__item { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; gap: 0.75rem; }
+.facts.impact .facts__value { display: grid; place-items: center; width: 9.5rem; height: 9.5rem; margin: 0; border-radius: var(--stone); background: var(--color-accent); color: var(--color-fg); font-family: var(--font-heading); font-size: 2.6rem; font-weight: 800; letter-spacing: -0.03em; }
+.facts.impact .facts__item:nth-child(2) .facts__value { border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; }
+.facts.impact .facts__item:nth-child(3) .facts__value { border-radius: 52% 48% 60% 40% / 42% 58% 44% 56%; }
+.facts.impact .facts__term { max-width: 15rem; text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--color-fg); }
+
+/* river bands: a teal band with a wave above and below; facts and calls to action ride on it */
+.river { position: relative; color: #f2f7f3; background: var(--color-dark); margin-block: calc(var(--wave) + var(--space)) !important; padding-block: clamp(2.5rem, 2rem + 3vw, 5rem); }
+.river::before, .river::after { content: ""; position: absolute; left: 0; width: 100%; height: var(--wave); background: var(--color-dark); }
+.river::before { bottom: calc(100% - 1px); -webkit-mask: var(--wave-up) bottom / 100% 100% no-repeat; mask: var(--wave-up) bottom / 100% 100% no-repeat; }
+.river::after { top: calc(100% - 1px); -webkit-mask: var(--wave-down) top / 100% 100% no-repeat; mask: var(--wave-down) top / 100% 100% no-repeat; }
+/* a river in a river (a component's in its container's) takes the outer one's band and waves */
+.river .river { background: none; margin-block: 0 !important; padding-block: 0; }
+.river .river::before, .river .river::after { content: none; }
+.river h2, .river h3, .river strong { color: #fff; }
+.river a:not(.button) { color: inherit; }
+.river .button { background: var(--color-accent); color: var(--color-fg); }
+.facts.river .facts__term { color: #f2f7f3; }
+.cta.river { display: grid; gap: 0.5rem var(--space-lg); justify-items: start; }
+.cta.river > p { margin: 0; max-width: 42rem; font-size: 1.15rem; color: rgba(242, 247, 243, 0.85); }
+.cta.river > p:has(> strong:only-child) strong { font-family: var(--font-heading); font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.cta.river > .button { margin-top: 0.75rem; }
+@media (min-width: 48rem) { .cta.river { grid-template-columns: 1fr auto; align-items: center; } .cta.river > p { grid-column: 1; } .cta.river > .button { grid-column: 2; grid-row: 1 / span 2; margin: 0; } }
+
+/* cards (programs): what the organisation does, the photo in a stone shape, a yellow tag */
+.cards.programs { gap: var(--space-lg) var(--space); }
+.cards.programs .cards__item { border: 0; padding: 0; background: none; box-shadow: none; gap: 0.6rem; }
+.cards.programs .cards__item img { aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--stone); }
+.cards.programs .cards__item:nth-child(2) img { border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; }
+.cards.programs .cards__item:nth-child(3) img { border-radius: 52% 48% 60% 40% / 42% 58% 44% 56%; }
+.cards.programs .cards__body { padding: 0; }
+.cards.programs .cards__body strong { display: block; color: var(--color-fg); font-family: var(--font-heading); font-size: 1.45rem; margin-top: 0.5rem; }
+.cards.programs .cards__body p { margin: 0.3rem 0 0; color: var(--color-muted); }
+.cards.programs .button { align-self: flex-start; background: none; color: var(--color-dark); padding: 0; border-bottom: 3px solid var(--color-accent); border-radius: 0; }
+
+/* cards (actions): the ways to help, each a soft card with its button */
+.cards.actions .cards__item { border: 0; box-shadow: none; background: var(--color-surface); padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); border-radius: var(--radius); }
+.cards.actions .cards__item:first-child { background: var(--color-accent); }
+.cards.actions .cards__body strong { display: block; font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 0.4rem; }
+.cards.actions .button { align-self: flex-start; margin-top: auto; }
+
+/* quote (story): a person's words, large, beside their photo in a stone shape */
+.quote.story { display: grid; gap: var(--space) var(--space-lg); align-items: center; margin-block: var(--space-lg); }
+@media (min-width: 48rem) { .quote.story { grid-template-columns: 1fr 1.4fr; } .quote.story .quote__text { grid-column: 2; grid-row: 1; } .quote.story .quote__by { grid-column: 1; grid-row: 1; } }
+.quote.story .quote__text { margin: 0; font-family: var(--font-heading); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+.quote.story .quote__by { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.quote.story .quote__photo { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--stone); }
+.quote.story .quote__name { font-weight: 800; display: block; }
+.quote.story .quote__roles { color: var(--color-muted); display: block; }
+
+/* teaser (side): a program told in full, photo and text side by side */
+.teaser.side { margin-block: var(--space-lg); }
+.teaser.side img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--stone); }
+.teaser.side .teaser__title { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); }
+
+/* products (tiers): donation amounts, each with what it pays for */
+.products.tiers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.products.tiers .products__item { padding: clamp(1.5rem, 1rem + 2vw, 2.25rem); background: var(--color-surface); border-radius: var(--radius); }
+.products.tiers .products__item:nth-child(2) { background: var(--color-dark); color: #f2f7f3; }
+.products.tiers .products__item:nth-child(2) .products__name, .products.tiers .products__item:nth-child(2) .products__description { color: #f2f7f3; }
+.products.tiers .products__price { order: -1; font-family: var(--font-heading); font-size: clamp(2.2rem, 1.9rem + 1vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.products.tiers .products__name { font-size: 1.1rem; }
+.products.tiers .products__buy { background: var(--color-accent); color: var(--color-fg); }
+
+/* footer: deep teal */
+.fragment-footer.fragment--dark { color: rgba(242, 247, 243, 0.75); }
+.fragment--dark .columns strong { font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; }
+
+/* the footer rises from the page on a wave */
+.fragment-footer.fragment--dark { position: relative; margin-top: calc(var(--wave) + var(--space-lg)); background: var(--color-dark); box-shadow: none; clip-path: none; }
+.fragment-footer.fragment--dark::before { content: ""; position: absolute; bottom: calc(100% - 1px); left: 0; width: 100%; height: var(--wave); background: var(--color-dark); -webkit-mask: var(--wave-up) bottom / 100% 100% no-repeat; mask: var(--wave-up) bottom / 100% 100% no-repeat; }
+@media (max-width: 47.99rem) { .facts.impact .facts__value { width: 7.5rem; height: 7.5rem; font-size: 2.1rem; } }
+/* a page that ends on a river band flows straight into the footer, one wave instead of two */
+main:has(> .row:last-child > :last-child > .river:last-child) { padding-bottom: 0; margin-bottom: 0; }
+main > .row:last-child > :last-child > .river:last-child { margin-bottom: 0 !important; }
+main > .row:last-child > :last-child > .river:last-child::after { display: none; }
+.page-root:has(main > .row:last-child > :last-child > .river:last-child) .fragment-footer { margin-top: 0; }
+.page-root:has(main > .row:last-child > :last-child > .river:last-child) .fragment-footer::before { display: none; }
+.columns strong { font-family: var(--font-heading); font-weight: 700; font-size: 1.35rem; }

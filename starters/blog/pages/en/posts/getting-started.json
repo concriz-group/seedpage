@@ -1,0 +1,136 @@
+{
+  "title": "Getting started without overthinking",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Getting started without overthinking",
+      "id": "text"
+    },
+    {
+      "p": "How to begin a project in one afternoon, and why the first version should be small."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-start.jpg",
+            "alt": "Getting started without overthinking"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "The hardest part of any project is the blank page. So do not start with a page: start with a list of ten things you would like it to have, and do the smallest one.",
+      "id": "text-2"
+    },
+    {
+      "h2": "Make it small"
+    },
+    {
+      "p": "A first version that exists beats a perfect one that does not."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "A first version that exists beats a perfect one that does not."
+        ],
+        [
+          "name",
+          "Ben Okoro"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "End with the first step your readers can take today.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Written by"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ben Okoro",
+            "fragment": "en/ben"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Read next"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

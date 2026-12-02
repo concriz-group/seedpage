@@ -1,0 +1,119 @@
+[
+  {
+    "Day": "Segunda",
+    "Time": "07:30",
+    "Name": "Vinyasa yoga",
+    "Detail": "Com Lia · 60 min",
+    "Tag": "Todos os níveis",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Vinyasa%20yoga%20na%20Segunda%20%C3%A0s%2007%3A30.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Segunda",
+    "Time": "12:15",
+    "Name": "Pilates solo",
+    "Detail": "Com Nina · 45 min",
+    "Tag": "Iniciantes",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Pilates%20solo%20na%20Segunda%20%C3%A0s%2012%3A15.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Segunda",
+    "Time": "19:00",
+    "Name": "Hatha yoga",
+    "Detail": "Com Sofia · 75 min",
+    "Tag": "Todos os níveis",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Hatha%20yoga%20na%20Segunda%20%C3%A0s%2019%3A00.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Terça",
+    "Time": "08:00",
+    "Name": "Pilates reformer",
+    "Detail": "Com Nina · 50 min",
+    "Tag": "Até 6 pessoas",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Pilates%20reformer%20na%20Ter%C3%A7a%20%C3%A0s%2008%3A00.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Terça",
+    "Time": "18:30",
+    "Name": "Yin yoga",
+    "Detail": "Com Lia · 75 min",
+    "Tag": "Suave",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Yin%20yoga%20na%20Ter%C3%A7a%20%C3%A0s%2018%3A30.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Quarta",
+    "Time": "07:30",
+    "Name": "Vinyasa yoga",
+    "Detail": "Com Lia · 60 min",
+    "Tag": "Todos os níveis",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Vinyasa%20yoga%20na%20Quarta%20%C3%A0s%2007%3A30.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Quarta",
+    "Time": "19:00",
+    "Name": "Meditação",
+    "Detail": "Com Sofia · 30 min",
+    "Tag": "Grátis para alunos",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Medita%C3%A7%C3%A3o%20na%20Quarta%20%C3%A0s%2019%3A00.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Quinta",
+    "Time": "08:00",
+    "Name": "Pilates reformer",
+    "Detail": "Com Nina · 50 min",
+    "Tag": "Até 6 pessoas",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Pilates%20reformer%20na%20Quinta%20%C3%A0s%2008%3A00.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Quinta",
+    "Time": "18:30",
+    "Name": "Hatha yoga",
+    "Detail": "Com Sofia · 75 min",
+    "Tag": "Todos os níveis",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Hatha%20yoga%20na%20Quinta%20%C3%A0s%2018%3A30.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Sexta",
+    "Time": "07:30",
+    "Name": "Vinyasa yoga",
+    "Detail": "Com Lia · 60 min",
+    "Tag": "Todos os níveis",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Vinyasa%20yoga%20na%20Sexta%20%C3%A0s%2007%3A30.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Sexta",
+    "Time": "18:00",
+    "Name": "Pilates solo",
+    "Detail": "Com Nina · 45 min",
+    "Tag": "Iniciantes",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Pilates%20solo%20na%20Sexta%20%C3%A0s%2018%3A00.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Sábado",
+    "Time": "09:30",
+    "Name": "Slow flow",
+    "Detail": "Com Sofia · 90 min",
+    "Tag": "Todos os níveis",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Slow%20flow%20na%20S%C3%A1bado%20%C3%A0s%2009%3A30.",
+    "Action": "Agendar"
+  },
+  {
+    "Day": "Sábado",
+    "Time": "11:30",
+    "Name": "Yin yoga",
+    "Detail": "Com Lia · 75 min",
+    "Tag": "Suave",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20Yin%20yoga%20na%20S%C3%A1bado%20%C3%A0s%2011%3A30.",
+    "Action": "Agendar"
+  }
+]

@@ -1,0 +1,240 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "cover"
+      ],
+      "rows": [
+        [
+          {
+            "image": "hero.jpg",
+            "alt": "Números em que você confia, conselhos que você usa"
+          },
+          {
+            "title": "Números em que você confia, conselhos que você usa",
+            "level": 1,
+            "text": "Contabilidade, impostos e consultoria para pequenas empresas e autônomos, explicados em palavras simples."
+          },
+          {
+            "link": "Marque uma primeira reunião grátis",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "stats"
+      ],
+      "rows": [
+        [
+          "anos ajudando pequenas empresas",
+          "15+"
+        ],
+        [
+          "clientes na cidade",
+          "200+"
+        ],
+        [
+          "dia útil para responder",
+          "1"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "Tudo o que a sua empresa precisa, num só lugar"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "rows": [
+        [
+          {
+            "image": "service-books.jpg",
+            "alt": "Contabilidade"
+          },
+          {
+            "title": "Contabilidade",
+            "text": "Seus livros em dia todo mês, com um resumo de uma página para ler com um café."
+          },
+          {
+            "link": "Saiba mais",
+            "page": "pt-br/services"
+          }
+        ],
+        [
+          {
+            "image": "service-tax.jpg",
+            "alt": "Impostos"
+          },
+          {
+            "title": "Impostos",
+            "text": "Declarações no prazo e sem surpresas: avisamos o que vence antes de vencer."
+          },
+          {
+            "link": "Saiba mais",
+            "page": "pt-br/services"
+          }
+        ],
+        [
+          {
+            "image": "service-advice.jpg",
+            "alt": "Consultoria"
+          },
+          {
+            "title": "Consultoria",
+            "text": "Abrir empresa, contratar a primeira pessoa ou mudar preços: ajudamos você a decidir."
+          },
+          {
+            "link": "Saiba mais",
+            "page": "pt-br/services"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "teaser",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          "image",
+          {
+            "image": "office.jpg",
+            "alt": "Uma pessoa que conhece o seu negócio"
+          }
+        ],
+        [
+          "pretitle",
+          "Por que a {site.name}"
+        ],
+        [
+          "title",
+          "Uma pessoa que conhece o seu negócio"
+        ],
+        [
+          "text",
+          "Sem central de atendimento e sem jargão. Você tem um contador que conhece seus números, responde em um dia e liga quando algo precisa de decisão."
+        ],
+        [
+          "link",
+          {
+            "link": "Conheça a equipe",
+            "page": "pt-br/about"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "O que os clientes dizem"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "quotes"
+      ],
+      "rows": [
+        [
+          {
+            "image": "rita.jpg",
+            "alt": "Rita Alves"
+          },
+          {
+            "title": "Rita Alves, dona de padaria",
+            "text": "“Transformaram uma caixa de notas fiscais num plano claro. Finalmente sei para onde vai meu dinheiro.”"
+          }
+        ],
+        [
+          {
+            "image": "paulo.jpg",
+            "alt": "Paulo Mendes"
+          },
+          {
+            "title": "Paulo Mendes, designer",
+            "text": "“Respostas rápidas, sem jargão, e me lembram de cada prazo antes mesmo de eu pensar nele.”"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band-2",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "A primeira reunião é grátis",
+            "text": "Conte sobre o seu negócio e mostramos, no papel, como podemos ajudar."
+          },
+          {
+            "link": "Marcar reunião",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

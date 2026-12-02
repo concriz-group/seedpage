@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name} plans and prices: free for small teams, simple monthly prices after that."
+    ]
+  ]
+}

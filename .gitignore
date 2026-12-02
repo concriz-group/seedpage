@@ -1,0 +1,15 @@
+node_modules/
+dist/
+preview.html
+build-state.json
+service-account.json
+sites.json
+*.log
+.DS_Store
+.env*
+coverage/
+extension/generated/
+.claude/worktrees/
+site.config.xlsx
+cms.env
+seedpage.env

@@ -1,0 +1,30 @@
+[
+  {
+    "Name": "Amigo do rio · mensal",
+    "Price": "R$ 30",
+    "Description": "Luvas e sacos para 20 voluntários num mutirão.",
+    "Link": "/pt-br/donate/",
+    "Action": "Doar"
+  },
+  {
+    "Name": "Guardião do rio · mensal",
+    "Price": "R$ 75",
+    "Description": "Uma manhã de aula na beira do rio para uma turma inteira.",
+    "Link": "/pt-br/donate/",
+    "Action": "Doar"
+  },
+  {
+    "Name": "Protetor das margens · mensal",
+    "Price": "R$ 150",
+    "Description": "Dez árvores nativas plantadas e cuidadas no primeiro ano.",
+    "Link": "/pt-br/donate/",
+    "Action": "Doar"
+  },
+  {
+    "Name": "Doação única",
+    "Price": "R$ 20+",
+    "Description": "Doe uma vez, qualquer valor a partir de R$ 20.",
+    "Link": "/pt-br/donate/",
+    "Action": "Doar"
+  }
+]

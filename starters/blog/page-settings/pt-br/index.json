@@ -1,0 +1,41 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "{site.name}: ensaios sobre trabalho, cidades e jeitos mais calmos de viver."
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "title",
+      "tagline",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ],
+    [
+      "quote",
+      "quote",
+      "8",
+      "",
+      "md:2",
+      "",
+      ""
+    ]
+  ]
+}

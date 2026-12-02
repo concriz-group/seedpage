@@ -1,0 +1,206 @@
+{
+  "name": "senda",
+  "version": "1.0.0",
+  "extends": "base",
+  "tokens": {
+    "color-fg": "#202020",
+    "color-bg": "#ffffff",
+    "color-muted": "#696969",
+    "color-line": "#ebebeb",
+    "color-primary": "#202020",
+    "color-on-primary": "#202020",
+    "color-accent": "#ffea00",
+    "color-surface": "#ebebeb",
+    "color-dark": "#202020",
+    "font-body": "\"Source Sans 3\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "font-heading": "Asar, Georgia, \"Times New Roman\", serif",
+    "max-width": "1164px",
+    "measure": "44rem",
+    "radius": "0",
+    "space": "1rem",
+    "space-lg": "2.5rem",
+    "wide-max": "min(87.5vw, 1680px)"
+  },
+  "grid": "bootstrap",
+  "variants": {
+    "fragment": [
+      "sticky"
+    ],
+    "title": [
+      "underline"
+    ],
+    "search": [
+      "compact"
+    ],
+    "button": [
+      "primary"
+    ]
+  },
+  "navCollapse": "lg",
+  "fonts": [
+    {
+      "id": "sans-400",
+      "src": "fonts/source-sans-3-latin-400-normal.woff2"
+    },
+    {
+      "id": "sans-600",
+      "src": "fonts/source-sans-3-latin-600-normal.woff2"
+    },
+    {
+      "id": "sans-700",
+      "src": "fonts/source-sans-3-latin-700-normal.woff2"
+    },
+    {
+      "id": "asar-400",
+      "src": "fonts/asar-latin-400-normal.woff2"
+    }
+  ],
+  "styles": [
+    {
+      "id": "fonts",
+      "src": "css/fonts.css"
+    },
+    {
+      "id": "base",
+      "src": "css/base.css"
+    },
+    {
+      "id": "chrome",
+      "src": "css/chrome.css"
+    },
+    {
+      "id": "article",
+      "src": "css/article.css",
+      "templates": [
+        "article"
+      ]
+    },
+    {
+      "id": "adventure",
+      "src": "css/adventure.css",
+      "templates": [
+        "adventure"
+      ]
+    },
+    {
+      "id": "cards",
+      "src": "css/blocks/cards.css",
+      "blocks": [
+        "cards",
+        "list-pages"
+      ]
+    },
+    {
+      "id": "cta",
+      "src": "css/blocks/cta.css",
+      "blocks": [
+        "cta"
+      ]
+    },
+    {
+      "id": "accordion",
+      "src": "css/blocks/accordion.css",
+      "blocks": [
+        "accordion"
+      ]
+    },
+    {
+      "id": "table",
+      "src": "css/blocks/table.css",
+      "blocks": [
+        "table"
+      ]
+    },
+    {
+      "id": "hero",
+      "src": "css/blocks/hero.css",
+      "blocks": [
+        "hero"
+      ]
+    },
+    {
+      "id": "teaser",
+      "src": "css/blocks/teaser.css",
+      "blocks": [
+        "teaser",
+        "carousel",
+        "list-pages"
+      ]
+    },
+    {
+      "id": "carousel",
+      "src": "css/blocks/carousel.css",
+      "blocks": [
+        "carousel"
+      ]
+    },
+    {
+      "id": "tabs",
+      "src": "css/blocks/tabs.css",
+      "blocks": [
+        "tabs"
+      ]
+    },
+    {
+      "id": "breadcrumb",
+      "src": "css/blocks/breadcrumb.css",
+      "blocks": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "title",
+      "src": "css/blocks/title.css",
+      "blocks": [
+        "title"
+      ]
+    },
+    {
+      "id": "filter",
+      "src": "css/blocks/filter.css",
+      "blocks": [
+        "list-pages"
+      ]
+    },
+    {
+      "id": "facts",
+      "src": "css/blocks/facts.css",
+      "blocks": [
+        "facts"
+      ]
+    },
+    {
+      "id": "people",
+      "src": "css/blocks/people.css",
+      "blocks": [
+        "profile",
+        "profiles"
+      ]
+    },
+    {
+      "id": "share",
+      "src": "css/blocks/share.css",
+      "blocks": [
+        "share"
+      ]
+    },
+    {
+      "id": "search",
+      "src": "css/blocks/search.css",
+      "blocks": [
+        "search"
+      ]
+    }
+  ],
+  "components": {
+    "article-teaser": {
+      "extends": "teaser",
+      "variants": [
+        "featured"
+      ],
+      "defaults": {
+        "action": "Full article"
+      }
+    }
+  }
+}

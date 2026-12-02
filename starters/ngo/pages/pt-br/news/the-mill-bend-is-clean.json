@@ -1,0 +1,81 @@
+{
+  "title": "A curva do moinho está limpa",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "A curva do moinho está limpa"
+    },
+    {
+      "p": "Três mutirões, 1,2 tonelada de lixo e a curva do moinho velho está limpa de novo."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "bags.jpg",
+            "alt": "A curva do moinho está limpa"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "A curva do moinho velho junta tudo o que o rio carrega. Levou três sábados, mas está limpa."
+    },
+    {
+      "h2": "O que encontramos"
+    },
+    {
+      "p": "Principalmente garrafas e sacolas plásticas, duas bicicletas e um carrinho de supermercado."
+    },
+    {
+      "name": "container",
+      "variants": [
+        "river"
+      ],
+      "id": "river",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "R$ 30 por mês equipam 20 voluntários",
+            "text": "Luvas, sacos e ferramentas para um mutirão inteiro. Você pode parar quando quiser."
+          },
+          {
+            "link": "Doar todo mês",
+            "page": "pt-br/donate"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

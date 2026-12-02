@@ -1,0 +1,31 @@
+{
+  "title": "Novidades",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Novidades"
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards"
+      ],
+      "rows": [
+        [
+          "news"
+        ],
+        [
+          "sort",
+          "date"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

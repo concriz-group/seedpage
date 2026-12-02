@@ -1,0 +1,45 @@
+{
+  "title": "Clean-up at the mill bend",
+  "content": [
+    {
+      "name": "event",
+      "rows": [
+        [
+          "title",
+          "Clean-up at the mill bend"
+        ],
+        [
+          "summary",
+          "Three hours on the lower river, where the current leaves what the city throws away."
+        ],
+        [
+          "image",
+          {
+            "image": "river.jpg",
+            "alt": "Clean-up at the mill bend"
+          }
+        ],
+        [
+          "start",
+          "2026-12-05"
+        ],
+        [
+          "place",
+          "Lower river, by the old mill"
+        ],
+        [
+          "meeting",
+          "Mill bridge, 9:00"
+        ],
+        [
+          "activity",
+          "clean-up"
+        ],
+        [
+          "description",
+          "We work in teams of four along the bank: one picks up, one sorts, two carry. Bags, gloves and grabbers are ours. We finish with coffee by the bridge."
+        ]
+      ]
+    }
+  ]
+}

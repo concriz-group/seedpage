@@ -1,0 +1,44 @@
+'use strict';
+
+/** Site-wide files of a published site: the sitemap, robots.txt and the root that leads to the home page. */
+
+const { escapeHtml } = require('./html');
+
+/**
+ * sitemapXml(pages, address, alternatesOf) -> sitemap.xml of the pages (noindex ones left out by the caller);
+ * alternatesOf(page) -> [{ tag, path }] of its versions on a site in several languages.
+ */
+function sitemapXml(pages, address = '', alternatesOf = null) {
+  const domain = String(address || '').replace(/\/$/, '');
+  const links = (p) => {
+    const versions = alternatesOf ? alternatesOf(p).filter((a) => a.path) : [];
+    return versions.length < 2 ? '' : versions.map((a) => `\n    <xhtml:link rel="alternate" hreflang="${a.tag}" href="${domain}${a.path}"/>`).join('');
+  };
+  const urls = pages.map((p) => `  <url>\n    <loc>${domain}${p.address}</loc>\n    <lastmod>${(p.modifiedTime || '').slice(0, 10)}</lastmod>${links(p)}\n  </url>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>`;
+}
+
+/** The site's root on a site in several languages: it leads to the home page (`home_page`). */
+function rootRedirect(target) {
+  const href = escapeHtml(target);
+  return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>${href}</title>
+  <link rel="canonical" href="${href}">
+  <meta http-equiv="refresh" content="0; url=${href}">
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <a href="${href}">${href}</a>
+</body>
+</html>`;
+}
+
+/** robotsTxt(address) -> every crawler allowed, and where the sitemap is; only served at a host's root */
+function robotsTxt(address) {
+  return `User-agent: *\nAllow: /\n\nSitemap: ${address}/sitemap.xml\n`;
+}
+
+module.exports = { sitemapXml, rootRedirect, robotsTxt };

@@ -1,0 +1,111 @@
+{
+  "title": "Quem somos",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Quem somos"
+    },
+    {
+      "p": "A {site.name} começou em 2010 com uma mesa e uma ideia: pequenas empresas merecem o mesmo cuidado que as grandes. Hoje somos cinco pessoas, e ainda atendemos o telefone nós mesmos."
+    },
+    {
+      "name": "image",
+      "rows": [
+        [
+          {
+            "image": "team.jpg",
+            "alt": "Nossa equipe em reunião"
+          },
+          "Nossa equipe, toda segunda de manhã."
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "Como começamos",
+            "text": "A Marta abriu o escritório depois de dez anos num escritório grande, onde os clientes pequenos sempre ficavam por último. Escreva aqui a sua história: quem você é e como começou."
+          },
+          {
+            "title": "O que nos guia",
+            "text": "Palavras simples, respostas em um dia e uma pessoa que conhece o seu negócio. Diga aqui por que os clientes escolhem você."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "As pessoas com quem você vai falar"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "rows": [
+        [
+          {
+            "link": "Marta Silva",
+            "fragment": "pt-br/marta"
+          }
+        ],
+        [
+          {
+            "link": "João Costa",
+            "fragment": "pt-br/joao"
+          }
+        ],
+        [
+          {
+            "link": "Lena Weber",
+            "fragment": "pt-br/lena"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "A primeira reunião é grátis",
+            "text": "Conte sobre o seu negócio e mostramos, no papel, como podemos ajudar."
+          },
+          {
+            "link": "Marcar reunião",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

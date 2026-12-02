@@ -1,0 +1,32 @@
+{
+  "title": "Artigos",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Artigos"
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "filter"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "sort",
+          "date"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

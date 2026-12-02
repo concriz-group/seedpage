@@ -1,0 +1,111 @@
+{
+  "title": "About us",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "About us"
+    },
+    {
+      "p": "{site.name} started in 2010 with one desk and one idea: small businesses deserve the same care as big ones. Today we are a team of five, and we still answer the phone ourselves."
+    },
+    {
+      "name": "image",
+      "rows": [
+        [
+          {
+            "image": "team.jpg",
+            "alt": "Our team in a meeting"
+          },
+          "Our team, every Monday morning."
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "How we started",
+            "text": "Marta opened the office after ten years in a large firm, where small clients always came last. Write your own story here: who you are and how you started."
+          },
+          {
+            "title": "What guides us",
+            "text": "Plain words, answers within a day and one person who knows your business. Say here why clients choose you."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "The people you will talk to"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "rows": [
+        [
+          {
+            "link": "Marta Silva",
+            "fragment": "en/marta"
+          }
+        ],
+        [
+          {
+            "link": "João Costa",
+            "fragment": "en/joao"
+          }
+        ],
+        [
+          {
+            "link": "Lena Weber",
+            "fragment": "en/lena"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "The first meeting is free",
+            "text": "Tell us about your business and we show you, on paper, how we can help."
+          },
+          {
+            "link": "Book a meeting",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

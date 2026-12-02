@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Yoga, pilates e massagem. Rua das Flores, 21, 1º andar."
+          },
+          {
+            "title": "Horário",
+            "text": "Seg a sex, das 7h às 21h · Sáb, das 9h às 13h"
+          },
+          {
+            "title": "Siga a gente",
+            "text": "Instagram @amastudio"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. A primeira aula é por nossa conta."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

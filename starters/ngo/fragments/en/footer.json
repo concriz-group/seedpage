@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "A community association looking after our river since 2018."
+          },
+          {
+            "title": "Talk to us",
+            "text": "hello@example.com · WhatsApp +1 555 0100"
+          },
+          {
+            "title": "Follow us",
+            "text": "Instagram @riovivo"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Donations are processed by the payment provider."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

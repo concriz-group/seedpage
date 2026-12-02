@@ -1,0 +1,109 @@
+{
+  "title": "Planos e preços",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Planos e preços"
+    },
+    {
+      "p": "Sem taxa de matrícula e sem fidelidade: os planos mensais param quando você quiser."
+    },
+    {
+      "name": "products",
+      "variants": [
+        "plans"
+      ],
+      "rows": [
+        [
+          "source",
+          "plans"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Massagem"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "variants": [
+        "plans"
+      ],
+      "rows": [
+        [
+          "source",
+          "massages"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "oil.jpg",
+            "alt": "Massagem"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Bom saber"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Como as pessoas agendam? (para o estúdio)",
+          "Este site é um exemplo: todo botão Agendar abre o WhatsApp com uma mensagem pronta. Troque o número na coluna Link das coleções de aulas e de planos, em Dados, ou cole ali um link de pagamento (Mercado Pago, Stripe ou PayPal). Depois apague esta pergunta."
+        ],
+        [
+          "A primeira aula é mesmo grátis?",
+          "Sim, uma aula à sua escolha, sem compromisso."
+        ],
+        [
+          "Posso trancar o plano?",
+          "Pode, em férias ou doença. É só avisar."
+        ],
+        [
+          "Preciso levar alguma coisa?",
+          "Roupa confortável e água. Temos tapetes, blocos e toalhas."
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

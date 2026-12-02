@@ -1,0 +1,79 @@
+{
+  "name": "journal",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#161514",
+    "color-bg": "#fbfaf7",
+    "color-muted": "#6b6762",
+    "color-line": "#dcd8d0",
+    "color-primary": "#b23a2b",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#f1eee7",
+    "color-dark": "#161514",
+    "color-accent": "#b23a2b",
+    "font-body": "\"Source Serif 4\", Georgia, serif",
+    "font-heading": "\"Playfair Display\", Georgia, serif",
+    "max-width": "74rem",
+    "measure": "38rem",
+    "radius": "0px"
+  },
+  "palettes": [
+    {"name": "red", "label": {"en": "Red", "pt-BR": "Vermelho"}, "tokens": {"color-primary": "#b23a2b", "color-accent": "#b23a2b"}},
+    {"name": "blue", "label": {"en": "Blue", "pt-BR": "Azul"}, "tokens": {"color-primary": "#1f5fa8", "color-accent": "#1f5fa8"}},
+    {"name": "green", "label": {"en": "Green", "pt-BR": "Verde"}, "tokens": {"color-primary": "#2f6b3a", "color-accent": "#2f6b3a"}},
+    {"name": "ochre", "label": {"en": "Ochre", "pt-BR": "Ocre"}, "tokens": {"color-primary": "#8a5a00", "color-accent": "#8a5a00"}},
+    {"name": "violet", "label": {"en": "Violet", "pt-BR": "Violeta"}, "tokens": {"color-primary": "#6a3fa0", "color-accent": "#6a3fa0"}}
+  ],
+  "contrast": [["color-bg", "color-fg", 4.5]],
+  "fonts": [
+    {
+      "id": "source-serif",
+      "src": "fonts/source-serif-4-latin-variable-normal.woff2"
+    },
+    {
+      "id": "source-serif-italic",
+      "src": "fonts/source-serif-4-latin-variable-italic.woff2"
+    },
+    {
+      "id": "playfair",
+      "src": "fonts/playfair-display-latin-variable-normal.woff2"
+    },
+    {
+      "id": "playfair-italic",
+      "src": "fonts/playfair-display-latin-variable-italic.woff2"
+    }
+  ],
+  "variants": {
+    "list-pages": [
+      "lead",
+      "compact"
+    ],
+    "title": [
+      "rule",
+      "tagline"
+    ],
+    "separator": [
+      "double"
+    ],
+    "quote": [
+      "pull"
+    ],
+    "cta": [
+      "boxed"
+    ],
+    "profiles": [
+      "inline"
+    ]
+  },
+  "styles": [
+    {
+      "id": "fonts",
+      "src": "css/fonts.css"
+    },
+    {
+      "id": "journal",
+      "src": "css/journal.css"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "panel"
+      ],
+      "rows": [
+        [
+          {
+            "image": "hero.jpg",
+            "alt": "Our dining room"
+          },
+          {
+            "title": "{site.name}",
+            "level": 1,
+            "text": "Fresh bread every morning, vegetables from the market and wine from small producers, in the heart of the old town."
+          },
+          {
+            "link": "Book a table",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "lead",
+      "rows": [
+        [
+          "A neighbourhood bistro where the menu follows the market, the bread comes out of our oven every morning and the wine comes from people we know."
+        ]
+      ],
+      "id": "lead"
+    },
+    {
+      "name": "gallery",
+      "variants": [
+        "pair"
+      ],
+      "rows": [
+        [
+          {
+            "image": "soup.jpg",
+            "alt": "Pumpkin soup"
+          },
+          {
+            "image": "wine.jpg",
+            "alt": "A glass of red wine"
+          },
+          {
+            "image": "burrata.jpg",
+            "alt": "Burrata with tomatoes"
+          },
+          {
+            "image": "tart.jpg",
+            "alt": "Lemon meringue tart"
+          }
+        ]
+      ],
+      "id": "gallery"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "frieze"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "This week's favourites"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "favourite = yes"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Dish, Description, Price"
+        ]
+      ],
+      "id": "menu"
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "See the full menu",
+            "page": "en/menu"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "dining-room.jpg",
+            "alt": "Our dining room"
+          },
+          "The dining room, ready for the evening."
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Our kitchen"
+        ]
+      ]
+    },
+    {
+      "name": "teaser",
+      "rows": [
+        [
+          "image",
+          {
+            "image": "chef.jpg",
+            "alt": "Our chef at the stove"
+          }
+        ],
+        [
+          "title",
+          "From the market to your table"
+        ],
+        [
+          "text",
+          "Every morning we go to the market and write the menu with what looks best. Everything is cooked here, from the bread to the ice cream."
+        ],
+        [
+          "link",
+          {
+            "link": "Our story",
+            "page": "en/about"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "frieze"
+      ],
+      "rows": []
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "centered"
+      ],
+      "rows": [
+        [
+          "text",
+          "“The kind of place you keep for the people you love: a risotto we still talk about, and a table that never felt rushed.”"
+        ],
+        [
+          "name",
+          "Maria Costa"
+        ],
+        [
+          "roles",
+          "Dinner for two, October"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Opening hours"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "hours"
+      ],
+      "rows": [
+        [
+          "Tuesday to Friday",
+          "12:00 – 15:00 · 19:00 – 23:00"
+        ],
+        [
+          "Saturday and Sunday",
+          "12:00 – 23:00"
+        ],
+        [
+          "Monday",
+          "Closed"
+        ]
+      ],
+      "id": "hours"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Book a table",
+            "text": "Call us or send a message. We always keep a few tables for walk-ins."
+          },
+          {
+            "link": "How to find us",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

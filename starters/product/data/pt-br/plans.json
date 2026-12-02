@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "Grátis",
+    "Price": "R$ 0",
+    "Description": "Até 3 pessoas e 3 projetos.",
+    "Link": "https://example.com/signup",
+    "Action": "Comece grátis"
+  },
+  {
+    "Name": "Equipe",
+    "Price": "R$ 29",
+    "Description": "Por pessoa, por mês. Projetos ilimitados, relatórios e calendário.",
+    "Link": "https://example.com/signup",
+    "Action": "Teste por 14 dias"
+  },
+  {
+    "Name": "Empresa",
+    "Price": "R$ 49",
+    "Description": "Por pessoa, por mês. Tudo do Equipe, mais login único e suporte prioritário.",
+    "Link": "https://example.com/signup",
+    "Action": "Fale conosco"
+  }
+]

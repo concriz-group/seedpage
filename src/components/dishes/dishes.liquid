@@ -1,0 +1,14 @@
+<div class="{{ classes }}">
+{% if showIndex %}  <nav class="dishes__index" aria-label="{{ index }}">{% for s in sections %}<a href="#{{ s.id }}">{{ s.title }}</a>{% endfor %}</nav>
+{% endif %}{% for s in sections %}  <section class="dishes__section" id="{{ s.id }}">
+    {% if s.title != "" %}<h3 class="dishes__heading">{{ s.title }}</h3>{% endif %}{% if s.note != "" %}
+    <p class="dishes__note">{{ s.note }}</p>{% endif %}
+    <ul class="dishes__list">
+{% for d in s.items %}      <li class="dishes__item">
+        <p class="dishes__line"><span class="dishes__title"><span class="dishes__name">{{ d.name }}</span>{% for m in d.marks %}<abbr class="dishes__mark dishes__mark--{{ m.key }}" title="{{ m.label }}">{{ m.mark }}</abbr>{% endfor %}{% for x in d.badges %}<span class="dishes__badge dishes__badge--{{ x.key }}">{{ x.label }}</span>{% endfor %}{% for x in d.others %}<span class="dishes__badge">{{ x }}</span>{% endfor %}</span>{% if d.price != "" %}<span class="dishes__price">{{ d.price }}</span>{% endif %}{% if d.link %}<a class="dishes__book" href="{{ d.link.href }}">{{ d.link.text }}</a>{% endif %}</p>{% if d.description != "" %}
+        <p class="dishes__description">{{ d.description }}</p>{% endif %}
+      </li>
+{% endfor %}    </ul>
+  </section>
+{% endfor %}{% if marks.size > 0 %}  <ul class="dishes__legend" aria-label="{{ legend }}">{% for m in marks %}<li><abbr class="dishes__mark dishes__mark--{{ m.key }}" title="{{ m.label }}">{{ m.mark }}</abbr> {{ m.label }}</li>{% endfor %}</ul>
+{% endif %}</div>

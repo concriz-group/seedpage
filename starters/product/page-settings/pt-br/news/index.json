@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "O que há de novo no {site.name}: versões, melhorias e histórias de equipes."
+    ]
+  ]
+}

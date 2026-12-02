@@ -1,0 +1,116 @@
+{
+  "title": "Studio",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Studio"
+    },
+    {
+      "p": "We are a small studio: two architects, one interior designer and a lot of models on the table."
+    },
+    {
+      "name": "teaser",
+      "rows": [
+        [
+          "image",
+          {
+            "image": "architect.jpg",
+            "alt": "Tomás Reis, founder"
+          }
+        ],
+        [
+          "title",
+          "Tomás Reis, founder"
+        ],
+        [
+          "text",
+          "Tomás Reis founded {site.name} in 2015 after ten years in large offices. He still draws every project by hand first. Write your own story here."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "studio.jpg",
+            "alt": "Tomás Reis at the studio"
+          },
+          "Tomás Reis at the studio"
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "What we do"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "index"
+      ],
+      "rows": [
+        [
+          "Architecture",
+          "New houses and renovations, from the first sketch to the keys."
+        ],
+        [
+          "Interiors",
+          "Rooms, kitchens and bathrooms: layout, materials, light and furniture."
+        ],
+        [
+          "Workplaces",
+          "Offices people want to come back to."
+        ],
+        [
+          "Restaurants and shops",
+          "Places that are good to be in, and easy to run."
+        ]
+      ]
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "giant"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Have a space in mind?",
+            "text": "Tell us about it: a room, a house or a whole floor. The first conversation is on us."
+          },
+          {
+            "link": "Let's talk",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

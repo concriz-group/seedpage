@@ -1,0 +1,23 @@
+[
+  {
+    "Name": "Free",
+    "Price": "$0",
+    "Description": "Up to 3 people and 3 projects.",
+    "Link": "https://example.com/signup",
+    "Action": "Start free"
+  },
+  {
+    "Name": "Team",
+    "Price": "$8",
+    "Description": "Per person, per month. Unlimited projects, reports and calendar.",
+    "Link": "https://example.com/signup",
+    "Action": "Try Team for 14 days"
+  },
+  {
+    "Name": "Business",
+    "Price": "$14",
+    "Description": "Per person, per month. Everything in Team, plus single sign-on and priority help.",
+    "Link": "https://example.com/signup",
+    "Action": "Talk to us"
+  }
+]

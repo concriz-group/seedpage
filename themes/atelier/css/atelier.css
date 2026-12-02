@@ -1,0 +1,94 @@
+/* Atelier: a dark studio portfolio. Large type does the talking, photos are big and frameless,
+   one orange for what can be clicked. */
+
+body { font-size: 1.05rem; line-height: 1.6; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.03em; }
+h1 { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem); line-height: 0.98; }
+h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem); line-height: 1.05; }
+a { color: inherit; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
+a:hover { color: var(--color-accent); }
+.button { border-radius: 999px; background: transparent; color: var(--color-fg); border: 1px solid var(--color-fg); font-weight: 500; }
+.button:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-primary); filter: none; }
+
+/* small labels */
+.list-pages__meta, .facts__term, .nav__link, figcaption, .quote__name, .quote__roles { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; }
+
+/* header: the studio's name on the left, the menu on the right, a hairline under them */
+.fragment-header { border: 0; border-bottom: 1px solid var(--color-line); background: var(--color-bg); }
+.fragment-header .site-logo { font-family: var(--font-heading); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--color-fg); text-decoration: none; }
+.fragment-header .nav__link { color: var(--color-fg); text-decoration: none; }
+.fragment-header .nav__link[aria-current="page"] { color: var(--color-accent); }
+.fragment-header .nav__toggle { border-color: var(--color-line); }
+
+/* the page's own title, large */
+main .text > h1 { margin-top: var(--space-lg); max-width: 16ch; }
+main .text > h1 + p { color: var(--color-muted); font-size: 1.25rem; max-width: 40rem; }
+
+/* title (display): a statement in very large type */
+.title.display { font-size: clamp(2.6rem, 1.4rem + 5.2vw, 6.4rem); line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; margin: clamp(2rem, 1rem + 6vw, 7rem) 0 var(--space-lg); }
+
+/* list-pages (projects): big photos in a staggered grid, the name and the year under each */
+.list-pages.projects { grid-template-columns: repeat(12, 1fr); gap: clamp(2rem, 1rem + 3vw, 4rem) var(--space); }
+.list-pages.projects .list-pages__item { grid-column: 1 / -1; display: flex; flex-direction: column; border: 0; padding: 0; background: none; }
+.list-pages.projects .list-pages__image { aspect-ratio: 4 / 3; border-radius: 0; transition: transform 0.6s ease; }
+.list-pages.projects .list-pages__item:hover .list-pages__image { transform: scale(1.015); }
+.list-pages.projects .list-pages__meta { order: 2; display: flex; justify-content: space-between; margin-top: 0.75rem; }
+.list-pages.projects .list-pages__kicker { color: var(--color-muted); font-weight: 400; }
+.list-pages.projects .list-pages__kicker + .list-pages__date::before { content: none; }
+.list-pages.projects .list-pages__title { order: 3; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); margin: 0.2rem 0 0; }
+.list-pages.projects .list-pages__title a { text-decoration: none; }
+.list-pages.projects .list-pages__summary { display: none; }
+@media (min-width: 768px) {
+  .list-pages.projects .list-pages__item:nth-child(4n + 1) { grid-column: 1 / span 7; }
+  .list-pages.projects .list-pages__item:nth-child(4n + 2) { grid-column: 9 / span 4; margin-top: 8rem; }
+  .list-pages.projects .list-pages__item:nth-child(4n + 2) .list-pages__image { aspect-ratio: 3 / 4; }
+  .list-pages.projects .list-pages__item:nth-child(4n + 3) { grid-column: 2 / span 5; }
+  .list-pages.projects .list-pages__item:nth-child(4n + 3) .list-pages__image { aspect-ratio: 1; }
+  .list-pages.projects .list-pages__item:nth-child(4n + 4) { grid-column: 7 / span 6; margin-top: 5rem; }
+}
+
+/* facts (index): what the studio does, numbered, in large rows */
+.facts.index { display: block; counter-reset: service; border-top: 1px solid var(--color-line); margin-block: var(--space) var(--space-lg); }
+.facts.index .facts__item { counter-increment: service; display: grid; grid-template-columns: 4rem 1fr; gap: 0.25rem var(--space); padding-block: 1.5rem; border-bottom: 1px solid var(--color-line); }
+.facts.index .facts__item::before { content: counter(service, decimal-leading-zero); grid-row: span 2; font-family: var(--font-heading); color: var(--color-accent-text); }
+.facts.index .facts__term { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.2rem); text-transform: none; letter-spacing: -0.02em; color: var(--color-fg); }
+.facts.index .facts__value { margin: 0; color: var(--color-muted); max-width: 40rem; }
+@media (min-width: 900px) {
+  .facts.index .facts__item { grid-template-columns: 4rem 1fr 1fr; align-items: baseline; }
+  .facts.index .facts__item::before { grid-row: auto; }
+}
+
+/* facts (specs): a project's data in a row */
+.facts.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space); border-top: 1px solid var(--color-line); padding-top: var(--space); margin-block: var(--space-lg); }
+.facts.specs .facts__item { display: grid; gap: 0.25rem; }
+.facts.specs .facts__term { color: var(--color-muted); }
+.facts.specs .facts__value { margin: 0; font-family: var(--font-heading); font-size: 1.15rem; }
+
+/* gallery (stack): a project's photos large, one across and two beside each other */
+.gallery.stack { grid-template-columns: repeat(2, 1fr); gap: var(--space); }
+.gallery.stack li:nth-child(3n + 1) { grid-column: 1 / -1; }
+.gallery.stack img { aspect-ratio: 3 / 2; border-radius: 0; }
+.gallery.stack li:not(:nth-child(3n + 1)) img { aspect-ratio: 4 / 5; }
+
+/* the photo at the top of a project: across the width, frameless */
+.image.wide img { height: clamp(18rem, 55vw, 44rem); }
+
+/* quote: a client's word, large */
+.quote__text { font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.02em; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.4rem); }
+.quote__name { color: var(--color-accent-text); font-weight: 500; }
+
+/* cta (giant): the invitation to talk, in very large type, the link with an arrow */
+.cta.giant { display: grid; gap: 1rem; background: none; padding: clamp(3rem, 2rem + 5vw, 8rem) 0; border-top: 1px solid var(--color-line); margin-block: var(--space-lg) 0; }
+.cta.giant > * { margin: 0; }
+.cta.giant strong { display: block; font-family: var(--font-heading); font-weight: 500; letter-spacing: -0.045em; font-size: clamp(2.8rem, 1.4rem + 6.4vw, 7.5rem); line-height: 0.95; }
+.cta.giant p:not(:first-child) { color: var(--color-muted); max-width: 34rem; }
+.cta.giant .button { justify-self: start; border: 0; padding: 0; border-radius: 0; font-family: var(--font-heading); font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); color: var(--color-accent); background: none; }
+.cta.giant .button::after { content: " →"; }
+
+/* footer: small, in columns */
+.fragment-footer { border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 0.9rem; }
+.fragment-footer .columns { margin: 0 0 var(--space); }
+.fragment-footer .columns strong { font-family: var(--font-heading); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-fg); }
+/* two photos: side by side */
+.gallery.stack li:first-child:nth-last-child(2), .gallery.stack li:first-child:nth-last-child(2) ~ li { grid-column: auto; }
+.gallery.stack li:first-child:nth-last-child(2) img { aspect-ratio: 4 / 5; }

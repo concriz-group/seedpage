@@ -1,0 +1,61 @@
+{
+  "name": "restaurant",
+  "title": "Bistro Verde",
+  "kind": "Restaurant or café",
+  "segment": "food",
+  "description": "A restaurant or café: a warm photo at the top, this week's favourites, the menu from a table, opening hours and a button to book a table.",
+  "language": "en",
+  "images": {
+    "hero.jpg": {
+      "credit": "Photo by @nadiavalko on Unsplash",
+      "source": "https://unsplash.com/photos/0hAdietsUrE"
+    },
+    "dining-room.jpg": {
+      "credit": "Photo by @glenovbrankovic on Unsplash",
+      "source": "https://unsplash.com/photos/nulJA9vxJII"
+    },
+    "chef.jpg": {
+      "credit": "Photo by @johnathanmphoto on Unsplash",
+      "source": "https://unsplash.com/photos/4NQEvxW2_4w"
+    },
+    "plating.jpg": {
+      "credit": "Photo by @sebastiancoman on Unsplash",
+      "source": "https://unsplash.com/photos/cQbOSRpElxw"
+    },
+    "soup.jpg": {
+      "credit": "Photo by @calajay on Unsplash",
+      "source": "https://unsplash.com/photos/w6ftFbPCs9I"
+    },
+    "risotto.jpg": {
+      "credit": "Photo by @robwicks on Unsplash",
+      "source": "https://unsplash.com/photos/qrleIV6KkfI"
+    },
+    "fish.jpg": {
+      "credit": "Photo by @keeshasskitchen on Unsplash",
+      "source": "https://unsplash.com/photos/KRbF_wsztBE"
+    },
+    "tart.jpg": {
+      "credit": "Photo by @alexlvrs on Unsplash",
+      "source": "https://unsplash.com/photos/aX_ljOOyWJY"
+    },
+    "burrata.jpg": {
+      "credit": "Photo by @pinarimsi on Unsplash",
+      "source": "https://unsplash.com/photos/rq0GMrnLj8c"
+    },
+    "bread.jpg": {
+      "credit": "Photo by @francescamyer on Unsplash",
+      "source": "https://unsplash.com/photos/7ARN514bTuA"
+    },
+    "wine.jpg": {
+      "credit": "Photo by @weareambitious on Unsplash",
+      "source": "https://unsplash.com/photos/-icAkJbdFZs"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Bistrô Verde",
+      "kind": "Restaurante ou café",
+      "description": "Um restaurante ou café: foto acolhedora no topo, os destaques da semana, o cardápio de uma tabela, horários e um botão para reservar mesa."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Yoga, pilates and massage. Rua das Flores 21, 1st floor."
+          },
+          {
+            "title": "Opening hours",
+            "text": "Mon to Fri 7:00 to 21:00 · Sat 9:00 to 13:00"
+          },
+          {
+            "title": "Follow us",
+            "text": "Instagram @amastudio"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Your first class is on us."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

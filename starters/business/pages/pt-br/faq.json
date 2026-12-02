@@ -1,0 +1,67 @@
+{
+  "title": "Perguntas frequentes",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Perguntas frequentes"
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Quanto custa?",
+          "Depende de quantos documentos você tem por mês. Depois de uma primeira conversa, enviamos um preço mensal fixo, por escrito."
+        ],
+        [
+          "Preciso ir ao escritório?",
+          "Não. A maioria dos clientes envia os documentos por e-mail ou por uma pasta compartilhada, e conversamos por vídeo quando é preciso."
+        ],
+        [
+          "Vocês podem assumir no lugar do meu contador atual?",
+          "Sim. Pedimos os seus livros ao contador atual e cuidamos da transição."
+        ],
+        [
+          "O que preciso enviar?",
+          "Suas notas de venda, os comprovantes de despesas e os extratos do banco. Damos uma lista simples."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Outra dúvida?",
+            "text": "Escreva para nós e respondemos em até um dia útil."
+          },
+          {
+            "link": "Fale conosco",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

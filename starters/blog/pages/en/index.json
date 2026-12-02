@@ -1,0 +1,195 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "1",
+        "tagline"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Essays on work, cities and slow living",
+            "level": 1
+          }
+        ]
+      ],
+      "id": "tagline"
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "lead"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Habits"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "tag",
+          "Habits"
+        ],
+        [
+          "limit",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Work"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "tag",
+          "Work"
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "The best ideas arrive when nothing else is asking for your attention."
+        ],
+        [
+          "name",
+          "Ana Ruiz"
+        ],
+        [
+          "roles",
+          "Editor"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "boxed"
+      ],
+      "rows": [
+        [
+          {
+            "title": "A new essay every other Sunday",
+            "text": "No ads, no noise: one long read in your inbox, and nothing else."
+          },
+          {
+            "link": "Subscribe",
+            "page": "en/about"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Who writes here"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "en/ana"
+          }
+        ],
+        [
+          {
+            "link": "Ben Okoro",
+            "fragment": "en/ben"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "Section": "Hair",
+    "Name": "Haircut",
+    "Description": "30 min · Wash, cut and style",
+    "Price": "€ 18",
+    "Tags": "Favourite",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Haircut."
+  },
+  {
+    "Section": "Hair",
+    "Name": "Skin fade",
+    "Description": "45 min · Clipper fade to the skin, finished with scissors",
+    "Price": "€ 22",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Skin%20fade."
+  },
+  {
+    "Section": "Hair",
+    "Name": "Buzz cut",
+    "Description": "20 min · One length all over",
+    "Price": "€ 12",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Buzz%20cut."
+  },
+  {
+    "Section": "Hair",
+    "Name": "Kids cut",
+    "Description": "30 min · Under 12",
+    "Price": "€ 14",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Kids%20cut."
+  },
+  {
+    "Section": "Hair",
+    "Name": "Hair colour",
+    "Description": "60 min · Grey blending or full colour",
+    "Price": "€ 35",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Hair%20colour."
+  },
+  {
+    "Section": "Beard",
+    "Name": "Beard trim",
+    "Description": "20 min · Shape, line-up and oil",
+    "Price": "€ 12",
+    "Tags": "Favourite",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Beard%20trim."
+  },
+  {
+    "Section": "Beard",
+    "Name": "Hot towel shave",
+    "Description": "40 min · Straight razor, hot towels and balm",
+    "Price": "€ 25",
+    "Tags": "Favourite",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Hot%20towel%20shave."
+  },
+  {
+    "Section": "Beard",
+    "Name": "Beard colour",
+    "Description": "30 min",
+    "Price": "€ 18",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Beard%20colour."
+  },
+  {
+    "Section": "Face and care",
+    "Name": "Facial cleanse",
+    "Description": "30 min · Deep cleanse, mask and moisturiser",
+    "Price": "€ 28",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Facial%20cleanse."
+  },
+  {
+    "Section": "Face and care",
+    "Name": "Eyebrows",
+    "Description": "10 min · Clean-up with thread or razor",
+    "Price": "€ 7",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Eyebrows."
+  },
+  {
+    "Section": "Face and care",
+    "Name": "Black mask",
+    "Description": "20 min · Clears the pores of nose and forehead",
+    "Price": "€ 15",
+    "Tags": "new",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Black%20mask."
+  },
+  {
+    "Section": "Packages",
+    "Name": "Cut and beard",
+    "Description": "50 min · The classic pair",
+    "Price": "€ 27",
+    "Tags": "Favourite",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20Cut%20and%20beard."
+  },
+  {
+    "Section": "Packages",
+    "Name": "The full ritual",
+    "Description": "90 min · Cut, hot towel shave and facial",
+    "Price": "€ 60",
+    "Tags": "new",
+    "Link": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%3A%20The%20full%20ritual."
+  }
+]

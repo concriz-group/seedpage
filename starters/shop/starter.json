@@ -1,0 +1,61 @@
+{
+  "name": "shop",
+  "title": "Barro Studio",
+  "kind": "Small shop",
+  "segment": "shop",
+  "description": "A small shop: products from a table with photo and price, a button to pay on Mercado Pago, Stripe or PayPal, and one to order on WhatsApp.",
+  "language": "en",
+  "images": {
+    "serving-bowl.jpg": {
+      "credit": "Photo by @tomcrewceramics on Unsplash",
+      "source": "https://unsplash.com/photos/7HuTGlUfQSo"
+    },
+    "breakfast-bowls.jpg": {
+      "credit": "Photo by @tomcrewceramics on Unsplash",
+      "source": "https://unsplash.com/photos/SITGdvztUdg"
+    },
+    "pasta-plates.jpg": {
+      "credit": "Photo by @tomcrewceramics on Unsplash",
+      "source": "https://unsplash.com/photos/YA2E3d7a9Wo"
+    },
+    "morning-mug.jpg": {
+      "credit": "Photo by @monajain on Unsplash",
+      "source": "https://unsplash.com/photos/bYhDRxDBlSM"
+    },
+    "espresso-cups.jpg": {
+      "credit": "Photo by @dreamcatchlight on Unsplash",
+      "source": "https://unsplash.com/photos/u_jt9A7FADk"
+    },
+    "dinner-plates.jpg": {
+      "credit": "Photo by @ostranenie on Unsplash",
+      "source": "https://unsplash.com/photos/Z2zmQlZL_3U"
+    },
+    "clay-vases.jpg": {
+      "credit": "Photo by @yana_hurska on Unsplash",
+      "source": "https://unsplash.com/photos/zeGT9j4ltRA"
+    },
+    "tall-jar.jpg": {
+      "credit": "Photo by @yana_hurska on Unsplash",
+      "source": "https://unsplash.com/photos/rAVSjxz6mNo"
+    },
+    "hands.jpg": {
+      "credit": "Photo by @lauratommphoto on Unsplash",
+      "source": "https://unsplash.com/photos/5fO9grtkVYo"
+    },
+    "workshop.jpg": {
+      "credit": "Photo by @nguyentrungnguyen on Unsplash",
+      "source": "https://unsplash.com/photos/JSdmb3YqKwg"
+    },
+    "wheel.jpg": {
+      "credit": "Photo by @earl_plannerzone on Unsplash",
+      "source": "https://unsplash.com/photos/iUbsw_VOkbM"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Ateliê Barro",
+      "kind": "Loja pequena",
+      "description": "Uma lojinha: produtos de uma tabela com foto e preço, um botão para pagar no Mercado Pago, Stripe ou PayPal e outro para pedir pelo WhatsApp."
+    }
+  }
+}

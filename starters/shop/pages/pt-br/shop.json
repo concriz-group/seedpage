@@ -1,0 +1,106 @@
+{
+  "title": "Loja",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Loja"
+    },
+    {
+      "p": "Cada peça é feita à mão, então tamanhos e cores variam um pouco. É justamente essa a graça."
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Tigelas e pratos"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "rows": [
+        [
+          "source",
+          "products"
+        ],
+        [
+          "filter",
+          "category = Tigelas e pratos"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Xícaras"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "rows": [
+        [
+          "source",
+          "products"
+        ],
+        [
+          "filter",
+          "category = Xícaras"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Vasos"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "rows": [
+        [
+          "source",
+          "products"
+        ],
+        [
+          "filter",
+          "category = Vasos"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

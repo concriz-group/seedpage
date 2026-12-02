@@ -1,0 +1,147 @@
+{
+  "title": "Features",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Features"
+    },
+    {
+      "p": "Simple tools that fit the way small teams already work."
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "image": "calendar.png",
+            "alt": "The {site.name} calendar with a week of meetings"
+          },
+          {
+            "title": "Every date in one calendar",
+            "text": "Deadlines, meetings and launch days in one week view. Drag a task to a new day and everyone sees the change."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Know where you stand",
+            "text": "Planned against finished, week by week. Spot a slipping project before it becomes a late one."
+          },
+          {
+            "image": "reports.png",
+            "alt": "The {site.name} reports with tasks finished by week"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "image": "phone.png",
+            "alt": "{site.name} on a phone showing today's tasks"
+          },
+          {
+            "title": "Your day in your pocket",
+            "text": "The app opens on what matters today. Tick a task and the board updates for everyone."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "features"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Boards",
+            "text": "Move tasks from To do to Done and see where work is stuck."
+          }
+        ],
+        [
+          {
+            "title": "Calendar",
+            "text": "Deadlines and meetings side by side, for the whole team."
+          }
+        ],
+        [
+          {
+            "title": "Reports",
+            "text": "What got done this week, and what will be late, in one look."
+          }
+        ],
+        [
+          {
+            "title": "On your phone",
+            "text": "Check today's tasks on the way in, tick them off on the way out."
+          }
+        ],
+        [
+          {
+            "title": "Files in place",
+            "text": "Every file next to the task it belongs to. No more searching."
+          }
+        ],
+        [
+          {
+            "title": "Private by default",
+            "text": "Your projects are visible only to the people you invite."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [],
+      "id": "band"
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Ready when you are",
+            "text": "Start free today. No card needed, cancel any time."
+          },
+          {
+            "link": "See the plans",
+            "page": "en/pricing"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

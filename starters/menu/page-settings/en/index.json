@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "The {site.name} menu: breakfast, lunch and dinner, drinks and sweets, with prices and diet marks."
+    ]
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "title": "Everything happens at the kitchen table",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Everything happens at the kitchen table",
+      "id": "text"
+    },
+    {
+      "p": "Homework, plans, arguments and the best conversations: why the most important furniture in a house is a table."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-kitchen.jpg",
+            "alt": "Everything happens at the kitchen table"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "We counted: in one week, our kitchen table was an office, a classroom, a workshop and, twice a day, a place to eat.",
+      "id": "text-2"
+    },
+    {
+      "h2": "Make room for it"
+    },
+    {
+      "p": "Clear it every evening. A table with space on it invites people to sit down."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "A table with space on it invites people to sit down."
+        ],
+        [
+          "name",
+          "Ana Ruiz"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "Write here what happens at yours.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Written by"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "en/ana"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Read next"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

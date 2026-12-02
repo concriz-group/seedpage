@@ -1,0 +1,107 @@
+{
+  "title": "Serviços e preços",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Serviços e preços"
+    },
+    {
+      "p": "Todo serviço inclui lavagem e um café ou uma cerveja gelada. Agende pelo WhatsApp ou venha direto: se tiver cadeira livre, ela é sua."
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "prices",
+        "index"
+      ],
+      "rows": [
+        [
+          "source",
+          "services"
+        ]
+      ],
+      "id": "prices"
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "razor.jpg",
+            "alt": "Serviços e preços"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Como os clientes agendam? (para a barbearia)",
+          "Este site é um exemplo: todo botão Agendar abre o WhatsApp com o serviço escrito na mensagem. Troque o número na coluna Link da coleção de serviços, em Dados, ou cole ali o link do seu app de agendamento. Depois apague esta pergunta."
+        ],
+        [
+          "Posso ir sem agendar?",
+          "Pode. Quem agendou tem prioridade, depois atendemos por ordem de chegada."
+        ],
+        [
+          "Aceitam cartão?",
+          "Cartão, dinheiro e Pix."
+        ],
+        [
+          "E se eu me atrasar?",
+          "Esperamos 10 minutos. Depois disso talvez seja preciso remarcar."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Reserve a sua cadeira",
+            "text": "Diga o serviço e o horário que prefere. Confirmamos pelo WhatsApp."
+          },
+          {
+            "link": "Agendar pelo WhatsApp",
+            "href": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "title": "The tools we actually use",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "The tools we actually use",
+      "id": "text"
+    },
+    {
+      "p": "A short, honest list of what is on our desks, and what we stopped paying for."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "post-tools.jpg",
+            "alt": "The tools we actually use"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "We tried everything. What stayed is boring: a notebook, a good chair, a calendar we trust and one app for writing.",
+      "id": "text-2"
+    },
+    {
+      "h2": "What we stopped using"
+    },
+    {
+      "p": "Anything that sent us a notification about itself."
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "What stayed is boring, and that is the point."
+        ],
+        [
+          "name",
+          "Ana Ruiz"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "p": "Write here the tools you would recommend.",
+      "id": "text-3"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Written by"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "en/ana"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Read next"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "limit",
+          "3"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

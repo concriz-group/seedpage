@@ -1,0 +1,28 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "Every Monday, a short e-mail with what got done last week and what is coming up."
+    ],
+    [
+      "tags",
+      "Improvement"
+    ],
+    [
+      "date",
+      "2026-10-21"
+    ],
+    [
+      "og_image",
+      "reports.png"
+    ]
+  ]
+}

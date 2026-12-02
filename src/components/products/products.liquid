@@ -1,0 +1,11 @@
+<ul class="{{ classes }}">
+{% for p in items %}  <li class="products__item">
+    {% if p.image %}<div class="products__media">{{ p.image }}</div>{% endif %}
+    <div class="products__body">
+      <h3 class="products__name">{{ p.name }}</h3>{% if p.price != "" %}
+      <p class="products__price">{{ p.price }}</p>{% endif %}{% if p.description != "" %}
+      <p class="products__description">{{ p.description }}</p>{% endif %}{% if p.buy or p.chat %}
+      <div class="products__actions">{% if p.buy %}<a class="button products__buy" href="{{ p.buy.href }}">{{ p.buy.text }}</a>{% endif %}{% if p.chat %}<a class="button products__chat" href="{{ p.chat.href }}">{{ p.chat.text }}</a>{% endif %}</div>{% endif %}
+    </div>
+  </li>
+{% endfor %}</ul>

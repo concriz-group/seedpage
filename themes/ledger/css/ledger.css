@@ -1,0 +1,13 @@
+/* Ledger: a calm, trustworthy look for professional offices. A serif for headings, linen
+   backgrounds, deep green bands, one warm accent, photos at full width. */
+
+body { font-size: 1.0625rem; letter-spacing: -0.005em; }
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.02em; font-optical-sizing: auto; }
+h1 { font-size: clamp(2.3rem, 1.7rem + 3vw, 4rem); line-height: 1.08; }
+h2 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.7rem); line-height: 1.12; }
+h3, .cards__body strong, .teaser__title { font-family: var(--font-heading); font-weight: 400; font-size: 1.45rem; line-height: 1.2; }
+.button { border-radius: 999px; padding: 0.75em 1.4em; font-weight: 600; }
+
+/* header: light, the logo in the heading font */
+.fragment-header { border-top: 0; background: var(--color-bg); }
+.fragment-header .site-logo { font-size: 1.45rem; font-weight: 500; letter-spacing: -0.02em; }

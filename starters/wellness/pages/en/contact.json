@@ -1,0 +1,110 @@
+{
+  "title": "Visit us",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Visit us"
+    },
+    {
+      "p": "We are on the first floor of a quiet building, five minutes from the central station."
+    },
+    {
+      "name": "facts",
+      "rows": [
+        [
+          "Address",
+          "Rua das Flores 21, 1st floor"
+        ],
+        [
+          "Opening hours",
+          "Monday to Friday 7:00 to 21:00 · Saturday 9:00 to 13:00"
+        ],
+        [
+          "WhatsApp",
+          "+1 555 0100"
+        ],
+        [
+          "E-mail",
+          "hello@example.com"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "studio.jpg",
+            "alt": "Visit us"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Your first class is free",
+            "text": "Tell us which class you would like to try and we keep you a mat."
+          },
+          {
+            "link": "Book on WhatsApp",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20my%20first%20free%20class."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Is the first class really free?",
+          "Yes, one class of your choice, with no commitment."
+        ],
+        [
+          "Can I pause my plan?",
+          "Yes, for holidays or illness. Just tell us."
+        ],
+        [
+          "Do I need to bring anything?",
+          "Comfortable clothes and water. We have mats, blocks and towels."
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

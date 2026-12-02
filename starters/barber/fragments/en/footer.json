@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Barbershop and grooming since 2013. 45 High Street."
+          },
+          {
+            "title": "Opening hours",
+            "text": "Tue to Fri 10:00 to 20:00 · Sat 9:00 to 18:00"
+          },
+          {
+            "title": "Follow us",
+            "text": "Instagram @navalha.barbers"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Walk-ins welcome."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

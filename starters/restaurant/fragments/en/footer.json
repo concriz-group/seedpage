@@ -1,0 +1,70 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "cards",
+      "variants": [
+        "tiles"
+      ],
+      "rows": [
+        [
+          {
+            "image": "plating.jpg",
+            "alt": "Our kitchen"
+          },
+          {
+            "title": "Our kitchen",
+            "text": "Our kitchen"
+          },
+          {
+            "link": "Discover",
+            "page": "en/about"
+          }
+        ],
+        [
+          {
+            "image": "bread.jpg",
+            "alt": "Our menu"
+          },
+          {
+            "title": "Our menu",
+            "text": "Our menu"
+          },
+          {
+            "link": "See the menu",
+            "page": "en/menu"
+          }
+        ],
+        [
+          {
+            "image": "dining-room.jpg",
+            "alt": "Visit us"
+          },
+          {
+            "title": "Visit us",
+            "text": "Visit us"
+          },
+          {
+            "link": "How to find us",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "12 Flower Street, Old Town · +1 555 0100 · hello@example.com"
+    },
+    {
+      "p": "© {site.name}. Write your own footer here."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

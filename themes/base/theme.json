@@ -1,0 +1,5 @@
+{
+  "name": "base",
+  "version": "1.0.0",
+  "contrast": [["color-fg", "color-bg", 4.5], ["color-muted", "color-bg", 4.5], ["color-primary", "color-bg", 4.5], ["color-on-primary", "color-primary", 4.5]]
+}

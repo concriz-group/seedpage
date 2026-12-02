@@ -1,0 +1,254 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "rows": [],
+      "id": "top"
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "product"
+      ],
+      "rows": [
+        [
+          {
+            "image": "board.png",
+            "alt": "The {site.name} board with tasks in four columns"
+          },
+          {
+            "title": "Plan the work. Skip the chaos.",
+            "level": 1,
+            "text": "{site.name} keeps your team's tasks, dates and files in one calm place, so everyone knows what to do next."
+          },
+          {
+            "link": "Start free",
+            "page": "en/pricing"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "stats"
+      ],
+      "rows": [
+        [
+          "teams plan with {site.name}",
+          "12,000+"
+        ],
+        [
+          "tasks finished every week",
+          "1.4 M"
+        ],
+        [
+          "average rating from users",
+          "4.8"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "3",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Features"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "Everything your team needs to ship"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "features"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Boards",
+            "text": "Move tasks from To do to Done and see where work is stuck."
+          }
+        ],
+        [
+          {
+            "title": "Calendar",
+            "text": "Deadlines and meetings side by side, for the whole team."
+          }
+        ],
+        [
+          {
+            "title": "Reports",
+            "text": "What got done this week, and what will be late, in one look."
+          }
+        ],
+        [
+          {
+            "title": "On your phone",
+            "text": "Check today's tasks on the way in, tick them off on the way out."
+          }
+        ],
+        [
+          {
+            "title": "Files in place",
+            "text": "Every file next to the task it belongs to. No more searching."
+          }
+        ],
+        [
+          {
+            "title": "Private by default",
+            "text": "Your projects are visible only to the people you invite."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "image": "calendar.png",
+            "alt": "The {site.name} calendar with a week of meetings"
+          },
+          {
+            "title": "Every date in one calendar",
+            "text": "Deadlines, meetings and launch days in one week view. Drag a task to a new day and everyone sees the change."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Know where you stand",
+            "text": "Planned against finished, week by week. Spot a slipping project before it becomes a late one."
+          },
+          {
+            "image": "reports.png",
+            "alt": "The {site.name} reports with tasks finished by week"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "big"
+      ],
+      "rows": [
+        [
+          "text",
+          "We stopped losing tasks in chat threads. Our launches now land on the day we planned."
+        ],
+        [
+          "name",
+          "Ana Ribeiro"
+        ],
+        [
+          "roles",
+          "Head of marketing, Northwind"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "Questions"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "How do I change this site? (for the site owner)",
+          "This site is an example of a product page made with SeedPage. Change the words in each page, replace the screens in the images, and set your prices in the plans collection, in Data. Then delete this question."
+        ],
+        [
+          "Is there a free plan?",
+          "Yes. Up to three people and three projects, free for as long as you like."
+        ],
+        [
+          "Can I import from another tool?",
+          "Yes. Bring your tasks from a spreadsheet or another planner in a few clicks."
+        ],
+        [
+          "Where is my data kept?",
+          "In data centres in the European Union, encrypted, with a backup every day."
+        ]
+      ],
+      "id": "faq"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [],
+      "id": "band"
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Ready when you are",
+            "text": "Start free today. No card needed, cancel any time."
+          },
+          {
+            "link": "See the plans",
+            "page": "en/pricing"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

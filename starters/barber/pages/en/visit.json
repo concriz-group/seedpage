@@ -1,0 +1,159 @@
+{
+  "title": "Visit us",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Visit us"
+    },
+    {
+      "p": "Two minutes from the market square. Look for the brass scissors over the door."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "shop.jpg",
+            "alt": "Visit us"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "Opening hours"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "week"
+      ],
+      "rows": [
+        [
+          "Monday",
+          "Closed"
+        ],
+        [
+          "Tuesday to Friday",
+          "10:00 to 20:00"
+        ],
+        [
+          "Saturday",
+          "9:00 to 18:00"
+        ],
+        [
+          "Sunday",
+          "Closed"
+        ]
+      ],
+      "id": "hours"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "Where we are"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "week"
+      ],
+      "rows": [
+        [
+          "Address",
+          "45 High Street"
+        ],
+        [
+          "WhatsApp",
+          "+1 555 0100"
+        ],
+        [
+          "Payment",
+          "Card, cash and contactless"
+        ]
+      ],
+      "id": "hours-2"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Book your chair",
+            "text": "Tell us the service and the time that suits you. We confirm on WhatsApp."
+          },
+          {
+            "link": "Book on WhatsApp",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20a%20visit."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Can I walk in without booking?",
+          "Yes. Booked clients go first, then walk-ins in order of arrival."
+        ],
+        [
+          "Can I pay by card?",
+          "Card, cash and contactless."
+        ],
+        [
+          "What if I am late?",
+          "We wait 10 minutes. After that we may need to move your booking."
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

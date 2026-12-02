@@ -1,0 +1,4 @@
+<ul class="{{ classes }}">
+{% for image in images %}    <li>{{ image }}</li>{% unless forloop.last %}
+{% endunless %}{% endfor %}
+</ul>

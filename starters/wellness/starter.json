@@ -1,0 +1,61 @@
+{
+  "name": "wellness",
+  "title": "Ama Studio",
+  "kind": "Yoga studio, clinic or therapist",
+  "segment": "health",
+  "description": "A yoga, pilates or therapy studio, a clinic or a therapist: the classes in a weekly timetable from a table, plans and prices, the teachers, and booking on WhatsApp.",
+  "language": "en",
+  "images": {
+    "class.jpg": {
+      "credit": "Photo by @iamdavidwhipple on Unsplash",
+      "source": "https://unsplash.com/photos/PktK6GuC3U4"
+    },
+    "yoga.jpg": {
+      "credit": "Photo by @johnny_slav on Unsplash",
+      "source": "https://unsplash.com/photos/Mlnt5avLxaY"
+    },
+    "pilates.jpg": {
+      "credit": "Photo by @roxanarxx on Unsplash",
+      "source": "https://unsplash.com/photos/cZ0WYsBFHhs"
+    },
+    "massage.jpg": {
+      "credit": "Photo by @massage_a_domicile on Unsplash",
+      "source": "https://unsplash.com/photos/nMVUTY8_gGw"
+    },
+    "oil.jpg": {
+      "credit": "Photo by @christinhumephoto on Unsplash",
+      "source": "https://unsplash.com/photos/0MoF-Fe0w0A"
+    },
+    "meditation.jpg": {
+      "credit": "Photo by @jareddrice on Unsplash",
+      "source": "https://unsplash.com/photos/NTyBbu66_SI"
+    },
+    "teacher-lia.jpg": {
+      "credit": "Photo by @yogagenapp on Unsplash",
+      "source": "https://unsplash.com/photos/4gcqRf3-f2I"
+    },
+    "teacher-nina.jpg": {
+      "credit": "Photo by @missgypsea on Unsplash",
+      "source": "https://unsplash.com/photos/PBtMTv2rPdU"
+    },
+    "teacher-sofia.jpg": {
+      "credit": "Photo by @aleromophotography on Unsplash",
+      "source": "https://unsplash.com/photos/QkJFDqJxwwA"
+    },
+    "studio.jpg": {
+      "credit": "Photo by @erandesign on Unsplash",
+      "source": "https://unsplash.com/photos/2G2nlUR9VrU"
+    },
+    "stretch.jpg": {
+      "credit": "Photo by @nasimkeshmiri on Unsplash",
+      "source": "https://unsplash.com/photos/twBW7obiOLQ"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Ama Studio",
+      "kind": "Estúdio de yoga, clínica ou terapeuta",
+      "description": "Um estúdio de yoga, pilates ou terapias, uma clínica ou um terapeuta: as aulas numa grade semanal vinda de uma tabela, planos e preços, os professores e agendamento pelo WhatsApp."
+    }
+  }
+}

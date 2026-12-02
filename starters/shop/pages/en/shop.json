@@ -1,0 +1,106 @@
+{
+  "title": "Shop",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Shop"
+    },
+    {
+      "p": "Every piece is made by hand, so sizes and colours vary a little. That is the point."
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Bowls and plates"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "rows": [
+        [
+          "source",
+          "products"
+        ],
+        [
+          "filter",
+          "category = Bowls and plates"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Cups"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "rows": [
+        [
+          "source",
+          "products"
+        ],
+        [
+          "filter",
+          "category = Cups"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "center"
+      ],
+      "rows": [
+        [
+          "Vases"
+        ]
+      ]
+    },
+    {
+      "name": "products",
+      "rows": [
+        [
+          "source",
+          "products"
+        ],
+        [
+          "filter",
+          "category = Vases"
+        ],
+        [
+          "whatsapp",
+          "+1 555 0100"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

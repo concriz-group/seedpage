@@ -1,0 +1,254 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "rows": [],
+      "id": "top"
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "product"
+      ],
+      "rows": [
+        [
+          {
+            "image": "board.png",
+            "alt": "O quadro do {site.name} com tarefas em quatro colunas"
+          },
+          {
+            "title": "Planeje o trabalho. Sem caos.",
+            "level": 1,
+            "text": "O {site.name} reúne tarefas, datas e arquivos da sua equipe num só lugar tranquilo, para todo mundo saber o que fazer em seguida."
+          },
+          {
+            "link": "Comece grátis",
+            "page": "pt-br/pricing"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "stats"
+      ],
+      "rows": [
+        [
+          "equipes planejam com o {site.name}",
+          "12.000+"
+        ],
+        [
+          "tarefas concluídas por semana",
+          "1,4 mi"
+        ],
+        [
+          "nota média dos usuários",
+          "4,8"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "3",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Recursos"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "Tudo de que a sua equipe precisa para entregar"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "features"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Quadros",
+            "text": "Mova as tarefas de A fazer para Feito e veja onde o trabalho travou."
+          }
+        ],
+        [
+          {
+            "title": "Calendário",
+            "text": "Prazos e reuniões lado a lado, para a equipe inteira."
+          }
+        ],
+        [
+          {
+            "title": "Relatórios",
+            "text": "O que foi feito na semana e o que vai atrasar, num relance."
+          }
+        ],
+        [
+          {
+            "title": "No celular",
+            "text": "Veja as tarefas do dia no caminho e marque como feitas na volta."
+          }
+        ],
+        [
+          {
+            "title": "Arquivos no lugar",
+            "text": "Cada arquivo junto da tarefa a que pertence. Chega de procurar."
+          }
+        ],
+        [
+          {
+            "title": "Privado por padrão",
+            "text": "Seus projetos só aparecem para quem você convidar."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "image": "calendar.png",
+            "alt": "O calendário do {site.name} com uma semana de reuniões"
+          },
+          {
+            "title": "Todas as datas num calendário",
+            "text": "Prazos, reuniões e dias de lançamento numa visão da semana. Arraste uma tarefa para outro dia e todos veem a mudança."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "columns",
+      "variants": [
+        "showcase"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Saiba onde você está",
+            "text": "Planejado contra concluído, semana a semana. Perceba um projeto escorregando antes que ele atrase."
+          },
+          {
+            "image": "reports.png",
+            "alt": "Os relatórios do {site.name} com tarefas concluídas por semana"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "big"
+      ],
+      "rows": [
+        [
+          "text",
+          "Paramos de perder tarefas em conversas de chat. Nossos lançamentos agora saem no dia planejado."
+        ],
+        [
+          "name",
+          "Ana Ribeiro"
+        ],
+        [
+          "roles",
+          "Diretora de marketing, Northwind"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "Perguntas"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Como mudo este site? (para quem cuida do site)",
+          "Este site é um exemplo de página de produto feita com o SeedPage. Troque os textos de cada página, substitua as telas nas imagens e coloque seus preços na coleção de planos, em Dados. Depois apague esta pergunta."
+        ],
+        [
+          "Existe plano grátis?",
+          "Sim. Até três pessoas e três projetos, grátis pelo tempo que quiser."
+        ],
+        [
+          "Posso importar de outra ferramenta?",
+          "Sim. Traga suas tarefas de uma planilha ou de outro planejador em poucos cliques."
+        ],
+        [
+          "Onde ficam os meus dados?",
+          "Em data centers na União Europeia, criptografados, com backup todos os dias."
+        ]
+      ],
+      "id": "faq"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [],
+      "id": "band"
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Pronto quando você estiver",
+            "text": "Comece grátis hoje. Sem cartão, cancele quando quiser."
+          },
+          {
+            "link": "Ver os planos",
+            "page": "pt-br/pricing"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

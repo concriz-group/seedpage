@@ -1,0 +1,43 @@
+{
+  "name": "launch",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#111827",
+    "color-bg": "#ffffff",
+    "color-muted": "#4b5563",
+    "color-line": "#e5e7eb",
+    "color-primary": "#15803d",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#f3f6f4",
+    "color-dark": "#0b1210",
+    "color-accent": "#4ade80",
+    "font-body": "Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "max-width": "76rem",
+    "radius": "14px"
+  },
+  "palettes": [
+    {"name": "green", "label": {"en": "Green", "pt-BR": "Verde"}, "tokens": {"color-primary": "#15803d", "color-dark": "#0b1210", "color-accent": "#4ade80", "color-surface": "#f3f6f4"}},
+    {"name": "indigo", "label": {"en": "Indigo", "pt-BR": "Índigo"}, "tokens": {"color-primary": "#4338ca", "color-dark": "#0e0f1f", "color-accent": "#a5b4fc", "color-surface": "#f3f4fb"}},
+    {"name": "ocean", "label": {"en": "Ocean", "pt-BR": "Oceano"}, "tokens": {"color-primary": "#0369a1", "color-dark": "#07131c", "color-accent": "#7dd3fc", "color-surface": "#f1f6f9"}},
+    {"name": "coral", "label": {"en": "Coral", "pt-BR": "Coral"}, "tokens": {"color-primary": "#c2410c", "color-dark": "#17100c", "color-accent": "#fdba74", "color-surface": "#fbf5f1"}},
+    {"name": "graphite", "label": {"en": "Graphite", "pt-BR": "Grafite"}, "tokens": {"color-primary": "#374151", "color-dark": "#0d0f12", "color-accent": "#fde047", "color-surface": "#f4f5f6"}}
+  ],
+  "contrast": [["#ffffff", "color-primary", 4.5], ["color-primary", "color-surface", 4.5], ["color-dark", "color-accent", 4.5], ["color-muted", "color-surface", 4.5]],
+  "fonts": [
+    { "id": "inter", "src": "fonts/inter-latin-variable.woff2" }
+  ],
+  "variants": {
+    "hero": ["product"],
+    "title": ["eyebrow"],
+    "cards": ["features"],
+    "columns": ["showcase"],
+    "products": ["tiers"],
+    "quote": ["big"]
+  },
+  "styles": [
+    { "id": "fonts", "src": "css/fonts.css" },
+    { "id": "launch", "src": "css/launch.css" }
+  ]
+}

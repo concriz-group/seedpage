@@ -1,0 +1,42 @@
+{
+  "site": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "name",
+      "{site.name}"
+    ],
+    [
+      "default_language",
+      "en"
+    ],
+    [
+      "other_languages",
+      "pt-BR"
+    ],
+    [
+      "title_template",
+      "{title} · {site}"
+    ],
+    [
+      "default_og_image",
+      "cover.jpg"
+    ],
+    [
+      "theme",
+      "canteen"
+    ]
+  ],
+  "theme": [
+    [
+      "token",
+      "value"
+    ],
+    [
+      "color-accent",
+      "#d8f36a"
+    ]
+  ]
+}

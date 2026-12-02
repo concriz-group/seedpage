@@ -1,0 +1,156 @@
+{
+  "title": "About us",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "About us"
+    },
+    {
+      "p": "{site.name} opened in 2015 as a small family kitchen. Ten years later we are still a small kitchen, with a bigger table."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "dining-room.jpg",
+            "alt": "Our dining room"
+          },
+          "The dining room, ready for the evening."
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "lead",
+      "rows": [
+        [
+          "A neighbourhood bistro where the menu follows the market, the bread comes out of our oven every morning and the wine comes from people we know."
+        ]
+      ],
+      "id": "lead"
+    },
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "Our kitchen",
+            "text": "We cook what the season brings and bake our bread every morning. Write here how you cook."
+          },
+          {
+            "title": "Our suppliers",
+            "text": "Farmers and fishermen we know by name, most of them less than an hour away."
+          },
+          {
+            "title": "Our wines",
+            "text": "From small producers we visit every year, many of them organic."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "frieze"
+      ],
+      "rows": []
+    },
+    {
+      "name": "gallery",
+      "variants": [
+        "pair"
+      ],
+      "rows": [
+        [
+          {
+            "image": "plating.jpg",
+            "alt": "A dish being plated"
+          },
+          {
+            "image": "bread.jpg",
+            "alt": "Bread from our oven"
+          },
+          {
+            "image": "chef.jpg",
+            "alt": "Our chef at the stove"
+          },
+          {
+            "image": "wine.jpg",
+            "alt": "A glass of red wine"
+          }
+        ]
+      ],
+      "id": "gallery"
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "centered"
+      ],
+      "rows": [
+        [
+          "text",
+          "“The kind of place you keep for the people you love: a risotto we still talk about, and a table that never felt rushed.”"
+        ],
+        [
+          "name",
+          "Maria Costa"
+        ],
+        [
+          "roles",
+          "Dinner for two, October"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Book a table",
+            "text": "Call us or send a message. We always keep a few tables for walk-ins."
+          },
+          {
+            "link": "How to find us",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

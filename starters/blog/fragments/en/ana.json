@@ -1,0 +1,25 @@
+{
+  "title": "ana",
+  "content": [
+    {
+      "name": "profile",
+      "rows": [
+        [
+          "photo",
+          {
+            "image": "ana.jpg",
+            "alt": "Ana Ruiz"
+          }
+        ],
+        [
+          "name",
+          "Ana Ruiz"
+        ],
+        [
+          "roles",
+          "Editor, writes about habits and home"
+        ]
+      ]
+    }
+  ]
+}

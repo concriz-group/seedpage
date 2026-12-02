@@ -1,0 +1,94 @@
+{
+  "title": "About",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "About"
+    },
+    {
+      "p": "{site.name} is a two-person studio. We make tableware we want to use ourselves."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "wheel.jpg",
+            "alt": "About"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "How we started",
+            "text": "Write your story here: how you learned, where you work, why you make what you make."
+          },
+          {
+            "title": "Our clay",
+            "text": "Stoneware from a local supplier, glazes mixed in the studio, no lead."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "gallery",
+      "rows": [
+        [
+          {
+            "image": "clay-vases.jpg",
+            "alt": "Clay vases in earthy glazes"
+          },
+          {
+            "image": "morning-mug.jpg",
+            "alt": "A stoneware mug of morning coffee"
+          },
+          {
+            "image": "serving-bowl.jpg",
+            "alt": "A wide serving bowl on a wooden table"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "rows": [
+        [
+          "text",
+          "The bowls are even more beautiful in person. We use them every single day."
+        ],
+        [
+          "name",
+          "Clara M."
+        ],
+        [
+          "roles",
+          "Bought the serving bowl"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

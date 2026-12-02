@@ -1,0 +1,47 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "p": "Free shipping over € 80 · Made by hand, in small batches"
+    },
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Shop",
+                "page": "en/shop"
+              },
+              {
+                "link": "About",
+                "page": "en/about"
+              },
+              {
+                "link": "Help",
+                "page": "en/help"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

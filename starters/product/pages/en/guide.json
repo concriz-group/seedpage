@@ -1,0 +1,54 @@
+{
+  "title": "Get started",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Get started"
+    },
+    {
+      "p": "Your first project in ten minutes. Follow these steps, then make it your own."
+    },
+    {
+      "name": "toc",
+      "rows": [],
+      "id": "toc"
+    },
+    {
+      "h2": "Create a project"
+    },
+    {
+      "p": "Press New project, give it a name and choose who can see it. A project can be a launch, a client or a team's week."
+    },
+    {
+      "h2": "Invite your team"
+    },
+    {
+      "p": "Open Members and type their e-mail addresses. Each person gets a link to join; nobody needs a password to see what you share."
+    },
+    {
+      "h2": "Add tasks"
+    },
+    {
+      "p": "Write one task per line in To do. Give each one a person and a date. Drag a task to the next column when its state changes."
+    },
+    {
+      "h2": "Plan the dates"
+    },
+    {
+      "p": "Open Calendar to see every date of the project. Drag a task to another day to move its deadline."
+    },
+    {
+      "h2": "Check how it goes"
+    },
+    {
+      "p": "Reports show what got done each week and what is at risk. Share the page with whoever needs to know."
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

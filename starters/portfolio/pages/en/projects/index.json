@@ -1,0 +1,54 @@
+{
+  "title": "Projects",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Projects"
+    },
+    {
+      "p": "Houses, apartments, offices and cafés. Each one starts with the people who will use it."
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "projects",
+        "filter"
+      ],
+      "rows": [
+        [
+          "projects"
+        ],
+        [
+          "sort",
+          "date"
+        ]
+      ]
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "giant"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Have a space in mind?",
+            "text": "Tell us about it: a room, a house or a whole floor. The first conversation is on us."
+          },
+          {
+            "link": "Let's talk",
+            "page": "en/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

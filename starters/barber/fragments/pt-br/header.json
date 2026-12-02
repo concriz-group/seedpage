@@ -1,0 +1,51 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "variants": [
+        "last-button"
+      ],
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Serviços",
+                "page": "pt-br/services"
+              },
+              {
+                "link": "Equipe",
+                "page": "pt-br/team"
+              },
+              {
+                "link": "Loja",
+                "page": "pt-br/shop"
+              },
+              {
+                "link": "Agendar",
+                "page": "pt-br/visit"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

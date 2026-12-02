@@ -1,0 +1,300 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "barber"
+      ],
+      "rows": [
+        [
+          {
+            "image": "style.jpg",
+            "alt": "Sharp cuts, hot towels, good company"
+          },
+          {
+            "title": "Sharp cuts, hot towels, good company",
+            "level": 1,
+            "text": "A barbershop and men's grooming studio since 2013. Pick a service and book in a minute on WhatsApp."
+          },
+          {
+            "link": "See services and prices",
+            "page": "en/services"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "rating"
+      ],
+      "rows": [
+        [
+          "on Google, from 1,200 reviews",
+          "4.9"
+        ],
+        [
+          "clients every month",
+          "600+"
+        ],
+        [
+          "years on this corner",
+          "12"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "What we do"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "frames"
+      ],
+      "rows": [
+        [
+          {
+            "image": "cut.jpg",
+            "alt": "Hair"
+          },
+          {
+            "title": "Hair",
+            "text": "Classic cuts, fades and colour."
+          },
+          {
+            "link": "Prices",
+            "page": "en/services"
+          }
+        ],
+        [
+          {
+            "image": "beard.jpg",
+            "alt": "Beard"
+          },
+          {
+            "title": "Beard",
+            "text": "Trims, line-ups and the hot towel shave."
+          },
+          {
+            "link": "Prices",
+            "page": "en/services"
+          }
+        ],
+        [
+          {
+            "image": "towel.jpg",
+            "alt": "Face and care"
+          },
+          {
+            "title": "Face and care",
+            "text": "Cleansing, masks and eyebrows."
+          },
+          {
+            "link": "Prices",
+            "page": "en/services"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "Most booked"
+        ]
+      ]
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "prices"
+      ],
+      "rows": [
+        [
+          "source",
+          "services"
+        ],
+        [
+          "filter",
+          "tags = Favourite"
+        ]
+      ],
+      "id": "prices"
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "Full price list",
+            "page": "en/services"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "What clients say"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "reviews"
+      ],
+      "rows": [
+        [
+          "",
+          {
+            "title": "Lucas P.",
+            "text": "Best fade in town. Rafa takes his time and it shows."
+          }
+        ],
+        [
+          "",
+          {
+            "title": "Marco T.",
+            "text": "The hot towel shave is the most relaxing half hour of my month."
+          }
+        ],
+        [
+          "",
+          {
+            "title": "André S.",
+            "text": "Took my son for his first cut: patient, kind and quick."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-accent"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-accent"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Give a gift card",
+            "text": "A cut, a shave or the full ritual, for someone who deserves it."
+          },
+          {
+            "link": "Ask on WhatsApp",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20a%20gift%20card."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "ornament"
+      ],
+      "rows": [
+        [
+          "The team"
+        ]
+      ]
+    },
+    {
+      "name": "cards",
+      "variants": [
+        "barbers"
+      ],
+      "rows": [
+        [
+          {
+            "image": "barber-theo.jpg",
+            "alt": "Theo"
+          },
+          {
+            "title": "Theo",
+            "text": "Founder. Classic cuts and hot towel shaves."
+          },
+          {
+            "link": "Book with Theo",
+            "href": "https://wa.me/15550100?text=Book%20with%20Theo."
+          }
+        ],
+        [
+          {
+            "image": "barber-rafa.jpg",
+            "alt": "Rafa"
+          },
+          {
+            "title": "Rafa",
+            "text": "Fades, textures and modern styles."
+          },
+          {
+            "link": "Book with Rafa",
+            "href": "https://wa.me/15550100?text=Book%20with%20Rafa."
+          }
+        ],
+        [
+          {
+            "image": "cut.jpg",
+            "alt": "Bruno"
+          },
+          {
+            "title": "Bruno",
+            "text": "Beards, colour and the full ritual."
+          },
+          {
+            "link": "Book with Bruno",
+            "href": "https://wa.me/15550100?text=Book%20with%20Bruno."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

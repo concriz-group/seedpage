@@ -1,0 +1,118 @@
+{
+  "title": "Café Aurora",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Café Aurora"
+    },
+    {
+      "p": "Um café de bairro com um balcão comprido e uma janela grande."
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "specs"
+      ],
+      "rows": [
+        [
+          "Cliente",
+          "Café Aurora"
+        ],
+        [
+          "Ano",
+          "2023"
+        ],
+        [
+          "Local",
+          "Lisboa"
+        ],
+        [
+          "Área",
+          "70 m²"
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "aurora-1.jpg",
+            "alt": "Café Aurora"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "O balcão é o centro da sala, para quem faz o café ver todo mundo."
+    },
+    {
+      "p": "Plantas, tijolo e aço preto, fáceis de limpar na hora de fechar."
+    },
+    {
+      "name": "gallery",
+      "variants": [
+        "stack"
+      ],
+      "rows": [
+        [
+          {
+            "image": "aurora-2.jpg",
+            "alt": "Café Aurora"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Mais projetos"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "related",
+        "projects"
+      ],
+      "rows": [
+        [
+          "projects"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "2"
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

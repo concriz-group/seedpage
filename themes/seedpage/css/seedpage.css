@@ -1,0 +1,31 @@
+/* SeedPage: the brand over launch. The logo's green, a deep forest cover with a field of seeds,
+   feature tiles marked with the logo's folded page, and inline code that reads as a command. */
+
+/* links in the text: underlined in the primary green */
+main p a:not(.button), main li a:not(.button) { color: var(--color-primary); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+/* hero (product): the forest cover, the green glow over a faint field of dots */
+.hero.product {
+  background:
+    radial-gradient(55% 45% at 50% 0%, color-mix(in srgb, var(--color-brand) 38%, transparent), transparent 72%),
+    radial-gradient(circle, color-mix(in srgb, var(--color-accent) 16%, transparent) 1px, transparent 1.6px) 0 0 / 22px 22px,
+    var(--color-dark);
+}
+.hero.product h1 :is(em, strong) { font-style: normal; color: var(--color-accent); }
+
+/* the eyebrow line in the brand's green */
+.title.eyebrow { color: var(--color-primary); }
+
+/* cards (features): the logo's folded page as the mark */
+.cards.features .cards__item::before {
+  width: 1.9rem;
+  height: 2.3rem;
+  border-radius: 3px;
+  background:
+    linear-gradient(to bottom left, transparent 50%, #c9ecd6 50%) top right / 0.65rem 0.65rem no-repeat,
+    var(--color-brand);
+  clip-path: polygon(0 0, calc(100% - 0.65rem) 0, 100% 0.65rem, 100% 100%, 0 100%);
+}
+
+/* inline code: a command in the guides */
+main code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.88em; background: var(--color-surface); color: var(--color-dark); border: 1px solid var(--color-line); }

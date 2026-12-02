@@ -1,0 +1,54 @@
+{
+  "title": "Projetos",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Projetos"
+    },
+    {
+      "p": "Casas, apartamentos, escritórios e cafés. Cada um começa pelas pessoas que vão usar o espaço."
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "projects",
+        "filter"
+      ],
+      "rows": [
+        [
+          "projects"
+        ],
+        [
+          "sort",
+          "date"
+        ]
+      ]
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "giant"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Tem um espaço em mente?",
+            "text": "Conte para nós: um cômodo, uma casa ou um andar inteiro. A primeira conversa é por nossa conta."
+          },
+          {
+            "link": "Vamos conversar",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

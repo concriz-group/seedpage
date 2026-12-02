@@ -1,0 +1,62 @@
+{
+  "title": "Preços",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Preços"
+    },
+    {
+      "p": "Comece grátis. Mude de plano quando a equipe crescer."
+    },
+    {
+      "name": "products",
+      "variants": [
+        "tiers"
+      ],
+      "rows": [
+        [
+          "source",
+          "plans"
+        ]
+      ],
+      "id": "plans"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "Perguntas"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Como as pessoas pagam? (para quem cuida do site)",
+          "Cada botão de plano leva ao link da coleção de planos, em Dados: cole ali a página de cadastro ou de pagamento do seu produto. Depois apague esta pergunta."
+        ],
+        [
+          "Posso mudar de plano depois?",
+          "Sim, a qualquer momento. A diferença é calculada dia a dia."
+        ],
+        [
+          "Vocês dão desconto?",
+          "Dois meses grátis nos planos anuais, e metade do preço para escolas e ONGs."
+        ]
+      ],
+      "id": "faq"
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

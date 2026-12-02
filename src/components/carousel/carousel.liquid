@@ -1,0 +1,15 @@
+<section class="{{ classes }}" aria-roledescription="carousel" aria-label="{{ labels.carousel }}" data-carousel{% if autoplay %} data-autoplay{% endif %}>
+<div class="carousel__slides" id="{{ id }}">
+{% for slide in slides %}<div class="carousel__slide" role="group" aria-roledescription="slide" aria-label="{{ slide.label }}">
+{{ slide.teaser }}
+</div>
+{% endfor %}</div>
+<div class="carousel__controls" hidden>
+<button class="carousel__previous" type="button" aria-controls="{{ id }}">{{ labels.previous }}</button>
+<button class="carousel__next" type="button" aria-controls="{{ id }}">{{ labels.next }}</button>
+{% if autoplay %}<button class="carousel__pause" type="button" data-play="{{ labels.play }}" data-pause="{{ labels.pause }}">{{ labels.pause }}</button>
+{% endif %}<div class="carousel__indicators">
+{% for slide in slides %}<button class="carousel__indicator" type="button" aria-label="{{ slide.go_to }}"></button>
+{% endfor %}</div>
+</div>
+</section>

@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Rua do Mercado, 12, ao lado da estação velha."
+          },
+          {
+            "title": "Horários",
+            "text": "Todos os dias, das 8h às 23h. A cozinha fecha às 22h30."
+          },
+          {
+            "title": "Siga a gente",
+            "text": "Instagram @folha.cozinha"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Preços com impostos incluídos."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

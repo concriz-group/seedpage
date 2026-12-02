@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeedPage</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/wizard.css">
+<script src="/wizard.js" defer></script>
+</head>
+<body>
+<header class="bar"><a id="all-sites" href="/" data-text="wizard.allSites" hidden></a><strong data-text="wizard.title"></strong><span id="account"></span></header>
+<main>
+  <section id="gallery" hidden>
+    <div id="sites" hidden>
+      <h2 data-text="wizard.sites.title"></h2>
+      <ul id="site-list" class="sites"></ul>
+    </div>
+    <h1 data-text="wizard.gallery.title"></h1>
+    <p data-text="wizard.gallery.text"></p>
+    <ul id="starters" class="cards"></ul>
+  </section>
+
+  <section id="customize" hidden>
+    <h1 data-text="wizard.customize.title"></h1>
+    <div class="split">
+      <form id="choices">
+        <label><span data-text="wizard.customize.name"></span><input id="name" maxlength="80" autocomplete="off"></label>
+        <div id="languages">
+          <label><span data-text="wizard.customize.language"></span><select id="language"></select></label>
+          <fieldset>
+            <legend data-text="wizard.customize.also"></legend>
+            <div id="also" class="also"></div>
+          </fieldset>
+          <p class="hint" id="translate-row" hidden><span data-text="wizard.customize.translateText"></span> <a id="translate-link" href="/translate" target="_blank" rel="noopener" data-text="wizard.customize.translate"></a></p>
+        </div>
+        <fieldset id="storage" hidden>
+          <legend data-text="wizard.customize.storage"></legend>
+          <label class="option" data-storage="folder"><input type="radio" name="storage" value="folder"><span><strong data-text="wizard.customize.storageLocal"></strong> <span class="hint" data-text="wizard.customize.storageLocalHint"></span></span></label>
+          <label class="option" data-storage="git"><input type="radio" name="storage" value="git"><span><strong data-text="wizard.customize.storageGit"></strong> <span class="hint" data-text="wizard.customize.storageGitHint"></span></span></label>
+          <label class="option" data-storage="drive"><input type="radio" name="storage" value="drive"><span><strong data-text="wizard.customize.storageDrive"></strong> <span class="hint" data-text="wizard.customize.storageDriveHint"></span></span></label>
+          <div id="git-options" hidden>
+            <fieldset id="visibility">
+              <legend data-text="wizard.customize.visibility"></legend>
+              <label class="option"><input type="radio" name="visibility" value="private" checked><span><strong data-text="wizard.customize.visibilityPrivate"></strong> <span class="hint" data-text="wizard.customize.visibilityPrivateHint"></span></span></label>
+              <label class="option"><input type="radio" name="visibility" value="public"><span><strong data-text="wizard.customize.visibilityPublic"></strong> <span class="hint" data-text="wizard.customize.visibilityPublicHint"></span></span></label>
+            </fieldset>
+            <div id="why-two" class="why">
+              <p data-text="wizard.customize.whyTwo"></p>
+              <ul><li data-text="wizard.customize.whySources"></li><li data-text="wizard.customize.whyPages"></li></ul>
+            </div>
+            <label id="owner-row"><span data-text="wizard.customize.owner"></span><input id="owner" class="text" maxlength="39" autocomplete="off" spellcheck="false"><span class="hint" data-text="wizard.customize.ownerHint"></span></label>
+            <label id="sources-row"><span id="sources-label" data-text="wizard.customize.sourcesRepo"></span><input id="sources-repo" class="text" maxlength="100" autocomplete="off" spellcheck="false"><span class="hint" data-text="wizard.customize.repoAuto"></span></label>
+            <label id="pages-row"><span data-text="wizard.customize.pagesRepo"></span><input id="pages-repo" class="text" maxlength="100" autocomplete="off" spellcheck="false"><span class="hint" data-text="wizard.customize.pagesRepoHint"></span></label>
+          </div>
+        </fieldset>
+        <fieldset id="palette-row"><legend data-text="wizard.customize.color"></legend><div id="palette" class="palette"></div><p id="palette-name" class="hint palette__name"></p></fieldset>
+        <p class="hint" data-text="wizard.customize.logoLater"></p>
+        <p id="choice-error" class="error" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="back" data-text="wizard.customize.back"></button>
+          <button type="submit" class="primary" data-text="wizard.customize.create"></button>
+        </div>
+      </form>
+      <figure class="frame">
+        <figcaption><span data-text="wizard.customize.previewTitle"></span> <span id="previewing" data-text="wizard.customize.previewing" hidden></span></figcaption>
+        <iframe id="preview" title="Preview"></iframe>
+      </figure>
+    </div>
+  </section>
+
+  <section id="progress" hidden>
+    <h1 id="progress-title"></h1>
+    <ol id="steps" class="steps"></ol>
+    <p id="progress-error" class="error" role="alert"></p>
+    <div class="actions" id="progress-actions" hidden>
+      <button type="button" id="progress-back" data-text="wizard.progress.back"></button>
+      <button type="button" id="retry" class="primary" data-text="wizard.progress.retry"></button>
+    </div>
+  </section>
+
+  <section id="done" hidden>
+    <h1 data-text="wizard.done.title"></h1>
+    <p id="done-text" data-text="wizard.done.text"></p>
+    <p class="actions">
+      <a id="edit" class="button primary" data-text="wizard.done.edit" hidden></a>
+      <a id="new-tab" class="button primary" target="_blank" rel="noopener" data-text="wizard.done.newTab"></a>
+      <a id="folder" class="button" target="_blank" rel="noopener" data-text="wizard.done.folder"></a>
+      <button type="button" id="online" class="primary" data-text="wizard.done.online"></button>
+      <button type="button" id="another" data-text="wizard.done.another"></button>
+    </p>
+  </section>
+
+  <section id="where" hidden>
+    <h1 data-text="wizard.where.title"></h1>
+    <fieldset id="hosts" class="hosts">
+      <legend data-text="wizard.host.where"></legend>
+      <label><input type="radio" name="host" value="github-pages" checked> <span><strong data-text="wizard.host.github-pages"></strong> <span class="hint" data-text="wizard.host.about.github-pages"></span></span></label>
+      <label><input type="radio" name="host" value="cloudflare-pages"> <span><strong data-text="wizard.host.cloudflare-pages"></strong> <span class="hint" data-text="wizard.host.about.cloudflare-pages"></span></span></label>
+    </fieldset>
+    <p id="where-note" class="hint"></p>
+    <p class="actions">
+      <button type="button" id="where-publish" class="primary" data-text="wizard.where.publish"></button>
+      <button type="button" id="where-back" data-text="wizard.where.back"></button>
+    </p>
+  </section>
+
+  <section id="cloudflare" hidden>
+    <h1 data-text="wizard.token.title"></h1>
+    <p data-text="wizard.token.why"></p>
+    <ol class="token-steps">
+      <li><span data-text="wizard.token.open"></span> <a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">dash.cloudflare.com/profile/api-tokens</a></li>
+      <li data-text="wizard.token.custom"></li>
+      <li data-text="wizard.token.permission"></li>
+      <li data-text="wizard.token.paste"></li>
+    </ol>
+    <label class="field"><span data-text="wizard.token.field"></span> <input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+    <div id="token-accounts" hidden></div>
+    <p id="token-error" class="error" role="alert"></p>
+    <p class="actions">
+      <button type="button" id="token-connect" class="primary" data-text="wizard.token.connect"></button>
+      <button type="button" id="token-back" data-text="wizard.where.back"></button>
+    </p>
+  </section>
+
+  <section id="live" hidden>
+    <h1 data-text="wizard.live.title"></h1>
+    <p data-text="wizard.live.text"></p>
+    <p><a id="live-url" class="address" target="_blank" rel="noopener"></a></p>
+    <p id="live-dns" hidden></p>
+    <p id="live-left" hidden><span data-text="wizard.live.left"></span> <a id="live-left-url" target="_blank" rel="noopener"></a></p>
+    <p class="actions">
+      <a id="live-open" class="button primary" target="_blank" rel="noopener" data-text="wizard.live.open"></a>
+      <button type="button" id="live-back" data-text="wizard.done.another"></button>
+    </p>
+  </section>
+</main>
+</body>
+</html>

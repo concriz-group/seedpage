@@ -1,0 +1,6 @@
+<figure class="{{ classes }}">
+  <blockquote class="quote__text">{{ text }}</blockquote>
+{%- if name != "" or photo %}
+  <figcaption class="quote__by">{% if photo %}{{ photo.html }}{% endif %}<span class="quote__who"><span class="quote__name">{{ name }}</span>{% if roles != "" %}<span class="quote__roles">{{ roles }}</span>{% endif %}</span></figcaption>
+{%- endif %}
+</figure>

@@ -1,0 +1,55 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "variants": [
+        "last-button"
+      ],
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "O que fazemos",
+                "page": "pt-br/what-we-do"
+              },
+              {
+                "link": "Voluntariado",
+                "page": "pt-br/volunteer"
+              },
+              {
+                "link": "Notícias",
+                "page": "pt-br/news/index"
+              },
+              {
+                "link": "Quem somos",
+                "page": "pt-br/about"
+              },
+              {
+                "link": "Doar",
+                "page": "pt-br/donate"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

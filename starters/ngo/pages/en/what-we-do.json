@@ -1,0 +1,118 @@
+{
+  "title": "What we do",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "What we do"
+    },
+    {
+      "p": "Three programmes, one river. Everything we do is done by volunteers, with the support of people who give every month."
+    },
+    {
+      "name": "teaser",
+      "variants": [
+        "side"
+      ],
+      "rows": [
+        [
+          "image",
+          {
+            "image": "bottle.jpg",
+            "alt": "River clean-ups"
+          }
+        ],
+        [
+          "title",
+          "River clean-ups"
+        ],
+        [
+          "text",
+          "Once a month, on a Saturday morning, we choose a stretch of the river and clean both banks. We bring gloves, bags and coffee; you bring good shoes. Everything we take out is weighed and recycled when possible."
+        ]
+      ]
+    },
+    {
+      "name": "teaser",
+      "variants": [
+        "side"
+      ],
+      "rows": [
+        [
+          "image",
+          {
+            "image": "kids-play.jpg",
+            "alt": "Schools by the river"
+          }
+        ],
+        [
+          "title",
+          "Schools by the river"
+        ],
+        [
+          "text",
+          "With the city's schools we run classes by the water: how a river works, what lives in it and what harms it. Children go home and explain it to their parents."
+        ]
+      ]
+    },
+    {
+      "name": "teaser",
+      "variants": [
+        "side"
+      ],
+      "rows": [
+        [
+          "image",
+          {
+            "image": "shovels.jpg",
+            "alt": "Replanting the banks"
+          }
+        ],
+        [
+          "title",
+          "Replanting the banks"
+        ],
+        [
+          "text",
+          "Every winter we plant native trees along the banks. They hold the soil when the river rises, shade the water in summer and bring back birds and fish."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "variants": [
+        "river"
+      ],
+      "id": "river",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Join the next clean-up",
+            "text": "No experience needed: we explain everything on the day."
+          },
+          {
+            "link": "See the next dates",
+            "page": "en/volunteer"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

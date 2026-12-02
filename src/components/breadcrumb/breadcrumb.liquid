@@ -1,0 +1,5 @@
+<nav class="{{ classes }}" aria-label="{{ label }}">
+<ol class="breadcrumb__list">
+{% for item in items %}{% if item.current %}<li class="breadcrumb__item" aria-current="page">{{ item.text }}</li>{% elsif item.href %}<li class="breadcrumb__item"><a class="breadcrumb__link" href="{{ item.href }}">{{ item.text }}</a></li>{% else %}<li class="breadcrumb__item">{{ item.text }}</li>{% endif %}
+{% endfor %}</ol>
+</nav>

@@ -1,0 +1,45 @@
+{
+  "title": "Mutirão na foz do rio",
+  "content": [
+    {
+      "name": "event",
+      "rows": [
+        [
+          "title",
+          "Mutirão na foz do rio"
+        ],
+        [
+          "summary",
+          "Onde o rio encontra o mar e termina um ano inteiro de plástico."
+        ],
+        [
+          "image",
+          {
+            "image": "bags.jpg",
+            "alt": "Mutirão na foz do rio"
+          }
+        ],
+        [
+          "start",
+          "2027-01-23"
+        ],
+        [
+          "place",
+          "Foz do rio, praia sul"
+        ],
+        [
+          "meeting",
+          "Píer dos pescadores, 9h"
+        ],
+        [
+          "activity",
+          "clean-up"
+        ],
+        [
+          "description",
+          "O maior dia do inverno, com a associação dos pescadores. Botas ajudam; a areia é molhada. O almoço é por nossa conta para quem fica até a uma."
+        ]
+      ]
+    }
+  ]
+}

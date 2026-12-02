@@ -1,0 +1,65 @@
+{
+  "name": "ngo",
+  "title": "Rio Vivo",
+  "kind": "Non-profit or community project",
+  "segment": "nonprofit",
+  "description": "A non-profit or community project: the cause and its impact in numbers, what it does, how to volunteer with the next dates, donations through payment links, and news.",
+  "language": "en",
+  "images": {
+    "team.jpg": {
+      "credit": "Photo by @silverkblack on Unsplash",
+      "source": "https://unsplash.com/photos/NGdaKKVt4w0"
+    },
+    "bags.jpg": {
+      "credit": "Photo by @silverkblack on Unsplash",
+      "source": "https://unsplash.com/photos/GFb7OjzFlE0"
+    },
+    "bottle.jpg": {
+      "credit": "Photo by @silverkblack on Unsplash",
+      "source": "https://unsplash.com/photos/T8655iCHblw"
+    },
+    "park.jpg": {
+      "credit": "Photo by @silverkblack on Unsplash",
+      "source": "https://unsplash.com/photos/U20gjfPjtuI"
+    },
+    "smile.jpg": {
+      "credit": "Photo by @silverkblack on Unsplash",
+      "source": "https://unsplash.com/photos/VMCIvrcUCMk"
+    },
+    "river.jpg": {
+      "credit": "Photo by @victorsutty on Unsplash",
+      "source": "https://unsplash.com/photos/Ezbygw-cigE"
+    },
+    "lake.jpg": {
+      "credit": "Photo by @jakehills on Unsplash",
+      "source": "https://unsplash.com/photos/TfJKSjoESc4"
+    },
+    "kids-forest.jpg": {
+      "credit": "Photo by @markusspiske on Unsplash",
+      "source": "https://unsplash.com/photos/1S0-pHmQ-TY"
+    },
+    "kids-play.jpg": {
+      "credit": "Photo by @robbie36 on Unsplash",
+      "source": "https://unsplash.com/photos/tvc5imO5pXk"
+    },
+    "planting.jpg": {
+      "credit": "Photo by @blakewisz on Unsplash",
+      "source": "https://unsplash.com/photos/Eg2LI9_3UMQ"
+    },
+    "shovels.jpg": {
+      "credit": "Photo by @victxri on Unsplash",
+      "source": "https://unsplash.com/photos/2obBFGDL9xM"
+    },
+    "seedlings.jpg": {
+      "credit": "Photo by @honeypoppet on Unsplash",
+      "source": "https://unsplash.com/photos/q13Zq1Jufks"
+    }
+  },
+  "i18n": {
+    "pt-BR": {
+      "title": "Rio Vivo",
+      "kind": "ONG ou projeto social",
+      "description": "Uma ONG ou projeto comunitário: a causa e o impacto em números, o que faz, como ser voluntário com as próximas datas, doações por link de pagamento e notícias."
+    }
+  }
+}

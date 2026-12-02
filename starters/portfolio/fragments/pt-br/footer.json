@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Arquitetura e interiores, Lisboa."
+          },
+          {
+            "title": "E-mail",
+            "text": "ola@example.com"
+          },
+          {
+            "title": "Instagram",
+            "text": "@estudionorte"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Fotos: Unsplash. Troque pelas fotos do seu trabalho."
+    },
+    {
+      "p": [
+        "Feito com ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/pt-br/"
+        }
+      ]
+    }
+  ]
+}

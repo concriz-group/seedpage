@@ -1,0 +1,70 @@
+# Quickstart: validating build pieces
+
+## Measure
+
+```bash
+npm run bench:build                 # 3000 pages, folder site and slowed fake Drive
+npm run bench:build -- --pages 300  # quicker run
+```
+
+Prints, for full build, header change, page change and new page: time, pages rendered, pieces
+rendered, Docs read. Record the baseline here before the first change, and the numbers after each
+phase.
+
+Baseline, 2026-11-29, 3000 pages (blog starter repeated; header menu at depth 0, see below).
+"Google wait" is the read count at 300 reads per minute, the time Google's limit adds on a real
+Drive site; the build itself ran against the unthrottled fake Drive.
+
+| Build | Folder site | Fake Drive | Reads | Google wait |
+|---|---|---|---|---|
+| Full build | 6.7 s | 7.5 s | 6012 | 20 min |
+| Header changed | 7.4 s | 8.0 s | 6012 | 20 min |
+| Page changed | 1.0 s | 0.9 s | 9 | 2 s |
+| Page added | 6.7 s | 7.6 s | 6014 | 20 min |
+
+After indexing `planBuild`'s lookups (`cache.js` walked the whole site for every dependency of
+every page): page changed 0.2 s (folder) and 0.1 s (Drive); the rest unchanged.
+
+Findings:
+
+- Rendering 3000 pages takes about 7 s. On a Drive site nearly all the time is reads: two per page
+  (its Doc and its settings Sheet).
+- With the blog starter's own header (menu depth 1, the default), "Articles" opens a submenu of
+  every post: at 3000 posts every page carried 1500 menu links; builds took 50 s and a one-page
+  change 30 s. The benchmark uses depth 0.
+
+After kept Docs in builds (Phase 4), 2026-11-29, 3000 pages, Drive site:
+
+| Build | Time | Reads | Google wait |
+|---|---|---|---|
+| First build (nothing kept yet) | 8.9 s | 6012 | 20 min |
+| Header changed | 8.0 s | 2 | 0.4 s |
+| Page changed | 0.1 s | 1 | 0.2 s |
+| Page added | 7.8 s | 2 | 0.4 s |
+
+SC-001 (header change on Drive under 1 minute) is met by kept Docs alone. The remaining 7 to 8 s
+is rendering every page; pieces (Phases 3, 5, 6) would cut that to a second or two and are
+postponed (owner's decision, 2026-11-29): rendering is cheap next to reading.
+
+Targets (spec SC-001 to SC-004): header change under 1 minute on Drive and under 10 s in a folder,
+page change under 5 s, new page outside a menu writes under 10 pages besides itself.
+
+## Guarantee
+
+```bash
+npm run test:coverage   # includes the comparison of joined pages with pages rendered from scratch
+```
+
+## Browser checks
+
+1. `npm run author:demo -- --starter restaurant`, open a page: the menu marks the current page;
+   switch language: the switcher lands on the page's translation; a page without one lands on the
+   language's home.
+2. Turn scripts off: the menu lists every link without a mark; the switcher goes to the homes.
+3. `npm run lighthouse`: every starter keeps 100 in each category.
+
+## Real site
+
+On a Drive site in SeedPage: change the header fragment's text, publish; the console's report
+says the header was rendered once per language and how many pages were joined, and no page Doc was
+read.

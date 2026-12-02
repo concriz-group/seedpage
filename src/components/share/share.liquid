@@ -1,0 +1,4 @@
+<div class="{{ classes }}" role="group" aria-label="{{ label }}">
+{% for link in links %}<a class="share__link{% if link.icon %} share__link--icon{% endif %}" href="{{ link.href }}" data-network="{{ link.network }}" aria-label="{{ link.label }}">{% if link.icon %}<img class="share__icon" src="{{ link.icon.src }}" alt="">{% else %}{{ link.name }}{% endif %}</a>{% unless forloop.last %}
+{% endunless %}{% endfor %}
+</div>

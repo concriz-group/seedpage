@@ -1,0 +1,81 @@
+{
+  "title": "Back to school, by the river",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Back to school, by the river"
+    },
+    {
+      "p": "Our classes started again this month with four new schools."
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "kids-play.jpg",
+            "alt": "Back to school, by the river"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "p": "Two hundred children will spend a morning by the river this term, looking for insects that only live in clean water."
+    },
+    {
+      "h2": "Why it works"
+    },
+    {
+      "p": "A child who has seen a river come back to life does not throw rubbish into it."
+    },
+    {
+      "name": "container",
+      "variants": [
+        "river"
+      ],
+      "id": "river",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "river"
+      ],
+      "rows": [
+        [
+          {
+            "title": "€ 10 a month equips 20 volunteers",
+            "text": "Gloves, bags and tools for a whole clean-up. You can stop whenever you like."
+          },
+          {
+            "link": "Give monthly",
+            "page": "en/donate"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

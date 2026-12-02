@@ -1,0 +1,5 @@
+<nav class="{{ classes }}" aria-label="{{ label }}">
+<ol class="toc__list">
+{% for item in items %}<li class="toc__item{% if item.level == 3 %} toc__item--sub{% endif %}"><a class="toc__link" href="#{{ item.id }}">{{ item.text }}</a></li>
+{% endfor %}</ol>
+</nav>

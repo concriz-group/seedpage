@@ -1,0 +1,195 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "1",
+        "tagline"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Ensaios sobre trabalho, cidade e calma",
+            "level": 1
+          }
+        ]
+      ],
+      "id": "tagline"
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "lead"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "limit",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "double"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Hábitos"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "tag",
+          "Hábitos"
+        ],
+        [
+          "limit",
+          "4"
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Trabalho"
+        ]
+      ]
+    },
+    {
+      "name": "list-pages",
+      "variants": [
+        "cards",
+        "compact"
+      ],
+      "rows": [
+        [
+          "posts"
+        ],
+        [
+          "sort",
+          "date"
+        ],
+        [
+          "tag",
+          "Trabalho"
+        ]
+      ]
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "pull"
+      ],
+      "rows": [
+        [
+          "text",
+          "As melhores ideias chegam quando nada mais está pedindo a sua atenção."
+        ],
+        [
+          "name",
+          "Ana Ruiz"
+        ],
+        [
+          "roles",
+          "Editora"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "boxed"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Um ensaio novo a cada dois domingos",
+            "text": "Sem anúncios, sem barulho: uma leitura longa na sua caixa de entrada, e mais nada."
+          },
+          {
+            "link": "Assinar",
+            "page": "pt-br/about"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "rule"
+      ],
+      "rows": [
+        [
+          "Quem escreve aqui"
+        ]
+      ]
+    },
+    {
+      "name": "profiles",
+      "variants": [
+        "inline"
+      ],
+      "rows": [
+        [
+          {
+            "link": "Ana Ruiz",
+            "fragment": "pt-br/ana"
+          }
+        ],
+        [
+          {
+            "link": "Ben Okoro",
+            "fragment": "pt-br/ben"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<div class="{{ classes }}">
+{%- if parts.media %}
+{{ parts.media }}
+{%- endif %}
+{%- if body.size > 0 %}
+<div class="teaser__body">
+{%- for p in body %}
+{{ p }}
+{%- endfor %}
+</div>
+{%- endif %}
+</div>

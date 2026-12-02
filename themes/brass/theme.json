@@ -1,0 +1,45 @@
+{
+  "name": "brass",
+  "version": "1.0.0",
+  "extends": "clean",
+  "tokens": {
+    "color-fg": "#171c2f",
+    "color-bg": "#f3efe6",
+    "color-muted": "#5f6272",
+    "color-line": "#d9d0bd",
+    "color-primary": "#171c2f",
+    "color-on-primary": "#ffffff",
+    "color-surface": "#fbf9f4",
+    "color-dark": "#131829",
+    "color-accent": "#c29b47",
+    "font-body": "Karla, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "font-heading": "\"Zilla Slab\", Rockwell, Georgia, serif",
+    "max-width": "72rem",
+    "radius": "4px"
+  },
+  "palettes": [
+    {"name": "navy-gold", "label": {"en": "Navy and gold", "pt-BR": "Azul-marinho e dourado"}, "tokens": {"color-fg": "#171c2f", "color-primary": "#171c2f", "color-dark": "#131829", "color-accent": "#c29b47"}},
+    {"name": "black-silver", "label": {"en": "Black and silver", "pt-BR": "Preto e prata"}, "tokens": {"color-fg": "#1c1c1c", "color-primary": "#1c1c1c", "color-dark": "#111111", "color-accent": "#b8bcc4"}},
+    {"name": "green-brass", "label": {"en": "Bottle green and brass", "pt-BR": "Verde-garrafa e latão"}, "tokens": {"color-fg": "#16302a", "color-primary": "#16302a", "color-dark": "#102420", "color-accent": "#c9a55a"}},
+    {"name": "oxblood-gold", "label": {"en": "Oxblood and gold", "pt-BR": "Bordô e dourado"}, "tokens": {"color-fg": "#3a1518", "color-primary": "#3a1518", "color-dark": "#2b0f12", "color-accent": "#d1a554"}},
+    {"name": "brown-copper", "label": {"en": "Brown and copper", "pt-BR": "Marrom e cobre"}, "tokens": {"color-fg": "#2a1d16", "color-primary": "#2a1d16", "color-dark": "#1f1510", "color-accent": "#c07a4a"}}
+  ],
+  "contrast": [["color-dark", "color-accent", 3], ["#ffffff", "color-primary", 4.5], ["#ffffff", "color-dark", 4.5]],
+  "fonts": [
+    { "id": "karla", "src": "fonts/karla-latin-variable.woff2" },
+    { "id": "zilla-slab-700", "src": "fonts/zilla-slab-latin-700-normal.woff2" },
+    { "id": "zilla-slab-500", "src": "fonts/zilla-slab-latin-500-normal.woff2" }
+  ],
+  "variants": {
+    "hero": ["barber"],
+    "title": ["ornament"],
+    "facts": ["rating", "week"],
+    "cards": ["frames", "reviews", "barbers"],
+    "dishes": ["prices"],
+    "products": ["shelf"]
+  },
+  "styles": [
+    { "id": "fonts", "src": "css/fonts.css" },
+    { "id": "brass", "src": "css/brass.css" }
+  ]
+}

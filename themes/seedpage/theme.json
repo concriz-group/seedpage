@@ -1,0 +1,20 @@
+{
+  "name": "seedpage",
+  "version": "1.0.0",
+  "extends": "launch",
+  "tokens": {
+    "color-primary": "#13733e",
+    "color-brand": "#1f9d55",
+    "color-dark": "#06140d",
+    "color-accent": "#5ee08f",
+    "color-surface": "#f1f7f3",
+    "color-line": "#dfe9e3"
+  },
+  "palettes": [
+    {"name": "seedpage", "label": {"en": "SeedPage", "pt-BR": "SeedPage"}, "tokens": {"color-primary": "#13733e", "color-dark": "#06140d", "color-accent": "#5ee08f", "color-surface": "#f1f7f3"}}
+  ],
+  "contrast": [["#ffffff", "color-primary", 4.5], ["color-primary", "color-surface", 4.5], ["color-dark", "color-accent", 4.5], ["color-muted", "color-surface", 4.5], ["#ffffff", "color-dark", 4.5]],
+  "styles": [
+    { "id": "seedpage", "src": "css/seedpage.css" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "Accounting, taxes and advice for small businesses."
+          },
+          {
+            "title": "Visit us",
+            "text": "40 Harbour Road, 2nd floor. Monday to Friday, 9:00 to 18:00."
+          },
+          {
+            "title": "Talk to us",
+            "text": "+1 555 0142 · hello@example.com"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Write your own footer here."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

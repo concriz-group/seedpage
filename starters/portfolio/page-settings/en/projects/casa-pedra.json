@@ -1,0 +1,48 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "project"
+    ],
+    [
+      "description",
+      "A family house where stone, oak and daylight do most of the work."
+    ],
+    [
+      "tags",
+      "Residential"
+    ],
+    [
+      "date",
+      "2025-09-01"
+    ],
+    [
+      "og_image",
+      "pedra-1.jpg"
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ]
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "As nossas aulas recomeçaram este mês, com quatro escolas novas."
+    ],
+    [
+      "tags",
+      "Educação"
+    ],
+    [
+      "date",
+      "2026-10-20"
+    ],
+    [
+      "og_image",
+      "kids-play.jpg"
+    ]
+  ],
+  "layout": [
+    [
+      "component_type",
+      "component_id",
+      "md",
+      "lg",
+      "offset",
+      "width",
+      "background"
+    ],
+    [
+      "container",
+      "wide",
+      "",
+      "",
+      "",
+      "full",
+      ""
+    ],
+    [
+      "container",
+      "river",
+      "",
+      "",
+      "",
+      "band",
+      ""
+    ]
+  ]
+}

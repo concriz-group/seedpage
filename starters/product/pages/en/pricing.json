@@ -1,0 +1,62 @@
+{
+  "title": "Pricing",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Pricing"
+    },
+    {
+      "p": "Start free. Upgrade when your team grows."
+    },
+    {
+      "name": "products",
+      "variants": [
+        "tiers"
+      ],
+      "rows": [
+        [
+          "source",
+          "plans"
+        ]
+      ],
+      "id": "plans"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "section"
+      ],
+      "rows": [
+        [
+          "Questions"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "How do people pay? (for the site owner)",
+          "Every plan button leads to the link in the plans collection, in Data: paste the sign-up or checkout page of your product there. Then delete this question."
+        ],
+        [
+          "Can I change plans later?",
+          "Yes, at any time. The difference is worked out day by day."
+        ],
+        [
+          "Do you offer discounts?",
+          "Two months free on yearly plans, and half price for schools and non-profits."
+        ]
+      ],
+      "id": "faq"
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

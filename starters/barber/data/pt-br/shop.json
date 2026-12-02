@@ -1,0 +1,20 @@
+[
+  {
+    "Name": "Óleo para barba",
+    "Price": "R$ 60",
+    "Description": "Amacia a barba e a pele por baixo. Cedro e laranja.",
+    "Image": "beard-oil.jpg"
+  },
+  {
+    "Name": "Kit barba",
+    "Price": "R$ 170",
+    "Description": "Óleo, bálsamo, pomada e pente, numa caixa pronta para presente.",
+    "Image": "products.jpg"
+  },
+  {
+    "Name": "Sérum para barba",
+    "Price": "R$ 70",
+    "Description": "Algumas gotas por dia para uma barba mais cheia e macia.",
+    "Image": "oil-drop.jpg"
+  }
+]

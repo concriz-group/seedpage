@@ -1,0 +1,74 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+const { navSettings, navMenu, cellLinks } = require('./nav-menu');
+
+const DOC = (id) => `https://docs.google.com/document/d/${id}xxxxxxxxxx/edit`;
+const text = (t) => ({ kind: 'richtext', html: `<p>${t}</p>`, text: t });
+const link = (id) => ({ kind: 'link', href: DOC(id), fileId: `${id}xxxxxxxxxx`, text: id });
+const list = (...ids) => ({ kind: 'richtext', html: `<ul>${ids.map((id) => `<li><a href="${DOC(id)}">${id}</a></li>`).join('')}</ul>`, text: ids.join(' ') });
+
+const PAGES = [
+  { address: '/', title: 'Home' },
+  { address: '/about/', title: 'About' },
+  { address: '/about/team/', title: 'Team' },
+  { address: '/about/team/ana/', title: 'Ana' },
+  { address: '/about/history/', title: 'History' },
+  { address: '/blog/', title: 'Blog' },
+  { address: '/privacy/', title: 'Privacy', hidden: true },
+];
+const ADDRESS = { HOME: '/', ABOUT: '/about/', BLOG: '/blog/', PRIV: '/privacy/', GONE: '/gone/' };
+const addressOf = (l) => ADDRESS[l.fileId.replace(/x+$/, '')] || l.href;
+const shape = (items) => items.map((i) => (i.children.length ? [i.text, shape(i.children)] : i.text));
+
+test('navSettings: root, depth, order and items from the table; bad values warn', () => {
+  const s = navSettings({ rows: [[text('root'), link('ABOUT')], [text('Depth'), text('2')], [text('order'), text('Manual')], [text('items'), list('BLOG', 'ABOUT')]] });
+  assert.deepStrictEqual(s.root, { href: DOC('ABOUT'), fileId: 'ABOUTxxxxxxxxxx', text: 'ABOUT' });
+  assert.strictEqual(s.depth, 2);
+  assert.strictEqual(s.order, 'manual');
+  assert.deepStrictEqual(s.items.map((i) => [i.fileId, i.text]), [['BLOGxxxxxxxxxx', 'BLOG'], ['ABOUTxxxxxxxxxx', 'ABOUT']]);
+  assert.deepStrictEqual(navSettings({ rows: [[text('depth'), text('9')], [text('order'), text('date')]] }).warnings, [
+    { code: 'invalid_nav_setting', setting: 'depth', value: '9' },
+    { code: 'invalid_nav_setting', setting: 'order', value: 'date' },
+  ]);
+  assert.deepStrictEqual(navSettings({}), { root: null, depth: 1, order: 'title', items: [], warnings: [] });
+});
+
+test('navMenu by title: the pages under the root, A to Z, submenus to the depth, hidden pages left out', () => {
+  const settings = { root: null, depth: 1, order: 'title', items: [] };
+  assert.deepStrictEqual(shape(navMenu({ settings, pages: PAGES, home: '/', addressOf }).items), [['About', ['History', 'Team']], 'Blog']);
+  assert.deepStrictEqual(shape(navMenu({ settings: { ...settings, depth: 0 }, pages: PAGES, home: '/', addressOf }).items), ['About', 'Blog']);
+  assert.deepStrictEqual(shape(navMenu({ settings: { ...settings, depth: 2 }, pages: PAGES, home: '/', addressOf }).items), [['About', ['History', ['Team', ['Ana']]]], 'Blog']);
+  const rooted = navMenu({ settings: { ...settings, root: link('ABOUT') }, pages: PAGES, home: '/', addressOf });
+  assert.deepStrictEqual(shape(rooted.items), ['History', ['Team', ['Ana']]]);
+  assert.strictEqual(rooted.items[0].href, '/about/history/');
+  const missing = navMenu({ settings: { ...settings, root: link('GONE') }, pages: PAGES, home: '/', addressOf });
+  assert.deepStrictEqual(missing, { items: [], warnings: [{ code: 'nav_root_not_page', href: DOC('GONE') }] });
+});
+
+test('navMenu manual: the listed pages in order with their children, by the label written for them; hidden and unknown ones warn', () => {
+  const labelled = (id, label) => ({ ...link(id), text: label });
+  const settings = { root: null, depth: 1, order: 'manual', items: [labelled('HOME', ''), labelled('BLOG', ' '), labelled('ABOUT', 'Our story'), link('PRIV'), link('GONE')] };
+  const { items, warnings } = navMenu({ settings, pages: PAGES, home: '/', addressOf });
+  assert.deepStrictEqual(shape(items), ['Home', 'Blog', ['Our story', ['History', 'Team']]], 'the home never opens the whole site; no label, the page title');
+  assert.deepStrictEqual(warnings, [
+    { code: 'nav_item_hidden', path: '/privacy/' },
+    { code: 'nav_item_not_page', href: DOC('GONE') },
+  ]);
+});
+
+test('cellLinks: a link cell, links in rich text, nothing', () => {
+  assert.deepStrictEqual(cellLinks(null), []);
+  assert.deepStrictEqual(cellLinks({ kind: 'richtext', html: '<a href="https://x.example/?a=1&amp;b=2">x</a>' }), [{ href: 'https://x.example/?a=1&b=2', fileId: null, text: 'x' }]);
+  assert.deepStrictEqual(cellLinks({ kind: 'empty' }), []);
+});
+
+test('navMenu: a menu of more than MAX_LINKS links warns, counting its submenus', () => {
+  const { MAX_LINKS } = require('./nav-menu');
+  const posts = Array.from({ length: MAX_LINKS }, (_, i) => ({ address: `/blog/p${i}/`, title: `P${i}` }));
+  const pages = [{ address: '/', title: 'Home' }, { address: '/blog/', title: 'Blog' }, ...posts];
+  const settings = { root: null, depth: 1, order: 'title', items: [] };
+  assert.deepStrictEqual(navMenu({ settings, pages, home: '/', addressOf }).warnings, [{ code: 'nav_too_many_links', count: MAX_LINKS + 1, max: MAX_LINKS }]);
+  assert.deepStrictEqual(navMenu({ settings: { ...settings, depth: 0 }, pages, home: '/', addressOf }).warnings, []);
+});

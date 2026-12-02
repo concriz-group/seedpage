@@ -1,0 +1,74 @@
+[
+  {
+    "Name": "Saladeira",
+    "Price": "R$ 190",
+    "Description": "Uma tigela larga para saladas e massas, esmaltada em branco pintado.",
+    "Image": "serving-bowl.jpg",
+    "Link": "/pt-br/help/",
+    "Category": "Tigelas e pratos",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Tigelas de café da manhã, par",
+    "Price": "R$ 140",
+    "Description": "Para iogurte, sopa ou cereal. Empilham bem.",
+    "Image": "breakfast-bowls.jpg",
+    "Link": "/pt-br/help/",
+    "Category": "Tigelas e pratos",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Pratos fundos, par",
+    "Price": "R$ 170",
+    "Description": "Pratos fundos com borda suave.",
+    "Image": "pasta-plates.jpg",
+    "Link": "/pt-br/help/",
+    "Category": "Tigelas e pratos",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Pratos rasos, par",
+    "Price": "R$ 150",
+    "Description": "Pratos do dia a dia em branco fosco.",
+    "Image": "dinner-plates.jpg",
+    "Link": "/pt-br/help/",
+    "Category": "Tigelas e pratos",
+    "Featured": ""
+  },
+  {
+    "Name": "Caneca da manhã",
+    "Price": "R$ 85",
+    "Description": "Sem esmalte por fora, lisa por dentro. 300 ml.",
+    "Image": "morning-mug.jpg",
+    "Link": "/pt-br/help/",
+    "Category": "Xícaras",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Xícaras de café, jogo de 4",
+    "Price": "R$ 150",
+    "Description": "Pequenas, pesadas e quentes na mão.",
+    "Image": "espresso-cups.jpg",
+    "Link": "/pt-br/help/",
+    "Category": "Xícaras",
+    "Featured": ""
+  },
+  {
+    "Name": "Vasos de barro cru, trio",
+    "Price": "R$ 250",
+    "Description": "Três formas para flores secas, ou para nada.",
+    "Image": "clay-vases.jpg",
+    "Link": "/pt-br/help/",
+    "Category": "Vasos",
+    "Featured": "yes"
+  },
+  {
+    "Name": "Pote alto",
+    "Price": "R$ 200",
+    "Description": "Para utensílios, pincéis ou um galho só.",
+    "Image": "tall-jar.jpg",
+    "Link": "/pt-br/help/",
+    "Category": "Vasos",
+    "Featured": ""
+  }
+]

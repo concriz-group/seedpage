@@ -1,0 +1,33 @@
+{
+  "title": "Relatórios semanais por e-mail",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Relatórios semanais por e-mail"
+    },
+    {
+      "name": "image",
+      "rows": [
+        [
+          {
+            "image": "reports.png",
+            "alt": "Os relatórios do {site.name}"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "Toda segunda às 8h, cada projeto envia aos membros um resumo curto: o que foi feito, o que atrasou e o que vence nesta semana."
+    },
+    {
+      "p": "Ninguém mais precisa escrever relatório de status."
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

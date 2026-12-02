@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Coffee, juices, smoothies, wine and beer at {site.name}."
+    ]
+  ]
+}

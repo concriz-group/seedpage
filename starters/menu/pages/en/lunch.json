@@ -1,0 +1,49 @@
+{
+  "title": "Lunch and dinner",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "poster",
+        "short"
+      ],
+      "rows": [
+        [
+          {
+            "image": "salad.jpg",
+            "alt": "Lunch and dinner"
+          },
+          {
+            "title": "Lunch and dinner",
+            "level": 1,
+            "text": "From 12:00 to 23:00. Everything is cooked here, every day."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "dishes",
+      "variants": [
+        "sheet",
+        "index"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "menu = lunch"
+        ]
+      ]
+    },
+    {
+      "p": "Tell us about any allergy before you order. Prices in euros, VAT included."
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "title": "{site.name}",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "id": "top",
+      "rows": []
+    },
+    {
+      "name": "hero",
+      "variants": [
+        "panel"
+      ],
+      "rows": [
+        [
+          {
+            "image": "hero.jpg",
+            "alt": "Nosso salão"
+          },
+          {
+            "title": "{site.name}",
+            "level": 1,
+            "text": "Pão fresco toda manhã, legumes da feira e vinhos de pequenos produtores, no coração do centro histórico."
+          },
+          {
+            "link": "Reservar mesa",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "lead",
+      "rows": [
+        [
+          "Um bistrô de bairro onde o cardápio segue a feira, o pão sai do nosso forno toda manhã e o vinho vem de gente que conhecemos."
+        ]
+      ],
+      "id": "lead"
+    },
+    {
+      "name": "gallery",
+      "variants": [
+        "pair"
+      ],
+      "rows": [
+        [
+          {
+            "image": "soup.jpg",
+            "alt": "Sopa de abóbora"
+          },
+          {
+            "image": "wine.jpg",
+            "alt": "Uma taça de vinho tinto"
+          },
+          {
+            "image": "burrata.jpg",
+            "alt": "Burrata com tomates"
+          },
+          {
+            "image": "tart.jpg",
+            "alt": "Torta de limão"
+          }
+        ]
+      ],
+      "id": "gallery"
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "frieze"
+      ],
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Os destaques da semana"
+        ]
+      ]
+    },
+    {
+      "name": "table",
+      "variants": [
+        "menu"
+      ],
+      "rows": [
+        [
+          "source",
+          "menu"
+        ],
+        [
+          "filter",
+          "favourite = yes"
+        ],
+        [
+          "columns",
+          "name, description, price"
+        ],
+        [
+          "labels",
+          "Prato, Descrição, Preço"
+        ]
+      ],
+      "id": "menu"
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "Ver o cardápio completo",
+            "page": "pt-br/menu"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "dining-room.jpg",
+            "alt": "Nosso salão"
+          },
+          "O salão, pronto para a noite."
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Nossa cozinha"
+        ]
+      ]
+    },
+    {
+      "name": "teaser",
+      "rows": [
+        [
+          "image",
+          {
+            "image": "chef.jpg",
+            "alt": "Nosso chef no fogão"
+          }
+        ],
+        [
+          "title",
+          "Da feira para a sua mesa"
+        ],
+        [
+          "text",
+          "Toda manhã vamos à feira e escrevemos o cardápio com o que está mais bonito. Tudo é feito aqui, do pão ao sorvete."
+        ],
+        [
+          "link",
+          {
+            "link": "Nossa história",
+            "page": "pt-br/about"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "separator",
+      "variants": [
+        "frieze"
+      ],
+      "rows": []
+    },
+    {
+      "name": "quote",
+      "variants": [
+        "centered"
+      ],
+      "rows": [
+        [
+          "text",
+          "“Daqueles lugares que a gente guarda para quem ama: um risoto de que ainda falamos e uma mesa sem pressa nenhuma.”"
+        ],
+        [
+          "name",
+          "Maria Costa"
+        ],
+        [
+          "roles",
+          "Jantar a dois, outubro"
+        ]
+      ],
+      "id": "quote"
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2",
+        "eyebrow"
+      ],
+      "rows": [
+        [
+          "Horários"
+        ]
+      ]
+    },
+    {
+      "name": "facts",
+      "variants": [
+        "hours"
+      ],
+      "rows": [
+        [
+          "Terça a sexta",
+          "12h – 15h · 19h – 23h"
+        ],
+        [
+          "Sábado e domingo",
+          "12h – 23h"
+        ],
+        [
+          "Segunda",
+          "Fechado"
+        ]
+      ],
+      "id": "hours"
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Reserve sua mesa",
+            "text": "Ligue ou mande uma mensagem. Sempre guardamos algumas mesas para quem chega sem reserva."
+          },
+          {
+            "link": "Como chegar",
+            "page": "pt-br/contact"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

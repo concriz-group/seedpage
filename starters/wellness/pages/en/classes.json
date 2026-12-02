@@ -1,0 +1,137 @@
+{
+  "title": "Classes and timetable",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Classes and timetable"
+    },
+    {
+      "p": "Classes of up to ten people, so the teacher can see you. Mats, blocks and blankets are here: bring only water."
+    },
+    {
+      "name": "container",
+      "id": "week",
+      "rows": []
+    },
+    {
+      "name": "schedule",
+      "variants": [
+        "week"
+      ],
+      "rows": [
+        [
+          "source",
+          "classes"
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "title",
+      "variants": [
+        "2"
+      ],
+      "rows": [
+        [
+          "Our classes"
+        ]
+      ]
+    },
+    {
+      "name": "accordion",
+      "rows": [
+        [
+          "Vinyasa yoga",
+          "A flowing class that links breath and movement. Energetic, warm, good for starting the day."
+        ],
+        [
+          "Hatha yoga",
+          "Classic postures held a little longer, with time to adjust and breathe."
+        ],
+        [
+          "Yin yoga",
+          "Long, quiet holds on the floor that release the joints. Gentle and deep."
+        ],
+        [
+          "Slow flow",
+          "A long, unhurried Saturday class for every level."
+        ],
+        [
+          "Mat pilates",
+          "Core strength, posture and control, on the mat. A good start if you have never done pilates."
+        ],
+        [
+          "Reformer pilates",
+          "Pilates on the machine, in groups of up to six people. Precise and demanding."
+        ],
+        [
+          "Meditation",
+          "Thirty guided minutes, seated. Free for members, open to everyone."
+        ]
+      ]
+    },
+    {
+      "name": "container",
+      "id": "wide",
+      "rows": []
+    },
+    {
+      "name": "image",
+      "variants": [
+        "wide"
+      ],
+      "rows": [
+        [
+          {
+            "image": "studio.jpg",
+            "alt": "Classes and timetable"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "container",
+      "variants": [
+        "band-dark"
+      ],
+      "id": "band",
+      "rows": []
+    },
+    {
+      "name": "cta",
+      "variants": [
+        "band-dark"
+      ],
+      "rows": [
+        [
+          {
+            "title": "Your first class is free",
+            "text": "Tell us which class you would like to try and we keep you a mat."
+          },
+          {
+            "link": "Book on WhatsApp",
+            "href": "https://wa.me/15550100?text=Hello%21%20I%20would%20like%20to%20book%20my%20first%20free%20class."
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/container",
+      "rows": []
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "title": "header",
+  "content": [
+    {
+      "name": "site-logo",
+      "rows": []
+    },
+    {
+      "name": "nav",
+      "variants": [
+        "last-button"
+      ],
+      "rows": [
+        [
+          "order",
+          "manual"
+        ],
+        [
+          "items",
+          {
+            "list": [
+              {
+                "link": "Services",
+                "page": "en/services"
+              },
+              {
+                "link": "About us",
+                "page": "en/about"
+              },
+              {
+                "link": "Questions",
+                "page": "en/faq"
+              },
+              {
+                "link": "Book a meeting",
+                "page": "en/contact"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "name": "language-switcher",
+      "variants": [
+        "short"
+      ],
+      "rows": []
+    }
+  ]
+}

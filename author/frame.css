@@ -1,0 +1,11 @@
+/* Only in the author interface's render of a page: where components can be dropped. */
+.seedpage-drop {
+  border: 1px dashed #1473e6;
+  background: rgba(20, 115, 230, 0.06);
+  color: #1473e6;
+  font: 12px/1.4 system-ui, sans-serif;
+  text-align: center;
+  padding: 10px;
+  margin-block: 6px;
+}
+a { cursor: default; }

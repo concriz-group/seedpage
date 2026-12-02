@@ -1,0 +1,7 @@
+<div class="{{ classes }}">
+{% for item in items %}  <details>
+    <summary>{{ item.question }}</summary>
+    <div class="accordion__answer">{{ item.answer }}</div>
+  </details>{% unless forloop.last %}
+{% endunless %}{% endfor %}
+</div>

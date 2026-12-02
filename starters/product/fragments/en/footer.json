@@ -1,0 +1,36 @@
+{
+  "title": "footer",
+  "content": [
+    {
+      "name": "columns",
+      "rows": [
+        [
+          {
+            "title": "{site.name}",
+            "text": "The planner for small teams."
+          },
+          {
+            "title": "Product",
+            "text": "Features · Pricing · Guide"
+          },
+          {
+            "title": "Talk to us",
+            "text": "hello@example.com"
+          }
+        ]
+      ]
+    },
+    {
+      "p": "© {site.name}. Write your own footer here."
+    },
+    {
+      "p": [
+        "Made with ",
+        {
+          "link": "SeedPage",
+          "href": "https://seedpage.uk/en/"
+        }
+      ]
+    }
+  ]
+}

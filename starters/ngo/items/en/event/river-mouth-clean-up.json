@@ -1,0 +1,45 @@
+{
+  "title": "Clean-up at the river mouth",
+  "content": [
+    {
+      "name": "event",
+      "rows": [
+        [
+          "title",
+          "Clean-up at the river mouth"
+        ],
+        [
+          "summary",
+          "Where the river meets the sea and a whole year of plastic ends up."
+        ],
+        [
+          "image",
+          {
+            "image": "bags.jpg",
+            "alt": "Clean-up at the river mouth"
+          }
+        ],
+        [
+          "start",
+          "2027-01-23"
+        ],
+        [
+          "place",
+          "River mouth, south beach"
+        ],
+        [
+          "meeting",
+          "Fishermen's pier, 9:00"
+        ],
+        [
+          "activity",
+          "clean-up"
+        ],
+        [
+          "description",
+          "Our biggest day of the winter, with the fishermen's association. Boots help; the sand is wet. Lunch is on us for everyone who stays until one."
+        ]
+      ]
+    }
+  ]
+}

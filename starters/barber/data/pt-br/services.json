@@ -1,0 +1,106 @@
+[
+  {
+    "Section": "Cabelo",
+    "Name": "Corte",
+    "Description": "30 min · Lavar, cortar e finalizar",
+    "Price": "R$ 60",
+    "Tags": "Favorito",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Corte."
+  },
+  {
+    "Section": "Cabelo",
+    "Name": "Degradê navalhado",
+    "Description": "45 min · Degradê na máquina até a pele, acabamento na tesoura",
+    "Price": "R$ 70",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Degrad%C3%AA%20navalhado."
+  },
+  {
+    "Section": "Cabelo",
+    "Name": "Máquina",
+    "Description": "20 min · Um comprimento só",
+    "Price": "R$ 40",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20M%C3%A1quina."
+  },
+  {
+    "Section": "Cabelo",
+    "Name": "Corte infantil",
+    "Description": "30 min · Até 12 anos",
+    "Price": "R$ 45",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Corte%20infantil."
+  },
+  {
+    "Section": "Cabelo",
+    "Name": "Coloração",
+    "Description": "60 min · Disfarce de brancos ou cor inteira",
+    "Price": "R$ 120",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Colora%C3%A7%C3%A3o."
+  },
+  {
+    "Section": "Barba",
+    "Name": "Barba",
+    "Description": "20 min · Desenho, contorno e óleo",
+    "Price": "R$ 40",
+    "Tags": "Favorito",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Barba."
+  },
+  {
+    "Section": "Barba",
+    "Name": "Barba com toalha quente",
+    "Description": "40 min · Navalha, toalhas quentes e bálsamo",
+    "Price": "R$ 80",
+    "Tags": "Favorito",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Barba%20com%20toalha%20quente."
+  },
+  {
+    "Section": "Barba",
+    "Name": "Coloração de barba",
+    "Description": "30 min",
+    "Price": "R$ 60",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Colora%C3%A7%C3%A3o%20de%20barba."
+  },
+  {
+    "Section": "Rosto e cuidados",
+    "Name": "Limpeza de pele",
+    "Description": "30 min · Limpeza profunda, máscara e hidratante",
+    "Price": "R$ 90",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Limpeza%20de%20pele."
+  },
+  {
+    "Section": "Rosto e cuidados",
+    "Name": "Sobrancelha",
+    "Description": "10 min · Com linha ou navalha",
+    "Price": "R$ 25",
+    "Tags": "",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Sobrancelha."
+  },
+  {
+    "Section": "Rosto e cuidados",
+    "Name": "Máscara black",
+    "Description": "20 min · Desobstrui os poros do nariz e da testa",
+    "Price": "R$ 50",
+    "Tags": "novo",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20M%C3%A1scara%20black."
+  },
+  {
+    "Section": "Combos",
+    "Name": "Corte e barba",
+    "Description": "50 min · A dupla clássica",
+    "Price": "R$ 90",
+    "Tags": "Favorito",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Corte%20e%20barba."
+  },
+  {
+    "Section": "Combos",
+    "Name": "Ritual completo",
+    "Description": "90 min · Corte, barba com toalha quente e limpeza de pele",
+    "Price": "R$ 190",
+    "Tags": "novo",
+    "Link": "https://wa.me/15550100?text=Ol%C3%A1%21%20Quero%20agendar%3A%20Ritual%20completo."
+  }
+]

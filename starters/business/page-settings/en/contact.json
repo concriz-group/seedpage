@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "Book a free first meeting with {site.name}: address, phone, e-mail and opening hours."
+    ]
+  ]
+}

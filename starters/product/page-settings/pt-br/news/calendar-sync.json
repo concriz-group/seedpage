@@ -1,0 +1,28 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "template",
+      "article"
+    ],
+    [
+      "description",
+      "Tarefas com data agora aparecem no calendário que você já usa, e mudá-las lá muda aqui também."
+    ],
+    [
+      "tags",
+      "Versão"
+    ],
+    [
+      "date",
+      "2026-11-10"
+    ],
+    [
+      "og_image",
+      "calendar.png"
+    ]
+  ]
+}

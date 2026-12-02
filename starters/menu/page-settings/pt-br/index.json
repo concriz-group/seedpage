@@ -1,0 +1,12 @@
+{
+  "properties": [
+    [
+      "key",
+      "value"
+    ],
+    [
+      "description",
+      "O cardápio do {site.name}: café da manhã, almoço e jantar, bebidas e doces, com preços e marcas de dieta."
+    ]
+  ]
+}

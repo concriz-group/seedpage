@@ -39,9 +39,10 @@ folder.
 1. **Windows** (launch blocker; Git sync against the real GitHub checked 2026-12-02):
    tests pass on windows-latest; left: `start.bat`, `npm start`, the wizard, a folder site
    and a GitHub site on a real Windows machine.
-2. **Image descriptions in the editor**: the author interface has no field for an image's
-   alt text (`author/model.js`: "changed only in Docs"), so images dropped in the editor
-   are described by their file name. Folder sites accept `{ image, alt }`.
+2. **Image descriptions in the editor**: done 2026-12-02 (feature 079): a Description field
+   under the image in the component dialog, written as the text of the link to the image
+   (the published alt) on Drive, folders and GitHub; a Doc's own image says to change it in
+   Google Docs.
 3. **seedpage.uk, what is left** (`docs/design/website.md`): read through the four pages
    in the three languages; the screenshots script (step 4); the Learn guides beyond "Get
    started" (step 5); the launch (step 7): published on GitHub Pages with the Pages domain

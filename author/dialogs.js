@@ -104,6 +104,11 @@
       var apply = node('button', { type: 'button', className: 'button', text: t('author.image.apply') });
       var back = node('button', { type: 'button', className: 'button button--quiet', text: t('author.dialog.cancel') });
       var addressField = field(t('author.image.address'), address);
+      // the description screen readers say and search engines read: the image's alt
+      var alt = node('input', { type: 'text', id: 'image-alt-' + Math.random().toString(36).slice(2) });
+      var altField = field(t('author.image.alt'), alt, ' ');
+      var altHint = altField.querySelector('.field__hint');
+      var typed = null;
       var addressRow = node('div', { className: 'image-field__address' }, [addressField, node('div', { className: 'image-field__actions' }, [apply, back])]);
       var actions = node('div', { className: 'image-field__actions' }, [choose, web, open, remove]);
       var assetOf = function (id) { return (opts.assets ? opts.assets() : []).filter(function (a) { return a.fileId === id; })[0] || null; };
@@ -124,7 +129,13 @@
         remove.hidden = source.kind === 'none';
         actions.hidden = editing;
         addressRow.hidden = !editing;
+        var described = model.imageAlt(current);
+        altField.hidden = source.kind === 'none';
+        alt.disabled = !described.editable;
+        alt.value = typed !== null && described.editable ? typed : described.text;
+        altHint.textContent = t(described.editable ? 'author.image.altHint' : 'author.image.altInDocs');
       };
+      alt.addEventListener('input', function () { typed = alt.value; });
       choose.addEventListener('click', function () {
         var source = model.imageSource(current);
         var asset = source.kind === 'asset' ? assetOf(source.id) : null;
@@ -155,11 +166,13 @@
       back.addEventListener('click', function () { editing = false; drawn(); });
       remove.addEventListener('click', function () {
         current = model.emptyValue();
+        typed = null;
         drawn();
       });
       drawn();
       var box = node('div', { className: 'image-field' }, [preview, node('div', { className: 'image-field__side' }, [origin, caption, actions, addressRow])]);
-      return { el: node('div', { className: 'field' }, [node('span', { className: 'field__label', text: label }), box]), read: function () { return current; } };
+      var read = function () { return typed === null ? current : model.withImageAlt(current, typed); };
+      return { el: node('div', { className: 'field' }, [node('span', { className: 'field__label', text: label }), box, altField]), read: read };
     }
 
     // the site's assets in a window of their own: folders to walk, a filter across all of them, an image to pick

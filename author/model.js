@@ -93,7 +93,7 @@
 
   /**
    * A parsed cell as a dialog value: { kind: 'text', paragraphs } (each line keeps its style),
-   * { kind: 'link', text, href }, { kind: 'image', src, alt } (changed only in Docs), or empty text.
+   * { kind: 'link', text, href }, { kind: 'image', src, alt } (a Doc's own image: changed only in Docs), or empty text.
    */
   function cellToValue(cell) {
     if (!cell || cell.kind === 'empty') return { kind: 'text', paragraphs: [] };
@@ -344,6 +344,35 @@
   var assetIdOf = function (value) {
     if (!value || value.kind !== 'link') return null;
     return /^(cms-ref:|https:\/\/drive\.google\.com\/)/.test(String(value.href || '')) ? fileIdOf(value.href) : null;
+  };
+
+  // an image of the site's own files, kept as { image, alt } in a folder site's page
+  var isFileImage = function (value) { return Boolean(value && value.kind === 'image' && String(value.src || '').indexOf(REF) === 0); };
+
+  /** The description (alt text) an image field shows; a Doc's own image is described in Google Docs only. */
+  function imageAlt(value) {
+    if (value && value.kind === 'link') return { text: value.text || '', editable: true };
+    if (value && value.kind === 'image') return { text: value.alt || '', editable: isFileImage(value) };
+    return { text: '', editable: false };
+  }
+
+  /**
+   * The image field's value with a new description: the text of the link to the image, which the
+   * build publishes as its alt; empty, the file's name, since a link in a Doc needs a text.
+   */
+  function withImageAlt(value, alt) {
+    var text = String(alt || '').trim();
+    if (value && value.kind === 'image') {
+      if (!isFileImage(value) || text === (value.alt || '')) return value;
+      return { kind: 'link', text: text || fileNameOf(value.src), href: value.src };
+    }
+    if (value && value.kind === 'link') return Object.assign({}, value, { text: text || fileNameOf(value.href) });
+    return value;
+  }
+
+  var fileNameOf = function (href) {
+    var id = fileIdOf(href);
+    return String(id || href || '').split('?')[0].split('/').pop();
   };
 
   var folderOf = function (path) { return path.split('/').slice(0, -1).join('/'); };
@@ -983,5 +1012,5 @@
     });
   }
 
-  return { translationAreas: translationAreas, translationShown: translationShown, needsGoogle: needsGoogle, TEXT_TYPES: TEXT_TYPES, bindingOf: bindingOf, bindingText: bindingText, bindingTargets: bindingTargets, bindable: bindable, itemPages: itemPages, modelForm: modelForm, fieldName: fieldName, modelChanges: modelChanges, parseItemValue: parseItemValue, itemValueError: itemValueError, titleParts: titleParts, withTitle: withTitle, collectionKey: collectionKey, linkShown: linkShown, publishingLine: publishingLine, storageKey: storageKey, markedText: markedText, markedParagraphs: markedParagraphs, hrefFor: hrefFor, fragmentTranslations: fragmentTranslations, collectionName: collectionName, isImageColumn: isImageColumn, moveRow: moveRow, fileIdOf: fileIdOf, syncView: syncView, conflictFields: conflictFields, refUrl: refUrl, openUrl: openUrl, consoleView: consoleView, CONSOLE_VIEWS: CONSOLE_VIEWS, ADVANCED_VIEWS: ADVANCED_VIEWS, pageLevel: pageLevel, translations: translations, agentSetups: agentSetups, matches: matches, tagSlug: tagSlug, fragmentLevel: fragmentLevel, tagOf: tagOf, tagTitle: tagTitle, folderChoices: folderChoices, fragmentKeyOf: fragmentKeyOf, linkedPage: linkedPage, linkedValues: linkedValues, linkMode: linkMode, tagChoices: tagChoices, languageList: languageList, settingsChanges: settingsChanges, languagesLeaving: languagesLeaving, editorUrl: editorUrl, editorTarget: editorTarget, offsetAt: offsetAt, withOffset: withOffset, assetsIn: assetsIn, trailOf: trailOf, imageSource: imageSource, groupsOf: groupsOf, assetValue: assetValue, assetIdOf: assetIdOf, newNodeId: newNodeId, insertNode: insertNode, moveNode: moveNode, removeNode: removeNode, contentOf: contentOf, rowsOf: rowsOf, itemFields: itemFields, contentFields: contentFields, optionsOf: optionsOf, isEmpty: isEmpty, emptyValue: EMPTY, spanFor: spanFor, breakpointFor: breakpointFor, devices: devices, spanAt: spanAt, withSpan: withSpan, toggledHidden: toggledHidden, dropIndex: dropIndex, cellToValue: cellToValue, valueToCell: valueToCell, textOf: textOf, formOf: formOf, COLUMNS: COLUMNS };
+  return { translationAreas: translationAreas, translationShown: translationShown, needsGoogle: needsGoogle, TEXT_TYPES: TEXT_TYPES, bindingOf: bindingOf, bindingText: bindingText, bindingTargets: bindingTargets, bindable: bindable, itemPages: itemPages, modelForm: modelForm, fieldName: fieldName, modelChanges: modelChanges, parseItemValue: parseItemValue, itemValueError: itemValueError, titleParts: titleParts, withTitle: withTitle, collectionKey: collectionKey, linkShown: linkShown, publishingLine: publishingLine, storageKey: storageKey, markedText: markedText, markedParagraphs: markedParagraphs, hrefFor: hrefFor, fragmentTranslations: fragmentTranslations, collectionName: collectionName, isImageColumn: isImageColumn, moveRow: moveRow, fileIdOf: fileIdOf, syncView: syncView, conflictFields: conflictFields, refUrl: refUrl, openUrl: openUrl, consoleView: consoleView, CONSOLE_VIEWS: CONSOLE_VIEWS, ADVANCED_VIEWS: ADVANCED_VIEWS, pageLevel: pageLevel, translations: translations, agentSetups: agentSetups, matches: matches, tagSlug: tagSlug, fragmentLevel: fragmentLevel, tagOf: tagOf, tagTitle: tagTitle, folderChoices: folderChoices, fragmentKeyOf: fragmentKeyOf, linkedPage: linkedPage, linkedValues: linkedValues, linkMode: linkMode, tagChoices: tagChoices, languageList: languageList, settingsChanges: settingsChanges, languagesLeaving: languagesLeaving, editorUrl: editorUrl, editorTarget: editorTarget, offsetAt: offsetAt, withOffset: withOffset, assetsIn: assetsIn, trailOf: trailOf, imageSource: imageSource, imageAlt: imageAlt, withImageAlt: withImageAlt, groupsOf: groupsOf, assetValue: assetValue, assetIdOf: assetIdOf, newNodeId: newNodeId, insertNode: insertNode, moveNode: moveNode, removeNode: removeNode, contentOf: contentOf, rowsOf: rowsOf, itemFields: itemFields, contentFields: contentFields, optionsOf: optionsOf, isEmpty: isEmpty, emptyValue: EMPTY, spanFor: spanFor, breakpointFor: breakpointFor, devices: devices, spanAt: spanAt, withSpan: withSpan, toggledHidden: toggledHidden, dropIndex: dropIndex, cellToValue: cellToValue, valueToCell: valueToCell, textOf: textOf, formOf: formOf, COLUMNS: COLUMNS };
 })());

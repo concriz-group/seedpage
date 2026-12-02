@@ -221,6 +221,25 @@ test('imageSource: an asset, an external address, a Doc\'s own image, or nothing
   assert.deepStrictEqual(m.imageSource(null), { kind: 'none' });
 });
 
+test('imageAlt: the description an image field shows, and whether the editor can change it', () => {
+  assert.deepStrictEqual(m.imageAlt({ kind: 'link', text: 'A plate of risotto', href: 'cms-ref:assets%2Frisotto.jpg' }), { text: 'A plate of risotto', editable: true });
+  assert.deepStrictEqual(m.imageAlt({ kind: 'link', text: '', href: 'https://x.example/b.png' }), { text: '', editable: true });
+  assert.deepStrictEqual(m.imageAlt({ kind: 'image', src: 'cms-ref:assets%2Fa.jpg', alt: 'Bread' }), { text: 'Bread', editable: true }, 'a folder site\'s image');
+  assert.deepStrictEqual(m.imageAlt({ kind: 'image', src: 'https://lh3.googleusercontent.com/x', alt: 'Docs' }), { text: 'Docs', editable: false }, 'changed only in Google Docs');
+  assert.deepStrictEqual(m.imageAlt(m.emptyValue()), { text: '', editable: false });
+});
+
+test('withImageAlt: the description becomes the text of the link to the image; empty, the file name', () => {
+  const asset = { kind: 'link', text: 'risotto.jpg', href: 'cms-ref:assets%2Frisotto.jpg' };
+  assert.deepStrictEqual(m.withImageAlt(asset, '  A plate of risotto '), { kind: 'link', text: 'A plate of risotto', href: 'cms-ref:assets%2Frisotto.jpg' });
+  assert.deepStrictEqual(m.withImageAlt(asset, ''), { kind: 'link', text: 'risotto.jpg', href: 'cms-ref:assets%2Frisotto.jpg' });
+  assert.deepStrictEqual(m.withImageAlt({ kind: 'image', src: 'cms-ref:assets%2Fa.jpg', alt: 'Old' }, 'Bread'), { kind: 'link', text: 'Bread', href: 'cms-ref:assets%2Fa.jpg' });
+  assert.deepStrictEqual(m.withImageAlt({ kind: 'image', src: 'cms-ref:assets%2Fa.jpg', alt: 'Same' }, 'Same'), { kind: 'image', src: 'cms-ref:assets%2Fa.jpg', alt: 'Same' }, 'unchanged stays as it was written');
+  assert.deepStrictEqual(m.withImageAlt({ kind: 'link', text: 'x', href: 'https://x.example/b.png' }, ''), { kind: 'link', text: 'b.png', href: 'https://x.example/b.png' });
+  const docs = { kind: 'image', src: 'https://lh3.googleusercontent.com/x', alt: 'Docs' };
+  assert.strictEqual(m.withImageAlt(docs, 'New'), docs);
+});
+
 test('offsetAt and withOffset: the empty columns before a component per breakpoint, kept beside its span', () => {
   const layout = { spans: { lg: 10 }, offsets: { md: 2 }, hidden: [] };
   assert.strictEqual(m.offsetAt(layout, 'base', BPS), 0);

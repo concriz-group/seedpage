@@ -1,0 +1,124 @@
+[
+  {
+    "id": "console-pages",
+    "path": "/#pages",
+    "actions": [],
+    "marks": [
+      { "selector": ".brand__site", "name": "site" },
+      { "selector": "#user", "name": "user-menu" },
+      { "selector": "#nav-pages", "name": "sections" },
+      { "selector": "#view-columns", "name": "view" },
+      { "selector": "#new-page", "name": "create" },
+      { "selector": "#crumbs", "name": "crumbs" },
+      { "selector": "#columns .column__item", "name": "page" }
+    ]
+  },
+  {
+    "id": "console-page-selected",
+    "path": "/#pages",
+    "actions": [{ "click": "#columns .column__check" }],
+    "marks": [
+      { "selector": "#open-page", "name": "edit" },
+      { "selector": "#page-properties", "name": "properties" },
+      { "selector": "#new-child", "name": "create-in-it" },
+      { "selector": "#move-page", "name": "move" },
+      { "selector": "#copy-page", "name": "copy" },
+      { "selector": "#delete-page", "name": "delete" },
+      { "selector": "#clear-selection", "name": "clear" }
+    ]
+  },
+  {
+    "id": "user-menu",
+    "path": "/#pages",
+    "actions": [{ "click": "#user" }],
+    "marks": [
+      { "selector": "#language", "name": "language" },
+      { "selector": "#advanced", "name": "advanced" }
+    ]
+  },
+  {
+    "id": "console-fragments",
+    "path": "/#fragments",
+    "actions": [],
+    "marks": [
+      { "selector": "#nav-fragments", "name": "section" },
+      { "selector": "#new-fragment-folder", "name": "new-folder" },
+      { "selector": "#new-fragment", "name": "new-fragment" },
+      { "selector": "#fragments-browser .column__item", "name": "fragment" }
+    ]
+  },
+  {
+    "id": "console-tags",
+    "path": "/#tags",
+    "actions": [],
+    "marks": [
+      { "selector": "#nav-tags", "name": "section" },
+      { "selector": "#new-tag", "name": "new-tag" },
+      { "selector": "#tags-browser", "name": "tags" }
+    ]
+  },
+  {
+    "id": "console-assets",
+    "path": "/#assets",
+    "actions": [],
+    "marks": [
+      { "selector": "#nav-assets", "name": "section" },
+      { "selector": "#asset-filter", "name": "filter" },
+      { "selector": "#assets-view-grid", "name": "view" },
+      { "selector": "#new-folder", "name": "new-folder" },
+      { "selector": "#upload", "name": "upload" },
+      { "selector": "#asset-crumbs", "name": "crumbs" }
+    ]
+  },
+  {
+    "id": "console-content",
+    "path": "/#content",
+    "actions": [],
+    "marks": [
+      { "selector": "#nav-content", "name": "section" },
+      { "selector": "#content-list", "name": "items" },
+      { "selector": "#content-new", "name": "new" },
+      { "selector": "#content-editor", "name": "editor" }
+    ]
+  },
+  {
+    "id": "console-data",
+    "path": "/#data",
+    "actions": [],
+    "marks": [
+      { "selector": "#nav-data", "name": "section" },
+      { "selector": "#data-list", "name": "collections" },
+      { "selector": "#data-new", "name": "new" },
+      { "selector": "#data-editor", "name": "editor" }
+    ]
+  },
+  {
+    "id": "console-settings",
+    "path": "/#settings",
+    "actions": [],
+    "marks": [
+      { "selector": "#nav-settings", "name": "section" },
+      { "selector": "#settings-form", "name": "groups" },
+      { "selector": "#settings-save", "name": "save" }
+    ]
+  },
+  {
+    "id": "console-ai",
+    "path": "/#agents",
+    "actions": [],
+    "marks": [
+      { "selector": "#nav-agents", "name": "section" },
+      { "selector": "#agents-more", "name": "agents" }
+    ]
+  },
+  {
+    "id": "console-templates",
+    "path": "/#pages",
+    "actions": [{ "click": "#user" }, { "click": "label:has(#advanced)" }, { "press": "Escape" }, { "click": "#nav-templates" }],
+    "marks": [
+      { "selector": "#nav-templates", "name": "section" },
+      { "selector": "#new-template", "name": "new-template" },
+      { "selector": "#templates-browser .column__item", "name": "template" }
+    ]
+  }
+]

@@ -32,7 +32,8 @@
     "migrate": "node src/migrate.js",
     "lighthouse": "node scripts/lighthouse.js",
     "thumbs": "node scripts/starter-thumbs.js",
-    "bench:build": "node scripts/build-bench.js"
+    "bench:build": "node scripts/build-bench.js",
+    "docs:shots": "node scripts/docs-shots.js"
   },
   "engines": {
     "node": ">=22"
@@ -46,5 +47,8 @@
     "liquidjs": "^10.30.0",
     "liteque": "0.10.0",
     "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
   }
 }

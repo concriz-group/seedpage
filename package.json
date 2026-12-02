@@ -33,6 +33,7 @@
     "lighthouse": "node scripts/lighthouse.js",
     "thumbs": "node scripts/starter-thumbs.js",
     "bench:build": "node scripts/build-bench.js",
+    "docs": "node src/build-docs.js",
     "docs:shots": "node scripts/docs-shots.js"
   },
   "engines": {

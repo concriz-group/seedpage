@@ -1,0 +1,94 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { docsPages, componentPage, catalogPage, variantLabel } = require('./docs-pages');
+const { writeDocs, pageModel, main } = require('./build-docs');
+const { siteCatalog } = require('./catalog');
+const { siteComponents } = require('./component-specs');
+const { cliTranslator } = require('./cli');
+
+const t = cliTranslator({ locale: 'en', env: {} });
+const entries = siteCatalog({ components: siteComponents().components });
+const entry = (name) => entries.find((e) => e.name === name);
+const LIBRARY = 'https://lib.test/components/';
+const text = (page) => JSON.stringify(page.content);
+
+test('componentPage: purpose, the library link, fields with kinds, variants as written, the Doc table and the JSON block', () => {
+  const page = componentPage(entry('cards'), t, { library: LIBRARY });
+  assert.strictEqual(page.slug, 'components/cards');
+  assert.strictEqual(page.title, 'Cards');
+  assert.strictEqual(page.description, t('component.cards.purpose'));
+  assert.deepStrictEqual(page.content.filter((b) => b.h2).map((b) => b.h2), ['See it live', 'Fields', 'Variants', 'In Google Docs', 'In a page file']);
+  assert.match(text(page), /"href":"https:\/\/lib\.test\/components\/cards\/"/);
+  const [fields, variants, doc] = page.content.filter((b) => b.name === 'table');
+  assert.deepStrictEqual(fields.rows[0], ['Field', 'Key', 'Kind', 'Required']);
+  assert.deepStrictEqual(fields.rows[1], ['Image', 'image', 'An image from the assets, with its description', 'No']);
+  assert.deepStrictEqual(variants.rows[1], ['Two columns', 'cards (2-colunas)']);
+  assert.deepStrictEqual(doc.rows[0], ['cards']);
+  const json = page.content.find((b) => b.name === 'code' && b.rows[1][1] === 'JSON');
+  assert.strictEqual(JSON.parse(json.rows[0][1].map((l) => l.text).join('\n')).name, 'cards');
+});
+
+test('componentPage: required fields, no variants, no fields, unknown kinds and labels', () => {
+  const note = componentPage(entry('steps'), t, { library: LIBRARY });
+  assert.match(text(note), /\["Title","title","Plain text, one line","Yes"\]/);
+  assert.match(text(note), /no variants of its own/);
+  const bare = componentPage({ name: 'odd', base: 'odd', variants: [], form: 'other', fields: [], example: [], fixed: [] }, t, { library: LIBRARY });
+  assert.strictEqual(bare.title, 'odd');
+  assert.match(text(bare), /has no fields/);
+  const odd = componentPage({ name: 'odd', base: 'odd', variants: ['x'], form: 'keyed', fields: [{ name: 'q', kind: 'strange', label: 'Q' }], example: [], fixed: [] }, t, { library: LIBRARY });
+  assert.match(text(odd), /\["Q","q","strange","No"\]/);
+  assert.match(text(odd), /\["x","odd \(x\)"\]/);
+});
+
+test('variantLabel: the component’s own label, then the shared one, then the name', () => {
+  const tt = (k) => ({ 'component.hero.variant.dark': 'Hero dark', 'component.variant.wide': 'Wide' })[k] || k;
+  assert.strictEqual(variantLabel('hero', 'dark', tt), 'Hero dark');
+  assert.strictEqual(variantLabel('hero', 'wide', tt), 'Wide');
+  assert.strictEqual(variantLabel('hero', 'odd', tt), 'odd');
+});
+
+test('docsPages: the catalog by group linking every component page, the fragment left out', () => {
+  const pages = docsPages(entries, t, { library: LIBRARY });
+  assert.strictEqual(pages[0].slug, 'components/index');
+  assert.ok(!pages.some((p) => p.slug === 'components/fragment'));
+  assert.strictEqual(pages.length, entries.length);
+  const catalog = catalogPage([entry('cards')], t, {});
+  assert.deepStrictEqual(catalog.content.filter((b) => b.h2).map((b) => b.h2), ['Lists']);
+  assert.match(text(catalog), /cms-ref:content%2Fpages%2Fen%2Fdocs%2Fcomponents%2Fcards\.json/);
+});
+
+test('writeDocs: pages and settings on the docs template; pages no longer written are removed, others kept', () => {
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
+  const docs = path.join(site, 'content/pages/en/docs');
+  fs.mkdirSync(path.join(docs, 'components'), { recursive: true });
+  fs.writeFileSync(path.join(docs, 'components/gone.json'), '{}');
+  fs.writeFileSync(path.join(docs, 'tutorial.json'), '{}');
+  const page = { slug: 'components/cards', title: 'Cards', description: 'D', content: [{ p: 'x' }, { name: 'note', rows: [] }] };
+  assert.deepStrictEqual(writeDocs(site, [page]), { written: ['components/cards'], removed: ['components/gone'] });
+  assert.ok(!fs.existsSync(path.join(docs, 'components/gone.json')));
+  assert.ok(fs.existsSync(path.join(docs, 'tutorial.json')));
+  const written = JSON.parse(fs.readFileSync(path.join(docs, 'components/cards.json'), 'utf8'));
+  assert.deepStrictEqual(written, pageModel(page, 'en'));
+  assert.deepStrictEqual(written.content.map((b) => b.name || Object.keys(b)[0]), ['main', 'h1', 'p', 'note', '/main']);
+  assert.match(written.content[3].id, /^[0-9a-f]{12}$/);
+  const settings = JSON.parse(fs.readFileSync(path.join(site, 'content/page-settings/en/docs/components/cards.json'), 'utf8'));
+  assert.deepStrictEqual(settings.properties.slice(1), [['description', 'D'], ['template', 'docs'], ['doc_id', 'content/pages/en/docs/components/cards.json']]);
+  assert.deepStrictEqual(writeDocs(fs.mkdtempSync(path.join(os.tmpdir(), 'docs-')), []), { written: [], removed: [] });
+});
+
+test('main: writes the whole catalog, says how many, and needs --out', () => {
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
+  const lines = [];
+  const result = main(['--out', site], (l) => lines.push(l));
+  assert.strictEqual(result.written.length, entries.length);
+  assert.deepStrictEqual(lines, [`${entries.length} pages written`]);
+  fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
+  main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
+  assert.strictEqual(lines[1], `${entries.length} pages written, 1 removed`);
+  assert.throws(() => main([]), /--out/);
+});

@@ -79,13 +79,13 @@ function menuItems({ settings, pages, home, addressOf }) {
 
 /**
  * pagerLinks({ settings, pages, home, addressOf, current }) -> { previous, next, warnings }
- * The pages before and after the current one in its menu read in order, every level open:
- * a guide's chapters as its menu lists them. Each is { text, href } or null.
+ * The pages before and after the current one in its menu read in order, submenus included:
+ * a guide's chapters as its menu lists them, each page once. Each is { text, href } or null.
  */
 function pagerLinks({ current, ...args }) {
-  const menu = menuItems({ ...args, settings: { ...args.settings, depth: MAX_DEPTH } });
+  const menu = menuItems(args);
   const flat = (items) => items.flatMap((i) => [{ text: i.text, href: i.href }, ...flat(i.children)]);
-  const order = flat(menu.items);
+  const order = flat(menu.items).filter((item, i, all) => all.findIndex((other) => other.href === item.href) === i);
   const at = order.findIndex((i) => i.href === current);
   if (at < 0) return { previous: null, next: null, warnings: menu.warnings };
   return { previous: order[at - 1] || null, next: order[at + 1] || null, warnings: menu.warnings };

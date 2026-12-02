@@ -74,13 +74,17 @@ test('navMenu: a menu of more than MAX_LINKS links warns, counting its submenus'
   assert.deepStrictEqual(navMenu({ settings: { ...settings, depth: 0 }, pages, home: '/', addressOf }).warnings, []);
 });
 
-test('pagerLinks: the pages around the current one, the menu read in order with every level open', () => {
+test('pagerLinks: the pages around the current one, the menu read in order with its submenus', () => {
   const around = (current, rows = [[text('root'), link('ABOUT')]]) => pagerLinks({ settings: navSettings({ rows }), pages: PAGES, home: '/', addressOf, current });
   // under About, by title: History, Team, Ana (Team's child)
   assert.deepStrictEqual(around('/about/history/'), { previous: null, next: { text: 'Team', href: '/about/team/' }, warnings: [] });
   assert.deepStrictEqual(around('/about/team/ana/'), { previous: { text: 'Team', href: '/about/team/' }, next: null, warnings: [] });
   assert.deepStrictEqual(around('/blog/'), { previous: null, next: null, warnings: [] }, 'a page outside the menu has neither');
   assert.deepStrictEqual(around('/about/', [[text('root'), link('GONE')]]).warnings.map((w) => w.code), ['nav_root_not_page']);
+  // a manual menu listing a section page and its children: each page once, in the menu's order
+  const manual = [[text('order'), text('manual')], [text('items'), list('ABOUT', 'BLOG')]];
+  assert.deepStrictEqual(around('/blog/', manual).previous, { text: 'Team', href: '/about/team/' });
+  assert.deepStrictEqual(around('/about/', [...manual, [text('depth'), text('0')]]).next, { text: 'BLOG', href: '/blog/' }, 'the label written in the menu');
 });
 
 test('resolveNav: pager blocks get their links, nav blocks their menu', () => {

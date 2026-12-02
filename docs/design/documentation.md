@@ -356,4 +356,7 @@ Each round of the work adds a line here (newest last).
   Lighthouse 100). Removed the unused site.byline text. Found: i18n.js siteMessages (a
   site's own visitor texts, a messages tab) is not wired into the build since the core
   redesign; the page says a site cannot change these texts. Next: interface texts.
+- Phase 2: interface texts reference live: a first page and 15 screen pages with
+  sections, every author.* and wizard.* text once (94 pages, Lighthouse 100, no build
+  warning). Next: keyboard shortcuts.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

@@ -5,3 +5,4 @@
 - [x] T003 Writer and entrypoint src/build-docs.js, `docs` in package.json
 - [x] T004 Written texts per component (when to use it, when not, accessibility, related) in src/docs-texts/en.json, shown on each page
 - [x] T005 Reference section: reference/index and reference/warnings (every editor.warning text, by subject) in src/docs-pages.js
+- [x] T006 reference/site-settings: every conf/site key by console group, label, what to write, default

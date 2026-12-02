@@ -79,6 +79,44 @@ const TEXTS = {
       ['Google', /google/],
     ],
     otherWarnings: 'Other',
+    settings: 'Site settings',
+    settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
+    settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
+    settingsColumns: ['Key', 'In the console', 'What to write', 'When empty'],
+    settingsGroups: { general: 'General', languages: 'Languages', searchEngines: 'Search engines', look: 'Look', advanced: 'Advanced (shown with advanced options)', hidden: 'Only in the file' },
+    settingGroup: { name: 'general', domain: 'general', title_template: 'general', default_language: 'languages', other_languages: 'languages', home_page: 'languages', generator: 'searchEngines', nofollow_links: 'searchEngines', sponsored_links: 'searchEngines', theme: 'look', logo: 'look', default_og_image: 'look', container_mode: 'advanced', item_sources: 'hidden' },
+    settingWrite: {
+      name: 'The site\u2019s name, as visitors see it in titles and the logo.',
+      domain: 'The address with https, such as https://example.com. A path is not possible.',
+      title_template: 'The browser tab title: {title} is the page, {site} the site.',
+      default_language: 'A language tag: en, pt-BR, es.',
+      other_languages: 'Language tags separated by commas. Each has its own pages under its own address (/es/).',
+      home_page: 'The address the site\u2019s root opens, such as /en/.',
+      generator: 'yes or no: a tag in each page that names SeedPage for the tools that count what makes websites.',
+      nofollow_links: '"external" for every link that leaves the site, or domains separated by commas.',
+      sponsored_links: 'Domains separated by commas whose links are paid: affiliates, sponsors.',
+      theme: 'The name of a theme: base, clean, seedpage and the others that come with SeedPage, or the site\u2019s own.',
+      logo: 'An image of the assets by name, or an address.',
+      default_og_image: 'An image of the assets for link previews of pages without their own.',
+      container_mode: 'simple (one marker opens each container) or nested (each marker closed with /name). Change it only before writing pages.',
+      item_sources: 'Names of other sites built with this one (build-all) whose items this site can list.',
+    },
+    settingEmpty: {
+      name: 'The name of the site\u2019s folder',
+      domain: 'The host\u2019s address; no canonical links or sitemap addresses',
+      title_template: '{title} \u00b7 {site}',
+      default_language: 'en',
+      other_languages: 'One language',
+      home_page: 'The main language\u2019s home',
+      generator: 'yes',
+      nofollow_links: 'No link marked',
+      sponsored_links: 'No link marked',
+      theme: 'base',
+      logo: 'The site\u2019s name instead',
+      default_og_image: 'No preview image',
+      container_mode: 'simple',
+      item_sources: 'None',
+    },
   },
 };
 
@@ -179,6 +217,19 @@ function warningsPage(messages, { language = 'en' } = {}) {
   return { slug: 'reference/warnings', title: x.warnings, description: x.warningsDescription, content };
 }
 
+/** settingsPage(keys, t, { language }) -> every key of conf/site, by the console's groups */
+function settingsPage(keys, t, { language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const content = [{ p: x.settingsIntro }];
+  for (const [group, label] of Object.entries(x.settingsGroups)) {
+    const members = keys.filter((k) => (x.settingGroup[k] || 'hidden') === group);
+    if (!members.length) continue;
+    const console = (k) => (t(`author.settings.${k}`) === `author.settings.${k}` ? '' : t(`author.settings.${k}`));
+    content.push({ h2: label }, { name: 'table', rows: [x.settingsColumns, ...members.map((k) => [{ text: k }, console(k), x.settingWrite[k] || '', x.settingEmpty[k] || ''])] });
+  }
+  return { slug: 'reference/site-settings', title: x.settings, description: x.settingsDescription, content };
+}
+
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
 function referenceIndex(pages, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -189,7 +240,7 @@ function referenceIndex(pages, { language = 'en' } = {}) {
 /** docsPages(entries, t, options) -> the catalog and one page per component, fragments left out */
 function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
-  const reference = options.messages ? [warningsPage(options.messages, options)] : [];
+  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), warningsPage(options.messages, options)] : [];
   return [
     catalogPage(listed, t, options),
     ...listed.map((e) => componentPage(e, t, options)),
@@ -197,4 +248,4 @@ function docsPages(entries, t, options) {
   ];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };

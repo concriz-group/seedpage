@@ -374,4 +374,9 @@ Each round of the work adds a line here (newest last).
   connect, 28 tools with their arguments, refusal codes; 97 pages, Lighthouse 100). Every
   tool argument now has a description (guarded by a test); h3 headings get anchors on
   pages with a table of contents. Next: the Docs table per component, then §4 item 8.
+- Phase 2: component pages now show their classes (block, parts, variants, states),
+  the visitor texts they use and their files (module, Liquid parts, browser scripts), read
+  from the component's own files; wide Doc tables name their columns (td-has-header).
+  Not yet published: the site folder has another session's unfinished 404 and home pages.
+  Next: §4 item 8 (picture, real uses, HTML), then component warnings.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

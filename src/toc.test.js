@@ -17,6 +17,6 @@ test('table of contents: the headings of title components count, with an anchor 
   assert.deepStrictEqual(blocks[0].items, [{ text: 'What you need', id: 'what-you-need', level: 2 }, { text: 'Install', id: 'install', level: 2 }]);
   assert.strictEqual(blocks[1].anchor, 'what-you-need');
   assert.match(title.render(blocks[1]), /<h2 id="what-you-need"/);
-  assert.strictEqual(blocks[3].anchor, undefined, 'a third level only in the deep variant');
+  assert.strictEqual(blocks[3].anchor, 'small-print', 'a third level has an anchor; it is listed only in the deep variant');
   assert.doesNotMatch(title.render({ variants: [], level: 2, text: 'Plain' }), / id=/, 'a title without a table of contents has no anchor');
 });

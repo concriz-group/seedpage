@@ -50,7 +50,7 @@ test('breadcrumb: a single item renders nothing', () => {
 
 const textBlock = (html) => ({ type: 'text', variants: [], html });
 
-test('toc: lists h2 headings and gives them unique anchors', () => {
+test('toc: lists h2 headings; h2 and h3 get unique anchors, so a link can reach a third level too', () => {
   const tree = {
     regions: [{ name: 'main', blocks: [
       { type: 'toc', variants: [] },
@@ -59,7 +59,7 @@ test('toc: lists h2 headings and gives them unique anchors', () => {
     warnings: [],
   };
   const out = resolveToc(tree);
-  assert.strictEqual(out.regions[0].blocks[1].html, '<h2 id="why-go">Why go</h2><p>x</p><h3>Gear</h3><h2 id="why-go-2">Why go</h2>');
+  assert.strictEqual(out.regions[0].blocks[1].html, '<h2 id="why-go">Why go</h2><p>x</p><h3 id="gear">Gear</h3><h2 id="why-go-2">Why go</h2>');
   assert.strictEqual(renderBlock(out.regions[0].blocks[0], { t }), [
     '<nav class="toc" aria-label="On this page">',
     '<ol class="toc__list">',

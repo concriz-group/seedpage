@@ -235,7 +235,8 @@ const HEADING = /<h([23])>(.*?)<\/h\1>/g;
 
 /**
  * Fills `toc` blocks with the page's own h2 headings (h3 too with `deep`) and
- * gives those headings unique anchors. Pages without a toc are returned as is.
+ * gives h2 and h3 headings unique anchors, so a link can reach either. Pages without
+ * a toc are returned as is.
  */
 function resolveToc(tree) {
   const tocs = [];
@@ -252,15 +253,14 @@ function resolveToc(tree) {
     const n = (used.get(base) || 0) + 1;
     used.set(base, n);
     const id = n === 1 ? base : `${base}-${n}`;
-    items.push({ text, id, level });
+    if (level === 2 || deep) items.push({ text, id, level });
     return id;
   };
   const anchored = mapBlocks(tree, (b) => {
     // a title component's heading counts like a heading of the text
-    if (b.type === 'title' && (b.level === 2 || (b.level === 3 && deep)) && b.text) return { ...b, anchor: anchor(b.text, b.level) };
+    if (b.type === 'title' && (b.level === 2 || b.level === 3) && b.text) return { ...b, anchor: anchor(b.text, b.level) };
     if (b.type !== 'text') return b;
     const html = b.html.replace(HEADING, (whole, level, inner) => {
-      if (level === '3' && !deep) return whole;
       const id = anchor(htmlToText(inner), Number(level));
       return `<h${level} id="${id}">${inner}</h${level}>`;
     });

@@ -530,15 +530,16 @@ async function build({
     files.push(...context.theme.published.files, ...clientFiles.files, ...componentScripts.files);
     if (languages.multilingual) files.push({ path: '/index.html', content: rootRedirect(settings.homePage) });
     if (!pages.some((p) => isNotFound(p) && p.language === mainTag)) files.push({ path: '/404.html', content: defaultNotFound({ name: settings.name, languages: languages.languages, favicon, translate: translatorFor }) });
-    if (!noindex) {
-      await loadSummaries();
-      // a page whose canonical address is on another site is that site's to list
-      const listed = pages.filter((p) => !summaries.get(p.fileId)?.noindex && !summaries.get(p.fileId)?.item?.elsewhere);
-      files.push({ path: '/sitemap.xml', content: sitemapXml(listed, address, languages.multilingual ? languages.alternates : null) });
-      // crawlers read robots.txt only at a host's root: under a folder it would go unread
-      if (address && !basePath) files.push({ path: '/robots.txt', content: robotsTxt(address) });
-      if (address) files.push({ path: '/llms.txt', content: llmsOf(listed) });
-    }
+  }
+  // the lists of the site's pages, again whenever a page's title, description or date may have changed
+  if (wholeSite && !noindex) {
+    await loadSummaries();
+    // a page whose canonical address is on another site is that site's to list
+    const listed = pages.filter((p) => !summaries.get(p.fileId)?.noindex && !summaries.get(p.fileId)?.item?.elsewhere);
+    files.push({ path: '/sitemap.xml', content: sitemapXml(listed, address, languages.multilingual ? languages.alternates : null) });
+    // crawlers read robots.txt only at a host's root: under a folder it would go unread
+    if (address && !basePath) files.push({ path: '/robots.txt', content: robotsTxt(address) });
+    if (address) files.push({ path: '/llms.txt', content: llmsOf(listed) });
   }
 
   if (only || preview) return { files, siteMap, state: previousState, report, context, basePath };

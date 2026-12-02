@@ -98,7 +98,7 @@ test('docs texts: every component has when to use it, when not and accessibility
     const w = WRITTEN.en.components[e.base];
     assert.ok(w, `${e.base} has no docs text`);
     for (const key of ['use', 'avoid', 'accessibility']) assert.ok(w[key]?.length > 20, `${e.base}.${key}`);
-    for (const name of w.related) assert.ok(entry(name), `${e.base} relates to unknown ${name}`);
+    for (const name of w.related) assert.ok(entry(name) && name !== 'fragment', `${e.base} relates to unknown ${name}`);
   }
   const page = componentPage(entry('cards'), t, { library: LIBRARY });
   assert.deepStrictEqual(page.content.find((b) => b.ul).ul[0], [{ link: 'Teaser', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Fcomponents%2Fteaser.json' }]);

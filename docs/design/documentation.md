@@ -332,5 +332,7 @@ Each round of the work adds a line here (newest last).
   views listed; more screens are added as their pages are written.
 - Phase 1: docs generator done (feature 072, `npm run docs -- --out <site>`): the English
   component catalog (overview and 37 pages) is live at seedpage.uk/en/docs/components/.
-  Next: documentation texts per component and per warning.
+  Documentation texts per component (when to use it, when not, accessibility, related) in
+  src/docs-texts/en.json, live. Warning texts (why, how to fix) come with the warnings
+  reference. Next: search and the two-level side menu in the docs template.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

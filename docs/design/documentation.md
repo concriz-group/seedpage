@@ -399,4 +399,10 @@ Each round of the work adds a line here (newest last).
   written in the site folder (hand-written pages are kept there, not generated). 103 pages
   built clean, Lighthouse 100. Still not published. Next: installing on macOS, Windows and
   Linux.
+- Phase 3, part 2 (§2.1 done): install on macOS, Windows and Linux (steps, the start files,
+  what can go wrong), SeedPage home (each file and folder, SEEDPAGE_HOME, backups),
+  updating and uninstalling. 108 pages built clean, Lighthouse 100. The Windows page is
+  written from start.bat, not yet followed on a real Windows machine (Phase 8). Still not
+  published. Next: §2.3, the list of sites and the setup wizard, which need the annotated
+  screenshots of §4 item 2.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

@@ -83,12 +83,13 @@ URLs or security gaps.
 - Content moves between environments only through export/import, which is dry-run by
   default, idempotent, and remaps Drive references (`docs/design/environments.md`).
 
-### VIII. Drive Owns Content, the CMS Owns Governance
+### VIII. The Site Store Owns Content, the CMS Owns Governance
 
-- Google Drive is the single source of truth for content; the CMS MUST NOT copy editing
-  into its own store.
+- The site store (Google Drive, a folder of files or a Git repository,
+  `docs/design/storage.md`) is the single source of truth for content; the CMS MUST NOT
+  copy editing into a store of its own.
 - Publishing is an explicit action. A release promotes an immutable, previewed build;
-  publishing MUST NOT rebuild from Drive, and rollback promotes a previous build.
+  publishing MUST NOT rebuild from the store, and rollback promotes a previous build.
 - The core serves a single owner with no roles or database. Governance (capabilities,
   workflows, approvals, audit trail) is an optional module plugged in through ports the
   core exposes (authorization, events, publish policy, release service); a site without
@@ -133,4 +134,4 @@ URLs or security gaps.
   any deviation is recorded and justified in the plan's complexity tracking. Code found
   violating a principle is fixed in its own commit before new work builds on it.
 
-**Version**: 1.0.0 | **Ratified**: 2026-10-09 | **Last Amended**: 2026-10-09
+**Version**: 1.1.0 | **Ratified**: 2026-10-09 | **Last Amended**: 2026-12-02

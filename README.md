@@ -2,9 +2,9 @@
 
 # SeedPage
 
-**A CMS with nothing to hack.** SeedPage turns pages written in Google Docs, or in its own
-editor, into a static website: plain HTML served from GitHub Pages or Cloudflare Pages. No
-server, no database, no login page, no plugins to patch, no hosting bill. Every starter site
+**A CMS with nothing to hack.** SeedPage turns pages written in its own editor, or in Google
+Docs, into a static website: plain HTML served from GitHub Pages or Cloudflare Pages. The
+site lives on GitHub, in a folder, or on Google Drive, as you choose. No server, no database, no login page, no plugins to patch, no hosting bill. Every starter site
 scores 100 on Lighthouse.
 
 Website: [seedpage.uk](https://seedpage.uk) · Questions and ideas:
@@ -58,11 +58,13 @@ described in [SECURITY.md](SECURITY.md), never in a public issue.
 ## For developers
 
 SeedPage (brand in
-[`docs/design/brand.md`](docs/design/brand.md)) is a CMS whose repository is Google Drive: each page is a Google Doc holding only the
-page's components, configuration lives in Google Sheets, and the site is built into
-static HTML published on GitHub Pages (or Cloudflare Pages). Pages are edited in the
-author interface (a local web app over the same Drive files) or directly in Google Docs.
-Sites can also be kept as files in a folder or a GitHub repository.
+[`docs/design/brand.md`](docs/design/brand.md)) is a CMS whose site store is a folder of
+readable files, a GitHub repository or Google Drive, behind one interface
+([`docs/design/storage.md`](docs/design/storage.md)). A page holds only components: a JSON
+file, or a Google Doc on Drive; configuration is JSON files or Google Sheets. The site is
+built into static HTML published on GitHub Pages (or Cloudflare Pages). Pages are edited in
+the author interface (a local web app over the same store) or, on Drive, directly in
+Google Docs.
 
 The model (templates, containers, layout, page settings, site settings) is described in
 [`docs/design/core-model.md`](docs/design/core-model.md).

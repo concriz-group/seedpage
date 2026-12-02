@@ -1,9 +1,10 @@
 # SeedPage
 
-A CMS where Google Drive is the repository (Docs = pages with components only, Sheets =
-configuration) and the output is static HTML served from a CDN (GitHub Pages / Cloudflare
-Pages). Pages are edited in the author interface (`author/`, served by the local service)
-or in Google Docs. It is meant to become a CMS product. The sample site is Senda
+A CMS whose site store is a folder of files, a Git (GitHub) repository or Google Drive,
+behind one interface (`docs/design/storage.md`; on Drive, Docs = pages with components
+only, Sheets = configuration), and whose output is static HTML served from a CDN (GitHub
+Pages / Cloudflare Pages). Pages are edited in the author interface (`author/`, served by
+the local service) or, on Drive, in Google Docs. It is meant to become a CMS product. The sample site is Senda
 (`docs/design/sample-site.md`); "Agrocatanho" in the fixtures is only demo data.
 
 - **The model (templates, containers, layout, settings, author UI): `docs/design/core-model.md`.**

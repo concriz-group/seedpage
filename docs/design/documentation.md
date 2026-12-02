@@ -370,4 +370,8 @@ Each round of the work adds a line here (newest last).
 - Phase 2: commands reference live (every npm script by use, usage from the catalogs;
   96 pages, Lighthouse 100). Fixed stale usage texts (--draft, google connect) with a
   test. Next: MCP tools, then the Docs table per component.
+- Phase 2: MCP tools reference live, generated from the tools themselves (how agents
+  connect, 28 tools with their arguments, refusal codes; 97 pages, Lighthouse 100). Every
+  tool argument now has a description (guarded by a test); h3 headings get anchors on
+  pages with a table of contents. Next: the Docs table per component, then §4 item 8.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

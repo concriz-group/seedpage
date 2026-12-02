@@ -262,6 +262,46 @@ const TEXTS = {
         ['Shift+Enter', 'The message box of the AI chat', 'Starts a new line.'],
       ]],
     ],
+    cli: 'Commands',
+    cliDescription: 'Every command that comes with SeedPage: what it does and its options.',
+    cliIntro: 'SeedPage’s commands run in a terminal, in the folder where SeedPage is installed, as npm run <command>, with the options after --: npm run build -- --root <folderId> --out dist. npm start and npm test need no run. Most people only ever use npm start; the others are for sites kept in Google Drive, for publishing from CI and for working on SeedPage itself.',
+    // [section, [[npm script, what it does, the usage when no catalog text has it]]]
+    cliGroups: [
+      ['Using SeedPage', [
+        ['start', 'Starts SeedPage on this computer and opens the list of sites in the browser. Keep its window open; Ctrl+C or Shut down in the list of sites stops it.', 'npm start [-- --locale <tag>] [--no-open]\n\n  --locale <tag>   language of these messages (default: LANG, then en)\n  --no-open        do not open the browser'],
+        ['wizard', 'The setup wizard alone, in the browser. npm start shows the same wizard from the list of sites.', 'npm run wizard [-- --port <n>] [--locale <tag>]'],
+        ['google', 'Google access from the terminal: keep your OAuth client, sign in, make a starter site in your Drive, put a Drive site online.', null],
+        ['migrate', 'Converts a Drive site made before the current site model, in place.', null],
+        ['author:demo', 'The console and editors on a demo site kept in memory, or on a starter written to a temporary folder. Nothing reaches Google; changes last while it runs.', 'npm run author:demo [-- --port <n>] [--starter <name>]'],
+      ]],
+      ['Building and publishing sites', [
+        ['build', 'Builds one site from Google Drive (or the demo site) into a folder, and can publish that folder with git or keep watching Drive.', null],
+        ['build:demo', 'Builds the demo site, on a fake Drive in memory, into dist.', 'npm run build:demo'],
+        ['build:all', 'Builds several Drive sites listed in a JSON file ({"sites": [{"name", "root", "out"}]}).', null],
+        ['serve', 'The service behind npm start without opening anything: previews kept up to date, the console, publishing and the MCP server. Its settings come from environment variables.', 'SEEDPAGE_SITES_FILE=sites.json npm run serve'],
+        ['serve:local', 'Starts that service with the settings of a file (created with defaults the first time) and the GitHub token of the GitHub CLI.', 'npm run serve:local [-- <settings file>]'],
+      ]],
+      ['SeedPage’s own sites', [
+        ['library', 'Builds the component library: every component, with every variant, in a theme.', null],
+        ['starters', 'Builds the gallery of starter sites, with a demo of each.', null],
+        ['starter-repos', 'Writes a repository per starter site, ready to be published as a GitHub template.', null],
+        ['thumbs', 'Takes the pictures of each starter that the setup wizard shows. Needs Chrome.', 'npm run thumbs [-- --only <starter>]'],
+        ['docs', 'Writes the generated pages of this documentation (components and reference) into a folder site.', 'npm run docs -- --out <site folder> [--library <address of the component library>]'],
+        ['docs:shots', 'Takes the documentation’s screenshots of the console, with numbered marks. Needs Chrome.', 'npm run docs:shots -- --out <folder> [--only <screen>] [--starter <name>]'],
+        ['check-links', 'Checks every link of a built site: pages that exist and parts of pages that exist. Fails when one is broken.', 'npm run check-links -- <built folder> [--origin https://example.com]'],
+        ['lighthouse', 'Builds the starter sites and measures their pages with Lighthouse. Fails under 100 in any category.', 'npm run lighthouse [-- --out <folder>] [--only <starter>]'],
+        ['preview', 'Writes one page of the demo site as a single HTML file, to look at.', 'npm run preview [-- <path>]'],
+      ]],
+      ['Working on SeedPage', [
+        ['test', 'Runs every test. No network.', 'npm test'],
+        ['test:coverage', 'Runs every test and fails when lines, functions or branches covered fall under 90%. Run it before every commit.', 'npm run test:coverage'],
+        ['bench:build', 'Times four builds of a generated site, on a folder and on a fake Drive.', 'npm run bench:build [-- --pages <n>] [--reads-per-minute <n>]'],
+      ]],
+    ],
+    // npm scripts whose usage text is in the language catalogs
+    cliUsage: { build: 'cli.build.usage', 'build:all': 'cli.all.usage', google: 'cli.google.usage', migrate: 'cli.migrate.usage', library: 'cli.library.usage', starters: 'cli.starters.usage', 'starter-repos': 'cli.starterRepos.usage' },
+    mcpCommand: 'For agents',
+    mcpCommandText: 'node src/mcp-bridge.js is the MCP server for agents that start a command, such as Claude Desktop. It needs SeedPage running and SEEDPAGE_HOME set to SeedPage’s home folder; the AI section of the console shows the configuration to paste into each agent.',
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -501,6 +541,22 @@ function shortcutsPage({ language = 'en' } = {}) {
   return { slug: 'reference/keyboard-shortcuts', title: x.shortcuts, description: x.shortcutsDescription, content };
 }
 
+/** cliPage(messages, { language }) -> every npm script by use, each with what it does and its usage */
+function cliPage(messages, { language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const usageOf = (script, written) => (x.cliUsage[script] && messages[x.cliUsage[script]]) || written;
+  const content = [{ p: x.cliIntro }];
+  for (const [heading, commands] of x.cliGroups) {
+    content.push({ h2: heading });
+    for (const [script, what, written] of commands) {
+      const usage = usageOf(script, written);
+      content.push({ h3: `npm run ${script}` }, { p: what }, ...(usage ? [code(usage, 'shell')] : []));
+    }
+  }
+  content.push({ h2: x.mcpCommand }, { p: x.mcpCommandText });
+  return { slug: 'reference/commands', title: x.cli, description: x.cliDescription, content };
+}
+
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
 function referenceIndex(pages, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -516,8 +572,8 @@ function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
   if (!options.messages) return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options))];
   const [interfaceIndex, ...screens] = interfaceTextsPages(options.messages, options);
-  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex, shortcutsPage(options)];
+  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex, shortcutsPage(options), cliPage(options.messages, options)];
   return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options)), referenceIndex(reference, options), ...reference, ...screens];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, referenceIndex, variantLabel, TEXTS, WRITTEN };

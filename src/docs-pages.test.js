@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -85,11 +85,11 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   const lines = [];
   const result = main(['--out', site], (l) => lines.push(l));
-  assert.strictEqual(result.written.length, entries.length + 9 + TEXTS.en.interfaceScreens.length);
-  assert.deepStrictEqual(lines, [`${entries.length + 9 + TEXTS.en.interfaceScreens.length} pages written`]);
+  assert.strictEqual(result.written.length, entries.length + 10 + TEXTS.en.interfaceScreens.length);
+  assert.deepStrictEqual(lines, [`${entries.length + 10 + TEXTS.en.interfaceScreens.length} pages written`]);
   fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
-  assert.strictEqual(lines[1], `${entries.length + 9 + TEXTS.en.interfaceScreens.length} pages written, 1 removed`);
+  assert.strictEqual(lines[1], `${entries.length + 10 + TEXTS.en.interfaceScreens.length} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
 });
 
@@ -120,7 +120,7 @@ test('referenceIndex and docsPages: the reference section links its pages, only 
   const index = referenceIndex([{ slug: 'reference/warnings', title: 'Warnings', description: 'All of them.' }]);
   assert.deepStrictEqual(index.content[2].ul[0], [{ link: 'Warnings', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Fwarnings.json' }, ': All of them.']);
   const slugs = docsPages(entries, t, { library: LIBRARY, messages: { 'editor.warning.a': 'A' } }).map((p) => p.slug);
-  assert.deepStrictEqual(slugs.slice(slugs.indexOf('reference/index'), slugs.indexOf('reference/index') + 9), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/visitor-texts', 'reference/interface-texts/index', 'reference/keyboard-shortcuts']);
+  assert.deepStrictEqual(slugs.slice(slugs.indexOf('reference/index'), slugs.indexOf('reference/index') + 10), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/visitor-texts', 'reference/interface-texts/index', 'reference/keyboard-shortcuts', 'reference/commands']);
 });
 
 test('settingsPage: every key of the site settings once, by the console group, with its label and default', () => {
@@ -218,4 +218,17 @@ test('shortcutsPage: a table per place, each row its keys, where and what', () =
   assert.deepStrictEqual(page.content.filter((b) => b.h2).map((b) => b.h2), ['Everywhere', 'Lists', 'Editors', 'Forms']);
   assert.ok(tables.every((b) => b.rows.slice(1).every((r) => r[0].text && r[1] && r[2])));
   assert.ok(tables.flatMap((b) => b.rows).some((r) => r[0].text === 'Shift+Enter'));
+});
+
+test('cliPage: every npm script once with what it does and a usage, the catalog\'s usage where it has one', () => {
+  const messages = require('../locales/en.json').messages;
+  const page = cliPage(messages);
+  const scripts = page.content.filter((b) => b.h3).map((b) => b.h3.replace('npm run ', ''));
+  assert.deepStrictEqual([...scripts].sort(), Object.keys(require('../package.json').scripts).sort());
+  const codes = page.content.filter((b) => b.name === 'code');
+  assert.strictEqual(codes.length, scripts.length);
+  assert.ok(codes.every((b) => b.rows[0][1].length && b.rows[0][1][0].text), 'every command shows how to run it');
+  const build = codes[scripts.indexOf('build')].rows[0][1].map((l) => l.text).join('\n');
+  assert.strictEqual(build, messages['cli.build.usage']);
+  assert.ok(!cliPage({}).content.some((b) => b.name === 'code' && !b.rows[0][1].length), 'a usage missing from the catalog leaves the code out');
 });

@@ -29,7 +29,7 @@ const { createTranslator } = require('./i18n');
 const { CATALOGS } = require('./locales');
 const { pageAssets, publishClientScripts } = require('./site-theme');
 const { CLIENT_SCRIPTS } = require('./client-scripts');
-const { sitemapXml, rootRedirect, robotsTxt } = require('./site-files');
+const { sitemapXml, rootRedirect, robotsTxt, llmsTxt } = require('./site-files');
 const { isNotFound, notFoundSettings, defaultNotFound } = require('./not-found');
 const { createLimiter } = require('./map-limit');
 const { collectionFromRows, collectionFromJson } = require('./data-sources');
@@ -514,6 +514,16 @@ async function build({
       }),
     });
   }
+  // the map AI answer engines read: the sitemap's pages with their descriptions, by language
+  const llmsOf = (listed) => {
+    const [main] = languages.languages;
+    const home = pages.find((p) => p.address === main.prefix);
+    const sections = languages.languages.map((l) => ({
+      title: languages.multilingual ? l.name : null,
+      pages: listed.filter((p) => p.language === l.tag).sort((a, b) => a.address.localeCompare(b.address)).map((p) => ({ path: p.address, ...summaries.get(p.fileId) })),
+    })).filter((s) => s.pages.length);
+    return llmsTxt({ name: settings.name, summary: home && summaries.get(home.fileId)?.description, address, sections });
+  };
   if (plan.full) {
     files.push(...platformFiles(hosts));
     if (ownFavicon) files.push({ path: ownFavicon.href, content: await store.bytes(ownFavicon.fileId), binary: true });
@@ -527,6 +537,7 @@ async function build({
       files.push({ path: '/sitemap.xml', content: sitemapXml(listed, address, languages.multilingual ? languages.alternates : null) });
       // crawlers read robots.txt only at a host's root: under a folder it would go unread
       if (address && !basePath) files.push({ path: '/robots.txt', content: robotsTxt(address) });
+      if (address) files.push({ path: '/llms.txt', content: llmsOf(listed) });
     }
   }
 

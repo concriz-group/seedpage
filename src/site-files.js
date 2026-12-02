@@ -1,6 +1,6 @@
 'use strict';
 
-/** Site-wide files of a published site: the sitemap, robots.txt and the root that leads to the home page. */
+/** Site-wide files of a published site: the sitemap, robots.txt, llms.txt and the root that leads to the home page. */
 
 const { escapeHtml } = require('./html');
 
@@ -41,4 +41,27 @@ function robotsTxt(address) {
   return `User-agent: *\nAllow: /\n\nSitemap: ${address}/sitemap.xml\n`;
 }
 
-module.exports = { sitemapXml, rootRedirect, robotsTxt };
+const oneLine = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+
+/**
+ * llmsTxt({ name, summary, address, sections: [{ title, pages: [{ path, title, description }] }] })
+ * -> /llms.txt (llmstxt.org): the map of the site AI answer engines read; a section per
+ * language on a site in several (title null on a site in one).
+ */
+function llmsTxt({ name, summary, address, sections }) {
+  const domain = String(address || '').replace(/\/$/, '');
+  const link = (p) => {
+    const title = oneLine(p.title).replace(/\[/g, '(').replace(/\]/g, ')');
+    const description = oneLine(p.description);
+    return `- [${title}](${domain}${p.path})${description ? `: ${description}` : ''}`;
+  };
+  const parts = [`# ${oneLine(name)}`];
+  if (oneLine(summary)) parts.push(`> ${oneLine(summary)}`);
+  for (const section of sections) {
+    if (section.title) parts.push(`## ${oneLine(section.title)}`);
+    parts.push(section.pages.map(link).join('\n'));
+  }
+  return `${parts.join('\n\n')}\n`;
+}
+
+module.exports = { sitemapXml, rootRedirect, robotsTxt, llmsTxt };

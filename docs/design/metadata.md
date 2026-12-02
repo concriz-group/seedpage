@@ -95,6 +95,11 @@ left as is). A sponsored rule naming the site's own domain warns and does nothin
 `/robots.txt` (allow all, naming the sitemap) is written by a full live build of a site
 at its domain's root; previews keep their closed one (`docs/design/delivery.md`).
 
+`/llms.txt` (llmstxt.org, feature 078) is written beside the sitemap by a full live build
+of a site with a domain: its name, the main home page's description as summary, and the
+sitemap's pages as links with their descriptions, a section per language. It is what AI
+answer engines read first; robots.txt already lets their crawlers in.
+
 ## 4. Integrations
 
 Integrations follow the same rule as `video` and `embed`: **an allowlist in code, never a

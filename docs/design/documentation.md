@@ -336,5 +336,7 @@ Each round of the work adds a line here (newest last).
   src/docs-texts/en.json, live. Warning texts (why, how to fix) come with the warnings
   reference.
 - Phase 1: search and the section menu done (feature 073: written submenus, `open: current`);
-  live in the English docs. Next: comparison table (yes / no marks), then the link checker.
+  live in the English docs.
+- Phase 1: comparison tables done (feature 074, `table (compare)`). Next: syntax colouring
+  at build time, then the link checker. The site is published with the next round.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

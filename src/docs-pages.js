@@ -10,6 +10,7 @@
 const { clipboardTable } = require('./catalog-table');
 const { ELEMENTS, WIDTHS } = require('./layout-rows');
 const { ADAPTERS } = require('./grid-adapters');
+const { TYPES: MODEL_TYPES } = require('./model-sheet');
 
 const WRITTEN = { en: require('./docs-texts/en.json') };
 
@@ -151,6 +152,58 @@ const TEXTS = {
     breakpointsTitle: 'Breakpoints',
     breakpointsText: 'The breakpoint columns of the layout tab come from the theme’s grid. Each starts at a screen width in pixels; a theme can move them.',
     breakpointColumns: ['Breakpoint', 'Bootstrap grid', 'Tailwind grid'],
+    fieldKinds: 'Field kinds',
+    fieldKindsDescription: 'The kinds of a component’s fields and the types of a content model’s fields: what each takes and how it is read.',
+    fieldKindsIntro: 'Every field has a kind. In a component it decides the editor of the component’s dialog and what the cell of its Doc table holds. In a content model it decides how each item’s value is read.',
+    componentKindsTitle: 'In a component',
+    componentKindsColumns: ['Kind', 'In the dialog', 'In the Doc table'],
+    componentKinds: {
+      text: ['A one-line box.', 'Plain text.'],
+      richtext: ['A box where each line is a paragraph: ## starts a heading, - a bullet, [text](address) is a link, **text** is bold. A field that starts with a title shows the title in a box of its own.', 'Formatted text: headings, lists, links, bold.'],
+      option: ['A one-line box, or a list to pick from when the field takes its values from the site (its folders, tags or content models).', 'The value as plain text.'],
+      link: ['Its text and its address, with a button to pick a page of the site.', 'The text, linked to the address.'],
+      image: ['The image, with buttons to choose one from the assets, give an address or remove it.', 'An image placed in the cell, or the name of an asset.'],
+      code: ['A box that keeps the text exactly as written, spaces and all.', 'One paragraph per line.'],
+      list: ['One item a line: [text](address), a page by its address (/en/about/) or a web address.', 'One paragraph per item.'],
+      choice: ['A list of the component’s own choices.', 'The choice as plain text.'],
+    },
+    modelTypesTitle: 'In a content model',
+    modelTypesText: 'The type column of a model’s fields tab. A value that is not of its type shows a warning, and the console’s form refuses it.',
+    modelTypesColumns: ['Type', 'What to write', 'Read as'],
+    modelTypes: {
+      text: ['Any text.', 'The text.'],
+      richtext: ['Formatted text: headings, lists, links, bold.', 'HTML in lists and data files.'],
+      image: ['An image, or the name of an asset.', 'Its address.'],
+      link: ['A link, or an address that starts with /, http:// or https://.', 'Its address.'],
+      date: ['A date as year-month-day: 2026-12-02.', 'The same.'],
+      datetime: ['A date and a time: 2026-12-02 18:30. A date alone is midnight.', '2026-12-02T18:30.'],
+      number: ['Digits, with a point or a comma before the decimals.', 'A number.'],
+      boolean: ['yes, true, x or 1 (also sim, sí, oui, ja); no, false, 0 or nothing.', 'true or false.'],
+      option: ['One of the field’s options, in any case.', 'The option as the model writes it.'],
+      tags: ['Names separated by commas.', 'A list of names.'],
+      item: ['The name of an item of the model the options column names, or a link to its page.', 'The item’s name.'],
+    },
+    modelColumnsTitle: 'A model’s fields tab',
+    modelColumns: [
+      ['name', 'Lowercase letters, digits, - and _, starting with a letter. Unique in the model.', 'The row is skipped with a warning'],
+      ['type', 'One of the types above.', 'text'],
+      ['label', 'The name authors see in the form.', 'The field’s name'],
+      ['label:<language>', 'The label in that language, such as label:pt-BR.', 'The label'],
+      ['required', 'yes when an item cannot be saved without it.', 'Not required'],
+      ['translated', 'yes when each language has its own value; no when one value serves all.', 'yes for text, richtext, image and link; no for the others'],
+      ['options', 'For option: the choices, separated by commas. For item: the name of the other model.', 'Required for option and item'],
+    ],
+    fieldAttributesTitle: 'In a component’s code',
+    fieldAttributesText: 'A component module lists its fields in fields: an object per field. Developers write these; the dialog and this documentation read them.',
+    fieldAttributesColumns: ['Attribute', 'What it does'],
+    fieldAttributes: [
+      ['name', 'The field’s key in a Doc table row and in the values the component gets. Its label is the text component.field.<name> of each language.'],
+      ['kind', 'One of the kinds above.'],
+      ['required', 'true: listed as required here and in the component library. The component decides what an empty value does, usually a warning.'],
+      ['title', 'For richtext: true, or a heading level from 1 to 6, when the text starts with a title. The dialog shows the title apart.'],
+      ['choices', 'For choice: the values offered.'],
+      ['source', 'folders, tags or models: the dialog offers the site’s own.'],
+    ],
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -328,6 +381,20 @@ function templatePage({ language = 'en' } = {}) {
   return { slug: 'reference/templates', title: x.templates, description: x.templatesDescription, content };
 }
 
+/** fieldKindsPage(kinds, types, { language }) -> component field kinds, content model field types and field attributes */
+function fieldKindsPage(kinds, types, { language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const rows = (names, texts) => names.map((n) => [{ text: n }, ...(texts[n] || ['', ''])]);
+  const content = [
+    { p: x.fieldKindsIntro },
+    { h2: x.componentKindsTitle }, { name: 'table', rows: [x.componentKindsColumns, ...rows(kinds, x.componentKinds)] },
+    { h2: x.modelTypesTitle }, { p: x.modelTypesText }, { name: 'table', rows: [x.modelTypesColumns, ...rows(types, x.modelTypes)] },
+    { h3: x.modelColumnsTitle }, { name: 'table', rows: [x.columnColumns, ...x.modelColumns.map(([c, w, e]) => [{ text: c }, w, e])] },
+    { h2: x.fieldAttributesTitle }, { p: x.fieldAttributesText }, { name: 'table', rows: [x.fieldAttributesColumns, ...x.fieldAttributes.map(([a, w]) => [{ text: a }, w])] },
+  ];
+  return { slug: 'reference/field-kinds', title: x.fieldKinds, description: x.fieldKindsDescription, content };
+}
+
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
 function referenceIndex(pages, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -335,10 +402,13 @@ function referenceIndex(pages, { language = 'en' } = {}) {
   return { slug: 'reference/index', title: x.reference, description: x.referenceDescription, content: [{ p: x.referenceIntro }, { h2: x.referenceLists }, { ul: items }] };
 }
 
+// the kinds the components' fields use, each once
+const fieldKindsOf = (entries) => [...new Set(entries.flatMap((e) => (e.fields || []).map((f) => f.kind)))];
+
 /** docsPages(entries, t, options) -> the catalog and one page per component, fragments left out */
 function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
-  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), warningsPage(options.messages, options)] : [];
+  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options)] : [];
   return [
     catalogPage(listed, t, options),
     ...listed.map((e) => componentPage(e, t, options)),
@@ -346,4 +416,4 @@ function docsPages(entries, t, options) {
   ];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };

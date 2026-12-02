@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, referenceIndex, variantLabel, WRITTEN } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, referenceIndex, variantLabel, WRITTEN } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -85,11 +85,11 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   const lines = [];
   const result = main(['--out', site], (l) => lines.push(l));
-  assert.strictEqual(result.written.length, entries.length + 5);
-  assert.deepStrictEqual(lines, [`${entries.length + 5} pages written`]);
+  assert.strictEqual(result.written.length, entries.length + 6);
+  assert.deepStrictEqual(lines, [`${entries.length + 6} pages written`]);
   fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
-  assert.strictEqual(lines[1], `${entries.length + 5} pages written, 1 removed`);
+  assert.strictEqual(lines[1], `${entries.length + 6} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
 });
 
@@ -120,7 +120,7 @@ test('referenceIndex and docsPages: the reference section links its pages, only 
   const index = referenceIndex([{ slug: 'reference/warnings', title: 'Warnings', description: 'All of them.' }]);
   assert.deepStrictEqual(index.content[2].ul[0], [{ link: 'Warnings', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Fwarnings.json' }, ': All of them.']);
   const slugs = docsPages(entries, t, { library: LIBRARY, messages: { 'editor.warning.a': 'A' } }).map((p) => p.slug);
-  assert.deepStrictEqual(slugs.slice(-5), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/warnings']);
+  assert.deepStrictEqual(slugs.slice(-6), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings']);
 });
 
 test('settingsPage: every key of the site settings once, by the console group, with its label and default', () => {
@@ -160,4 +160,17 @@ test('templatePage: the template, structure and layout columns SeedPage reads, a
   assert.deepStrictEqual(breakpoints.find((r) => r[0].text === 'md'), [{ text: 'md' }, '768px', '768px']);
   assert.deepStrictEqual(breakpoints.find((r) => r[0].text === '2xl'), [{ text: '2xl' }, '', '1536px']);
   assert.ok([...structure, ...layout].every((r) => r[1] && r[2]), 'every column says what to write and what empty means');
+});
+
+test('fieldKindsPage: every kind the components use and every model type, each with its texts; unknown ones left blank', () => {
+  const { TYPES } = require('./model-sheet');
+  const kinds = [...new Set(entries.flatMap((e) => (e.fields || []).map((f) => f.kind)))];
+  const page = fieldKindsPage(kinds, TYPES);
+  const [components, models, columns, attributes] = page.content.filter((b) => b.name === 'table').map((b) => b.rows.slice(1));
+  assert.deepStrictEqual(components.map((r) => r[0].text), kinds);
+  assert.deepStrictEqual(models.map((r) => r[0].text), TYPES);
+  assert.ok([...components, ...models].every((r) => r[1] && r[2]), 'every kind and type is explained');
+  assert.deepStrictEqual(columns.map((r) => r[0].text), ['name', 'type', 'label', 'label:<language>', 'required', 'translated', 'options']);
+  assert.deepStrictEqual(attributes.map((r) => r[0].text), ['name', 'kind', 'required', 'title', 'choices', 'source']);
+  assert.deepStrictEqual(fieldKindsPage(['odd'], []).content[2].rows[1], [{ text: 'odd' }, '', '']);
 });

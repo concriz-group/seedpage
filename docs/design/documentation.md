@@ -334,5 +334,7 @@ Each round of the work adds a line here (newest last).
   component catalog (overview and 37 pages) is live at seedpage.uk/en/docs/components/.
   Documentation texts per component (when to use it, when not, accessibility, related) in
   src/docs-texts/en.json, live. Warning texts (why, how to fix) come with the warnings
-  reference. Next: search and the two-level side menu in the docs template.
+  reference.
+- Phase 1: search and the section menu done (feature 073: written submenus, `open: current`);
+  live in the English docs. Next: comparison table (yes / no marks), then the link checker.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

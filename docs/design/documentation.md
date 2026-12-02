@@ -346,4 +346,6 @@ Each round of the work adds a line here (newest last).
   them.
 - Phase 2: site settings and page properties references live. Next: template columns
   (structure and layout), then field kinds.
+- Phase 2: template columns reference live (template, structure and layout tabs, both
+  grids' breakpoints; 76 pages, Lighthouse 100). Next: field kinds.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

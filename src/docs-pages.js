@@ -302,6 +302,23 @@ const TEXTS = {
     cliUsage: { build: 'cli.build.usage', 'build:all': 'cli.all.usage', google: 'cli.google.usage', migrate: 'cli.migrate.usage', library: 'cli.library.usage', starters: 'cli.starters.usage', 'starter-repos': 'cli.starterRepos.usage' },
     mcpCommand: 'For agents',
     mcpCommandText: 'node src/mcp-bridge.js is the MCP server for agents that start a command, such as Claude Desktop. It needs SeedPage running and SEEDPAGE_HOME set to SeedPage’s home folder; the AI section of the console shows the configuration to paste into each agent.',
+    mcp: 'MCP tools',
+    mcpDescription: 'The tools SeedPage offers AI agents over MCP: what each does and the arguments it takes.',
+    mcpIntro: 'SeedPage is an MCP server: an AI agent you already use (Claude, Codex, Gemini, Antigravity and others) can read and change your sites from its own chat, with the same rules as the editor. Turn it on in the console’s AI section, which makes a key and shows the configuration to paste into each agent. It answers only on this computer, only while SeedPage runs and only while it is on.',
+    mcpConnectTitle: 'How agents connect',
+    mcpConnect: [
+      ['By command', 'node src/mcp-bridge.js with SEEDPAGE_HOME set to SeedPage’s home folder. The bridge reads the port and the key each time, so a new key needs no new configuration.'],
+      ['By address', 'POST to /seedpage/mcp on this computer’s address and SeedPage’s port, with the key as Authorization: Bearer <key> (Streamable HTTP, JSON answers). A request from a web page is refused.'],
+    ],
+    mcpConnectColumns: ['Way', 'What to configure'],
+    mcpToolsTitle: 'The tools',
+    mcpToolsText: 'Every tool but list_sites takes the site’s name. Tools that delete tell the agent to ask you first; every change is kept in the site’s history.',
+    mcpToolsColumns: ['Tool', 'Kind', 'What it does'],
+    mcpKinds: { read: 'Reads', write: 'Changes', delete: 'Deletes' },
+    mcpArgsColumns: ['Argument', 'Type', 'Required', 'What it is'],
+    mcpErrorsTitle: 'Refusals',
+    mcpErrorsText: 'When SeedPage refuses a call, the agent is told why and what to do, with a code:',
+    mcpErrorsColumns: ['Code', 'What the agent is told'],
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -557,6 +574,30 @@ function cliPage(messages, { language = 'en' } = {}) {
   return { slug: 'reference/commands', title: x.cli, description: x.cliDescription, content };
 }
 
+const kindOf = (annotations) => (annotations.readOnlyHint ? 'read' : annotations.destructiveHint ? 'delete' : 'write');
+const typeOf = (spec) => (spec.type === 'array' ? `list of ${spec.items?.type || 'values'}` : spec.type || '');
+
+/** mcpPage(tools, messages, { language }) -> how agents connect, every tool with its arguments, every refusal */
+function mcpPage(tools, messages, { language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const anchorOf = (name) => name.replace(/_/g, '-');
+  const content = [
+    { p: x.mcpIntro },
+    { h2: x.mcpConnectTitle }, { name: 'table', rows: [x.mcpConnectColumns, ...x.mcpConnect] },
+    { h2: x.mcpToolsTitle }, { p: x.mcpToolsText },
+    { name: 'table', rows: [x.mcpToolsColumns, ...tools.map((tool) => [{ link: tool.name, href: `#${anchorOf(tool.name)}` }, x.mcpKinds[kindOf(tool.annotations)], tool.description])] },
+  ];
+  for (const tool of tools) {
+    const { properties = {}, required = [] } = tool.inputSchema;
+    content.push({ h3: tool.name }, { p: tool.description });
+    const args = Object.entries(properties);
+    if (args.length) content.push({ name: 'table', rows: [x.mcpArgsColumns, ...args.map(([name, spec]) => [{ text: name }, typeOf(spec), required.includes(name) ? x.yes : x.no, spec.description || ''])] });
+  }
+  const errors = Object.keys(messages).filter((k) => k.startsWith('mcp.error.'));
+  content.push({ h2: x.mcpErrorsTitle }, { p: x.mcpErrorsText }, { name: 'table', rows: [x.mcpErrorsColumns, ...errors.map((k) => [{ text: k.slice('mcp.error.'.length) }, messages[k]])] });
+  return { slug: 'reference/mcp-tools', title: x.mcp, description: x.mcpDescription, content };
+}
+
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
 function referenceIndex(pages, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -572,8 +613,8 @@ function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
   if (!options.messages) return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options))];
   const [interfaceIndex, ...screens] = interfaceTextsPages(options.messages, options);
-  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex, shortcutsPage(options), cliPage(options.messages, options)];
+  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex, shortcutsPage(options), cliPage(options.messages, options), mcpPage(options.mcpTools || [], options.messages, options)];
   return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options)), referenceIndex(reference, options), ...reference, ...screens];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, referenceIndex, variantLabel, TEXTS, WRITTEN };

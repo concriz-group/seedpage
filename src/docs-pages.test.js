@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -85,11 +85,11 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   const lines = [];
   const result = main(['--out', site], (l) => lines.push(l));
-  assert.strictEqual(result.written.length, entries.length + 10 + TEXTS.en.interfaceScreens.length);
-  assert.deepStrictEqual(lines, [`${entries.length + 10 + TEXTS.en.interfaceScreens.length} pages written`]);
+  assert.strictEqual(result.written.length, entries.length + 11 + TEXTS.en.interfaceScreens.length);
+  assert.deepStrictEqual(lines, [`${entries.length + 11 + TEXTS.en.interfaceScreens.length} pages written`]);
   fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
-  assert.strictEqual(lines[1], `${entries.length + 10 + TEXTS.en.interfaceScreens.length} pages written, 1 removed`);
+  assert.strictEqual(lines[1], `${entries.length + 11 + TEXTS.en.interfaceScreens.length} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
 });
 
@@ -120,7 +120,7 @@ test('referenceIndex and docsPages: the reference section links its pages, only 
   const index = referenceIndex([{ slug: 'reference/warnings', title: 'Warnings', description: 'All of them.' }]);
   assert.deepStrictEqual(index.content[2].ul[0], [{ link: 'Warnings', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Fwarnings.json' }, ': All of them.']);
   const slugs = docsPages(entries, t, { library: LIBRARY, messages: { 'editor.warning.a': 'A' } }).map((p) => p.slug);
-  assert.deepStrictEqual(slugs.slice(slugs.indexOf('reference/index'), slugs.indexOf('reference/index') + 10), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/visitor-texts', 'reference/interface-texts/index', 'reference/keyboard-shortcuts', 'reference/commands']);
+  assert.deepStrictEqual(slugs.slice(slugs.indexOf('reference/index'), slugs.indexOf('reference/index') + 11), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/visitor-texts', 'reference/interface-texts/index', 'reference/keyboard-shortcuts', 'reference/commands', 'reference/mcp-tools']);
 });
 
 test('settingsPage: every key of the site settings once, by the console group, with its label and default', () => {
@@ -231,4 +231,22 @@ test('cliPage: every npm script once with what it does and a usage, the catalog\
   const build = codes[scripts.indexOf('build')].rows[0][1].map((l) => l.text).join('\n');
   assert.strictEqual(build, messages['cli.build.usage']);
   assert.ok(!cliPage({}).content.some((b) => b.name === 'code' && !b.rows[0][1].length), 'a usage missing from the catalog leaves the code out');
+});
+
+test('mcpPage: every tool in the overview and with its arguments, every refusal code', () => {
+  const { createMcpTools } = require('./mcp-tools');
+  const messages = require('../locales/en.json').messages;
+  const tools = createMcpTools({ sites: () => [], operations: {}, t });
+  const page = mcpPage(tools, messages);
+  const overview = page.content.filter((b) => b.name === 'table')[1].rows.slice(1);
+  assert.deepStrictEqual(overview.map((r) => r[0].link), tools.map((x) => x.name));
+  assert.deepStrictEqual(overview.find((r) => r[0].link === 'delete_page').slice(1, 2), ['Deletes']);
+  assert.deepStrictEqual(overview.find((r) => r[0].link === 'get_site')[0].href, '#get-site');
+  assert.deepStrictEqual(page.content.filter((b) => b.h3).map((b) => b.h3), tools.map((x) => x.name));
+  const insert = page.content[page.content.findIndex((b) => b.h3 === 'insert_component') + 2].rows;
+  assert.deepStrictEqual(insert.find((r) => r[0].text === 'variants').slice(1, 3), ['list of string', 'No']);
+  assert.deepStrictEqual(insert.find((r) => r[0].text === 'type').slice(1, 3), ['string', 'Yes']);
+  const codes = page.content.at(-1).rows.slice(1).map((r) => r[0].text);
+  assert.ok(codes.includes('not_allowed') && codes.includes('signed_out'));
+  assert.ok(!mcpPage([{ name: 'x', description: 'X', annotations: {}, inputSchema: {} }], {}).content.some((b) => b.name === 'table' && b.rows[0][0] === 'Argument'), 'no arguments, no table');
 });

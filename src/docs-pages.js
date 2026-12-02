@@ -215,23 +215,23 @@ const TEXTS = {
     interfaceTextsIntro: 'SeedPage’s screens show their texts in the language chosen in the user menu. Each text has a key; translators work by key on the Translate SeedPage page of the list of sites. Words in braces, such as {count}, are filled in on the screen.',
     interfaceScreensTitle: 'Screens',
     interfaceTextsColumns: ['Key', 'Text'],
-    // each screen: [slug, title, description, the keys it shows: each one and the keys under it]
+    // each screen: [slug, title, description, its sections: [heading, the keys shown: each one and the keys under it]]
     interfaceScreens: [
-      ['list-of-sites', 'List of sites', 'The first screen of SeedPage: your sites, new sites, signing in.', ['author.hub']],
-      ['setup-wizard', 'Setup wizard', 'The steps that make a new site: starter, name, languages, where it lives and where it is published.', ['wizard']],
-      ['console', 'Console', 'The console’s frame: sections, folders, toolbar, user menu.', ['author.console', 'author.tree', 'author.toolbar', 'author.user', 'author.product', 'author.panel', 'author.language', 'author.choose', 'author.group']],
-      ['page-editor', 'Page editor', 'Editing a page: modes, devices, the palette, component dialogs, layout, images, links and page properties.', ['author.page', 'author.mode', 'author.device', 'author.components', 'author.component', 'author.dialog', 'author.drop', 'author.locked', 'author.layout', 'author.image', 'author.linked', 'author.properties', 'author.newPage', 'author.editor']],
-      ['templates', 'Templates', 'The Templates section and the template editor.', ['author.templates', 'author.template']],
-      ['fragments', 'Fragments', 'The Fragments section.', ['author.fragments', 'author.fragment']],
-      ['tags', 'Tags', 'The Tags section.', ['author.tags']],
-      ['assets', 'Assets', 'The Assets section.', ['author.assets']],
-      ['content', 'Content', 'The Content section: content models and their items.', ['author.content', 'author.model']],
-      ['data', 'Data', 'The Data section: tables of data and their columns.', ['author.data']],
-      ['settings', 'Settings', 'The Settings section: the site’s settings.', ['author.settings']],
-      ['publishing', 'Publishing', 'Publishing the site and keeping it in step with its store.', ['author.publish', 'author.sync']],
-      ['ai', 'AI', 'The AI section: the chat and the agents that connect to SeedPage.', ['author.chat', 'author.agents']],
-      ['translate', 'Translate SeedPage', 'The page where a language of SeedPage is translated or corrected.', ['author.translate']],
-      ['messages', 'Messages and errors', 'Messages any screen can show: waiting, saved, confirmations and errors.', ['author.error', 'author.confirm', 'author.loading', 'author.saving', 'author.saved', 'author.refreshing']],
+      ['list-of-sites', 'List of sites texts', 'The first screen of SeedPage: your sites, new sites, signing in.', [['List of sites', ['author.hub']]]],
+      ['setup-wizard', 'Setup wizard texts', 'The steps that make a new site: starter, name, languages, where it lives and where it is published.', [['Setup wizard', ['wizard']]]],
+      ['console', 'Console texts', 'The console’s frame: sections, folders, toolbar, user menu.', [['Console', ['author.console', 'author.product', 'author.panel']], ['Folders', ['author.tree']], ['Toolbar', ['author.toolbar']], ['User menu', ['author.user', 'author.language']], ['Choosing a page or fragment', ['author.choose']], ['Component groups', ['author.group']]]],
+      ['page-editor', 'Page editor texts', 'Editing a page: modes, devices, the palette, component dialogs, layout, images, links and page properties.', [['Page', ['author.page', 'author.newPage', 'author.editor']], ['Modes and devices', ['author.mode', 'author.device']], ['Components', ['author.components', 'author.component', 'author.dialog', 'author.drop', 'author.locked']], ['Layout', ['author.layout']], ['Images', ['author.image']], ['Linked pages', ['author.linked']], ['Page properties', ['author.properties']]]],
+      ['templates', 'Templates texts', 'The Templates section and the template editor.', [['Templates', ['author.templates']], ['Template editor', ['author.template']]]],
+      ['fragments', 'Fragments texts', 'The Fragments section.', [['Fragments', ['author.fragments', 'author.fragment']]]],
+      ['tags', 'Tags texts', 'The Tags section.', [['Tags', ['author.tags']]]],
+      ['assets', 'Assets texts', 'The Assets section.', [['Assets', ['author.assets']]]],
+      ['content', 'Content texts', 'The Content section: content models and their items.', [['Items', ['author.content']], ['Content models', ['author.model']]]],
+      ['data', 'Data texts', 'The Data section: tables of data and their columns.', [['Data', ['author.data']]]],
+      ['settings', 'Settings texts', 'The Settings section: the site’s settings.', [['Settings', ['author.settings']]]],
+      ['publishing', 'Publishing texts', 'Publishing the site and keeping it in step with its store.', [['Publishing', ['author.publish']], ['Sending changes', ['author.sync']]]],
+      ['ai', 'AI texts', 'The AI section: the chat and the agents that connect to SeedPage.', [['Chat', ['author.chat']], ['Agents', ['author.agents']]]],
+      ['translate', 'Translate SeedPage texts', 'The page where a language of SeedPage is translated or corrected.', [['Translate SeedPage', ['author.translate']]]],
+      ['messages', 'Messages and errors texts', 'Messages any screen can show: waiting, saved, confirmations and errors.', [['Waiting and saving', ['author.loading', 'author.saving', 'author.saved', 'author.refreshing']], ['Confirmations', ['author.confirm']], ['Errors', ['author.error']]]],
     ],
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
@@ -449,11 +449,12 @@ function interfaceTextsPages(messages, { language = 'en' } = {}) {
   const x = TEXTS[language];
   const keys = Object.keys(messages);
   const slugOf = (screen) => `reference/interface-texts/${screen}`;
-  const screens = x.interfaceScreens.map(([screen, title, description, prefixes]) => ({
+  const under = (prefixes) => keys.filter((k) => prefixes.some((p) => k === p || k.startsWith(`${p}.`)));
+  const screens = x.interfaceScreens.map(([screen, title, description, sections]) => ({
     slug: slugOf(screen),
     title,
     description,
-    content: [{ p: description }, { name: 'table', rows: [x.interfaceTextsColumns, ...keys.filter((k) => prefixes.some((p) => k === p || k.startsWith(`${p}.`))).map((k) => [{ text: k }, shownText(messages[k])])] }],
+    content: [{ p: description }, ...sections.flatMap(([heading, prefixes]) => [{ h2: heading }, { name: 'table', rows: [x.interfaceTextsColumns, ...under(prefixes).map((k) => [{ text: k }, shownText(messages[k])])] }])],
   }));
   const index = {
     slug: slugOf('index'),

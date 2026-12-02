@@ -202,10 +202,12 @@ test('languageNames: shipped tags as English names', () => {
 test('interfaceTextsPages: every console and wizard text on exactly one screen, the first page linking each screen', () => {
   const messages = require('../locales/en.json').messages;
   const [index, ...screens] = interfaceTextsPages(messages);
-  const keys = screens.flatMap((p) => p.content[1].rows.slice(1).map((r) => r[0].text));
+  const tables = screens.flatMap((p) => p.content.filter((b) => b.name === 'table'));
+  const keys = tables.flatMap((b) => b.rows.slice(1).map((r) => r[0].text));
   assert.deepStrictEqual([...keys].sort(), Object.keys(messages).filter((k) => k.startsWith('author.') || k.startsWith('wizard.')).sort());
-  assert.ok(screens.every((p) => p.content[1].rows.length > 1), 'no screen is empty');
+  assert.ok(tables.every((b) => b.rows.length > 1), 'no section is empty');
+  assert.ok(screens.every((p) => p.content.some((b) => b.h2)), 'each screen has headings for its contents list');
   assert.strictEqual(index.slug, 'reference/interface-texts/index');
   assert.strictEqual(index.content[2].ul.length, screens.length);
-  assert.deepStrictEqual(index.content[2].ul[0][0], { link: 'List of sites', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Finterface-texts%2Flist-of-sites.json' });
+  assert.deepStrictEqual(index.content[2].ul[0][0], { link: 'List of sites texts', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Finterface-texts%2Flist-of-sites.json' });
 });

@@ -322,3 +322,9 @@ Each phase ends published, the side menu grown to match.
 
 - The old "Get started" page: becomes tutorial 1, or leaves the header menu.
 - Release notes: now, or from the first numbered release.
+
+## 8. Progress
+
+Each round of the work adds a line here (newest last).
+
+- Phase 1: `steps` component done (feature 070). Next: annotated screenshots by script.

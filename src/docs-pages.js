@@ -319,6 +319,16 @@ const TEXTS = {
     mcpErrorsTitle: 'Refusals',
     mcpErrorsText: 'When SeedPage refuses a call, the agent is told why and what to do, with a code:',
     mcpErrorsColumns: ['Code', 'What the agent is told'],
+    markup: 'Markup and classes',
+    markupIntro: 'What the component writes takes these classes, for a theme’s CSS: the component’s own name, name__part for its parts and name--variant for each variant (the variant’s plain name is there too).',
+    markupColumns: ['Class', 'What it marks'],
+    markupKinds: { block: 'The component', part: 'A part of it', variant: 'A variant', state: 'Added by the component itself: a setting, or what its script does' },
+    textsUsed: 'Visitor texts',
+    textsUsedIntro: 'Texts it shows visitors, in the page’s language. Every one is in the',
+    textsUsedLink: 'visitor texts reference',
+    extending: 'Extending it',
+    extendingIntro: 'Its files in SeedPage. A theme or a site changes the markup by giving a file of the same name (the Liquid part), and a new component can extend this one.',
+    scriptText: 'It has a browser script, the .client.js file above. Without it the component still shows all its content; the script only adds behaviour.',
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -398,9 +408,34 @@ function variantBlocks(entry, t, x) {
   return [{ h2: x.variants }, { p: x.variantsIntro }, { name: 'table', rows: [x.variantColumns, ...rows] }];
 }
 
+/**
+ * sourceFacts(entry, files, messages) -> { classes: [[class, kind]], texts: [key], files: [path] }, read from the
+ * component's own files ({ path: text }): the classes its markup names, the visitor texts it uses.
+ */
+function sourceFacts(entry, files, messages = {}) {
+  const base = entry.base;
+  const all = Object.values(files).join('\n');
+  const named = (marker) => [...all.matchAll(new RegExp(`(?<![\\w-])${base}${marker}[a-z0-9-]*[a-z0-9]`, 'g'))].map((m) => m[0]);
+  const parts = [...new Set(named('__'))].sort();
+  const variants = entry.variants.map((v) => `${base}--${v}`);
+  const states = [...new Set(named('--'))].filter((c) => !variants.includes(c)).sort();
+  const literals = new Set(all.match(/site\.[a-z][\w-]*(?:\.[\w-]+)*/g) || []);
+  const texts = Object.keys(messages).filter((k) => k.startsWith('site.') && (literals.has(k) || k.startsWith(`site.${base}.`) || [...literals].some((l) => k.startsWith(`${l}.`))));
+  return { classes: [[base, 'block'], ...parts.map((c) => [c, 'part']), ...variants.map((c) => [c, 'variant']), ...states.map((c) => [c, 'state'])], texts, files: Object.keys(files) };
+}
+
+function sourceBlocks(facts, messages, x, language) {
+  const out = [{ h2: x.markup }, { p: x.markupIntro }, { name: 'table', rows: [x.markupColumns, ...facts.classes.map(([c, kind]) => [{ text: c }, x.markupKinds[kind]])] }];
+  if (facts.texts.length) out.push({ h2: x.textsUsed }, { p: [`${x.textsUsedIntro} `, { link: x.textsUsedLink, href: ref(pageFile(language, 'reference/visitor-texts')) }, '.'] }, { name: 'table', rows: [x.visitorTextsColumns, ...facts.texts.map((k) => [{ text: k }, shownText(messages[k])])] });
+  out.push({ h2: x.extending }, { p: x.extendingIntro }, { ul: facts.files.map((f) => [f]) });
+  if (facts.files.some((f) => f.endsWith('.client.js'))) out.push({ p: x.scriptText });
+  return out;
+}
+
 /** componentPage(entry, t, { language, library }) -> { slug, title, description, content } */
-function componentPage(entry, t, { language = 'en', library }) {
+function componentPage(entry, t, { language = 'en', library, componentFiles, messages = {} }) {
   const x = TEXTS[language];
+  const files = componentFiles?.[entry.base];
   const table = clipboardTable(entry, t).text;
   const block = { name: entry.name, ...(entry.variants.length ? { variants: [entry.variants[0]] } : {}), rows: entry.example };
   return {
@@ -420,6 +455,7 @@ function componentPage(entry, t, { language = 'en', library }) {
       { h2: x.file },
       { p: x.fileIntro },
       code(JSON.stringify(block, null, 2), 'JSON'),
+      ...(files ? sourceBlocks(sourceFacts(entry, files, messages), messages, x, language) : []),
     ],
   };
 }
@@ -617,4 +653,4 @@ function docsPages(entries, t, options) {
   return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options)), referenceIndex(reference, options), ...reference, ...screens];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, referenceIndex, variantLabel, TEXTS, WRITTEN };

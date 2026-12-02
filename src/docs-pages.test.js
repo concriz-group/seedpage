@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -249,4 +249,31 @@ test('mcpPage: every tool in the overview and with its arguments, every refusal 
   const codes = page.content.at(-1).rows.slice(1).map((r) => r[0].text);
   assert.ok(codes.includes('not_allowed') && codes.includes('signed_out'));
   assert.ok(!mcpPage([{ name: 'x', description: 'X', annotations: {}, inputSchema: {} }], {}).content.some((b) => b.name === 'table' && b.rows[0][0] === 'Argument'), 'no arguments, no table');
+});
+
+test('sourceFacts: classes by kind, the visitor texts named or under the component, its files', () => {
+  const entry = { base: 'tabs', variants: ['boxed'] };
+  const files = {
+    'src/components/tabs.js': "t('site.tabs.label'); t(`site.shared.${x}`); const c = 'tabs--enhanced'; // site-tabs__x is another's",
+    'src/components/tabs/tabs.liquid': '<div class="{{ classes }}"><ul class="tabs__list"><li class="tabs__tab">',
+  };
+  const messages = { 'site.tabs.label': 'Tabs', 'site.tabs.more': 'More', 'site.shared.a': 'A', 'site.other': 'O' };
+  const facts = sourceFacts(entry, files, messages);
+  assert.deepStrictEqual(facts.classes, [['tabs', 'block'], ['tabs__list', 'part'], ['tabs__tab', 'part'], ['tabs--boxed', 'variant'], ['tabs--enhanced', 'state']]);
+  assert.deepStrictEqual(facts.texts, ['site.tabs.label', 'site.tabs.more', 'site.shared.a']);
+  assert.deepStrictEqual(facts.files, Object.keys(files));
+});
+
+test('componentPage with its files: markup, visitor texts, extending, and a note when it has a browser script', () => {
+  const carousel = entries.find((e) => e.name === 'carousel');
+  const messages = require('../locales/en.json').messages;
+  const { componentFiles } = require('./build-docs');
+  const page = componentPage(carousel, t, { library: LIBRARY, componentFiles: { carousel: componentFiles('carousel') }, messages });
+  const headings = page.content.filter((b) => b.h2).map((b) => b.h2);
+  assert.deepStrictEqual(headings.slice(-3), ['Markup and classes', 'Visitor texts', 'Extending it']);
+  assert.match(JSON.stringify(page.content.at(-1)), /browser script/);
+  assert.ok(page.content.some((b) => b.ul && b.ul.some((r) => r[0] === 'src/components/carousel/carousel.liquid')));
+  const steps = componentPage(entries.find((e) => e.name === 'steps'), t, { library: LIBRARY, componentFiles: { steps: componentFiles('steps') }, messages });
+  assert.ok(!steps.content.some((b) => b.h2 === 'Visitor texts'), 'no texts, no section');
+  assert.ok(!componentPage(carousel, t, { library: LIBRARY }).content.some((b) => b.h2 === 'Extending it'), 'without its files, nothing about them');
 });

@@ -21,6 +21,7 @@ const { shippedLanguages } = require('./locales');
 const { createMcpTools } = require('./mcp-tools');
 
 const GENERATED = ['components', 'reference'];
+const COMPONENTS = path.join(__dirname, 'components');
 const LIBRARY = 'https://demo.seedpage.uk/library/components/';
 
 /** languageNames(['en', 'pt-BR']) -> ['English', 'Portuguese (Brazil)'] */
@@ -38,6 +39,21 @@ function pageModel(page, language) {
 const settingsModel = (page, language) => ({
   properties: [['key', 'value'], ['description', page.description], ['template', 'docs'], ['doc_id', `content/pages/${language}/docs/${page.slug}.json`]],
 });
+
+/** componentFiles(base, dir) -> { 'src/components/<file>': text }: its module, its Liquid parts, its browser scripts */
+function componentFiles(base, dir = COMPONENTS) {
+  const out = {};
+  const add = (rel) => {
+    const file = path.join(dir, rel);
+    if (fs.existsSync(file) && fs.statSync(file).isFile()) out[`src/components/${rel}`] = fs.readFileSync(file, 'utf8');
+  };
+  add(`${base}.js`);
+  const parts = path.join(dir, base);
+  if (fs.existsSync(parts)) for (const f of fs.readdirSync(parts).filter((n) => n.endsWith('.liquid')).sort()) add(`${base}/${f}`);
+  const scripts = new Set([`${base}.client.js`, ...[...(out[`src/components/${base}.js`] || '').matchAll(/([a-z][a-z0-9-]*)\.client\b/g)].map((m) => `${m[1]}.client.js`)]);
+  for (const s of scripts) add(s);
+  return out;
+}
 
 function writeJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -74,7 +90,7 @@ function main(argv = process.argv.slice(2), log = console.log) {
   if (!out) throw new Error('npm run docs -- --out <site folder> [--library <address>]');
   const t = cliTranslator({ locale: 'en', env: {} });
   const entries = siteCatalog({ components: siteComponents().components });
-  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS, languages: languageNames(shippedLanguages()), mcpTools: createMcpTools({ sites: () => [], operations: {}, t }) }), 'en');
+  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS, languages: languageNames(shippedLanguages()), mcpTools: createMcpTools({ sites: () => [], operations: {}, t }), componentFiles: Object.fromEntries(entries.map((e) => [e.base, componentFiles(e.base)])) }), 'en');
   log(`${result.written.length} pages written${result.removed.length ? `, ${result.removed.length} removed` : ''}`);
   return result;
 }
@@ -88,4 +104,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { writeDocs, pageModel, languageNames, main };
+module.exports = { writeDocs, pageModel, languageNames, componentFiles, main };

@@ -210,6 +210,29 @@ const TEXTS = {
     visitorTextsMarks: 'Words in braces, such as {count}, are filled in when the page is built. A text with one and other forms is chosen by the number.',
     visitorTextsColumns: ['Key', 'Text'],
     visitorGroups: { field: 'Common field names', item: 'Content item values', filter: 'List filter', languages: 'Language menu' },
+    interfaceTexts: 'Interface texts',
+    interfaceTextsDescription: 'Every text of SeedPage’s own screens, screen by screen: to find a button by its words, or to translate SeedPage.',
+    interfaceTextsIntro: 'SeedPage’s screens show their texts in the language chosen in the user menu. Each text has a key; translators work by key on the Translate SeedPage page of the list of sites. Words in braces, such as {count}, are filled in on the screen.',
+    interfaceScreensTitle: 'Screens',
+    interfaceTextsColumns: ['Key', 'Text'],
+    // each screen: [slug, title, description, the keys it shows: each one and the keys under it]
+    interfaceScreens: [
+      ['list-of-sites', 'List of sites', 'The first screen of SeedPage: your sites, new sites, signing in.', ['author.hub']],
+      ['setup-wizard', 'Setup wizard', 'The steps that make a new site: starter, name, languages, where it lives and where it is published.', ['wizard']],
+      ['console', 'Console', 'The console’s frame: sections, folders, toolbar, user menu.', ['author.console', 'author.tree', 'author.toolbar', 'author.user', 'author.product', 'author.panel', 'author.language', 'author.choose', 'author.group']],
+      ['page-editor', 'Page editor', 'Editing a page: modes, devices, the palette, component dialogs, layout, images, links and page properties.', ['author.page', 'author.mode', 'author.device', 'author.components', 'author.component', 'author.dialog', 'author.drop', 'author.locked', 'author.layout', 'author.image', 'author.linked', 'author.properties', 'author.newPage', 'author.editor']],
+      ['templates', 'Templates', 'The Templates section and the template editor.', ['author.templates', 'author.template']],
+      ['fragments', 'Fragments', 'The Fragments section.', ['author.fragments', 'author.fragment']],
+      ['tags', 'Tags', 'The Tags section.', ['author.tags']],
+      ['assets', 'Assets', 'The Assets section.', ['author.assets']],
+      ['content', 'Content', 'The Content section: content models and their items.', ['author.content', 'author.model']],
+      ['data', 'Data', 'The Data section: tables of data and their columns.', ['author.data']],
+      ['settings', 'Settings', 'The Settings section: the site’s settings.', ['author.settings']],
+      ['publishing', 'Publishing', 'Publishing the site and keeping it in step with its store.', ['author.publish', 'author.sync']],
+      ['ai', 'AI', 'The AI section: the chat and the agents that connect to SeedPage.', ['author.chat', 'author.agents']],
+      ['translate', 'Translate SeedPage', 'The page where a language of SeedPage is translated or corrected.', ['author.translate']],
+      ['messages', 'Messages and errors', 'Messages any screen can show: waiting, saved, confirmations and errors.', ['author.error', 'author.confirm', 'author.loading', 'author.saving', 'author.saved', 'author.refreshing']],
+    ],
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -401,10 +424,12 @@ function fieldKindsPage(kinds, types, { language = 'en' } = {}) {
   return { slug: 'reference/field-kinds', title: x.fieldKinds, description: x.fieldKindsDescription, content };
 }
 
+// a text with plural forms shows each: "one: …; other: …"
+const shownText = (v) => (typeof v === 'string' ? v : Object.entries(v).map(([form, text]) => `${form}: ${text}`).join('; '));
+
 /** visitorTextsPage(messages, t, { language, languages }) -> every site.* text, by the component (or part) that shows it */
 function visitorTextsPage(messages, t, { language = 'en', languages = [] } = {}) {
   const x = TEXTS[language];
-  const shown = (v) => (typeof v === 'string' ? v : Object.entries(v).map(([form, text]) => `${form}: ${text}`).join('; '));
   const groups = new Map();
   for (const key of Object.keys(messages).filter((k) => k.startsWith('site.'))) {
     const group = key.split('.')[1];
@@ -414,9 +439,29 @@ function visitorTextsPage(messages, t, { language = 'en', languages = [] } = {})
   const labelOf = (g) => x.visitorGroups[g] || (t(`component.${g}.name`) === `component.${g}.name` ? g : t(`component.${g}.name`));
   const content = [{ p: x.visitorTextsIntro.replace('{languages}', languages.join(', ')) }, { p: x.visitorTextsMarks }];
   for (const [group, keys] of [...groups].sort(([a], [b]) => labelOf(a).localeCompare(labelOf(b)))) {
-    content.push({ h2: labelOf(group) }, { name: 'table', rows: [x.visitorTextsColumns, ...keys.map((k) => [{ text: k }, shown(messages[k])])] });
+    content.push({ h2: labelOf(group) }, { name: 'table', rows: [x.visitorTextsColumns, ...keys.map((k) => [{ text: k }, shownText(messages[k])])] });
   }
   return { slug: 'reference/visitor-texts', title: x.visitorTexts, description: x.visitorTextsDescription, content };
+}
+
+/** interfaceTextsPages(messages, { language }) -> a first page listing the screens, then one page of texts per screen */
+function interfaceTextsPages(messages, { language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const keys = Object.keys(messages);
+  const slugOf = (screen) => `reference/interface-texts/${screen}`;
+  const screens = x.interfaceScreens.map(([screen, title, description, prefixes]) => ({
+    slug: slugOf(screen),
+    title,
+    description,
+    content: [{ p: description }, { name: 'table', rows: [x.interfaceTextsColumns, ...keys.filter((k) => prefixes.some((p) => k === p || k.startsWith(`${p}.`))).map((k) => [{ text: k }, shownText(messages[k])])] }],
+  }));
+  const index = {
+    slug: slugOf('index'),
+    title: x.interfaceTexts,
+    description: x.interfaceTextsDescription,
+    content: [{ p: x.interfaceTextsIntro }, { h2: x.interfaceScreensTitle }, { ul: screens.map((p) => [{ link: p.title, href: ref(pageFile(language, p.slug)) }, `: ${p.description}`]) }],
+  };
+  return [index, ...screens];
 }
 
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
@@ -432,12 +477,10 @@ const fieldKindsOf = (entries) => [...new Set(entries.flatMap((e) => (e.fields |
 /** docsPages(entries, t, options) -> the catalog and one page per component, fragments left out */
 function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
-  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options)] : [];
-  return [
-    catalogPage(listed, t, options),
-    ...listed.map((e) => componentPage(e, t, options)),
-    ...(reference.length ? [referenceIndex(reference, options), ...reference] : []),
-  ];
+  if (!options.messages) return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options))];
+  const [interfaceIndex, ...screens] = interfaceTextsPages(options.messages, options);
+  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex];
+  return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options)), referenceIndex(reference, options), ...reference, ...screens];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, referenceIndex, variantLabel, TEXTS, WRITTEN };

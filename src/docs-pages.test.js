@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, referenceIndex, variantLabel, WRITTEN } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -85,11 +85,11 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   const lines = [];
   const result = main(['--out', site], (l) => lines.push(l));
-  assert.strictEqual(result.written.length, entries.length + 7);
-  assert.deepStrictEqual(lines, [`${entries.length + 7} pages written`]);
+  assert.strictEqual(result.written.length, entries.length + 8 + TEXTS.en.interfaceScreens.length);
+  assert.deepStrictEqual(lines, [`${entries.length + 8 + TEXTS.en.interfaceScreens.length} pages written`]);
   fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
-  assert.strictEqual(lines[1], `${entries.length + 7} pages written, 1 removed`);
+  assert.strictEqual(lines[1], `${entries.length + 8 + TEXTS.en.interfaceScreens.length} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
 });
 
@@ -120,7 +120,7 @@ test('referenceIndex and docsPages: the reference section links its pages, only 
   const index = referenceIndex([{ slug: 'reference/warnings', title: 'Warnings', description: 'All of them.' }]);
   assert.deepStrictEqual(index.content[2].ul[0], [{ link: 'Warnings', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Fwarnings.json' }, ': All of them.']);
   const slugs = docsPages(entries, t, { library: LIBRARY, messages: { 'editor.warning.a': 'A' } }).map((p) => p.slug);
-  assert.deepStrictEqual(slugs.slice(-7), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/visitor-texts']);
+  assert.deepStrictEqual(slugs.slice(slugs.indexOf('reference/index'), slugs.indexOf('reference/index') + 8), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/visitor-texts', 'reference/interface-texts/index']);
 });
 
 test('settingsPage: every key of the site settings once, by the console group, with its label and default', () => {
@@ -197,4 +197,15 @@ test('visitorTextsPage: every site text once, under its component or part, plura
 
 test('languageNames: shipped tags as English names', () => {
   assert.deepStrictEqual(require('./build-docs').languageNames(['en', 'pt-BR', 'es']), ['English', 'Brazilian Portuguese', 'Spanish']);
+});
+
+test('interfaceTextsPages: every console and wizard text on exactly one screen, the first page linking each screen', () => {
+  const messages = require('../locales/en.json').messages;
+  const [index, ...screens] = interfaceTextsPages(messages);
+  const keys = screens.flatMap((p) => p.content[1].rows.slice(1).map((r) => r[0].text));
+  assert.deepStrictEqual([...keys].sort(), Object.keys(messages).filter((k) => k.startsWith('author.') || k.startsWith('wizard.')).sort());
+  assert.ok(screens.every((p) => p.content[1].rows.length > 1), 'no screen is empty');
+  assert.strictEqual(index.slug, 'reference/interface-texts/index');
+  assert.strictEqual(index.content[2].ul.length, screens.length);
+  assert.deepStrictEqual(index.content[2].ul[0][0], { link: 'List of sites', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Finterface-texts%2Flist-of-sites.json' });
 });

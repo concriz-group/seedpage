@@ -27,6 +27,8 @@ const NAV_CSS = `
 .nav__list { display: flex; flex-wrap: wrap; gap: var(--space); }
 .nav--side .nav__list { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
 .nav--side .nav__sublist { margin-top: 0.35rem; display: grid; gap: 0.35rem; }
+.nav--side .nav__link { text-decoration: none; }
+.nav--side .nav__link:hover { text-decoration: underline; }
 .nav__sublist { padding-inline-start: var(--space); }
 .nav__link[aria-current="page"] { font-weight: 700; }
 .nav__toggle {

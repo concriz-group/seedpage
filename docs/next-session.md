@@ -23,8 +23,13 @@ folder.
   yours.", chosen 2026-12-02), features, get started (`guide`), open source, header and
   footer. The home has the security bands (four teasers alternating sides with the
   `image-right` variant, SVG illustrations in `content/assets`, the fourth for companies
-  with a security team: DDoS, WAF). All 12 pages at 100 on Lighthouse. Never published (no
-  live build in its history).
+  with a security team: DDoS, WAF). Live at https://seedpage.uk (HTTPS enforced
+  2026-12-02). Docs section (2026-12-02): `/docs/` with tutorial, authors, component
+  catalog (from the registry and the locales, linking the library at
+  https://demo.seedpage.uk/library/), developers, administrators, AI, in the three languages,
+  template `docs` (side menu fragment `docs-menu`, `docs-pager`, toc in a right column on
+  lg). Its pages were written by a generator kept outside the repository; edit them in
+  SeedPage from now on. All pages at 100 on Lighthouse, live.
 - **Logo** (2026-12-02): two seeds forming an S, graphite (`docs/design/brand.md`), in
   `author/logo.svg` and on seedpage.uk (header with the `site-logo` variant `with-name`,
   `favicon.png`).
@@ -45,16 +50,15 @@ folder.
    repository is public since 2026-12-02 under MIT, with a new history of one commit (the
    old one in the private `concriz-group/seedpage-archive`), gitleaks in CI, secret
    scanning and push protection, private vulnerability reports, Discussions (#1 welcome,
-   #2 sites made with SeedPage). Left: Cloudflare DNS and hello@seedpage.uk forwarding
-   (owner), `llms.txt`, social image, adding a GitHub site by its address in the hub.
+   #2 sites made with SeedPage). hello@seedpage.uk forwards to the owner (Email
+   Routing, 2026-12-02). Left: `llms.txt`, social image, adding a GitHub site by its address in the hub.
    Starter repositories (feature 068): `concriz-group/seedpage-starter-<name>`, generated from
    starters/ (`npm run starter-repos`), demos at `<name>.demo.seedpage.uk`, gallery at
-   `demo.seedpage.uk` (product Pages, workflow `starters.yml`). Left: the Cloudflare CNAMEs
-   (`demo` and `<name>.demo` to concriz-group.github.io); the organization allowing deploy
-   keys, then each repo's key (private keys are the DEPLOY_KEY_<NAME> secrets) and the
-   variable SYNC_STARTER_REPOS=true, so CI keeps the repositories in step.
-   Gaps (code block, steps, callout, comparison table, Learn sidebar) become
-   product features as they appear.
+   `demo.seedpage.uk` (product Pages, workflow `starters.yml`). CNAMEs, deploy keys and
+   SYNC_STARTER_REPOS are in place; HTTPS enforced on all but `restaurant.demo` (its
+   certificate was still pending at 19:30 on 2026-12-02).
+   Docs components done (069: `code`, `note`, `pager`, `nav (side)`); still missing:
+   steps and a comparison table.
 4. **056 build from pieces**: only Phase 1 (measurement, `npm run bench:build`) and the
    kept copies of Docs and Sheets are done; Phases 2 to 8 are open
    (`specs/056-build-pieces/tasks.md`), starting with the build-equivalence test.

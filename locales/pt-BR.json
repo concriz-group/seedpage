@@ -1,6 +1,8 @@
 {
   "messages": {
     "site.search.label": "Buscar no site",
+    "site.table.yes": "Sim",
+    "site.table.no": "Não",
     "site.search.placeholder": "Buscar no site",
     "site.search.submit": "Buscar",
     "site.search.results": {
@@ -223,6 +225,7 @@
     "component.variant.footer": "Menu de rodapé",
     "component.variant.side": "Menu lateral de uma seção",
     "component.variant.tip": "Dica",
+    "component.variant.compare": "Comparação (sim e não como marcas)",
     "component.variant.warning": "Atenção",
     "component.title.variant.1": "Nível 1 (título da página)",
     "component.title.variant.2": "Nível 2",

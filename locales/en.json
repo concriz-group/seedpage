@@ -1,6 +1,8 @@
 {
   "messages": {
     "site.search.label": "Search the site",
+    "site.table.yes": "Yes",
+    "site.table.no": "No",
     "site.search.placeholder": "Search the site",
     "site.search.submit": "Search",
     "site.search.results": {
@@ -223,6 +225,7 @@
     "component.variant.footer": "Footer menu",
     "component.variant.side": "Side menu of a section",
     "component.variant.tip": "Tip",
+    "component.variant.compare": "Comparison (yes and no as marks)",
     "component.variant.warning": "Warning",
     "component.title.variant.1": "Level 1 (page title)",
     "component.title.variant.2": "Level 2",

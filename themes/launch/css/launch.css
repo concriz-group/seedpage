@@ -84,7 +84,7 @@ main:has(> .row:first-child .hero.product) { padding-top: 0; }
 .toc { padding-inline-start: 1.25rem; border-inline-start: 3px solid var(--color-accent); }
 .toc__link { color: var(--color-fg); text-decoration: none; }
 .toc__link:hover { color: var(--color-accent-text); text-decoration: underline; }
-main code { font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 6px; background: var(--color-surface); }
+main :not(pre) > code { font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 6px; background: var(--color-surface); }
 
 /* news: cards with the screen on top, the title at reading size */
 .list-pages--cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }

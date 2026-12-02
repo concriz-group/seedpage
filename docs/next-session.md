@@ -62,9 +62,9 @@ folder.
    certificate was still pending at 19:30 on 2026-12-02).
    Docs components done (069: `code`, `note`, `pager`, `nav (side)`); still missing:
    steps and a comparison table.
-4. **056 build from pieces**: only Phase 1 (measurement, `npm run bench:build`) and the
-   kept copies of Docs and Sheets are done; Phases 2 to 8 are open
-   (`specs/056-build-pieces/tasks.md`), starting with the build-equivalence test.
+4. **056 build from pieces**: Phase 1 (measurement, `npm run bench:build`), Phase 2 (the
+   build-equivalence test, 2026-12-02, starters as folder sites) and the kept copies of Docs
+   and Sheets are done; Phases 3 and 5 to 8 are open (`specs/056-build-pieces/tasks.md`).
 5. **Packaging for non-technical people**: a single executable or a small status window,
    Node included, macOS signing, icon.
 6. **Google access for other people**: the "unverified app" screen

@@ -25,8 +25,8 @@ published markup changes (Phase 3).
 
 **Purpose**: the comparison that every later phase must keep green (FR-004, SC-006).
 
-- [ ] T006 Write a helper that builds a site from scratch and through a sequence of incremental builds (change a fragment's text, change a page's text, add a page, remove a page, change a page's settings), returning the output files after each step for both, in fixtures/build-sequence.js
-- [ ] T007 Write src/build-equivalence.test.js: for the demo site (fixtures/site-fake.js) and every starter (starters/*), after each step of the sequence every output file of the incremental build equals the from-scratch build byte for byte, and no file is missing or extra (passes today; guards Phases 3 to 7)
+- [X] T006 Write a helper that builds a site from scratch and through a sequence of incremental builds (change a fragment's text, change a page's text, add a page, remove a page, change a page's settings), returning the output files after each step for both, in fixtures/build-sequence.js
+- [X] T007 (2026-12-02: every starter as a folder site through the files store; the Drive demo fixture not yet; it found sitemap.xml and llms.txt written only by full builds, fixed) Write src/build-equivalence.test.js: for the demo site (fixtures/site-fake.js) and every starter (starters/*), after each step of the sequence every output file of the incremental build equals the from-scratch build byte for byte, and no file is missing or extra (passes today; guards Phases 3 to 7)
 
 **Checkpoint**: comparison test green on main's behaviour.
 

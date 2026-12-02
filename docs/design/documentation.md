@@ -348,4 +348,8 @@ Each round of the work adds a line here (newest last).
   (structure and layout), then field kinds.
 - Phase 2: template columns reference live (template, structure and layout tabs, both
   grids' breakpoints; 76 pages, Lighthouse 100). Next: field kinds.
+- Phase 2: field kinds reference live (component kinds, content model types and fields
+  tab, field attributes for developers; 77 pages, Lighthouse 100). A table row starting
+  with `source` turns a table into a data list; a test now guards generated tables.
+  Next: visitor texts.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

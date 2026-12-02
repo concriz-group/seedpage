@@ -66,7 +66,14 @@ folder.
    Node included, macOS signing, icon.
 6. **Google access for other people**: the "unverified app" screen
    (`docs/design/distribution.md`).
-7. Larger, already designed: forms (`forms.md`), governance (`governance.md`), new
+7. **A visual rich text editor** (owner's idea, 2026-12-02): rich text fields are edited
+   today as marks in a plain box (`## heading`, `- item`, `[text](address)`, `**bold**`;
+   `author/dialogs.js` editorFor). Integrate a WYSIWYG editor (TinyMCE or a lighter one
+   such as Tiptap/ProseMirror) that writes the same cell (paragraphs, headings, lists,
+   links, bold), in the component dialog and in edit mode. To design: licence (TinyMCE is
+   GPL-2 or paid since v7; Tiptap and ProseMirror are MIT), size, keeping the browser
+   script-free on published pages.
+8. Larger, already designed: forms (`forms.md`), governance (`governance.md`), new
    components from a template and a field schema (`components.md` §6.3).
 
 ## 3. Checks still open

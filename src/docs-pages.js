@@ -8,6 +8,8 @@
  */
 
 const { clipboardTable } = require('./catalog-table');
+const { ELEMENTS, WIDTHS } = require('./layout-rows');
+const { ADAPTERS } = require('./grid-adapters');
 
 const WRITTEN = { en: require('./docs-texts/en.json') };
 
@@ -108,6 +110,47 @@ const TEXTS = {
     },
     metaTitle: 'Your own meta tags',
     metaText: 'A key that starts with meta- becomes a meta tag of the page\u2019s head: meta-author with the value Ana Ruiz gives <meta name="author" content="Ana Ruiz">. Use it for tags SeedPage does not write itself, such as a site verification.',
+    templates: 'Template columns',
+    templatesDescription: 'The tabs of a template: its label, its structure and its layout, column by column.',
+    templatesIntro: 'A template is kept in conf/templates: a Sheet per template on Google Drive, a JSON file per template in a folder or Git site. It has three tabs. The console’s Templates section writes them for you; this page is for reading or writing them by hand.',
+    templateTab: 'The template tab',
+    templateTabText: 'Rows of key and value.',
+    templateTabColumns: ['Key', 'What to write', 'When empty'],
+    templateKeys: [
+      ['label', 'The name authors see when they pick a template.', 'The template’s file name'],
+      ['allowed_models', 'Content models, separated by commas, whose items may be children of pages made from this template.', 'None'],
+    ],
+    structureTitle: 'The structure tab',
+    structureText: 'One row per component, in screen order. Its components are locked: the same on every page, changed only here. A container marked editable is where each page writes its own components.',
+    columnColumns: ['Column', 'What to write', 'When empty'],
+    structureColumns: [
+      ['component_id', 'A name for the row: lowercase letters, digits and hyphens, starting with a letter. It must be unique in the template.', 'The row is skipped with a warning'],
+      ['component_type', 'container, fragment or the name of a component (hero, text, nav...).', 'The row is skipped with a warning'],
+      ['parent', 'The component_id of a container this row goes inside.', 'At the top of the page'],
+      ['editable', 'yes on a container that pages write into. Only containers can be editable.', 'Locked'],
+      ['policy', 'The name of a row of conf/policies: the components authors may add to this container.', 'Any component'],
+      ['element', 'The HTML element the container is written as: {elements}.', 'div'],
+      ['fragment', 'For a fragment row: the name of the fragment it shows.', 'Required for a fragment'],
+      ['variants', 'Variants of the component, separated by commas.', 'None'],
+      ['fields', 'On a content model’s detail pages: the item fields this locked component shows.', 'None'],
+    ],
+    layoutTitle: 'The layout tab',
+    layoutText: 'One row per component of the structure that needs more than the defaults. A row left out spans the full 12 columns. Pages and fragments have a layout tab of the same shape in their settings.',
+    layoutColumns: [
+      ['component_id', 'The component_id of a structure row.', 'The row is ignored'],
+      ['component_type', 'The row\u2019s type, repeated only to make the tab easier to read.', 'Nothing changes'],
+      ['a breakpoint (sm, md, lg...)', 'How many of the 12 columns the component spans from that width up: 1 to 12.', 'The span of the smaller breakpoint, else 12'],
+      ['offset', 'Columns left empty before the component, per breakpoint: md:1, lg:2. From 0 to 11.', 'None'],
+      ['hidden', 'Breakpoints at which the component is not shown, separated by commas.', 'Shown everywhere'],
+      ['element_id', 'An id for the element, for links to a part of the page: letters, digits, - and _.', 'None'],
+      ['custom_class', 'Class names of the theme, separated by spaces.', 'None'],
+      ['element', 'The HTML element, as in the structure tab.', 'The structure’s, else div'],
+      ['background', 'A background the theme names, such as surface. It becomes the class --bg-<name>.', 'None'],
+      ['width', '{widths}: content stays at the reading width, band runs edge to edge with its content at the reading width, full runs edge to edge.', 'content'],
+    ],
+    breakpointsTitle: 'Breakpoints',
+    breakpointsText: 'The breakpoint columns of the layout tab come from the theme’s grid. Each starts at a screen width in pixels; a theme can move them.',
+    breakpointColumns: ['Breakpoint', 'Bootstrap grid', 'Tailwind grid'],
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -268,6 +311,23 @@ function propertiesPage(keys, t, { language = 'en' } = {}) {
   return { slug: 'reference/page-properties', title: x.properties, description: x.propertiesDescription, content };
 }
 
+/** templatePage({ language }) -> the columns of a template's template, structure and layout tabs, and the grids' breakpoints */
+function templatePage({ language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const fill = (text) => text.replace('{elements}', [...ELEMENTS].join(', ')).replace('{widths}', [...WIDTHS].join(', '));
+  const rows = (list) => list.map(([column, write, empty]) => [{ text: column }, fill(write), empty]);
+  const names = [...new Set(Object.values(ADAPTERS).flatMap((a) => Object.keys(a.breakpoints)))];
+  const px = (grid, bp) => (bp in ADAPTERS[grid].breakpoints ? `${ADAPTERS[grid].breakpoints[bp]}px` : '');
+  const content = [
+    { p: x.templatesIntro },
+    { h2: x.templateTab }, { p: x.templateTabText }, { name: 'table', rows: [x.templateTabColumns, ...rows(x.templateKeys)] },
+    { h2: x.structureTitle }, { p: x.structureText }, { name: 'table', rows: [x.columnColumns, ...rows(x.structureColumns)] },
+    { h2: x.layoutTitle }, { p: x.layoutText }, { name: 'table', rows: [x.columnColumns, ...rows(x.layoutColumns)] },
+    { h2: x.breakpointsTitle }, { p: x.breakpointsText }, { name: 'table', rows: [x.breakpointColumns, ...names.map((bp) => [{ text: bp }, px('bootstrap', bp), px('tailwind', bp)])] },
+  ];
+  return { slug: 'reference/templates', title: x.templates, description: x.templatesDescription, content };
+}
+
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
 function referenceIndex(pages, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -278,7 +338,7 @@ function referenceIndex(pages, { language = 'en' } = {}) {
 /** docsPages(entries, t, options) -> the catalog and one page per component, fragments left out */
 function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
-  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), warningsPage(options.messages, options)] : [];
+  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), warningsPage(options.messages, options)] : [];
   return [
     catalogPage(listed, t, options),
     ...listed.map((e) => componentPage(e, t, options)),
@@ -286,4 +346,4 @@ function docsPages(entries, t, options) {
   ];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, referenceIndex, variantLabel, TEXTS, WRITTEN };

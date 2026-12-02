@@ -85,4 +85,4 @@ function layoutRows(rows = [], breakpoints = []) {
   return { layout, warnings };
 }
 
-module.exports = { WIDTHS, layoutRows, settingsOf, ELEMENTS };
+module.exports = { WIDTHS, layoutRows, settingsOf, ELEMENTS, KNOWN };

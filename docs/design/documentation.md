@@ -337,6 +337,6 @@ Each round of the work adds a line here (newest last).
   reference.
 - Phase 1: search and the section menu done (feature 073: written submenus, `open: current`);
   live in the English docs.
-- Phase 1: comparison tables done (feature 074, `table (compare)`). Next: syntax colouring
-  at build time, then the link checker. The site is published with the next round.
+- Phase 1: comparison tables done (feature 074, `table (compare)`). Code colours at
+  build time done (feature 075), live. Next: the link and anchor checker.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

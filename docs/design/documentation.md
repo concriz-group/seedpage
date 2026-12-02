@@ -379,4 +379,8 @@ Each round of the work adds a line here (newest last).
   from the component's own files; wide Doc tables name their columns (td-has-header).
   Not yet published: the site folder has another session's unfinished 404 and home pages.
   Next: §4 item 8 (picture, real uses, HTML), then component warnings.
+- §4 item 8, part 1: component pages link to the starter demos that use them (one place
+  per starter, read from the starters' English pages, fragments and templates). Still
+  not published (101 pages built clean, Lighthouse 100): waiting on the home page and
+  404 changes in the site folder. Next: the picture and the HTML of the example.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

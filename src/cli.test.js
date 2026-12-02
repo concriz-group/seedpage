@@ -127,3 +127,10 @@ test('cli: a wait for Google is told once per pause, not once per waiting read',
   assert.match(lines[0], /20 s/);
   assert.match(lines[1], /1 s/);
 });
+
+test('the build usage text names only options the build reads', () => {
+  const usage = require('../locales/en.json').messages['cli.build.usage'];
+  const options = [...new Set(usage.match(/--[a-z-]+/g))];
+  const unread = options.filter((o) => Object.keys(parseBuildArgs([o, '5'])).length === Object.keys(parseBuildArgs([])).length && parseBuildArgs([o, '5']).out === 'dist');
+  assert.deepStrictEqual(unread, []);
+});

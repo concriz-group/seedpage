@@ -116,6 +116,7 @@
       "other": "{count} resultados"
     },
     "editor.warning.incomplete_fact": "El dato \"{label}\" no tiene valor.",
+    "editor.warning.untitled_step": "El paso {number} no tiene título y se omite. Escribe qué es el paso en su primera celda.",
     "site.breadcrumb.home": "Inicio",
     "site.share.label": "Comparte esta página",
     "site.share.on": "Compartir en {network}",
@@ -172,6 +173,7 @@
     "component.code.purpose": "Un comando o fragmento de código, mostrado tal como se escribió, con un botón para copiarlo.",
     "component.note.purpose": "Un aviso breve que el lector no debe pasar por alto: una nota, un consejo o una advertencia.",
     "component.pager.purpose": "Enlaces a la página anterior y siguiente de una guía, en el orden de su menú.",
+    "component.steps.purpose": "Pasos numerados de un procedimiento, cada uno con qué hacer y una imagen opcional.",
     "component.products.purpose": "Una vitrina: productos con foto, nombre, precio, un botón para comprar en una página de pago y otro para pedir por WhatsApp.",
     "component.dishes.purpose": "Un menú o lista de precios: elementos por sección con descripción y precio, etiquetas como nuevo, marcas de dieta con leyenda y un enlace para pedir o reservar.",
     "component.schedule.purpose": "Un horario semanal: clases por día, con hora, quién enseña, una etiqueta como el nivel y un enlace para reservar.",
@@ -1123,6 +1125,7 @@
     "component.code.name": "Código",
     "component.note.name": "Aviso",
     "component.pager.name": "Anterior y siguiente",
+    "component.steps.name": "Pasos",
     "component.products.name": "Productos",
     "component.dishes.name": "Platos",
     "component.schedule.name": "Horario",

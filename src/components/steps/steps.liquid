@@ -1,0 +1,11 @@
+<ol class="{{ classes }}">
+{% for step in items %}  <li class="steps__step">
+    <p class="steps__title">{{ step.title }}</p>
+{%- if step.text != "" %}
+    <div class="steps__text">{{ step.text }}</div>
+{%- endif %}
+{%- if step.image != "" %}
+    <figure class="steps__image">{{ step.image }}</figure>
+{%- endif %}
+  </li>
+{% endfor %}</ol>

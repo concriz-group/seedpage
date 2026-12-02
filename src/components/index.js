@@ -44,6 +44,7 @@ const MODULES = [
   require('./code'),
   require('./note'),
   require('./pager'),
+  require('./steps'),
 ];
 
 const COMPONENTS = Object.freeze(Object.fromEntries(MODULES.map((m) => [m.name, m])));

@@ -116,6 +116,7 @@
       "other": "{count} resultados"
     },
     "editor.warning.incomplete_fact": "O item \"{label}\" da ficha não tem valor.",
+    "editor.warning.untitled_step": "O passo {number} não tem título e fica de fora. Escreva o que é o passo na primeira célula.",
     "site.breadcrumb.home": "Início",
     "site.share.label": "Compartilhe esta página",
     "site.share.on": "Compartilhar no {network}",
@@ -172,6 +173,7 @@
     "component.code.purpose": "Um comando ou trecho de código, mostrado como foi escrito, com um botão para copiar.",
     "component.note.purpose": "Um aviso curto que o leitor não deve perder: uma nota, uma dica ou um alerta.",
     "component.pager.purpose": "Links para a página anterior e a próxima de um guia, na ordem do menu dele.",
+    "component.steps.purpose": "Passos numerados de um procedimento, cada um com o que fazer e uma imagem opcional.",
     "component.products.purpose": "Uma vitrine: produtos com foto, nome, preço, um botão para comprar numa página de pagamento e outro para pedir pelo WhatsApp.",
     "component.dishes.purpose": "Um cardápio ou uma tabela de preços: itens por seção com descrição e preço, selos como novo, marcas de dieta com legenda e um link para pedir ou agendar.",
     "component.schedule.purpose": "Uma grade semanal: aulas por dia, com horário, quem dá a aula, uma etiqueta como o nível e um link para agendar.",
@@ -1124,6 +1126,7 @@
     "component.code.name": "Código",
     "component.note.name": "Aviso",
     "component.pager.name": "Anterior e próxima",
+    "component.steps.name": "Passos",
     "component.products.name": "Produtos",
     "component.dishes.name": "Pratos",
     "component.schedule.name": "Grade de horários",

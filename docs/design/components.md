@@ -56,7 +56,7 @@ Mapped from AEM Core Components. Columns: what we have, and when the rest comes.
 | | Accordion | `accordion` | done |
 | Form | Form container, text, options, hidden, button | `form`, `form-*` fields | proposal in `docs/design/forms.md`; needs a place for answers |
 | Ours | — | `hero`, `cards`, `cta`, `gallery`, `table`, `columns`, `metadata` | done |
-| | — | `code` (a command or code as written, language, copy button), `note` (aside; `tip`, `warning`) | done |
+| | — | `code` (a command or code as written, language, copy button), `note` (aside; `tip`, `warning`), `steps` (numbered steps with an optional screenshot) | done |
 | | — | `profile`, `profiles` (people as fragments), `page-author` and the byline (page `author` metadata), `facts`, `page-image` | done |
 
 ## 3. Extending components

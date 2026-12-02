@@ -116,6 +116,7 @@
       "other": "{count} results"
     },
     "editor.warning.incomplete_fact": "The fact \"{label}\" has no value.",
+    "editor.warning.untitled_step": "Step {number} has no title, so it is left out. Write what the step is in its first cell.",
     "site.breadcrumb.home": "Home",
     "site.share.label": "Share this page",
     "site.share.on": "Share on {network}",
@@ -172,6 +173,7 @@
     "component.code.purpose": "A command or a piece of code, shown as written, with a button to copy it.",
     "component.note.purpose": "A short aside the reader should not miss: a note, a tip or a warning.",
     "component.pager.purpose": "Links to the previous and next page of a guide, in the order of its menu.",
+    "component.steps.purpose": "Numbered steps of a procedure, each with what to do and an optional screenshot.",
     "component.products.purpose": "A shop window: products with photo, name, price, a button to buy on a payment page and one to order on WhatsApp.",
     "component.dishes.purpose": "A menu or a price list: items by section with description and price, badges such as new, diet marks with a legend and a link to order or book.",
     "component.schedule.purpose": "A weekly timetable: classes by day, with time, who teaches, a tag such as the level and a link to book.",
@@ -1124,6 +1126,7 @@
     "component.code.name": "Code",
     "component.note.name": "Note",
     "component.pager.name": "Previous and next",
+    "component.steps.name": "Steps",
     "component.products.name": "Products",
     "component.dishes.name": "Dishes",
     "component.schedule.name": "Timetable",

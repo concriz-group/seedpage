@@ -233,6 +233,35 @@ const TEXTS = {
       ['translate', 'Translate SeedPage texts', 'The page where a language of SeedPage is translated or corrected.', [['Translate SeedPage', ['author.translate']]]],
       ['messages', 'Messages and errors texts', 'Messages any screen can show: waiting, saved, confirmations and errors.', [['Waiting and saving', ['author.loading', 'author.saving', 'author.saved', 'author.refreshing']], ['Confirmations', ['author.confirm']], ['Errors', ['author.error']]]],
     ],
+    shortcuts: 'Keyboard shortcuts',
+    shortcutsDescription: 'The keys SeedPage’s screens answer to, screen by screen.',
+    shortcutsIntro: 'Everything in SeedPage can be reached with Tab and Shift+Tab, and buttons answer to Enter and Space as in any page. These are the keys that do more. On Windows and Linux, Ctrl stands for Cmd.',
+    shortcutsColumns: ['Keys', 'Where', 'What they do'],
+    // [section, [[keys, where, what]]]
+    shortcutGroups: [
+      ['Everywhere', [
+        ['Escape', 'A dialog, the user menu, the publishing panel, the sending panel', 'Closes it. The publishing panel stays open while it publishes.'],
+        ['Cmd+click', 'A link to another place of SeedPage (the console, an editor)', 'Opens it in a new tab.'],
+      ]],
+      ['Lists', [
+        ['Enter', 'A site in the list of sites', 'Opens the site.'],
+        ['Enter', 'A row of the Pages, Templates, Fragments, Tags or Assets section', 'Opens the page or item.'],
+        ['Arrow right', 'A row with something inside', 'Goes into it.'],
+        ['Arrow left', 'Any row below the top level', 'Goes one level up.'],
+      ]],
+      ['Editors', [
+        ['Enter', 'A component of the page editor’s palette', 'Adds it at the end of the page’s first container, as dragging it there would.'],
+        ['Enter', 'A piece of the template editor’s palette', 'Adds it at the end of the template.'],
+        ['Enter', 'The address box of an image', 'Uses the address.'],
+      ]],
+      ['Forms', [
+        ['Enter', 'The language box of Settings', 'Adds the language.'],
+        ['Enter', 'The Cloudflare token box of the publishing panel', 'Connects with the token.'],
+        ['Enter', 'The key box of the AI section', 'Saves the key.'],
+        ['Enter', 'The message box of the AI chat', 'Sends the message.'],
+        ['Shift+Enter', 'The message box of the AI chat', 'Starts a new line.'],
+      ]],
+    ],
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -465,6 +494,13 @@ function interfaceTextsPages(messages, { language = 'en' } = {}) {
   return [index, ...screens];
 }
 
+/** shortcutsPage({ language }) -> the keys of the console and editors, by where they work */
+function shortcutsPage({ language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const content = [{ p: x.shortcutsIntro }, ...x.shortcutGroups.flatMap(([heading, rows]) => [{ h2: heading }, { name: 'table', rows: [x.shortcutsColumns, ...rows.map(([keys, where, what]) => [{ text: keys }, where, what])] }])];
+  return { slug: 'reference/keyboard-shortcuts', title: x.shortcuts, description: x.shortcutsDescription, content };
+}
+
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
 function referenceIndex(pages, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -480,8 +516,8 @@ function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
   if (!options.messages) return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options))];
   const [interfaceIndex, ...screens] = interfaceTextsPages(options.messages, options);
-  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex];
+  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex, shortcutsPage(options)];
   return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options)), referenceIndex(reference, options), ...reference, ...screens];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };

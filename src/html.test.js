@@ -17,3 +17,9 @@ test('htmlToText: drops tags, decodes entities, collapses spaces', () => {
   assert.strictEqual(htmlToText(null), '');
   assert.strictEqual(decodeEntities('&quot;a&#39;'), `"a'`);
 });
+
+test('indentHtml: every line moved right but those inside a pre or a textarea; empty lines stay empty', () => {
+  const { indentHtml } = require('./html');
+  assert.strictEqual(indentHtml('<div>\n<pre><code>a\n  b</code></pre>\n<p>x</p>\n\n</div>'), '  <div>\n  <pre><code>a\n  b</code></pre>\n  <p>x</p>\n\n  </div>');
+  assert.strictEqual(indentHtml('<textarea>\none\n</textarea>\n<p>y</p>', '    '), '    <textarea>\none\n</textarea>\n    <p>y</p>');
+});

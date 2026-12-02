@@ -9,9 +9,7 @@
 const { renderBlock } = require('./render-blocks');
 const { rowClass, columnClasses } = require('./grid-adapters');
 const { classList } = require('./components/markup');
-const { escapeHtml } = require('./html');
-
-const indent = (html) => html.replace(/^(?=.)/gm, '  ');
+const { escapeHtml, indentHtml: indent } = require('./html');
 
 /** What the author interface needs to find a component in the page: only in its renders. */
 function authorAttrs(node, container) {

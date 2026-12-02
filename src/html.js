@@ -15,4 +15,20 @@ const decodeEntities = (s) =>
 /** Text of an HTML fragment: tags dropped, entities decoded, spaces collapsed. */
 const htmlToText = (html) => decodeEntities(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
-module.exports = { escapeHtml, decodeEntities, htmlToText };
+const OPENS = /<(pre|textarea)\b/gi;
+const CLOSES = /<\/(pre|textarea)>/gi;
+
+/** HTML moved right by `pad` for reading; the lines inside a <pre> or <textarea> stay as written, since there spaces show. */
+function indentHtml(html, pad = '  ') {
+  let open = 0;
+  return String(html)
+    .split('\n')
+    .map((line) => {
+      const out = open > 0 || line === '' ? line : pad + line;
+      open = Math.max(0, open + (line.match(OPENS) || []).length - (line.match(CLOSES) || []).length);
+      return out;
+    })
+    .join('\n');
+}
+
+module.exports = { escapeHtml, decodeEntities, htmlToText, indentHtml };

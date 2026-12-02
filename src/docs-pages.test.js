@@ -288,3 +288,34 @@ test('componentPage: a Doc table of three columns or more gets a header row, by 
   assert.deepStrictEqual(tableOf('table')[0], ['Column 1', 'Column 2', 'Column 3']);
   assert.deepStrictEqual(tableOf('quote')[0], ['quote'], 'two columns: the Doc table as it is');
 });
+
+test('componentPage: the starter sites that use it, linked; none, no section', () => {
+  const uses = { hero: [{ starter: 'Bistro Verde', page: 'Home', href: 'https://restaurant.demo.test/en/' }, { starter: 'Shop', page: null, href: 'https://shop.demo.test/en/' }] };
+  const page = componentPage(entry('hero'), t, { library: LIBRARY, uses });
+  const at = page.content.findIndex((b) => b.h2 === 'Where it is used');
+  assert.deepStrictEqual(page.content[at + 2].ul, [[{ link: 'Bistro Verde: Home', href: 'https://restaurant.demo.test/en/' }], [{ link: 'Shop: on every page', href: 'https://shop.demo.test/en/' }]]);
+  assert.ok(!componentPage(entry('steps'), t, { library: LIBRARY, uses }).content.some((b) => b.h2 === 'Where it is used'));
+});
+
+test('starterUses: one place per starter, its pages first by address, then fragments and templates', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { starterUses } = require('./build-docs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'starters-'));
+  const write = (file, value) => { fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true }); fs.writeFileSync(path.join(dir, file), JSON.stringify(value)); };
+  write('cafe/starter.json', { title: 'Cafe' });
+  write('cafe/pages/en/index.json', { title: 'Home', content: [{ name: 'main' }, { h1: 'x' }, { name: 'hero' }] });
+  write('cafe/pages/en/menu/index.json', { title: 'Menu', content: [{ name: 'table' }, { name: 'hero' }] });
+  write('cafe/pages/en/404.json', { title: 'Lost', content: [{ name: 'search' }] });
+  write('cafe/fragments/en/header.json', { content: [{ name: 'nav' }] });
+  write('cafe/conf/templates/page.json', { structure: [['component_id', 'component_type'], ['crumbs', 'breadcrumb']] });
+  write('notes/readme.json', {});
+  const uses = starterUses(dir, 'demo.test');
+  assert.deepStrictEqual(uses.hero, [{ starter: 'Cafe', page: 'Home', href: 'https://cafe.demo.test/en/' }]);
+  assert.deepStrictEqual(uses.table, [{ starter: 'Cafe', page: 'Menu', href: 'https://cafe.demo.test/en/menu/' }]);
+  assert.deepStrictEqual(uses.nav, [{ starter: 'Cafe', page: null, href: 'https://cafe.demo.test/en/' }]);
+  assert.deepStrictEqual(uses.breadcrumb, [{ starter: 'Cafe', page: null, href: 'https://cafe.demo.test/en/' }]);
+  assert.strictEqual(uses.search, undefined, 'the page-not-found page is not a use');
+  assert.ok(Object.keys(starterUses()).includes('hero'), 'the shipped starters use components');
+});

@@ -321,6 +321,9 @@ const TEXTS = {
     mcpErrorsColumns: ['Code', 'What the agent is told'],
     docsColumnsNote: 'The first row of the table here only names the columns; the Doc table is the rows below it.',
     docsColumn: 'Column {n}',
+    uses: 'Where it is used',
+    usesIntro: 'The starter sites that use it, each at a page that shows it:',
+    usesHome: 'on every page',
     markup: 'Markup and classes',
     markupIntro: 'What the component writes takes these classes, for a theme’s CSS: the component’s own name, name__part for its parts and name--variant for each variant (the variant’s plain name is there too).',
     markupColumns: ['Class', 'What it marks'],
@@ -445,8 +448,11 @@ function docsTableBlocks(entry, table, t, x) {
   return [{ p: `${x.docsIntro} ${x.docsColumnsNote}` }, { name: 'table', rows: [header, ...rows] }];
 }
 
+// the starter sites that use the component, linked to their demos
+const usesBlocks = (uses, x) => (uses.length ? [{ h2: x.uses }, { p: x.usesIntro }, { ul: uses.map((u) => [{ link: `${u.starter}: ${u.page || x.usesHome}`, href: u.href }]) }] : []);
+
 /** componentPage(entry, t, { language, library }) -> { slug, title, description, content } */
-function componentPage(entry, t, { language = 'en', library, componentFiles, messages = {} }) {
+function componentPage(entry, t, { language = 'en', library, componentFiles, messages = {}, uses = {} }) {
   const x = TEXTS[language];
   const files = componentFiles?.[entry.base];
   const table = clipboardTable(entry, t).text;
@@ -460,6 +466,7 @@ function componentPage(entry, t, { language = 'en', library, componentFiles, mes
       ...writtenBlocks(entry, t, x, language),
       { h2: x.live },
       { p: [x.liveText, ' ', { link: x.liveLink, href: `${library}${entry.name}/` }] },
+      ...usesBlocks(uses[entry.name] || [], x),
       ...fieldBlocks(entry, t, x),
       ...variantBlocks(entry, t, x),
       { h2: x.docs },

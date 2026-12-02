@@ -22,6 +22,8 @@ const { createMcpTools } = require('./mcp-tools');
 
 const GENERATED = ['components', 'reference'];
 const COMPONENTS = path.join(__dirname, 'components');
+const STARTERS = path.join(__dirname, '..', 'starters');
+const DEMOS = 'demo.seedpage.uk';
 const LIBRARY = 'https://demo.seedpage.uk/library/components/';
 
 /** languageNames(['en', 'pt-BR']) -> ['English', 'Portuguese (Brazil)'] */
@@ -53,6 +55,39 @@ function componentFiles(base, dir = COMPONENTS) {
   const scripts = new Set([`${base}.client.js`, ...[...(out[`src/components/${base}.js`] || '').matchAll(/([a-z][a-z0-9-]*)\.client\b/g)].map((m) => `${m[1]}.client.js`)]);
   for (const s of scripts) add(s);
   return out;
+}
+
+const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+const jsonFiles = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => f.split(path.sep).join('/')).sort() : []);
+const blockNames = (file) => (readJson(file).content || []).map((b) => b && b.name).filter(Boolean);
+
+/**
+ * starterUses(dir, demos) -> { component: [{ starter, page, href }] }: one place per starter site whose English
+ * pages, fragments or templates use the component, a page that shows it first; href is that page in the starter's demo.
+ */
+function starterUses(dir = STARTERS, demos = DEMOS) {
+  const uses = {};
+  const add = (name, use) => {
+    if (!uses[name]) uses[name] = [];
+    if (!uses[name].some((u) => u.starter === use.starter)) uses[name].push(use);
+  };
+  for (const name of fs.readdirSync(dir).sort()) {
+    const root = path.join(dir, name);
+    if (!fs.existsSync(path.join(root, 'starter.json'))) continue;
+    const starter = readJson(path.join(root, 'starter.json')).title;
+    const home = `https://${name}.${demos}/en/`;
+    const pages = jsonFiles(path.join(root, 'pages', 'en')).filter((f) => f !== '404.json').sort((a, b) => (a === 'index.json' ? -1 : b === 'index.json' ? 1 : a.localeCompare(b)));
+    for (const file of pages) {
+      const address = file.slice(0, -5).replace(/(^|\/)index$/, '');
+      const page = readJson(path.join(root, 'pages', 'en', file)).title;
+      for (const block of blockNames(path.join(root, 'pages', 'en', file))) add(block, { starter, page, href: `${home}${address ? `${address}/` : ''}` });
+    }
+    for (const file of jsonFiles(path.join(root, 'fragments', 'en'))) for (const block of blockNames(path.join(root, 'fragments', 'en', file))) add(block, { starter, page: null, href: home });
+    for (const file of jsonFiles(path.join(root, 'conf', 'templates'))) {
+      for (const row of (readJson(path.join(root, 'conf', 'templates', file)).structure || []).slice(1)) add(row[1], { starter, page: null, href: home });
+    }
+  }
+  return uses;
 }
 
 function writeJson(file, value) {
@@ -90,7 +125,7 @@ function main(argv = process.argv.slice(2), log = console.log) {
   if (!out) throw new Error('npm run docs -- --out <site folder> [--library <address>]');
   const t = cliTranslator({ locale: 'en', env: {} });
   const entries = siteCatalog({ components: siteComponents().components });
-  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS, languages: languageNames(shippedLanguages()), mcpTools: createMcpTools({ sites: () => [], operations: {}, t }), componentFiles: Object.fromEntries(entries.map((e) => [e.base, componentFiles(e.base)])) }), 'en');
+  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS, languages: languageNames(shippedLanguages()), mcpTools: createMcpTools({ sites: () => [], operations: {}, t }), componentFiles: Object.fromEntries(entries.map((e) => [e.base, componentFiles(e.base)])), uses: starterUses() }), 'en');
   log(`${result.written.length} pages written${result.removed.length ? `, ${result.removed.length} removed` : ''}`);
   return result;
 }
@@ -104,4 +139,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { writeDocs, pageModel, languageNames, componentFiles, main };
+module.exports = { writeDocs, pageModel, languageNames, componentFiles, starterUses, main };

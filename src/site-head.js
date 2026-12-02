@@ -47,11 +47,11 @@ function shareImageSource(properties, parsed, assets, siteDefault = '') {
   return fallback?.kind === 'image' ? fallback : null;
 }
 
-/** The share image's absolute address, or null when it cannot have one. */
-async function shareImageUrl(cell, { assetPipeline, address, width }) {
+/** The image's absolute address, or null when it cannot have one; `share` asks for the link-preview cut. */
+async function shareImageUrl(cell, { assetPipeline, address, width, share = false }) {
   if (!cell) return null;
   if (!assetPipeline) return /^https:\/\//.test(cell.src) && !fileIdFromUrl(cell.src) ? cell.src : null;
-  const published = await assetPipeline.processImage(cell, width ? { width } : {});
+  const published = await assetPipeline.processImage(cell, share ? { share } : width ? { width } : {});
   return published && address ? `${address}${published.src}` : null;
 }
 

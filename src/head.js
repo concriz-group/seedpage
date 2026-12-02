@@ -30,11 +30,11 @@ function alternateTags(alternates, address) {
 }
 
 /**
- * headTags({ title, properties, settings, address, path, isIndex, image, favicon, noindex, language, alternates }) -> tags
+ * headTags({ title, properties, settings, address, path, isIndex, image, imageSize, favicon, noindex, language, alternates }) -> tags
  * address: the site's absolute address with its base path ('' without a domain);
  * isIndex: an `index` Doc, shared as a website, every other page as an article.
  */
-function headTags({ title, properties, settings, address = '', path = '/', isIndex = false, image = null, favicon = null, noindex = false, language = '', alternates = [] }) {
+function headTags({ title, properties, settings, address = '', path = '/', isIndex = false, image = null, imageSize = null, favicon = null, noindex = false, language = '', alternates = [] }) {
   const description = text(properties.description);
   const canonical = ABSOLUTE.test(text(properties.canonical)) ? text(properties.canonical) : address ? `${address}${path}` : null;
   return [
@@ -50,6 +50,8 @@ function headTags({ title, properties, settings, address = '', path = '/', isInd
     text(settings.name) && property('og:site_name', text(settings.name)),
     language && property('og:locale', language.replace('-', '_')),
     image && property('og:image', image),
+    image && imageSize && property('og:image:width', String(imageSize.width)),
+    image && imageSize && property('og:image:height', String(imageSize.height)),
     metaName('twitter:card', image ? 'summary_large_image' : 'summary'),
     // no version: it would tell which known flaws to try
     settings.generator !== false && metaName('generator', 'SeedPage'),

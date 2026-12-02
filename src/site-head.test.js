@@ -62,4 +62,6 @@ test('shareImageUrl: published through the image pipeline under the site address
   assert.strictEqual(await shareImageUrl(null, { assetPipeline: pipeline, address: 'https://s.example' }), null);
   const sized = { processImage: async (cell, { width }) => ({ src: `/assets/img/abc-${width}.webp` }) };
   assert.strictEqual(await shareImageUrl({ src: 'x' }, { assetPipeline: sized, address: 'https://s.example', width: 512 }), 'https://s.example/assets/img/abc-512.webp', 'a logo asked at a width');
+  const shared = { processImage: async (cell, options) => ({ src: options.share ? '/assets/img/abc-share.jpg' : '/assets/img/abc-1600.webp' }) };
+  assert.strictEqual(await shareImageUrl({ src: 'x' }, { assetPipeline: shared, address: 'https://s.example', share: true }), 'https://s.example/assets/img/abc-share.jpg', 'a share image');
 });

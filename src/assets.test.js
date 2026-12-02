@@ -263,3 +263,14 @@ test('a vector image asked at a width is drawn at that width; a bitmap is never 
   assert.match((await ap.processImage(imageCell('https://x/logo.svg'))).src, /-100\.webp$/, 'the page keeps its own size');
   assert.match((await ap.processImage(imageCell('https://x/logo.png'), { width: 512 })).src, /-100\.webp$/);
 });
+
+test('a share image is one 1200x630 JPEG cut from the middle, which every link preview reads', async () => {
+  const ap = createAssetPipeline({ sharp, fetchBytes: async () => png(1600, 1000) });
+  const shared = await ap.processImage(imageCell('https://x/og'), { share: true });
+
+  assert.match(shared.src, /^\/assets\/img\/[0-9a-f]{12}-share\.jpg$/);
+  assert.deepStrictEqual([shared.width, shared.height], [1200, 630]);
+  const [file] = ap.files();
+  const meta = await sharp(file.content).metadata();
+  assert.deepStrictEqual([meta.format, meta.width, meta.height], ['jpeg', 1200, 630]);
+});

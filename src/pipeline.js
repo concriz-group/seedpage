@@ -20,7 +20,7 @@ const { summarize } = require('./page-summary');
 const { renderPage } = require('./render');
 const { headTags } = require('./head');
 const { assetRefs } = require('./resolve');
-const { createAssetPipeline } = require('./assets');
+const { createAssetPipeline, SHARE_SIZE } = require('./assets');
 const { buildStylesheet, collectBlockTypes } = require('./styles');
 const { buildSearchIndex, pageEntry } = require('./search-index');
 const { platformFiles } = require('./publish');
@@ -439,13 +439,13 @@ async function build({
     pageWarnings.push(...assets.warnings, ...(tree.warnings || []).filter((w) => !pageWarnings.includes(w)));
     // outside scripts never run beside the author interface, which changes Drive
     const resources = annotate ? { head: '', bodyEnd: '' } : resourceTags(resourcesFor(context.resources, { paths: [page.address, page.local], template: built.template.name }));
-    const shareImage = await shareImageUrl(shareImageSource(own.properties, parsed, siteMap.assets, settings.defaultOgImage), { assetPipeline, address });
+    const shareImage = await shareImageUrl(shareImageSource(own.properties, parsed, siteMap.assets, settings.defaultOgImage), { assetPipeline, address, share: true });
     const isIndex = page.slug === 'index';
     const alternates = languages.multilingual ? languages.alternates(page) : [];
     const homePath = languages.languageOf(page).prefix;
     const trail = annotate || !address || page.address === homePath ? { items: [], deps: [] } : await trailOf(page, homePath);
     const structured = annotate ? [] : pageStructuredData({ name: settings.name, address, path: page.address, language: page.language, homePath, title: parsed.title, date: own.properties.date, image: shareImage, logo: await publishedLogo(), home: page.address === homePath, trail: trail.items });
-    const head = [headTags({ title: parsed.title, properties: own.properties, settings, address, path: page.address, isIndex, image: shareImage, favicon, noindex, language: page.language, alternates }), jsonLdTag(structured)].filter(Boolean).join('\n');
+    const head = [headTags({ title: parsed.title, properties: own.properties, settings, address, path: page.address, isIndex, image: shareImage, imageSize: shareImage && assetPipeline ? SHARE_SIZE : null, favicon, noindex, language: page.language, alternates }), jsonLdTag(structured)].filter(Boolean).join('\n');
     const html = renderPage({
       nodes: tree.regions[0].blocks,
       head,

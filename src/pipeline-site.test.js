@@ -43,8 +43,8 @@ test('images: a Doc image is republished with srcset, never with its Google addr
   const page = pageHtml({ files }, '/produtos/racao-premium/index.html');
   assert.match(page, /srcset="[^"]*\/assets\/img\/[0-9a-f]{12}-400\.webp 400w/);
   assert.ok(!page.includes('googleusercontent'));
-  assert.match(page, /<meta property="og:image" content="https:\/\/www\.agrocatanho\.com\.br\/assets\/img\/[0-9a-f]{12}-1600\.webp">/);
-  assert.strictEqual(files.filter((f) => f.path.startsWith('/assets/img/')).length, 3);
+  assert.match(page, /<meta property="og:image" content="https:\/\/www\.agrocatanho\.com\.br\/assets\/img\/[0-9a-f]{12}-share\.jpg">\s*<meta property="og:image:width" content="1200">/);
+  assert.strictEqual(files.filter((f) => f.path.startsWith('/assets/img/')).length, 4, 'three widths and the share cut');
 });
 
 test('themes: a theme brings its tokens and files; its variations are known; an unknown one warns', async () => {

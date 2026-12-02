@@ -62,3 +62,9 @@ test('headTags: the generator tag names SeedPage, without a version, unless the 
   assert.match(headTags({ title: 'x', properties: props(), settings }), /<meta name="generator" content="SeedPage">/);
   assert.doesNotMatch(headTags({ title: 'x', properties: props(), settings: { ...settings, generator: false } }), /generator/);
 });
+
+test('headTags: a share image of known size says it, so a preview shows it on the first share', () => {
+  const tags = headTags({ title: 'x', properties: props(), settings, image: 'https://s.example/a-share.jpg', imageSize: { width: 1200, height: 630 } });
+  assert.match(tags, /<meta property="og:image" content="https:\/\/s\.example\/a-share\.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">/);
+  assert.doesNotMatch(headTags({ title: 'x', properties: props(), settings, imageSize: { width: 1200, height: 630 } }), /og:image/);
+});

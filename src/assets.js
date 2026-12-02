@@ -27,6 +27,8 @@ function imageCellsOf(tree) {
 }
 
 const DEFAULT_WIDTHS = [400, 800, 1600];
+// the size and format every link preview (Facebook, LinkedIn, X, chat apps) reads
+const SHARE = { width: 1200, height: 630, format: 'jpeg', ext: 'jpg', quality: 82 };
 
 function hashBytes(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex').slice(0, 12);
@@ -48,6 +50,7 @@ function createAssetPipeline({
   prefix = '/assets/img',
 } = {}) {
   const bySource = new Map();
+  const reads = new Map();
   const emitted = new Map();
   const warnings = [];
   const limit = createLimiter(DOWNLOADS_AT_ONCE);
@@ -56,16 +59,22 @@ function createAssetPipeline({
    * The published image of a cell. Each source is downloaded once: callers asking
    * for it meanwhile share the same work, so pages can warm images up in advance.
    */
-  function processImage(cell, { width } = {}) {
+  function processImage(cell, { width, share = false } = {}) {
     const source = cell.sourceUri || cell.src;
     if (!source) return Promise.resolve(null);
-    const key = width ? `${source} ${width}` : source;
-    if (!bySource.has(key)) bySource.set(key, limit(() => load(cell, source, width)));
+    const key = share ? `${source} share` : width ? `${source} ${width}` : source;
+    if (!bySource.has(key)) bySource.set(key, limit(() => (share ? loadShare(cell, source) : load(cell, source, width))));
     return bySource.get(key);
   }
 
-  // width: a vector drawn at that width alone; a bitmap is published as always, never enlarged
-  async function load(cell, source, width) {
+
+  // the downloaded bytes and their upright size, or null with a warning recorded
+  function read(cell, source) {
+    if (!reads.has(source)) reads.set(source, download(cell, source));
+    return reads.get(source);
+  }
+
+  async function download(cell, source) {
     let bytes;
     try {
       bytes = await fetchBytes(source, cell);
@@ -83,14 +92,38 @@ function createAssetPipeline({
       return null;
     }
 
-    let meta;
     try {
-      meta = upright(await sharp(bytes).metadata());
+      return { bytes, meta: upright(await sharp(bytes).metadata()) };
     } catch (err) {
       warnings.push({ code: 'invalid_image', source, message: err.message });
       return null;
     }
+  }
 
+  // one picture cut to the share size from its middle
+  async function loadShare(cell, source) {
+    const image = await read(cell, source);
+    if (!image) return null;
+    const hash = hashBytes(image.bytes);
+    const path = `${prefix}/${hash}-share.${SHARE.ext}`;
+    if (!emitted.has(path)) {
+      const density = image.meta.format === 'svg' ? { density: Math.ceil((72 * SHARE.width) / image.meta.width) } : {};
+      const out = await sharp(image.bytes, density)
+        .rotate()
+        .resize({ width: SHARE.width, height: SHARE.height, fit: 'cover' })
+        .flatten({ background: '#ffffff' })
+        .toFormat(SHARE.format, { quality: SHARE.quality, mozjpeg: true })
+        .toBuffer();
+      emitted.set(path, { path, content: out, binary: true });
+    }
+    return { src: path, width: SHARE.width, height: SHARE.height, hash };
+  }
+
+  // width: a vector drawn at that width alone; a bitmap is published as always, never enlarged
+  async function load(cell, source, width) {
+    const image = await read(cell, source);
+    if (!image) return null;
+    const { bytes, meta } = image;
     const hash = hashBytes(bytes);
     // never upscale: variants larger than the original only add weight
     const vector = meta.format === 'svg';
@@ -201,4 +234,4 @@ async function defaultHttpGet(url) {
   return Buffer.from(await res.arrayBuffer());
 }
 
-module.exports = { createAssetPipeline, createFetchBytes, hashBytes, DEFAULT_WIDTHS, DOC_IMAGE };
+module.exports = { createAssetPipeline, createFetchBytes, hashBytes, DEFAULT_WIDTHS, DOC_IMAGE, SHARE_SIZE: { width: SHARE.width, height: SHARE.height } };

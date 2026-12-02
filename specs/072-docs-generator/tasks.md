@@ -3,3 +3,4 @@
 - [x] T001 Tests in src/docs-pages.test.js
 - [x] T002 Pages in src/docs-pages.js (catalog and component pages)
 - [x] T003 Writer and entrypoint src/build-docs.js, `docs` in package.json
+- [x] T004 Written texts per component (when to use it, when not, accessibility, related) in src/docs-texts/en.json, shown on each page

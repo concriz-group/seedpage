@@ -1,0 +1,374 @@
+{
+  "components": {
+    "accordion": {
+      "use": "Questions and answers, or any list of short parts a visitor scans before reading one: opening hours by place, the details of a plan.",
+      "avoid": "Content every visitor must read: hidden text is easy to miss. For a few long parts of equal weight, use tabs; for a guide, use headings and a table of contents.",
+      "accessibility": "Each question is a native disclosure (details and summary): it opens with the keyboard, and screen readers say whether it is open. Answers stay in the page, so search engines and the browser's find read them.",
+      "related": [
+        "tabs",
+        "toc",
+        "facts"
+      ]
+    },
+    "breadcrumb": {
+      "use": "Pages deep in a site, so visitors see where they are and can climb back: a product under a category, a guide page under its section.",
+      "avoid": "The home page and one-level sites, where the path has one step. It is not a menu: put the site's sections in a nav.",
+      "accessibility": "A navigation landmark named for the path; the current page is marked as the current one and is not a link.",
+      "related": [
+        "nav",
+        "pager",
+        "toc"
+      ]
+    },
+    "button": {
+      "use": "The one action that matters most in a part of a page: book, buy, download, read on.",
+      "avoid": "Links inside a sentence (write them in the text) and several actions side by side (use buttons). Two buttons of the same weight make neither stand out.",
+      "accessibility": "A real link with visible text that says where it goes. Write \"Book a table\", not \"Click here\".",
+      "related": [
+        "buttons",
+        "cta",
+        "hero"
+      ]
+    },
+    "buttons": {
+      "use": "Two or three actions of similar weight in a row: shop and contact, the app stores, download links.",
+      "avoid": "A single action (use button) or a long list of links (use a nav or a list).",
+      "accessibility": "A list of links, each with its own visible text; the row wraps on small screens instead of shrinking the text.",
+      "related": [
+        "button",
+        "cta",
+        "share"
+      ]
+    },
+    "cards": {
+      "use": "A few things of the same kind shown side by side, each with an image, a short text and a link: services, trips, rooms, team members. It can also show one card per item of a collection.",
+      "avoid": "Long text (cards are for scanning) and lists of pages that change often: list-pages fills itself from a folder. For a single highlighted page, use a teaser.",
+      "accessibility": "A list, so screen readers say how many cards there are. When every card has the same link text, such as \"Learn more\", SeedPage adds the card's title to it out of sight so each link says where it goes. Give every image a description.",
+      "related": [
+        "teaser",
+        "list-pages",
+        "products"
+      ]
+    },
+    "carousel": {
+      "use": "A few images or messages of equal weight where the space is short: photos of a place, quotes from clients.",
+      "avoid": "Important content: most visitors never see the slides after the first. For images people should look at, a gallery shows them all at once.",
+      "accessibility": "Slides move only when the visitor asks, or with the autoplay variant, which stops on hover and focus and never runs when the visitor's system asks for reduced motion. Buttons to go back and forth work with the keyboard and are named for screen readers. Without its script, the slides are a plain list.",
+      "related": [
+        "gallery",
+        "hero",
+        "quote"
+      ]
+    },
+    "code": {
+      "use": "Commands, file contents and code that must be copied exactly as written, mainly in guides and documentation.",
+      "avoid": "A single word in a sentence: mark it in the text instead. It is not for long logs; link to a file to download.",
+      "accessibility": "The code keeps its lines and spaces and scrolls sideways on its own instead of the page. The block can be reached with the keyboard to scroll it. The copy button appears only where the browser can copy, and says when it did.",
+      "related": [
+        "note",
+        "steps",
+        "table"
+      ]
+    },
+    "columns": {
+      "use": "Two or three short pieces side by side on wide screens that stack on phones: an address next to a map, text next to an image.",
+      "avoid": "Page layout in general: widths and columns of a page belong to Layout mode, where each component gets its span per device. Many columns of data belong in a table.",
+      "accessibility": "Columns read in the order of the cells, which is also the order on a phone. Keep that order meaningful.",
+      "related": [
+        "cards",
+        "tabs",
+        "image"
+      ]
+    },
+    "cta": {
+      "use": "A highlighted closing invitation at the end of a page or part: a sentence and one button.",
+      "avoid": "The top of the page, which a hero does better, and more than one or two on a page: when everything is highlighted, nothing is.",
+      "accessibility": "The sentence is text and the action a real link; keep enough contrast in the variant's colours (themes check theirs).",
+      "related": [
+        "button",
+        "hero",
+        "note"
+      ]
+    },
+    "dishes": {
+      "use": "Menus and price lists: items in sections with a description, a price, badges such as new, diet marks with their legend, and a link to order or book. It can read a collection, so the menu lives in one Sheet or file.",
+      "avoid": "Products sold online (use products) and timetables (use schedule).",
+      "accessibility": "Sections are headings and items a list; prices are text, and diet marks are explained by the legend, not only by an icon or a colour.",
+      "related": [
+        "products",
+        "schedule",
+        "table"
+      ]
+    },
+    "embed": {
+      "use": "Content from an allowed service that has no component of its own, such as a Google map of the place.",
+      "avoid": "Videos (the video component loads faster) and services that are not on the allowed list, which SeedPage refuses for the visitors' safety.",
+      "accessibility": "The frame is named by its title, which screen readers announce; write what it shows (\"Map of the shop on Rua Augusta\").",
+      "related": [
+        "video",
+        "image",
+        "columns"
+      ]
+    },
+    "facts": {
+      "use": "Key facts as label and value: a trip's length and level, a product's size, an event's date and place.",
+      "avoid": "Long text and data with many columns, which belong in a table.",
+      "accessibility": "A description list, so each value is read with its label.",
+      "related": [
+        "table",
+        "schedule",
+        "lead"
+      ]
+    },
+    "gallery": {
+      "use": "A set of images seen together: the place, the work, the team at an event.",
+      "avoid": "One image (use image) and images that each need their own text and link (use cards).",
+      "accessibility": "Every image needs a description; one that only decorates can have an empty one. Images load as they come into view, at the size each screen needs.",
+      "related": [
+        "image",
+        "carousel",
+        "cards"
+      ]
+    },
+    "hero": {
+      "use": "The opening of a home page or a landing page: a large image, the promise in a sentence and the main action.",
+      "avoid": "Inner pages that need to get to their content quickly, and more than one per page.",
+      "accessibility": "The image is loaded at once with high priority, because it is the first thing seen; describe it, or leave its description empty when it only sets the mood. With the dark variant, the text sits on a shade that keeps it readable over any photo.",
+      "related": [
+        "teaser",
+        "cta",
+        "lead"
+      ]
+    },
+    "image": {
+      "use": "One image in the text, with an optional caption: a photo, a chart, a screenshot.",
+      "avoid": "Several images together (use gallery) and images that lead to another page (use teaser or cards).",
+      "accessibility": "Describe what the image shows for someone who cannot see it; the caption is shown to everyone. SeedPage makes the sizes and formats each screen needs and loads the image when it comes into view.",
+      "related": [
+        "gallery",
+        "teaser",
+        "video"
+      ]
+    },
+    "language-switcher": {
+      "use": "Sites in more than one language, usually in the header fragment, so visitors move to the same page in their language.",
+      "avoid": "Sites in one language: it shows nothing there.",
+      "accessibility": "Each link is named in its own language and marked with that language, so screen readers pronounce it right; the current language is marked as current.",
+      "related": [
+        "nav",
+        "site-logo",
+        "search"
+      ]
+    },
+    "lead": {
+      "use": "The sentence or two that open a page or a part of it, larger than the text: what the place is, what the page offers.",
+      "avoid": "Long paragraphs: a lead loses its weight after a few lines.",
+      "accessibility": "Plain text set larger; it is not a heading, so the page's outline stays right.",
+      "related": [
+        "title",
+        "hero",
+        "facts"
+      ]
+    },
+    "list-pages": {
+      "use": "Lists that fill themselves from a folder of pages: the latest articles, the events, the pages of a section, pages with a tag, related pages. New pages appear without editing the list.",
+      "avoid": "A few hand-picked links (use a nav, cards or teasers) and items that are not pages (use a collection with cards or table).",
+      "accessibility": "A list of links named by the pages' titles; dates are machine-readable. The filter variant adds a search box whose results are announced.",
+      "related": [
+        "cards",
+        "teaser",
+        "pager"
+      ]
+    },
+    "nav": {
+      "use": "Menus: the site's sections in the header, links in the footer, the side menu of a guide. It can list a folder's pages by itself or the links you write.",
+      "avoid": "A list of articles (use list-pages) and actions (use buttons).",
+      "accessibility": "A navigation landmark; the current page is marked as current. On small screens the header menu folds behind a button that says whether it is open and works with the keyboard; without its script, the menu stays open.",
+      "related": [
+        "breadcrumb",
+        "pager",
+        "language-switcher"
+      ]
+    },
+    "note": {
+      "use": "A short aside the reader should not miss: a tip, a warning before a step that cannot be undone, a requirement.",
+      "avoid": "Whole paragraphs of normal text, and more than one or two per screen: they stop standing out.",
+      "accessibility": "Marked as a note for screen readers; its kind is said by its title and not only by its colour, so write a title such as \"Warning\".",
+      "related": [
+        "code",
+        "steps",
+        "cta"
+      ]
+    },
+    "pager": {
+      "use": "The previous and next page of a guide or a tutorial, at the end of each page, in the order of the guide's menu.",
+      "avoid": "Pages that are not read in order, and long lists of pages (use list-pages).",
+      "accessibility": "A navigation landmark with two links marked as previous and next; each says which page it leads to.",
+      "related": [
+        "nav",
+        "breadcrumb",
+        "steps"
+      ]
+    },
+    "products": {
+      "use": "A small shop window: products with a photo, name and price, a button to pay on a payment page (Stripe, Mercado Pago, PayPal) and one to order on WhatsApp. It can read a collection.",
+      "avoid": "Large stores with stock and checkout, which need a shop platform. Menus are better as dishes.",
+      "accessibility": "Each product is a list item with its name as a heading; buttons name the product they buy, so the links differ for screen readers.",
+      "related": [
+        "dishes",
+        "cards",
+        "button"
+      ]
+    },
+    "profile": {
+      "use": "One person with photo, name, roles and links: the author of a page, the owner of a business. Kept in a fragment, it can be reused on many pages.",
+      "avoid": "Groups of people (use profiles) and quotes from clients (use quote).",
+      "accessibility": "The photo is described by the person's name; links say where they go.",
+      "related": [
+        "profiles",
+        "quote",
+        "fragment"
+      ]
+    },
+    "profiles": {
+      "use": "A team or a group of people, each kept once as a profile fragment and shown together.",
+      "avoid": "One person (use profile).",
+      "accessibility": "A list, so screen readers say how many people there are.",
+      "related": [
+        "profile",
+        "cards",
+        "quote"
+      ]
+    },
+    "quote": {
+      "use": "What someone said, with their name, what they do and their photo: a client's review, a line from the press.",
+      "avoid": "Quotes inside a paragraph (write them in the text) and long testimonials.",
+      "accessibility": "The words are a block quote and the person is its caption, so screen readers read who said it right after it. Describe the photo by the person's name.",
+      "related": [
+        "profile",
+        "carousel",
+        "cta"
+      ]
+    },
+    "schedule": {
+      "use": "A weekly timetable: classes by day with time, who teaches, a tag such as the level and a link to book. It can read a collection.",
+      "avoid": "One-off events with dates (use pages in a folder with list-pages) and menus (use dishes).",
+      "accessibility": "Days are headings and classes lists; times are machine-readable and tags are text, not only colours.",
+      "related": [
+        "dishes",
+        "table",
+        "facts"
+      ]
+    },
+    "search": {
+      "use": "A search box for the whole site, in the header or on its own page, for sites with many pages.",
+      "avoid": "Small sites, where a menu is quicker.",
+      "accessibility": "A search landmark with a labelled field; results are announced as they change and are links. It searches an index made at build time, so it needs no server.",
+      "related": [
+        "nav",
+        "list-pages",
+        "toc"
+      ]
+    },
+    "separator": {
+      "use": "A visible break between two parts of a page that belong to different subjects.",
+      "avoid": "Space between components, which themes already give, and separating sections that have headings.",
+      "accessibility": "A thematic break, said as a separator by screen readers.",
+      "related": [
+        "title",
+        "columns",
+        "lead"
+      ]
+    },
+    "share": {
+      "use": "Links to share the page by e-mail or on social networks, at the end of an article.",
+      "avoid": "Links to your own profiles on social networks: put them in the footer as a nav.",
+      "accessibility": "Plain links, each named for the network it shares to; they load no script and track no one.",
+      "related": [
+        "buttons",
+        "nav",
+        "profile"
+      ]
+    },
+    "site-logo": {
+      "use": "The site's logo in the header, leading to the home page. It shows the logo of the site settings, so it changes everywhere at once.",
+      "avoid": "Other images in the content (use image).",
+      "accessibility": "A link named by the site's name, with the logo's description; the with-name variant also writes the name next to the logo.",
+      "related": [
+        "nav",
+        "language-switcher",
+        "image"
+      ]
+    },
+    "steps": {
+      "use": "Procedures read in order: how to install, how to publish, how to book. Each step has a title, what to do and an optional screenshot.",
+      "avoid": "Lists whose order does not matter (write a list in the text) and a single instruction.",
+      "accessibility": "An ordered list, so screen readers say the step's number and how many there are; the large numbers are drawn by the theme and are not read twice.",
+      "related": [
+        "note",
+        "code",
+        "pager"
+      ]
+    },
+    "table": {
+      "use": "Data with rows and columns: prices by plan, opening hours, a comparison. The first row is the header. It can also show a collection.",
+      "avoid": "Page layout (use Layout mode or columns) and a few facts (use facts).",
+      "accessibility": "A real table with its header cells, so screen readers read each cell with its column. Wide tables scroll sideways on small screens.",
+      "related": [
+        "facts",
+        "dishes",
+        "schedule"
+      ]
+    },
+    "tabs": {
+      "use": "A few parts of equal weight where the visitor needs only one at a time: the plans of a service, instructions per system.",
+      "avoid": "Content everyone must read, and more than five or six tabs (use headings and a table of contents).",
+      "accessibility": "Tabs follow the WAI-ARIA tab pattern: arrows move between tabs and the panel follows. Without the script, every part is shown under its own heading.",
+      "related": [
+        "accordion",
+        "columns",
+        "toc"
+      ]
+    },
+    "teaser": {
+      "use": "One highlighted page: an image and text leading to it. Give it only the link and it fills its title, text and image from that page.",
+      "avoid": "Many pages in a row (use cards or list-pages) and links outside the site with no image or text.",
+      "accessibility": "The whole teaser leads to the page through one link named by its title, so screen readers do not hear the same link twice.",
+      "related": [
+        "cards",
+        "list-pages",
+        "hero"
+      ]
+    },
+    "title": {
+      "use": "A heading where the text between components is not enough, with its level set by the variant.",
+      "avoid": "Headings in the running text, which you write as headings directly. Keep one main heading per page and do not skip levels.",
+      "accessibility": "A real heading of the level you choose, so the page's outline, the table of contents and screen readers' heading lists stay right.",
+      "related": [
+        "lead",
+        "toc",
+        "separator"
+      ]
+    },
+    "toc": {
+      "use": "Long pages, so readers see the parts and jump to one: guides, policies, documentation.",
+      "avoid": "Short pages with one or two headings; SeedPage warns when the table would be empty.",
+      "accessibility": "A navigation landmark of links to the page's headings, which get stable addresses. The deep variant also lists the third level.",
+      "related": [
+        "title",
+        "nav",
+        "breadcrumb"
+      ]
+    },
+    "video": {
+      "use": "A YouTube or Vimeo video in the page.",
+      "avoid": "Videos from other services (use embed where they are allowed) and videos that play by themselves.",
+      "accessibility": "The frame is named by its title, which screen readers announce; write what the video is about. It loads only when it comes into view, so the page stays fast.",
+      "related": [
+        "embed",
+        "image",
+        "gallery"
+      ]
+    }
+  }
+}

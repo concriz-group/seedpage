@@ -9,6 +9,8 @@
 
 const { clipboardTable } = require('./catalog-table');
 
+const WRITTEN = { en: require('./docs-texts/en.json') };
+
 const TEXTS = {
   en: {
     catalog: 'Component catalog',
@@ -16,6 +18,10 @@ const TEXTS = {
     catalogDescription: 'Every component that comes with SeedPage: what it is for, its fields, its variants and how to write it.',
     groups: { text: 'Text', media: 'Media', lists: 'Lists', navigation: 'Navigation', layout: 'Layout' },
     columns: ['Component', 'What it is for'],
+    use: 'When to use it',
+    avoid: 'When not to',
+    accessibility: 'Accessibility',
+    related: 'Related components',
     live: 'See it live',
     liveText: 'The component library shows this component in the default theme, in every variant:',
     liveLink: 'open it in the component library',
@@ -65,6 +71,19 @@ function variantLabel(base, variant, t) {
 const nameOf = (entry, t) => (t(`component.${entry.base}.name`) === `component.${entry.base}.name` ? entry.name : t(`component.${entry.base}.name`));
 const purposeOf = (entry, t) => entry.purpose || t(`component.${entry.base}.purpose`);
 
+// what a person wrote about the component (src/docs-texts): when to use it, when not, accessibility, related
+function writtenBlocks(entry, t, x, language) {
+  const w = WRITTEN[language].components[entry.base];
+  if (!w) return [];
+  const link = (name) => ({ link: t(`component.${name}.name`), href: ref(pageFile(language, `components/${name}`)) });
+  return [
+    { h2: x.use }, { p: w.use },
+    { h2: x.avoid }, { p: w.avoid },
+    { h2: x.accessibility }, { p: w.accessibility },
+    ...(w.related?.length ? [{ h2: x.related }, { ul: w.related.map((name) => [link(name)]) }] : []),
+  ];
+}
+
 function fieldBlocks(entry, t, x) {
   if (!entry.fields.length) return [{ h2: x.fields }, { p: x.noFields }];
   const rows = entry.fields.map((f) => [f.label || t(`component.field.${f.name}`), f.name, x.kinds[f.kind] || f.kind, f.required ? x.yes : x.no]);
@@ -88,6 +107,7 @@ function componentPage(entry, t, { language = 'en', library }) {
     description: purposeOf(entry, t),
     content: [
       { p: purposeOf(entry, t) },
+      ...writtenBlocks(entry, t, x, language),
       { h2: x.live },
       { p: [x.liveText, ' ', { link: x.liveLink, href: `${library}${entry.name}/` }] },
       ...fieldBlocks(entry, t, x),
@@ -121,4 +141,4 @@ function docsPages(entries, t, options) {
   return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options))];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, variantLabel, TEXTS };
+module.exports = { docsPages, componentPage, catalogPage, variantLabel, TEXTS, WRITTEN };

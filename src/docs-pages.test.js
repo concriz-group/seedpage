@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, variantLabel } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, variantLabel, WRITTEN } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -22,7 +22,7 @@ test('componentPage: purpose, the library link, fields with kinds, variants as w
   assert.strictEqual(page.slug, 'components/cards');
   assert.strictEqual(page.title, 'Cards');
   assert.strictEqual(page.description, t('component.cards.purpose'));
-  assert.deepStrictEqual(page.content.filter((b) => b.h2).map((b) => b.h2), ['See it live', 'Fields', 'Variants', 'In Google Docs', 'In a page file']);
+  assert.deepStrictEqual(page.content.filter((b) => b.h2).map((b) => b.h2), ['When to use it', 'When not to', 'Accessibility', 'Related components', 'See it live', 'Fields', 'Variants', 'In Google Docs', 'In a page file']);
   assert.match(text(page), /"href":"https:\/\/lib\.test\/components\/cards\/"/);
   const [fields, variants, doc] = page.content.filter((b) => b.name === 'table');
   assert.deepStrictEqual(fields.rows[0], ['Field', 'Key', 'Kind', 'Required']);
@@ -91,4 +91,15 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
   assert.strictEqual(lines[1], `${entries.length} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
+});
+
+test('docs texts: every component has when to use it, when not and accessibility; related ones exist', () => {
+  for (const e of entries.filter((x) => x.name !== 'fragment')) {
+    const w = WRITTEN.en.components[e.base];
+    assert.ok(w, `${e.base} has no docs text`);
+    for (const key of ['use', 'avoid', 'accessibility']) assert.ok(w[key]?.length > 20, `${e.base}.${key}`);
+    for (const name of w.related) assert.ok(entry(name), `${e.base} relates to unknown ${name}`);
+  }
+  const page = componentPage(entry('cards'), t, { library: LIBRARY });
+  assert.deepStrictEqual(page.content.find((b) => b.ul).ul[0], [{ link: 'Teaser', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Fcomponents%2Fteaser.json' }]);
 });

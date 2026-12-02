@@ -293,6 +293,12 @@ vulnerability.
 5. **Search** in the `docs` template; a two-level side menu (sections and pages).
 6. **Comparison table** (yes / no marks); syntax colouring at build time.
 7. **Link and anchor checker** across the docs.
+8. **A picture and real uses on each component page** (owner, 2026-12-02): today a
+   component page links to the component library and shows the Doc table and the JSON,
+   but no image. Add a screenshot of the example as the library renders it (taken by
+   `docs:shots`, light, with its description), a "Where it is used" list linking to the
+   starter demos whose pages use it (found by scanning the starters, so it stays true),
+   and, for developers, the HTML it writes (rendered from the example at build time).
 
 ## 5. Phases
 

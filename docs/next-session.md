@@ -41,9 +41,12 @@ folder.
    in the three languages; the screenshots script (step 4); the Learn guides beyond "Get
    started" (step 5); the launch (step 7): published on GitHub Pages with the Pages domain
    `seedpage.uk` on 2026-12-02 (feature 067); left: the Cloudflare DNS records (owner),
-   HTTPS enforced once GitHub has the certificate (any next publish asks), the product
-   repository public under MIT with its history as is (decided 2026-12-02) after gitleaks,
-   README, CONTRIBUTING, SECURITY, Discussions, `llms.txt`, social image.
+   HTTPS enforced once GitHub has the certificate (any next publish asks). The product
+   repository is public since 2026-12-02 under MIT, with a new history of one commit (the
+   old one in the private `concriz-group/seedpage-archive`), gitleaks in CI, secret
+   scanning and push protection, private vulnerability reports, Discussions (#1 welcome,
+   #2 sites made with SeedPage). Left: Cloudflare DNS and hello@seedpage.uk forwarding
+   (owner), `llms.txt`, social image, adding a GitHub site by its address in the hub.
    Gaps (code block, steps, callout, comparison table, Learn sidebar) become
    product features as they appear.
 4. **056 build from pieces**: only Phase 1 (measurement, `npm run bench:build`) and the

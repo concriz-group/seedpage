@@ -81,6 +81,7 @@ test('parseLibraryArgs reads --theme, --out and --locale, and flags anything els
 test('parseStartersArgs reads --out and --locale, and flags anything else', () => {
   assert.deepStrictEqual(parseStartersArgs([]), { out: 'dist/starters' });
   assert.deepStrictEqual(parseStartersArgs(['--out', 'x']), { out: 'x' });
+  assert.deepStrictEqual(parseStartersArgs(['--address', 'https://starters.seedpage.uk']), { out: 'dist/starters', address: 'https://starters.seedpage.uk' });
   assert.strictEqual(parseStartersArgs(['x']).invalid, true);
 });
 

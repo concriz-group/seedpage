@@ -7,7 +7,9 @@ const { createDriveStore } = require('./drive-store');
  * Builds the starter gallery: every starter site under its own folder, and a
  * home page leading to each.
  *
- *   node src/build-starters.js [--out dist/starters] [--locale <tag>]
+ *   node src/build-starters.js [--out dist/starters] [--address <url>] [--locale <tag>]
+ *
+ * --address: where the gallery is served (its demos at <address>/<starter>/), kept out of search engines
  */
 
 const path = require('path');
@@ -31,18 +33,20 @@ async function main() {
     process.exit(2);
   }
   const out = path.resolve(args.out);
+  const address = (args.address || 'http://localhost').replace(/\/+$/, '');
   const covers = [];
   for (const name of listStarters()) {
     const pkg = loadStarter(name);
     const images = await starterImages(pkg);
     // each starter is served under /<name>/, so the base path comes from its address
-    const site = starterSite(pkg, { images, domain: `http://localhost/${name}` });
-    const { files, report } = await build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }) });
+    const site = starterSite(pkg, { images, domain: `${address}/${name}` });
+    // a demo with placeholder text: shown, never indexed
+    const { files, report } = await build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }), noindex: Boolean(args.address) });
     console.log(`\n${pkg.manifest.title} (${name})\n${formatReport(report)}`);
     await writeFiles(files, path.join(out, name));
     covers.push({ name, title: pkg.manifest.title, description: pkg.manifest.description, cover: Object.values(images)[0] });
   }
-  const gallery = gallerySite(covers);
+  const gallery = gallerySite(covers, { domain: args.address ? address : null });
   const { files } = await build({ store: createDriveStore({ drive: createFakeDrive(gallery), rootFolderId: gallery.rootId }) });
   await writeFiles(files, out);
   console.log(t('cli.starters.written', { count: covers.length, dir: out }));

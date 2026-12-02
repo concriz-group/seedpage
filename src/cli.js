@@ -66,7 +66,7 @@ function parseGoogleArgs(argv) {
 
 const parseWizardArgs = (argv) => parseValueArgs(argv, { '--port': 'port', '--locale': 'locale' }, {});
 
-const parseStartersArgs = (argv) => parseValueArgs(argv, { '--out': 'out', '--locale': 'locale' }, { out: 'dist/starters' });
+const parseStartersArgs = (argv) => parseValueArgs(argv, { '--out': 'out', '--address': 'address', '--locale': 'locale' }, { out: 'dist/starters' });
 const parseMigrateArgs = (argv) => parseValueArgs(argv, { '--root': 'root', '--locale': 'locale' }, {});
 
 function cliTranslator({ locale, env }) {

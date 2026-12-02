@@ -343,5 +343,7 @@ Each round of the work adds a line here (newest last).
   none broken. Phase 1 is complete.
 - Phase 2: the Reference section and its warnings page (all 136, by subject) are live. The
   warning texts already say what to do; longer "why" texts are added where a page needs
-  them. Next: site settings reference, then page properties, template columns, field kinds.
+  them.
+- Phase 2: site settings reference generated (committed to the site, published with the
+  next page). Next: page properties, then template columns and field kinds.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

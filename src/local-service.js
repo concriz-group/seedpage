@@ -72,6 +72,9 @@ async function startLocalService({ home, files, makeDrive, makeWizard = () => nu
   // one wizard for the service's life: its jobs go on while the service starts again
   const wizard = makeWizard({ port, host: `${AUTHOR_LABEL}.localhost:${port}` });
 
+  // a site kept on GitHub is sent with the GitHub sign-in publishing keeps on this computer
+  const gitToken = () => (files.github ? readSecret(files.github)?.token || null : null);
+
   async function run() {
     sites = serviceSites(registry.list());
     app = createApp({
@@ -82,13 +85,12 @@ async function startLocalService({ home, files, makeDrive, makeWizard = () => nu
       feedKeyOf: (site) => site.root,
       wizard,
       // the list changes in the registry, which starts the service again with the site in it
-      addSite: (text) => addExisting({ text, makeDrive, registry }),
+      addSite: (text) => addExisting({ text, makeDrive, registry, git: { sitesDir: path.join(home, 'sites'), token: gitToken } }),
       onWatchError: onError,
       shutdown,
       agents,
       ai,
-      // a site kept on GitHub is sent with the GitHub sign-in publishing keeps on this computer
-      gitToken: () => (files.github ? readSecret(files.github)?.token || null : null),
+      gitToken,
       t,
     });
     await new Promise((resolve) => app.server.listen(port, '127.0.0.1', resolve));

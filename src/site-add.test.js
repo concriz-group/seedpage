@@ -75,3 +75,47 @@ test('addExisting: a site folder of this computer, by its full path, put in the 
   const { serviceSites } = require('./local-sites');
   assert.strictEqual(serviceSites(kept)[0].folder, dir);
 });
+
+test('addExisting: a GitHub repository by its address, cloned into SeedPage home and put in the list as a GitHub site', async () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const { repoOf } = require('./site-add');
+  assert.deepStrictEqual(repoOf('https://github.com/acme/bistro'), { owner: 'acme', repo: 'bistro' });
+  assert.deepStrictEqual(repoOf(' https://github.com/acme/bistro.git '), { owner: 'acme', repo: 'bistro' });
+  assert.deepStrictEqual(repoOf('https://github.com/acme/bistro/tree/main'), { owner: 'acme', repo: 'bistro' });
+  assert.strictEqual(repoOf('https://github.com/acme'), null);
+  assert.strictEqual(repoOf('https://gitlab.com/acme/bistro'), null);
+
+  const sitesDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cms-add-git-'));
+  fs.mkdirSync(path.join(sitesDir, 'bistro'));
+  const clones = [];
+  // a clone writes what the repository holds: a site, or anything else
+  const makeRepo = ({ dir, token }) => ({
+    clone: async ({ url }) => {
+      clones.push({ dir, url, token });
+      if (url.includes('missing')) throw Object.assign(new Error('HTTP Error: 404 Not Found'), { status: 404 });
+      fs.mkdirSync(path.join(dir, 'content', 'pages'), { recursive: true });
+      if (url.includes('notes')) return;
+      fs.mkdirSync(path.join(dir, 'conf'));
+      fs.writeFileSync(path.join(dir, 'conf', 'site.json'), JSON.stringify({ site: [['key', 'value'], ['name', 'Bistro Verde']] }));
+    },
+  });
+  const kept = [];
+  const registry = { list: () => kept, add: (s) => kept.push(s) };
+  const git = { sitesDir, token: () => 'T', makeRepo };
+  const makeDrive = () => assert.fail('no Drive for a repository');
+
+  assert.deepStrictEqual(await addExisting({ text: 'https://github.com/acme/bistro', makeDrive, registry, git }), { name: 'Bistro Verde' });
+  const dir = path.join(sitesDir, 'bistro-2');
+  assert.deepStrictEqual(clones, [{ dir, url: 'https://github.com/acme/bistro.git', token: git.token }], 'a folder not taken yet');
+  assert.deepStrictEqual(kept, [{ name: 'Bistro Verde', root: dir, folder: dir, github: { owner: 'acme', repo: 'bistro' }, folderUrl: 'https://github.com/acme/bistro' }]);
+  assert.deepStrictEqual(await addExisting({ text: 'https://github.com/acme/bistro.git', makeDrive, registry, git }), { name: 'Bistro Verde' }, 'once');
+  assert.strictEqual(clones.length, 1);
+
+  await assert.rejects(addExisting({ text: 'https://github.com/acme/notes', makeDrive, registry, git }), { code: 'not_a_site' });
+  assert.strictEqual(fs.existsSync(path.join(sitesDir, 'notes')), false, 'what is not a site is not kept');
+  await assert.rejects(addExisting({ text: 'https://github.com/acme/missing', makeDrive, registry, git }), { code: 'no_repo' });
+  assert.strictEqual(fs.existsSync(path.join(sitesDir, 'missing')), false);
+  await assert.rejects(addExisting({ text: 'https://github.com/acme/bistro', makeDrive, registry: { list: () => [], add: () => {} } }), { code: 'invalid_folder' }, 'no GitHub here');
+});

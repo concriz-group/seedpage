@@ -11,7 +11,7 @@ const { placeOf, hostOf } = require('./site-registry');
 const { isSignedOut } = require('./google-errors');
 const { AUTHOR_TYPES: TYPES } = require('./author-files');
 
-const ADD_ERRORS = new Set(['invalid_folder', 'no_access', 'not_a_site']);
+const ADD_ERRORS = new Set(['invalid_folder', 'no_access', 'not_a_site', 'no_repo']);
 
 const json = (status, body) => ({ status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, body: JSON.stringify(body) });
 const notFound = () => json(404, { error: 'not_found' });
@@ -23,7 +23,7 @@ const refused = (status, code) => json(status, { error: { code } });
  *   sites() -> [{ name, title?, root, folderUrl?, url? }]; files: the interface's files; texts(lang) -> its catalog
  *   wizard: { routes, key, account, signIn } of the setup wizard (wizard-server.js createWizard), which creates a site from
  *   a starter and signs in to Google (its `login` job); null without it
- *   addSite(text) -> { name }: puts a site already in Drive in the list, by its folder's link (site-add.js addExisting); null without it
+ *   addSite(text) -> { name }: puts an existing site in the list, by its Drive folder's link, its folder's path or its GitHub address (site-add.js addExisting); null without it
  *   shutdown(): stops SeedPage, once its answer is sent (the command that runs it in the browser); null without it
  *   translations: translation-files.js, SeedPage translated into a language (the page /translate); null without it
  */

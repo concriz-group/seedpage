@@ -156,4 +156,4 @@ async function setFolderAddress({ dir, token, url, makeRepo = createGitRepo }) {
   await git.push();
 }
 
-module.exports = { createGitSite, createLocalSite, moveToGitHub, setFolderAddress, folderAddress, withAddress };
+module.exports = { createGitSite, createLocalSite, moveToGitHub, setFolderAddress, folderAddress, withAddress, freeFolder };

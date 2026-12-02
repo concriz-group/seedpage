@@ -53,8 +53,8 @@ folder.
    scanning and push protection, private vulnerability reports, Discussions (#1 welcome,
    #2 sites made with SeedPage). hello@seedpage.uk forwards to the owner (Email
    Routing, 2026-12-02). Social image done 2026-12-02 (share images are a 1200x630 JPEG; per-language cards
-   `share-<lang>.png` on seedpage.uk, live at its next Publish). Left: adding a GitHub site
-   by its address in the hub; `llms.txt` is item 10.
+   `share-<lang>.png` on seedpage.uk, live at its next Publish). Adding a GitHub site by its
+   address in the hub: done 2026-12-02 (feature 080).
    Starter repositories (feature 068): `concriz-group/seedpage-starter-<name>`, generated from
    starters/ (`npm run starter-repos`), demos at `<name>.demo.seedpage.uk`, gallery at
    `demo.seedpage.uk` (product Pages, workflow `starters.yml`). CNAMEs, deploy keys and

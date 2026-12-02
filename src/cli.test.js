@@ -78,9 +78,8 @@ test('parseLibraryArgs reads --theme, --out and --locale, and flags anything els
   assert.strictEqual(parseLibraryArgs(['--nope', 'x']).invalid, true);
 });
 
-test('parseStarterReposArgs reads --out and --owner (concriz-group by default)', () => {
-  assert.deepStrictEqual(parseStarterReposArgs(['--out', 'x']), { out: 'x', owner: 'concriz-group' });
-  assert.deepStrictEqual(parseStarterReposArgs(['--out', 'x', '--owner', 'ana']), { out: 'x', owner: 'ana' });
+test('parseStarterReposArgs reads --out', () => {
+  assert.deepStrictEqual(parseStarterReposArgs(['--out', 'x']), { out: 'x' });
   assert.strictEqual(parseStarterReposArgs(['y']).invalid, true);
 });
 
@@ -88,7 +87,7 @@ test('parseStartersArgs reads --out and --locale, and flags anything else', () =
   assert.deepStrictEqual(parseStartersArgs([]), { out: 'dist/starters' });
   assert.deepStrictEqual(parseStartersArgs(['--out', 'x']), { out: 'x' });
   assert.deepStrictEqual(parseStartersArgs(['--address', 'https://starters.seedpage.uk']), { out: 'dist/starters', address: 'https://starters.seedpage.uk' });
-  assert.deepStrictEqual(parseStartersArgs(['--demos', 'concriz-group']), { out: 'dist/starters', demos: 'concriz-group' });
+  assert.deepStrictEqual(parseStartersArgs(['--demos', 'demo.seedpage.uk']), { out: 'dist/starters', demos: 'demo.seedpage.uk' });
   assert.strictEqual(parseStartersArgs(['x']).invalid, true);
 });
 

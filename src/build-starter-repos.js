@@ -6,7 +6,7 @@
  * (seedpage-starter-<name>): the site folder, its README, and docs/ with its demo built from
  * that folder. Demos are indexed like any site: whoever measures one sees the 100s the starter has.
  *
- *   node src/build-starter-repos.js --out <dir> [--owner concriz-group] [--locale <tag>]
+ *   node src/build-starter-repos.js --out <dir> [--locale <tag>]
  */
 
 const fs = require('node:fs/promises');
@@ -34,7 +34,7 @@ async function main() {
     const pkg = loadStarter(name);
     const dir = path.resolve(args.out, starterRepoName(name));
     await fs.rm(dir, { recursive: true, force: true });
-    await writeFolder(dir, starterRepoFiles(pkg, { owner: args.owner, images: await starterImages(pkg) }));
+    await writeFolder(dir, starterRepoFiles(pkg, { images: await starterImages(pkg) }));
     const { files, report } = await build({ store: createFilesStore({ dir }) });
     console.log(`\n${pkg.manifest.title} (${starterRepoName(name)})\n${formatReport(report)}`);
     // .nojekyll: GitHub Pages serves the files as they are

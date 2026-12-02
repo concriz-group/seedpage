@@ -1,6 +1,8 @@
 name: Starter demos
 
-# every starter site live, built from starters/ on main: <address>/<starter>/
+# starters/ is the one source: each starter is written to its repository
+# (concriz-group/seedpage-starter-<name>, demo at <name>.demo.seedpage.uk) and the gallery
+# leading to them is published at demo.seedpage.uk
 on:
   push:
     branches: [main]
@@ -14,7 +16,7 @@ permissions:
 
 concurrency:
   group: starter-demos
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -26,15 +28,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # the repository variable STARTERS_ADDRESS moves the demos to another address (an own domain)
-      - run: npm run starters -- --out dist/starters --address "${STARTERS_ADDRESS:-https://concriz-group.github.io/seedpage}"
-        env:
-          STARTERS_ADDRESS: ${{ vars.STARTERS_ADDRESS }}
+      - run: npm run starter-repos -- --out dist/starter-repos
+      - run: npm run starters -- --out dist/gallery --address https://demo.seedpage.uk --demos demo.seedpage.uk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: starter-repos
+          path: dist/starter-repos
+          include-hidden-files: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/starters
+          path: dist/gallery
 
-  deploy:
+  gallery:
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -43,3 +48,29 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # each repository through its own deploy key (secret DEPLOY_KEY_<NAME>); only what changed is committed
+  repos:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        starter: [barber, blog, business, menu, ngo, portfolio, product, restaurant, shop, wellness]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: starter-repos
+          path: built
+      - uses: actions/checkout@v4
+        with:
+          repository: concriz-group/seedpage-starter-${{ matrix.starter }}
+          ssh-key: ${{ secrets[format('DEPLOY_KEY_{0}', matrix.starter)] }}
+          path: repo
+      - run: |
+          rsync -a --delete --exclude .git "built/seedpage-starter-${{ matrix.starter }}/" repo/
+          cd repo
+          git add -A
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git -c user.name=SeedPage -c user.email=hello@seedpage.uk commit -q -m "Update from SeedPage ${GITHUB_SHA::7}"
+          git push

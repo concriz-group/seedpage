@@ -7,10 +7,10 @@ const { createDriveStore } = require('./drive-store');
  * Builds the starter gallery: every starter site under its own folder, and a
  * home page leading to each.
  *
- *   node src/build-starters.js [--out dist/starters] [--address <url>] [--demos <owner>] [--locale <tag>]
+ *   node src/build-starters.js [--out dist/starters] [--address <url>] [--demos <domain>] [--locale <tag>]
  *
  * --address: where the gallery is served (its demos at <address>/<starter>/)
- * --demos: only the gallery, its cards leading to each starter's repository demo (starter-repos.js)
+ * --demos: only the gallery, its cards leading to each starter's demo at <name>.<domain> (starter-repos.js)
  */
 
 const path = require('path');
@@ -47,7 +47,7 @@ async function main() {
     if (!args.demos) await writeFiles(files, path.join(out, name));
     covers.push({ name, title: pkg.manifest.title, description: pkg.manifest.description, cover: Object.values(images)[0] });
   }
-  const gallery = gallerySite(covers, { domain: args.address ? address : null, ...(args.demos ? { hrefOf: (name) => `${demoAddress(args.demos, name)}/` } : {}) });
+  const gallery = gallerySite(covers, { domain: args.address ? address : null, ...(args.demos ? { hrefOf: (name) => `${demoAddress(name, args.demos)}/` } : {}) });
   const { files } = await build({ store: createDriveStore({ drive: createFakeDrive(gallery), rootFolderId: gallery.rootId }) });
   await writeFiles(files, out);
   console.log(t('cli.starters.written', { count: covers.length, dir: out }));

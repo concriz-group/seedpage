@@ -67,7 +67,7 @@ function parseGoogleArgs(argv) {
 const parseWizardArgs = (argv) => parseValueArgs(argv, { '--port': 'port', '--locale': 'locale' }, {});
 
 const parseStartersArgs = (argv) => parseValueArgs(argv, { '--out': 'out', '--address': 'address', '--demos': 'demos', '--locale': 'locale' }, { out: 'dist/starters' });
-const parseStarterReposArgs = (argv) => parseValueArgs(argv, { '--out': 'out', '--owner': 'owner', '--locale': 'locale' }, { owner: 'concriz-group' });
+const parseStarterReposArgs = (argv) => parseValueArgs(argv, { '--out': 'out', '--locale': 'locale' }, {});
 const parseMigrateArgs = (argv) => parseValueArgs(argv, { '--root': 'root', '--locale': 'locale' }, {});
 
 function cliTranslator({ locale, env }) {

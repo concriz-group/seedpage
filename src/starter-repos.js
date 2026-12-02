@@ -10,13 +10,15 @@ const crypto = require('node:crypto');
 const { starterFolder } = require('./files-site');
 
 const PREFIX = 'seedpage-starter-';
+// the demos' domain: each starter at <name>.demo.seedpage.uk, the gallery at the domain itself
+const DEMO_DOMAIN = 'demo.seedpage.uk';
 const PRODUCT = 'https://github.com/concriz-group/seedpage';
 
 /** starterRepoName('shop') -> 'seedpage-starter-shop' */
 const starterRepoName = (name) => `${PREFIX}${name}`;
 
-/** demoAddress(owner, name) -> the repository's GitHub Pages address, without the trailing slash */
-const demoAddress = (owner, name) => `https://${owner.toLowerCase()}.github.io/${starterRepoName(name)}`;
+/** demoAddress(name, domain) -> the starter's demo address, without the trailing slash */
+const demoAddress = (name, domain = DEMO_DOMAIN) => `https://${name}.${domain}`;
 
 /** seededIds(name) -> newId(): component ids derived from the starter and their order, never random */
 function seededIds(name) {
@@ -24,10 +26,10 @@ function seededIds(name) {
   return () => crypto.createHash('sha256').update(`${name}:${(n += 1)}`).digest('hex').slice(0, 12);
 }
 
-/** starterRepoReadme(pkg, { owner }) -> the repository's README.md */
-function starterRepoReadme(pkg, { owner }) {
+/** starterRepoReadme(pkg) -> the repository's README.md */
+function starterRepoReadme(pkg) {
   const { name, title, kind, description } = pkg.manifest;
-  const demo = `${demoAddress(owner, name)}/`;
+  const demo = `${demoAddress(name)}/`;
   const credits = Object.entries(pkg.manifest.images || {}).map(([file, image]) => `- \`${file}\`: ${image.credit} (${image.source})`);
   return [
     `# ${title}: a SeedPage starter`,
@@ -51,13 +53,15 @@ function starterRepoReadme(pkg, { owner }) {
   ].join('\n');
 }
 
-/** starterRepoFiles(pkg, { owner, images }) -> { path: content } of the repository, without its demo */
-function starterRepoFiles(pkg, { owner, images = {} }) {
+/** starterRepoFiles(pkg, { images }) -> { path: content } of the repository, its demo's CNAME but not its pages */
+function starterRepoFiles(pkg, { images = {} }) {
   const { name } = pkg.manifest;
   return {
-    ...starterFolder(pkg, { images, domain: demoAddress(owner, name), newId: seededIds(name) }),
-    'README.md': starterRepoReadme(pkg, { owner }),
+    ...starterFolder(pkg, { images, domain: demoAddress(name), newId: seededIds(name) }),
+    'README.md': starterRepoReadme(pkg),
+    // GitHub Pages serves docs/ at the demo's subdomain
+    'docs/CNAME': `${new URL(demoAddress(name)).host}\n`,
   };
 }
 
-module.exports = { starterRepoName, demoAddress, seededIds, starterRepoReadme, starterRepoFiles, PREFIX };
+module.exports = { starterRepoName, demoAddress, seededIds, starterRepoReadme, starterRepoFiles, PREFIX, DEMO_DOMAIN };

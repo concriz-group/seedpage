@@ -204,6 +204,12 @@ const TEXTS = {
       ["choices: ['a', 'b']", 'For choice: the values offered.'],
       ["source: 'tags'", 'folders, tags or models: the dialog offers the site’s own.'],
     ],
+    visitorTexts: 'Visitor texts',
+    visitorTextsDescription: 'Every text SeedPage writes on published pages for visitors, by component, in English.',
+    visitorTextsIntro: 'Besides what authors write, a published page shows a few texts of SeedPage’s own: the search box, the carousel’s buttons, the share links, the words a list or a form uses. They come in the page’s language from the languages that come with SeedPage ({languages}); a language that is missing is added on the Translate SeedPage page of the list of sites. A site cannot change one of these texts by itself.',
+    visitorTextsMarks: 'Words in braces, such as {count}, are filled in when the page is built. A text with one and other forms is chosen by the number.',
+    visitorTextsColumns: ['Key', 'Text'],
+    visitorGroups: { field: 'Common field names', item: 'Content item values', filter: 'List filter', languages: 'Language menu' },
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -395,6 +401,24 @@ function fieldKindsPage(kinds, types, { language = 'en' } = {}) {
   return { slug: 'reference/field-kinds', title: x.fieldKinds, description: x.fieldKindsDescription, content };
 }
 
+/** visitorTextsPage(messages, t, { language, languages }) -> every site.* text, by the component (or part) that shows it */
+function visitorTextsPage(messages, t, { language = 'en', languages = [] } = {}) {
+  const x = TEXTS[language];
+  const shown = (v) => (typeof v === 'string' ? v : Object.entries(v).map(([form, text]) => `${form}: ${text}`).join('; '));
+  const groups = new Map();
+  for (const key of Object.keys(messages).filter((k) => k.startsWith('site.'))) {
+    const group = key.split('.')[1];
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(key);
+  }
+  const labelOf = (g) => x.visitorGroups[g] || (t(`component.${g}.name`) === `component.${g}.name` ? g : t(`component.${g}.name`));
+  const content = [{ p: x.visitorTextsIntro.replace('{languages}', languages.join(', ')) }, { p: x.visitorTextsMarks }];
+  for (const [group, keys] of [...groups].sort(([a], [b]) => labelOf(a).localeCompare(labelOf(b)))) {
+    content.push({ h2: labelOf(group) }, { name: 'table', rows: [x.visitorTextsColumns, ...keys.map((k) => [{ text: k }, shown(messages[k])])] });
+  }
+  return { slug: 'reference/visitor-texts', title: x.visitorTexts, description: x.visitorTextsDescription, content };
+}
+
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
 function referenceIndex(pages, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -408,7 +432,7 @@ const fieldKindsOf = (entries) => [...new Set(entries.flatMap((e) => (e.fields |
 /** docsPages(entries, t, options) -> the catalog and one page per component, fragments left out */
 function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
-  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options)] : [];
+  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options)] : [];
   return [
     catalogPage(listed, t, options),
     ...listed.map((e) => componentPage(e, t, options)),
@@ -416,4 +440,4 @@ function docsPages(entries, t, options) {
   ];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };

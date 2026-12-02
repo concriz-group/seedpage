@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, referenceIndex, variantLabel, WRITTEN } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, referenceIndex, variantLabel, WRITTEN } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -85,11 +85,11 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   const lines = [];
   const result = main(['--out', site], (l) => lines.push(l));
-  assert.strictEqual(result.written.length, entries.length + 6);
-  assert.deepStrictEqual(lines, [`${entries.length + 6} pages written`]);
+  assert.strictEqual(result.written.length, entries.length + 7);
+  assert.deepStrictEqual(lines, [`${entries.length + 7} pages written`]);
   fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
-  assert.strictEqual(lines[1], `${entries.length + 6} pages written, 1 removed`);
+  assert.strictEqual(lines[1], `${entries.length + 7} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
 });
 
@@ -120,7 +120,7 @@ test('referenceIndex and docsPages: the reference section links its pages, only 
   const index = referenceIndex([{ slug: 'reference/warnings', title: 'Warnings', description: 'All of them.' }]);
   assert.deepStrictEqual(index.content[2].ul[0], [{ link: 'Warnings', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Fwarnings.json' }, ': All of them.']);
   const slugs = docsPages(entries, t, { library: LIBRARY, messages: { 'editor.warning.a': 'A' } }).map((p) => p.slug);
-  assert.deepStrictEqual(slugs.slice(-6), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings']);
+  assert.deepStrictEqual(slugs.slice(-7), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/visitor-texts']);
 });
 
 test('settingsPage: every key of the site settings once, by the console group, with its label and default', () => {
@@ -180,4 +180,21 @@ test('docsPages: no table row starts with source, which would make the table rea
   const pages = docsPages(entries, t, { library: LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS });
   const taken = pages.flatMap((p) => p.content.filter((b) => b.name === 'table').flatMap((b) => b.rows.filter((r) => r.length >= 2 && slugify(r[0]?.text ?? r[0] ?? '') === 'source').map(() => p.slug)));
   assert.deepStrictEqual(taken, []);
+});
+
+test('visitorTextsPage: every site text once, under its component or part, plural forms spelled out', () => {
+  const messages = require('../locales/en.json').messages;
+  const page = visitorTextsPage(messages, t, { languages: ['English', 'Spanish'] });
+  const rows = page.content.filter((b) => b.name === 'table').flatMap((b) => b.rows.slice(1));
+  assert.deepStrictEqual(rows.map((r) => r[0].text).sort(), Object.keys(messages).filter((k) => k.startsWith('site.')).sort());
+  assert.strictEqual(rows.find((r) => r[0].text === 'site.search.results')[1], 'one: {count} result; other: {count} results');
+  assert.match(page.content[0].p, /\(English, Spanish\)/);
+  const headings = page.content.filter((b) => b.h2).map((b) => b.h2);
+  assert.ok(headings.includes('Carousel') && headings.includes('Common field names'));
+  assert.deepStrictEqual([...headings].sort((a, b) => a.localeCompare(b)), headings, 'in alphabetical order');
+  assert.ok(visitorTextsPage({ 'site.odd.x': 'X' }, t).content.some((b) => b.h2 === 'odd'), 'a part without a name shows its key');
+});
+
+test('languageNames: shipped tags as English names', () => {
+  assert.deepStrictEqual(require('./build-docs').languageNames(['en', 'pt-BR', 'es']), ['English', 'Brazilian Portuguese', 'Spanish']);
 });

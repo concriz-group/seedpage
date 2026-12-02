@@ -51,7 +51,9 @@ folder.
    old one in the private `concriz-group/seedpage-archive`), gitleaks in CI, secret
    scanning and push protection, private vulnerability reports, Discussions (#1 welcome,
    #2 sites made with SeedPage). hello@seedpage.uk forwards to the owner (Email
-   Routing, 2026-12-02). Left: `llms.txt`, social image, adding a GitHub site by its address in the hub.
+   Routing, 2026-12-02). Social image done 2026-12-02 (share images are a 1200x630 JPEG; per-language cards
+   `share-<lang>.png` on seedpage.uk, live at its next Publish). Left: adding a GitHub site
+   by its address in the hub; `llms.txt` is item 10.
    Starter repositories (feature 068): `concriz-group/seedpage-starter-<name>`, generated from
    starters/ (`npm run starter-repos`), demos at `<name>.demo.seedpage.uk`, gallery at
    `demo.seedpage.uk` (product Pages, workflow `starters.yml`). CNAMEs, deploy keys and
@@ -75,6 +77,22 @@ folder.
    script-free on published pages.
 8. Larger, already designed: forms (`forms.md`), governance (`governance.md`), new
    components from a template and a field schema (`components.md` §6.3).
+9. **A page-not-found page for every site** (owner asked, 2026-12-02): SeedPage writes no
+   `404.html`, so seedpage.uk shows GitHub's own "Page not found". GitHub Pages and
+   Cloudflare Pages both serve `/404.html`. To design (Spec Kit): a `404` page in content
+   (written like any page, template, header and footer of the site), a default from the
+   starters when the site has none; on a multilingual site one file serves every
+   language, so it links to each language's home; `noindex`, kept out of the sitemap,
+   absolute asset addresses (it is served at any path). Then the starters and seedpage.uk.
+10. **`llms.txt` and GEO** (owner asked, 2026-12-02): be found and quoted by AI answer
+   engines (ChatGPT search, Perplexity, Google AI Overviews). `llms.txt` at the site root
+   (llmstxt.org: title, summary, sections of links with one-line descriptions) generated
+   from the pages and their descriptions, optionally `llms-full.txt`; a site setting to turn
+   it off. Then check the rest of GEO on seedpage.uk: robots.txt allowing the AI crawlers
+   (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended) unless the site says
+   otherwise, FAQ and HowTo structured data where components allow it, answer-shaped
+   text on the docs pages (a question as heading, the answer in its first sentence),
+   dates on pages. Bing Webmaster Tools matters here: it feeds ChatGPT search.
 
 ## 3. Checks still open
 

@@ -64,7 +64,7 @@ const HEADINGS = { h1: 'HEADING_1', h2: 'HEADING_2', h3: 'HEADING_3' };
 /**
  * exampleDoc({ documentId, title, blocks, imageUri, hrefOf }) -> Docs API JSON
  * blocks: component tables ({ heading?, name, variants?, rows, id? }) and running
- * text ({ h1 }, { h2 }, { h3 }, { p }, { hr: true }, each with an id? naming its run); a paragraph is a string or
+ * text ({ h1 }, { h2 }, { h3 }, { p }, { ul: [items] }, { hr: true }, each with an id? naming its run); a paragraph is a string or
  * a list of strings and links ({ link, href }). imageUri(name) gives an image
  * cell's address and hrefOf(link) a link's, so starter sites can point at their
  * own files and pages.
@@ -90,6 +90,7 @@ function exampleDoc({ documentId, title, blocks, imageUri = () => IMAGE_URI, hre
     const level = Object.keys(HEADINGS).find((h) => h in item);
     if (level) content.push(paragraph(runs(item[level]), { style: HEADINGS[level] }));
     else if ('p' in item) content.push(paragraph(runs(item.p)));
+    else if ('ul' in item) content.push(...item.ul.map((entry) => paragraph(runs(entry), { bullet: true })));
     else if (item.hr) content.push({ paragraph: { elements: [{ horizontalRule: {} }, run('\n')], paragraphStyle: { namedStyleType: 'NORMAL_TEXT' } } });
     else {
       const { heading, name, variants = [], rows } = item;

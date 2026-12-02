@@ -74,3 +74,9 @@ test('exampleDoc: a run of text named by its first paragraph keeps that id; each
   assert.ok(doc.places.every((p, i) => p.start < p.end && (i === 0 || p.start >= doc.places[i - 1].end)));
   assert.strictEqual(blocks[1].start, doc.places[2].start);
 });
+
+test('exampleDoc: a bulleted list in the running text, its items text or links', () => {
+  const [block] = parse([{ p: 'Where:' }, { ul: ['On this computer', [{ link: 'On GitHub', href: 'https://github.com/' }, ', with a commit per change']] }]);
+  assert.strictEqual(block.type, 'text');
+  assert.match(block.html, /<p>Where:<\/p>\s*<ul>\s*<li>On this computer<\/li>\s*<li><a href="https:\/\/github\.com\/">On GitHub<\/a>, with a commit per change<\/li>\s*<\/ul>/);
+});

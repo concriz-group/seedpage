@@ -143,17 +143,20 @@ function createFilesPages({ dir, newId }) {
         });
       });
     },
-    // a named run of text written again: its paragraphs as the page file keeps text (h1..h6, p)
+    // a named run of text written again: its paragraphs as the page file keeps text (h1..h6, p, ul)
     text: (id, textId, paragraphs) => change(id, (content) => {
       const i = content.findIndex((item) => isText(item) && item.id === textId);
       if (i < 0) return false;
       let last = i;
       while (isText(content[last + 1]) && !content[last + 1].id) last += 1;
-      const items = paragraphs.map((p) => {
+      const items = [];
+      for (const p of paragraphs) {
         const run = p.bold || p.href ? [{ text: p.text, ...(p.bold ? { bold: true } : {}), ...(p.href ? { href: p.href } : {}) }] : p.text;
         const heading = /^HEADING_([1-6])$/.exec(p.style || '');
-        return heading ? { [`h${heading[1]}`]: run } : { p: run };
-      });
+        // bullets next to each other are one list
+        if (p.bullet && items.at(-1)?.ul) items.at(-1).ul.push(run);
+        else items.push(heading ? { [`h${heading[1]}`]: run } : p.bullet ? { ul: [run] } : { p: run });
+      }
       if (items.length) items[0] = { ...items[0], id: textId };
       content.splice(i, last - i + 1, ...items);
       return true;

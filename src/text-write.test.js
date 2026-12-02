@@ -17,7 +17,7 @@ const { loadTheme: readTheme } = require('./themes');
 
 const loadTheme = (name) => readTheme(name);
 const ADDRESS = '/en/contact/';
-const NEW = [{ text: 'Find us', style: 'HEADING_1' }, { text: 'Call or write to book.' }, { text: 'Open late', bold: true }];
+const NEW = [{ text: 'Find us', style: 'HEADING_1' }, { text: 'Call or write to book.' }, { text: 'Open late', bold: true }, { text: 'Lunch', bullet: true }, { text: 'Dinner', bullet: true }];
 
 /** The contact page's run of text written again: named first, then read back and built. */
 async function editText(store) {
@@ -30,7 +30,7 @@ async function editText(store) {
   await writes.updateText(await site(), ADDRESS, texts[0].id, NEW);
   const after = (await pageInfo(await site(), ADDRESS)).containers.main.filter((b) => b.type === 'text');
   assert.strictEqual(after[0].id, texts[0].id);
-  assert.match(after[0].html, /<h1>Find us<\/h1><p>Call or write to book\.<\/p><p><strong>Open late<\/strong><\/p>/);
+  assert.match(after[0].html, /<h1>Find us<\/h1><p>Call or write to book\.<\/p><p><strong>Open late<\/strong><\/p><ul><li>Lunch<\/li><li>Dinner<\/li><\/ul>/);
   await assert.rejects(writes.updateText(await site(), ADDRESS, 'nope', NEW), { code: 'not_found' });
   await assert.rejects(writes.updateText(await site(), ADDRESS, texts[0].id, [{ nope: 1 }]), { code: 'bad_request' });
   const { files, report } = await build({ store, images: { enabled: false } });
@@ -45,7 +45,8 @@ test('text: a run of text between components written again in a folder site\'s p
   await editText(createFilesStore({ dir }));
   const saved = JSON.parse(fs.readFileSync(path.join(dir, 'content/pages/en/contact.json'), 'utf8')).content;
   const i = saved.findIndex((item) => item.h1 === 'Find us');
-  assert.deepStrictEqual(saved.slice(i, i + 3).map((item) => Object.keys(item).filter((k) => k !== 'id')), [['h1'], ['p'], ['p']]);
+  assert.deepStrictEqual(saved.slice(i, i + 4).map((item) => Object.keys(item).filter((k) => k !== 'id')), [['h1'], ['p'], ['p'], ['ul']]);
+  assert.deepStrictEqual(saved[i + 3].ul, ['Lunch', 'Dinner']);
 });
 
 test('text: a run of text between components written again in a Drive site\'s Doc', async () => {

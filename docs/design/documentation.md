@@ -24,13 +24,14 @@ overview pages live today become the skeleton of this.
   in CI so it cannot drift. Hand-written text explains why, when and how.
 - **Only what exists.** Designed but unbuilt features (forms, governance roles) are not
   documented as working.
-- **Three languages** (en first, pt-BR, es), same pages, English slugs.
+- **English first.** Every page is written in English now; pt-BR and es come later, in a
+  separate task, as translations of the finished pages (same pages, English slugs).
 - **Made with SeedPage** on the `docs` template; Lighthouse 100, no build warning, no
   broken link or anchor, on every page.
 
 ## 2. Structure
 
-Counts are pages per language. About 230 in all.
+Counts are pages in English. About 230 in all.
 
 ### 2.1 Getting started (8)
 - What SeedPage is: static output, no server, where content lives, who it is for, compared
@@ -230,8 +231,13 @@ component with these parts:
   the Liquid markup (variables, parts, escaping, filters, what is refused); the CSS and the
   namespace rule; a browser script (`decorate`); texts and translations; the editor dialog
   it gets; testing it in the library; contributing it to the core (module, tests, locales).
-- **Extending a component**: layers (core, libraries and theme, site); overriding one file;
-  `{{ core }}`; `extends`; derived components in settings; theme variants.
+- **Extending a component** (a section of its own, one how-to each, with a worked example
+  on a real component): the layers (core, libraries and theme, site) and which one wins;
+  overriding one file (only the CSS, only one Liquid part, only the script); keeping the
+  core markup with `{{ core }}`; a new component that `extends` another and adds fields or
+  variants; derived components in settings (a preset of an existing one); a new variant in
+  a theme; a new field shown in the dialog; what survives an update of SeedPage; how to
+  undo an extension.
 - **Styling**: where a CSS rule goes, with when to use each: a theme stylesheet, a theme
   variant, a component's own CSS in `conf/components/`, an external stylesheet in
   `conf/resources`; tokens (colours, fonts, spacing); load order; scopes; contrast checks;
@@ -299,13 +305,14 @@ vulnerability.
 | 5 | Publishing and Google (§2.6, §2.7) | 49 |
 | 6 | AI and developing (§2.9, §2.10) | 59 |
 | 7 | The other tutorials, help (§2.2, §2.12) | 15 |
-| 8 | pt-BR and es, review, Lighthouse, links, a run of every tutorial on macOS, Windows, Linux | all |
+| 8 | Review, Lighthouse, links, a run of every tutorial on macOS, Windows, Linux | all |
+| later | pt-BR and es translations, a separate task | all |
 
 Each phase ends published, the side menu grown to match.
 
 ## 6. Done means
 
-- Every page of §2 in three languages; every screen and dialog annotated; every field of
+- Every page of §2 in English; every screen and dialog annotated; every field of
   every form explained; every format with a full example.
 - Generated pages produced by the generator and checked in CI; screenshots current.
 - No build warning, no broken link or anchor, Lighthouse 100 everywhere.

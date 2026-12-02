@@ -25,6 +25,7 @@
     "library": "node src/build-library.js",
     "start": "node src/start.js",
     "starters": "node src/build-starters.js",
+    "starter-repos": "node src/build-starter-repos.js",
     "google": "node src/google-access.js",
     "wizard": "node src/wizard.js",
     "author:demo": "node src/author-demo.js",

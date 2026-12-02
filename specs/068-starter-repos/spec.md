@@ -17,7 +17,7 @@ layout and the same naming: `seedpage-starter-<name>`.
 
 **Independent Test**: Build the repositories' contents for all starters: each has
 `conf/site.json` with its demo address, `content/`, `README.md`, and `docs/` with the built
-demo (noindex) for that address.
+demo for that address.
 
 **Acceptance Scenarios**:
 
@@ -25,8 +25,9 @@ demo (noindex) for that address.
    are ten folders named `seedpage-starter-<name>`, each a complete site folder plus `docs/`.
 2. **Given** a starter unchanged, **When** it is built twice, **Then** the contents are byte
    for byte the same (component ids and images do not change between runs).
-3. **Given** the demo, **When** it is opened, **Then** its pages are under the repository's
-   address and ask search engines not to index them.
+3. **Given** the demo, **When** it is opened or measured, **Then** its pages are under the
+   repository's address and score 100 on Lighthouse (indexed like any site, so the SEO
+   score holds).
 
 ### User Story 2 - One source, kept in step (Priority: P1)
 
@@ -47,7 +48,7 @@ leading to that starter's own demo address, and the README lists every repositor
 - **FR-001**: Repository name `seedpage-starter-<name>`, `<name>` the starter's folder name;
   description "SeedPage starter: <title>, <description>", homepage its demo address.
 - **FR-002**: Contents: the site folder SeedPage writes for a starter (`starterFolder`) with
-  the demo address as `domain`, a README, and `docs/` with the build (noindex) plus
+  the demo address as `domain`, a README, and `docs/` with the build plus
   `.nojekyll`.
 - **FR-003**: Deterministic contents: component ids derived from the starter and order.
 - **FR-004**: The source of truth stays `starters/` in the product; the repositories are

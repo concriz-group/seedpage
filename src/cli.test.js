@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
-const { parseBuildArgs, parseAllArgs, parseMigrateArgs, parseLibraryArgs, parseStartersArgs, parseGoogleArgs, parseWizardArgs, cliTranslator } = require('./cli');
+const { parseBuildArgs, parseAllArgs, parseMigrateArgs, parseLibraryArgs, parseStartersArgs, parseStarterReposArgs, parseGoogleArgs, parseWizardArgs, cliTranslator } = require('./cli');
 
 test('parseBuildArgs reads every option, including --locale', () => {
   const args = parseBuildArgs([
@@ -78,10 +78,17 @@ test('parseLibraryArgs reads --theme, --out and --locale, and flags anything els
   assert.strictEqual(parseLibraryArgs(['--nope', 'x']).invalid, true);
 });
 
+test('parseStarterReposArgs reads --out and --owner (concriz-group by default)', () => {
+  assert.deepStrictEqual(parseStarterReposArgs(['--out', 'x']), { out: 'x', owner: 'concriz-group' });
+  assert.deepStrictEqual(parseStarterReposArgs(['--out', 'x', '--owner', 'ana']), { out: 'x', owner: 'ana' });
+  assert.strictEqual(parseStarterReposArgs(['y']).invalid, true);
+});
+
 test('parseStartersArgs reads --out and --locale, and flags anything else', () => {
   assert.deepStrictEqual(parseStartersArgs([]), { out: 'dist/starters' });
   assert.deepStrictEqual(parseStartersArgs(['--out', 'x']), { out: 'x' });
   assert.deepStrictEqual(parseStartersArgs(['--address', 'https://starters.seedpage.uk']), { out: 'dist/starters', address: 'https://starters.seedpage.uk' });
+  assert.deepStrictEqual(parseStartersArgs(['--demos', 'concriz-group']), { out: 'dist/starters', demos: 'concriz-group' });
   assert.strictEqual(parseStartersArgs(['x']).invalid, true);
 });
 

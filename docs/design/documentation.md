@@ -394,4 +394,9 @@ Each round of the work adds a line here (newest last).
   modules) and "From a collection" (cards, table, products, dishes, schedule: the source,
   sort, limit, filter rows and those of the block). Still not published. Next: Phase 3,
   getting started.
+- Phase 3, part 1: "Getting started" in the side menu, with "What SeedPage is"
+  (`getting-started/index`) and "How it works" (one diagram, `assets/docs/how-it-works.svg`),
+  written in the site folder (hand-written pages are kept there, not generated). 103 pages
+  built clean, Lighthouse 100. Still not published. Next: installing on macOS, Windows and
+  Linux.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

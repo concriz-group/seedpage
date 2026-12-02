@@ -11,7 +11,7 @@ const { teaserFields } = require('./components/teaser');
 const { SORTS } = require('./components/list-pages');
 const { escapeHtml, htmlToText } = require('./html');
 const { slugify } = require('./doc-content');
-const { navSettings, navMenu } = require('./nav-menu');
+const { navSettings, navMenu, pagerLinks } = require('./nav-menu');
 const { parseFilter, filterBy, sortBy, inGroup, datedFilter, laterBy } = require('./item-lists');
 
 // the hidden items a dated list carries past its limit, for the days after the build
@@ -300,12 +300,19 @@ function resolveLanguageSwitcher(tree, alternates = []) {
 }
 
 /**
- * Fills `nav` blocks with their menu (nav-menu.js). pages: the summaries of the
- * page's language; home: its home address; addressOf(link): where a link leads.
+ * Fills `nav` blocks with their menu and `pager` blocks with the pages around the current
+ * one in theirs (nav-menu.js). pages: the summaries of the page's language; home: its home
+ * address; addressOf(link): where a link leads; current: the page's own address.
  */
-function resolveNav(tree, { pages, home, addressOf }) {
+function resolveNav(tree, { pages, home, addressOf, current = null }) {
   const warnings = [...(tree.warnings || [])];
   const out = mapBlocks(tree, (block) => {
+    if (block.type === 'pager') {
+      const settings = navSettings(block);
+      const links = pagerLinks({ settings, pages, home, addressOf, current });
+      warnings.push(...settings.warnings, ...links.warnings);
+      return { ...block, previous: links.previous, next: links.next };
+    }
     if (block.type !== 'nav') return block;
     const settings = navSettings(block);
     const menu = navMenu({ settings, pages, home, addressOf });

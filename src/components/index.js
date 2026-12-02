@@ -41,6 +41,9 @@ const MODULES = [
   require('./products'),
   require('./dishes'),
   require('./schedule'),
+  require('./code'),
+  require('./note'),
+  require('./pager'),
 ];
 
 const COMPONENTS = Object.freeze(Object.fromEntries(MODULES.map((m) => [m.name, m])));

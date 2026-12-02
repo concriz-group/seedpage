@@ -8,14 +8,16 @@
 
 const { renderTemplate } = require('./render-template');
 
-/** The menu (`nav/nav.liquid`, one level of submenus); the footer variant has no toggle. */
+/** The menu (`nav/nav.liquid`, one level of submenus); the footer and side variants have no toggle. */
 function renderNav(block, { t, path, id, templates }) {
   if (!block.items?.length) return '';
   const footer = block.variants.includes('footer');
+  const side = block.variants.includes('side');
+  const label = footer ? 'site.nav.footer' : side ? 'site.nav.side' : 'site.nav.label';
   return renderTemplate(
     block,
     'nav',
-    { label: t(footer ? 'site.nav.footer' : 'site.nav.label'), menu: t('site.nav.menu'), toggle: !footer, id, path, items: block.items },
+    { label: t(label), menu: t('site.nav.menu'), toggle: !footer && !side, id, path, items: block.items },
     templates
   );
 }
@@ -23,6 +25,8 @@ function renderNav(block, { t, path, id, templates }) {
 const NAV_CSS = `
 .nav__list, .nav__sublist { list-style: none; margin: 0; padding: 0; }
 .nav__list { display: flex; flex-wrap: wrap; gap: var(--space); }
+.nav--side .nav__list { flex-direction: column; flex-wrap: nowrap; gap: 0.35rem; }
+.nav--side .nav__sublist { margin-top: 0.35rem; display: grid; gap: 0.35rem; }
 .nav__sublist { padding-inline-start: var(--space); }
 .nav__link[aria-current="page"] { font-weight: 700; }
 .nav__toggle {
@@ -83,7 +87,7 @@ const component = {
       { name: 'order', kind: 'option' },
       { name: 'items', kind: 'list' },
     ],
-    variants: ['footer'],
+    variants: ['footer', 'side'],
     example: [['depth', '1']],
   },
   render: (b, { t, path, nextId, templates }) => renderNav(b, { t, path, id: nextId('nav'), templates }),

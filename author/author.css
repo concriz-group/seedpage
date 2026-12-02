@@ -338,6 +338,7 @@ body.editor { grid-template-rows: var(--bar-h) auto 1fr; }
 .field { display: grid; gap: 5px; }
 .field__label { font-size: 13px; color: var(--muted); }
 .field__hint { color: var(--muted); font-size: 12px; }
+.field__code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; white-space: pre; }
 .field__hint + a.button { align-self: flex-start; justify-self: start; }
 .title-fields { display: grid; gap: 12px; }
 .field input[type="text"], .field input[type="url"], .field input[type="date"], .field textarea, .field select {

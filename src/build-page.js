@@ -30,7 +30,7 @@ const {
   resolveSiteLogo,
 } = require('./resolve-components');
 
-const SUMMARY_BLOCKS = new Set(['list-pages', 'teaser', 'carousel', 'breadcrumb', 'nav']);
+const SUMMARY_BLOCKS = new Set(['pager', 'list-pages', 'teaser', 'carousel', 'breadcrumb', 'nav']);
 
 function usesSummaries(tree) {
   let found = false;
@@ -158,7 +158,7 @@ async function buildPage({ page, parsed, settings, context, site }) {
     const pages = site.summaryList(page.language);
     const inLanguage = { prefix: language.prefix, has: (path) => pages.some((p) => p.path === path) };
     const view = { pages: pages.map((p) => ({ fileId: p.fileId, path: p.path, title: p.title, slug: p.path })) };
-    tree = resolveNav(tree, { pages: pages.map((p) => ({ address: p.path, title: p.title, hidden: p.hidden })), home: language.prefix, addressOf: (link) => site.addressOf(link, page.language) });
+    tree = resolveNav(tree, { pages: pages.map((p) => ({ address: p.path, title: p.title, hidden: p.hidden })), home: language.prefix, addressOf: (link) => site.addressOf(link, page.language), current: page.address });
     tree = resolveListPages(tree, view, page.address, summaries, inLanguage, (written) => resolveTag(context.tags, written), { models: context.models, today: site.today });
     tree = resolveTeasers(tree, summaries, (id) => site.localId(id, page.language));
     tree = resolveBreadcrumb(tree, { path: page.address }, view, summaries, inLanguage);

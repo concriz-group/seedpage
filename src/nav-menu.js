@@ -77,4 +77,18 @@ function menuItems({ settings, pages, home, addressOf }) {
   return { items: childrenOf(root).map((p) => item(p, 0)), warnings };
 }
 
-module.exports = { navSettings, navMenu, cellLinks, MAX_DEPTH, MAX_LINKS };
+/**
+ * pagerLinks({ settings, pages, home, addressOf, current }) -> { previous, next, warnings }
+ * The pages before and after the current one in its menu read in order, every level open:
+ * a guide's chapters as its menu lists them. Each is { text, href } or null.
+ */
+function pagerLinks({ current, ...args }) {
+  const menu = menuItems({ ...args, settings: { ...args.settings, depth: MAX_DEPTH } });
+  const flat = (items) => items.flatMap((i) => [{ text: i.text, href: i.href }, ...flat(i.children)]);
+  const order = flat(menu.items);
+  const at = order.findIndex((i) => i.href === current);
+  if (at < 0) return { previous: null, next: null, warnings: menu.warnings };
+  return { previous: order[at - 1] || null, next: order[at + 1] || null, warnings: menu.warnings };
+}
+
+module.exports = { navSettings, navMenu, pagerLinks, cellLinks, MAX_DEPTH, MAX_LINKS };

@@ -11,7 +11,7 @@ const { siteCatalog } = require('../catalog');
 const { build } = require('../pipeline');
 const { CATALOGS } = require('../locales');
 
-const KINDS = ['text', 'richtext', 'image', 'link', 'list', 'option', 'choice'];
+const KINDS = ['text', 'richtext', 'code', 'image', 'link', 'list', 'option', 'choice'];
 const FORMS = ['row', 'keyed', 'items', 'cells'];
 const GROUPS = ['text', 'media', 'navigation', 'lists', 'layout'];
 

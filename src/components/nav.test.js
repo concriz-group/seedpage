@@ -46,6 +46,13 @@ test('renderNav: the footer variant has its own label and no toggle', () => {
   assert.doesNotMatch(html, /nav__toggle/);
 });
 
+test('renderNav: the side variant, the menu of a section, is labeled for it and has no toggle', () => {
+  const html = renderNav({ ...NAV, variants: ['side'] }, { t, path: '/faqs/', id: 'nav-3' });
+  assert.match(html, /^<nav class="nav nav--side side" aria-label="Section navigation" data-nav>/);
+  assert.doesNotMatch(html, /nav__toggle/);
+  assert.match(html, /href="\/faqs\/" aria-current="page"/);
+});
+
 test('renderNav: an empty menu renders nothing', () => {
   assert.strictEqual(renderNav({ type: 'nav', variants: [], items: [] }, { t, path: '/', id: 'nav-1' }), '');
 });

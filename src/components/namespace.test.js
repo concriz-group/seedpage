@@ -21,6 +21,8 @@ const FIXTURES = {
   'list-pages': { rows: [[link('/a/', 'A'), text('Summary')]] },
   breadcrumb: { items: [{ text: 'Home', href: '/', current: false }, { text: 'Here', href: null, current: true }] },
   toc: { items: [{ text: 'A', id: 'a', level: 2 }, { text: 'B', id: 'b', level: 3 }] },
+  code: { rows: [[text('npm start'), text('Bash')]] },
+  pager: { previous: { text: 'A', href: '/a/' }, next: { text: 'B', href: '/b/' } },
   profiles: { resolved: { blocks: [{ type: 'profile', variants: [], rows }] } },
   'language-switcher': { items: [{ tag: 'en', name: 'English', code: 'EN', href: '/', current: true }, { tag: 'pt-BR', name: 'Português', code: 'PT', href: '/pt-br/', current: false }] },
 };

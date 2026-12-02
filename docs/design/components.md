@@ -30,12 +30,13 @@ Mapped from AEM Core Components. Columns: what we have, and when the rest comes.
 | Group | AEM Core Component | Here | Status |
 |---|---|---|---|
 | Structure | Page | page rendering, templates, layouts | done |
-| | Navigation | `nav` (list of links, one submenu level, collapse toggle) | done |
+| | Navigation | `nav` (list of links, one submenu level, collapse toggle; `side` variant for a section's menu, vertical, no toggle) | done |
 | | Language Navigation | `language-nav` | with localized content |
 | | Breadcrumb | `breadcrumb` (from the section down to the page; `home` variant adds a home item) | done |
 | | Language switcher | `language-switcher` (the page in each of the site's languages; `short` variant shows codes) | done |
 | | Quick Search | `search` | done (local index) |
 | | Table of Contents | `toc` (from the page's headings, `deep` for h3) | done |
+| | — | `pager` (previous and next page in the order of a menu with `nav`'s settings) | done |
 | Content | Title | `title` (level and variants, e.g. underline) | done |
 | | Text | implicit `text` | done |
 | | Image | `image` | done |
@@ -55,6 +56,7 @@ Mapped from AEM Core Components. Columns: what we have, and when the rest comes.
 | | Accordion | `accordion` | done |
 | Form | Form container, text, options, hidden, button | `form`, `form-*` fields | proposal in `docs/design/forms.md`; needs a place for answers |
 | Ours | — | `hero`, `cards`, `cta`, `gallery`, `table`, `columns`, `metadata` | done |
+| | — | `code` (a command or code as written, language, copy button), `note` (aside; `tip`, `warning`) | done |
 | | — | `profile`, `profiles` (people as fragments), `page-author` and the byline (page `author` metadata), `facts`, `page-image` | done |
 
 ## 3. Extending components

@@ -441,6 +441,12 @@
         var hint = node('span', { className: 'field__hint', text: t(f.kind === 'list' ? 'author.component.listMarks' : 'author.component.textMarks') });
         return { el: node('div', {}, [field(label, area), hint]), read: function () { return { kind: 'text', paragraphs: marked(v, area.value, f.kind === 'list') }; } };
       }
+      // code is kept as written: one paragraph a line, its spaces and marks untouched
+      if (f.kind === 'code') {
+        var code = node('textarea', { rows: '6', className: 'field__code', spellcheck: 'false' });
+        code.value = model.textOf(v);
+        return { el: field(label, code), read: function () { return { kind: 'text', paragraphs: model.valueToCell(v, code.value.split('\n')) }; } };
+      }
       var input = node('input', { type: 'text' });
       input.value = model.textOf(v);
       return { el: field(label, input), read: function () { return { kind: 'text', paragraphs: model.valueToCell(v, input.value === '' ? [] : input.value.split('\n')) }; } };

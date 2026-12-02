@@ -2,7 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { navSettings, navMenu, cellLinks } = require('./nav-menu');
+const { navSettings, navMenu, pagerLinks, cellLinks } = require('./nav-menu');
+const { resolveNav } = require('./resolve-components');
 
 const DOC = (id) => `https://docs.google.com/document/d/${id}xxxxxxxxxx/edit`;
 const text = (t) => ({ kind: 'richtext', html: `<p>${t}</p>`, text: t });
@@ -71,4 +72,21 @@ test('navMenu: a menu of more than MAX_LINKS links warns, counting its submenus'
   const settings = { root: null, depth: 1, order: 'title', items: [] };
   assert.deepStrictEqual(navMenu({ settings, pages, home: '/', addressOf }).warnings, [{ code: 'nav_too_many_links', count: MAX_LINKS + 1, max: MAX_LINKS }]);
   assert.deepStrictEqual(navMenu({ settings: { ...settings, depth: 0 }, pages, home: '/', addressOf }).warnings, []);
+});
+
+test('pagerLinks: the pages around the current one, the menu read in order with every level open', () => {
+  const around = (current, rows = [[text('root'), link('ABOUT')]]) => pagerLinks({ settings: navSettings({ rows }), pages: PAGES, home: '/', addressOf, current });
+  // under About, by title: History, Team, Ana (Team's child)
+  assert.deepStrictEqual(around('/about/history/'), { previous: null, next: { text: 'Team', href: '/about/team/' }, warnings: [] });
+  assert.deepStrictEqual(around('/about/team/ana/'), { previous: { text: 'Team', href: '/about/team/' }, next: null, warnings: [] });
+  assert.deepStrictEqual(around('/blog/'), { previous: null, next: null, warnings: [] }, 'a page outside the menu has neither');
+  assert.deepStrictEqual(around('/about/', [[text('root'), link('GONE')]]).warnings.map((w) => w.code), ['nav_root_not_page']);
+});
+
+test('resolveNav: pager blocks get their links, nav blocks their menu', () => {
+  const tree = { regions: [{ blocks: [{ type: 'pager', variants: [], rows: [[text('root'), link('ABOUT')]] }, { type: 'nav', variants: [], rows: [] }] }], warnings: [] };
+  const out = resolveNav(tree, { pages: PAGES, home: '/', addressOf, current: '/about/team/' });
+  const [pager, nav] = out.regions[0].blocks;
+  assert.deepStrictEqual([pager.previous.href, pager.next.href], ['/about/history/', '/about/team/ana/']);
+  assert.ok(nav.items.length > 0);
 });

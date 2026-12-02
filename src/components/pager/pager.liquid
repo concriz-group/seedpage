@@ -1,0 +1,8 @@
+<nav class="{{ classes }}" aria-label="{{ label }}">
+{%- if previous %}
+  <a class="pager__link pager__link--previous" href="{{ previous.href }}" rel="prev"><span class="pager__label">{{ previousLabel }}</span><span class="pager__title">{{ previous.text }}</span></a>
+{%- endif %}
+{%- if next %}
+  <a class="pager__link pager__link--next" href="{{ next.href }}" rel="next"><span class="pager__label">{{ nextLabel }}</span><span class="pager__title">{{ next.text }}</span></a>
+{%- endif %}
+</nav>

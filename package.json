@@ -34,6 +34,7 @@
     "thumbs": "node scripts/starter-thumbs.js",
     "bench:build": "node scripts/build-bench.js",
     "docs": "node src/build-docs.js",
+    "check-links": "node src/check-links.js",
     "docs:shots": "node scripts/docs-shots.js"
   },
   "engines": {

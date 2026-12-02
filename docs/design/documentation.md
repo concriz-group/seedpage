@@ -1,171 +1,317 @@
 # Documentation plan (seedpage.uk/docs)
 
-Status: plan, 2026-12-02. The owner asked for documentation "extensively detailed, of every
-thing and every process", in the spirit of Adobe Experience League and the AEM component
-catalog. What is live today (7 overview pages per language) becomes the skeleton of this.
+Status: plan, 2026-12-02, revised the same day. The owner asked for documentation "in the
+smallest detail, of every thing and every process": every screen, every dialog, every
+field, every format (with a large section for Google Docs and Sheets), every component, how
+to create and extend one, how to add a CSS rule, what the AI can do and how to set its key.
+The reference points are Adobe Experience League and the AEM component catalog. The 7
+overview pages live today become the skeleton of this.
 
 ## 1. Principles
 
-- **One subject per page, one task per how-to.** A page answers one question; a long
-  subject is a section of pages, never one long page.
-- **Every process step by step**, from where it starts (which screen, which button) to how
-  to tell it worked, with a numbered screenshot for each step that changes the screen.
-- **Same structure for pages of the same kind** (§3), so a reader knows where to look.
-- **Generated where the product already knows the answer**: components, fields, variants,
-  settings, page properties, warnings, MCP tools and CLI commands come from the code and the
-  locale files, so they cannot drift from the product. Hand-written text explains why and when.
-- **Three languages** (en first, pt-BR, es), same pages, same slugs (English slugs).
+- **One subject per page, one task per how-to.** A long subject is a section of pages.
+- **Every screen and every dialog has its own page** (an "annotated screen", §3): a
+  screenshot with numbered marks and a table saying what each numbered part is, what it
+  does, when it is disabled or hidden (advanced options), and which how-tos use it.
+- **Every process step by step**, from where it starts (screen, button) to how to tell it
+  worked, a screenshot for each step that changes the screen, then what can go wrong.
+- **Every field of every form explained**: what it holds, format, default, limits, the
+  warning it can raise, an example.
+- **Every format documented to the byte**: page files (JSON), Google Docs pages, every
+  Sheet tab, every settings file, with a full example and each column or key explained.
+- **Generated where the product knows the answer** (components, fields, variants, settings,
+  properties, warnings, MCP tools, CLI commands, visitor texts, interface texts), checked
+  in CI so it cannot drift. Hand-written text explains why, when and how.
 - **Only what exists.** Designed but unbuilt features (forms, governance roles) are not
-  documented as if they worked; at most one "planned" line on the overview.
-- **Made with SeedPage**, on the `docs` template: side menu, breadcrumb, "On this page",
-  previous and next. Lighthouse 100 on every page, no build warnings, no broken links.
+  documented as working.
+- **Three languages** (en first, pt-BR, es), same pages, English slugs.
+- **Made with SeedPage** on the `docs` template; Lighthouse 100, no build warning, no
+  broken link or anchor, on every page.
 
-## 2. Structure (about 115 pages per language)
+## 2. Structure
 
-### 2.1 Getting started (6)
-| Page | What it covers |
-|---|---|
-| What is SeedPage | Static output, no server, where content lives, who it is for, how it compares with a hosted CMS. |
-| How it works | The path of a change: editor, store (folder, GitHub, Drive), build, host. One diagram. |
-| Install on macOS | Node, clone or download, `npm start`, `start.command`, first screen, stopping it. |
-| Install on Windows | Same, `start.bat`, what Windows asks the first time. |
-| Install on Linux | Same, `start.sh`. |
-| Update SeedPage | Pulling a new version, what is kept (SeedPage home, sites), checking the version. |
+Counts are pages per language. About 230 in all.
 
-### 2.2 Tutorials (5)
-| Page | Outcome |
-|---|---|
-| Your first site | A starter online on GitHub Pages (today's tutorial, with screenshots). |
-| A site in three languages | Languages added, a page translated with the AI and reviewed, the language switcher. |
-| Your own domain | Domain bought elsewhere, DNS at Cloudflare, HTTPS on. |
-| Your first component | A new component in `conf/components/`, its fields, markup and CSS, used on a page. |
-| A theme of your own | A theme extending `clean`: tokens, one variant, a font. |
+### 2.1 Getting started (8)
+- What SeedPage is: static output, no server, where content lives, who it is for, compared
+  with a hosted CMS (WordPress) and with AEM / EDS (the ideas taken, nothing copied).
+- How it works: a change from the editor to the visitor (store, build, host), one diagram.
+- Install on macOS, on Windows, on Linux: Node, download or clone, first start, the start
+  files (`start.command`, `start.bat`, `start.sh`), stopping (Shut down, Ctrl+C).
+- SeedPage home: the folder SeedPage keeps on the computer (sites, workspace, keys, chats,
+  outbox), `SEEDPAGE_HOME`, `seedpage.env`, backups.
+- Updating SeedPage; uninstalling.
 
-### 2.3 For authors (22)
-| Section | Pages |
-|---|---|
-| The console | Tour of the console; the list of sites; preferences and advanced options. |
-| Pages | Create a page; the page tree and addresses; move, copy, rename, delete; page properties (each property explained); hide a page from menus; templates when creating. |
-| The page editor | Tour of the editor; add a component; edit a component (the dialog); move and remove; variants and styles; containers; undo and history; preview. |
-| Layout mode | Widths per device; hide on a device; what the layout cannot do (a style arranges inside the box). |
-| Text | Headings, lists, links, bold; links to pages and fragments. |
-| Images and files | Upload, folders, choose an image, image descriptions, sizes SeedPage makes, files to download. |
-| Fragments | Header and footer; a shared piece; editing one; where it shows. |
-| Languages | Add a language; translate a page (by hand, with the AI); what still needs translation; the switcher. |
-| Tags | Create tags, tag a page, lists filtered by tag. |
-| Content types and items | What a content type is; create items; their pages; lists of items (core-model §5b). |
-| Data collections | Menus, timetables, products: editing a collection, what uses it. |
-| Warnings | What each kind means (links to the generated reference). |
-| Publishing | Publish; what happens; publishing again; where the site is; switching host. |
-| Google Docs and Sheets | Writing a page in Google Docs (tables named by the component, variants in parentheses, containers), settings in Sheets. |
+### 2.2 Tutorials (8)
+Each with the time it takes, every screen on the way, and the result to check.
+1. Your first site (starter, edit the home, publish on GitHub Pages).
+2. A site on Google Drive, edited in Google Docs.
+3. A site in three languages (add languages, translate with the AI, review, switcher).
+4. Your own domain (DNS at Cloudflare, HTTPS).
+5. A blog: articles, dates, tags, a list of articles, the article template.
+6. A menu or price list from a data collection.
+7. Your first component (folder, fields, Liquid, CSS, used on a page, in the library).
+8. Your own theme (extend `clean`: tokens, fonts, a variant, contrast).
 
-### 2.4 Component catalog (1 + 37, generated)
-An overview by group, then **one page per component**, built from the registry
-(`src/components`), the locale files and a new documentation text per component:
+### 2.3 The list of sites and the setup wizard (16)
+Annotated screens and processes of `npm start`'s first screen:
+- The list of sites (annotated): each site's card, where it lives, its host, address,
+  last publish, the account menu, running indicator, Shut down.
+- Signing in (Google, GitHub) from the list; who is signed in; signing out.
+- Create site, the wizard, one page per step (annotated): starter gallery; customize
+  (name, language, other languages, translate link, where it lives: this computer / GitHub /
+  Google Drive; private or public; the GitHub owner; sources and pages repositories and
+  why there are two; colour palette; logo later); progress (each step and its errors);
+  done (edit, open, folder, put online, another).
+- Add an existing site (a folder; a GitHub repository).
+- Move a site: to GitHub, to Google Drive (what moves, history, the code sign-in).
+- Remove a site: remove from the list, delete (folder, repository, Drive), the 30-day
+  bin, restore, delete for good.
+- Errors of the list and the wizard (generated from `wizard.error.*` and
+  `author.error.*`), each with what to do.
 
-1. **What it is for** (`component.<name>.purpose`) and **when to use it / when not**.
-2. **Live example** with the theme of the site, then **every variant** live.
-3. **Fields**: each field, its kind, required or not, what it does, its hint text.
-4. **In the editor**: the dialog, with a screenshot.
-5. **In Google Docs**: the exact table to write (from `editor.example`).
-6. **Accessibility**: landmarks, headings, keyboard, screen readers, reduced motion.
-7. **Visitor texts** it uses (`site.*` keys) and their translations.
-8. **Markup and classes**: the generated HTML, the `name__part` and `name--variant` classes
-   themes can rely on.
-9. **Browser script**: whether it has one and what it does without it.
-10. **Extending**: the folder to override, its Liquid parts, a derived-component example.
-11. **Related components**.
+### 2.4 The console (40)
+One annotated page per view, then its processes.
+- **Tour of the console**: top bar (site, sync state, Publish, user menu: language,
+  advanced options), the side menu of views, what advanced options show.
+- **Pages** (annotated): the tree; open; New page (dialog: title, address, template,
+  where); properties (dialog, every property: title, description, share image, template,
+  date, tags, hide in navigation, noindex, canonical); move, copy, rename, delete; missing
+  translations; warnings of a page.
+- **Templates** (annotated, advanced): list; new template (blank or copy); delete; what
+  uses a template; open in the template editor.
+- **Fragments** (annotated): folders; new fragment; header and footer; where a fragment is
+  used; delete; open in the fragment editor.
+- **Tags** (annotated): the tag tree; new tag (slug that never changes, title, title per
+  language); move; delete; how lists filter by tag.
+- **Assets, the DAM** (annotated): folders; upload (formats, sizes, names); choose and
+  replace; image descriptions; what SeedPage makes of an image (sizes, WebP/AVIF, lazy
+  loading, the first image loaded at once); files to download; delete and what breaks.
+- **Content: content types and items** (annotated): what a content type is; the model
+  editor (every field type: text, rich text, image, link, date, date and time, number,
+  yes/no, option, tags, item reference; required; labels per language; roles); channels
+  and detail pages; create, edit, move, translate, delete an item; lists of items;
+  a collection turned into a content type; the impact shown before a model change.
+- **Data: collections** (annotated): what a collection is (menu, timetable, products);
+  create one; edit rows; long columns; image columns; which components read it.
+- **Settings** (annotated, one page per group): General (name, address, title template,
+  logo, share image, home page); Languages (default, others, add, remove and what
+  leaving means); Look (theme, palette); Advanced (container mode, generator tag);
+  Search engines (nofollow and sponsored links); Publishing (where, change destination);
+  opening the settings Sheet.
+- **AI** (annotated): see §2.9.
+- **Sync** (annotated, GitHub sites): state, pending changes, outbox, conflicts screen
+  (ours, theirs, per component), working offline.
 
-Groups today: text (13), media (6), lists (8), navigation (7), layout (3).
+### 2.5 The page editor (30)
+- **Tour of the editor** (annotated): top bar, components panel, content tree, canvas,
+  modes (Edit, Layout, Preview), device switcher, Open in Google Docs, Edit template.
+- **Components panel**: groups, search, what a container accepts (policies), drag and drop
+  into a container, drop markers.
+- **The component toolbar**: edit, move, duplicate, remove, select parent, open fragment.
+- **The component dialog** (annotated), one page per field kind: text; rich text and its
+  marks (`## heading`, `- bullet`, `[text](address)`, bold); link (text, address, choose a
+  page or fragment, open); image (choose from assets, upload, from Docs, description); option
+  and choice lists; list (items); code; fields filled from a linked page (teaser: from the
+  page or written here); variants and styles tab; required fields and errors.
+- **Text between components**: headings, paragraphs, lists, links, bold.
+- **Containers**: the page's open containers, a container of its own (nested mode).
+- **Layout mode** (annotated): devices (phone, tablet, desktop, and their breakpoints);
+  resize columns by dragging (spans 1 to 12); offsets; hide on a device; reset; what the
+  layout cannot do (a style arranges inside the box; widths only here); container widths
+  (reading, band, full).
+- **Preview** and the page as published; preview addresses (`<site>.localhost:8787`).
+- **Page properties** from the editor; warnings panel; history and undo.
+- **The fragment editor** (annotated): the fragment as a page of one container; header,
+  footer; languages.
+- **The template editor** (annotated): the template drawn as a page; adding containers,
+  fragments and locked components; the padlock (locked or open to pages); element (main,
+  aside, header...); policies of a container (which components it accepts); resizing
+  columns in Layout; widths; what changes for existing pages; templates of content types.
+- **Translate a page** (annotated): side by side, by component; with the AI; marking done.
 
-### 2.5 For developers (26)
-| Section | Pages |
-|---|---|
-| Model | Concepts (site, page, component, container, template, fragment, settings); the site folder, file by file; page files (JSON format, every block kind); Google Drive layout. |
-| Templates | Structure (every column); locked and editable containers; policies; the template editor; templates for content types. |
-| Layout | The 12-column grid; spans, offsets, hidden; breakpoints and grid presets (Bootstrap, Tailwind, own); container widths (reading, band, full); nested containers (`container_mode`). |
-| Components | Anatomy of a component folder; `component.json` reference; Liquid in SeedPage (variables, parts, escaping, `{{ core }}`); CSS conventions and the namespace rule; browser scripts (`<name>.js`, decorate); layers and overrides; `extends`; derived components in settings; testing a component (library, namespace test). |
-| Themes | `theme.json` reference; tokens; variants; styles, fonts and load order; scopes; contrast checks; extending a theme. |
-| Build and output | The build pipeline; incremental builds; images; head, SEO and structured data; CSP and external resources (`conf/resources`); sitemap and robots.txt. |
-| Storage and sync | Folder, GitHub and Drive stores; Git sync, outbox and conflicts. |
-| CLI | Every `npm run` command and `node src/*.js` entry point, with its options (generated from the usage texts). |
-| Contributing | Running tests, coverage, Spec Kit, commit rules, adding a locale. |
+### 2.6 Publishing (14)
+- What publishing does (build, upload, the host); what visitors receive.
+- **GitHub Pages** (annotated dialog): the first time (sign in with a code, what is
+  created, the yes), publishing again, the github.io address, private sources and public
+  pages, organisations, the steps shown and their errors.
+- **Cloudflare Pages** (annotated): the API token, step by step on Cloudflare's screens,
+  the account choice, the pages.dev address, the free plan's limits, errors.
+- **Changing destination** (GitHub to Cloudflare and back): what happens to the old address.
+- **Own domain**: the domain setting; apex, www, subdomain; the DNS records SeedPage shows;
+  at Cloudflare (screens), at other providers; HTTPS and the certificate (and when it
+  does not start); a path in the address is not possible.
+- Publishing from CI (service account, Workload Identity Federation).
+- What is published: pages, images, sitemap, robots.txt, `_headers`, search index,
+  structured data, CSP; checking with Lighthouse.
 
-### 2.6 For administrators (14)
-Install for a team; SeedPage home (what is in it, backups); Google Cloud project step by
-step (with screenshots of each Google screen); signing in with Google; service account for
-CI; GitHub sign-in and organizations; private sources and public pages; Cloudflare Pages
-(token, limits of the free plan); switching host; own domain (apex, www, subdomains); DNS at
-Cloudflare and other providers; HTTPS and certificates (including "the certificate does not
-start"); security model; keys and where they are kept.
+### 2.7 Google Drive, Docs and Sheets (35)
+A section of its own, for sites kept on Google Drive.
+- **Setup**: why your own Google Cloud project; creating it (every Google Cloud screen);
+  enabling the Drive, Docs and Sheets APIs; consent screen (Internal on Workspace;
+  External and Publish app on Gmail; the "unverified app" screen and the 100 people);
+  the Desktop app OAuth client; `npm run google -- client` and `login`; giving the client to
+  a team; signing out; the service account for CI.
+- **The site folder in Drive**: `conf/` (admins) and `content/` (editors), every file and
+  folder, what each one is; who may change what (Drive sharing decides; editors of
+  `content/` publish); creating a site in Drive from a starter (`npm run google -- create`).
+- **Writing a page in Google Docs**: the title (Heading 1); the name of the Doc is its
+  address; `index` Docs; text and headings; **components as tables** (the first cell names
+  the component); **variants in parentheses** (`hero (dark, wide)`); keyed rows
+  (`key | value`) and rows in order; images in a cell (inline images, descriptions in
+  Docs' alt text); links to pages and fragments (Doc links); lists in cells; empty cells.
+- **Containers in a Doc**: `container_mode` simple (one-cell marker tables) and nested
+  (`main` … `/main`, a page's own `container` … `/container`); what happens with a missing
+  or unclosed container; the checker and its fixes.
+- **Component identity**: the named range `cms:<id>`; why it matters (layout rows, edits
+  from SeedPage); what happens when a table is copied or retyped in Docs.
+- **One page per component in Docs**: the exact table to write for each of the 37
+  components, generated (§2.8 links here).
+- **Editing in Docs and in SeedPage on the same site**: what each writes, history in Drive,
+  conflicts, refreshing.
+- **Every Sheet and every tab**, with a full example and each column explained:
+  `conf/site` (tabs `site`, `theme`); `conf/policies`; `conf/resources`; each template's
+  Sheet (`template`, `structure`, `layout`); page settings (`properties`, `layout`);
+  fragment settings; `content/tags`; `conf/models` (content types); data collections; the
+  header row rule (`key | value` or a records header) and the warnings of a bad row.
+- **Fragments in Docs**; **assets in Drive** (folders, images, sharing).
+- **Moving a site from Drive** to a folder or GitHub, and back.
+- **Troubleshooting** Google: sign-in expired, quota, a Doc SeedPage cannot read,
+  permissions.
 
-### 2.7 AI (8)
-Overview; the console chat (providers, keys, models, cost); plans, Apply and Cancel;
-connecting an agent (overview); one page each for Claude Code, Claude Desktop, Codex, Gemini
-CLI and other MCP clients (exact configuration, how to test); MCP tool reference (generated,
-28 tools); good requests and examples; limits and safety.
+### 2.8 Component catalog (1 + 37, generated)
+An overview by group (text 13, media 6, lists 8, navigation 7, layout 3), then one page per
+component with these parts:
+1. What it is for, when to use it, when not (and which component instead).
+2. Live example in the site's theme; every variant live, and the theme's variants.
+3. Every field: kind, required, what it does, hint, an example value.
+4. In the editor: its dialog, annotated.
+5. In Google Docs: the table to write, copyable.
+6. In a page file: the JSON block.
+7. Where its data comes from when it has a source (pages, collections, items, fragments).
+8. Accessibility: landmarks, headings, keyboard, screen readers, reduced motion.
+9. Visitor texts it uses (`site.*`) in each language.
+10. Markup and classes: the generated HTML; `name`, `name__part`, `name--variant`.
+11. Browser script: what it adds, and how the component works without it.
+12. Warnings it can raise and how to fix them.
+13. Extending it: files to override, its Liquid parts, a derived component, theme variants.
+14. Related components.
 
-### 2.8 Reference (generated, 6)
-Site settings (every key, default, values, warnings); page properties; fragment settings;
-warnings (all 135 `editor.warning.*` codes: what, why, how to fix); visitor texts (`site.*`);
-keyboard shortcuts of the editor.
+### 2.9 AI (14)
+- What the AI can do in SeedPage, with examples by task: write and rewrite pages, create
+  pages from a description, build a page from a list of components, translate a page or
+  the whole site, fill a collection, create content types and items, tag pages, write
+  image descriptions, fix warnings, change settings, templates and fragments. What it
+  never does (code, publishing).
+- **The chat in the console** (annotated): choosing a provider; **setting the key**, one
+  page per provider with its own screens (Anthropic, OpenAI, Google Gemini, OpenRouter;
+  Anthropic through `ant auth login` with no key kept); Test and save; choosing a model and
+  what it costs; where the key is kept; changing or removing it.
+- **Plans**: reading a plan, Apply, Cancel, the results; conversations per site.
+- **Your own agent through MCP**: turning it on, the key, one page per agent with the exact
+  configuration and a first request (Claude Code, Claude Desktop, Codex, Gemini CLI,
+  Antigravity, any MCP client over HTTP); the stdio bridge.
+- **MCP tool reference** (generated, 28 tools: inputs, outputs, rules).
+- Safety: only this computer, keys, history, what to review.
 
-### 2.9 Help (5)
-Troubleshooting by symptom (start, sign-in, publish, DNS, HTTPS, sync); FAQ; glossary
-(with the AEM / EDS term each one maps to); release notes; getting help (Discussions,
-security reports).
+### 2.10 Developing (45)
+- **Model**: concepts and the AEM / EDS term for each; the site folder file by file; the
+  page file format (every block kind: `h1`–`h3`, `p`, `ul`, `hr`, component blocks, cells:
+  text, paragraphs, links, images, lists, `cms-ref:` links); settings files.
+- **Templates**: structure columns one by one; locked and editable; policies; elements;
+  templates of content types; template inheritance of layout.
+- **Layout and grid**: the 12 columns; spans, offsets, hidden per breakpoint; grid presets
+  (Bootstrap, Tailwind) and a grid of your own; breakpoints; container widths; nested
+  containers; the generated grid CSS.
+- **Understanding a component**: how a block becomes HTML (parse, prepare, resolve,
+  render); reading a component's folder; the library page as its spec.
+- **Creating a component**, step by step: the folder in `conf/components/` (site) or in a
+  theme or library; `component.json` (fields, kinds, variants, example, group, form);
+  the Liquid markup (variables, parts, escaping, filters, what is refused); the CSS and the
+  namespace rule; a browser script (`decorate`); texts and translations; the editor dialog
+  it gets; testing it in the library; contributing it to the core (module, tests, locales).
+- **Extending a component**: layers (core, libraries and theme, site); overriding one file;
+  `{{ core }}`; `extends`; derived components in settings; theme variants.
+- **Styling**: where a CSS rule goes, with when to use each: a theme stylesheet, a theme
+  variant, a component's own CSS in `conf/components/`, an external stylesheet in
+  `conf/resources`; tokens (colours, fonts, spacing); load order; scopes; contrast checks;
+  "add a CSS rule" step by step for each place.
+- **Themes**: `theme.json` reference (every key); extending a theme; fonts; palettes;
+  the 14 themes that come with SeedPage.
+- **Scripts**: component scripts, theme scripts, `conf/resources` and the CSP; what is
+  allowed and why.
+- **Build and output**: the pipeline; incremental builds; images; head, SEO, structured
+  data; CSP; sitemap and robots.txt; `_headers`; search index; link rules.
+- **Storage**: the store interface; folder, Git and Drive stores; Git sync, outbox,
+  conflicts.
+- **The service**: ports, addresses (`author.localhost`, previews), keys, APIs under
+  `/seedpage/`.
+- **CLI**: every command and option (generated from the usage texts).
+- **Contributing**: tests and coverage gate, Spec Kit, commit rules, adding a locale
+  (`/translate`), adding a starter, adding a theme, security reports.
+
+### 2.11 Reference (generated, 9)
+Site settings; page properties; fragment settings; template structure and layout columns;
+field kinds; warnings (all 135: what, why, how to fix, where it shows); visitor texts;
+interface texts by screen; keyboard shortcuts.
+
+### 2.12 Help (8)
+Troubleshooting by symptom (start, sign-in, publish, DNS, HTTPS, sync, Google); FAQ;
+glossary; release notes; known limits; getting help (Discussions); reporting a
+vulnerability.
 
 ## 3. Page kinds
 
-- **Concept**: what it is, why it exists, how it fits, a diagram, related tasks.
-- **How-to**: before you start, numbered steps with screenshots, how to check it worked,
-  what can go wrong, related pages.
-- **Reference**: generated tables, one entry per item, with an anchor each.
-- **Component**: the eleven parts of §2.4.
-- **Tutorial**: an outcome, the time it takes, steps across several screens, next steps.
+- **Annotated screen**: one screenshot with numbered marks; a table (number, name, what it
+  does, notes: hidden without advanced options, disabled when…); the processes that use it.
+- **How-to**: before you start; numbered steps (component `steps`) with screenshots; how
+  to check it worked; what can go wrong; related.
+- **Concept**: what, why, how it fits, a diagram, related how-tos.
+- **Format**: a full example, then each key, column or block explained in a table.
+- **Reference** (generated): one entry per item, an anchor each.
+- **Component**: the fourteen parts of §2.8.
+- **Tutorial**: outcome, time, steps across screens, result, next steps.
 
 ## 4. What the product needs first
 
-1. **Steps component** (`steps`): numbered steps, each with a title, text and an optional
-   image; used by every how-to.
-2. **Screenshots by script**: a Playwright script runs SeedPage on the demo site, opens each
-   screen named in the plan, marks the parts with numbered callouts and saves them per
-   language; run again when the editor changes. Images get descriptions.
-3. **Docs generator**: `npm run docs -- --out <site folder>` writes the generated pages
-   (component catalog, references, CLI, MCP tools) into the site folder in the three
-   languages, keeping hand-written parts. CI checks that the generated pages are current.
-4. **Per-component documentation text**: a `docs` entry beside `editor` in each component
-   (when to use, when not, accessibility, related), with its texts in the locale files.
-5. **Search** in the `docs` template (the `search` component already exists).
-6. **Comparison table** variant of `table` (yes / no marks) and, later, syntax colouring
-   at build time.
-7. **Link checker** for the docs: every internal link and anchor resolves (the build
-   already warns about missing pages).
+1. **Steps component** (`steps`): numbered steps with title, text and an optional image.
+2. **Annotated screenshots by script**: Playwright opens SeedPage on the demo site in each
+   language, goes to every screen and dialog of §2.3–§2.7, draws numbered marks from a
+   list of selectors per screen, saves light images with descriptions; run again when the
+   interface changes (one command, also in CI to warn when an image is stale).
+3. **Docs generator** (`npm run docs -- --out <site folder>`): writes the generated pages
+   (component catalog, Docs tables, references, CLI, MCP tools, warnings) into the site in
+   the three languages, beside the hand-written pages; CI fails when they are out of date.
+4. **Documentation texts per component** (`docs` beside `editor`: when to use, when not,
+   accessibility, related) and per warning (why and how to fix), in the locale files.
+5. **Search** in the `docs` template; a two-level side menu (sections and pages).
+6. **Comparison table** (yes / no marks); syntax colouring at build time.
+7. **Link and anchor checker** across the docs.
 
 ## 5. Phases
 
-| Phase | Content | Pages (per language) |
+| Phase | Content | Pages |
 |---|---|---|
-| 1 | Product pieces of §4 (steps, screenshots, generator, docs texts, search) | none |
-| 2 | Component catalog, generated (§2.4) and the reference (§2.8) | 44 |
-| 3 | Getting started and tutorials with screenshots (§2.1, §2.2) | 11 |
-| 4 | For authors (§2.3) | 22 |
-| 5 | For developers (§2.5) | 26 |
-| 6 | Administrators, AI, help (§2.6, §2.7, §2.9) | 27 |
-| 7 | Translation to pt-BR and es, review, Lighthouse and link check on every page | all |
+| 1 | Product pieces of §4 | none |
+| 2 | Component catalog and references (§2.8, §2.11) | 47 |
+| 3 | Getting started, tutorial 1, the list of sites and the wizard (§2.1, §2.3) | 25 |
+| 4 | The console and the page editor (§2.4, §2.5) | 70 |
+| 5 | Publishing and Google (§2.6, §2.7) | 49 |
+| 6 | AI and developing (§2.9, §2.10) | 59 |
+| 7 | The other tutorials, help (§2.2, §2.12) | 15 |
+| 8 | pt-BR and es, review, Lighthouse, links, a run of every tutorial on macOS, Windows, Linux | all |
 
-Each phase ends published, with the side menu grown to match (sections with their own
-pages, two levels).
+Each phase ends published, the side menu grown to match.
 
 ## 6. Done means
 
-- Every page of §2 exists in the three languages, with screenshots where it has steps.
-- Generated pages are produced by the generator and checked in CI.
-- No build warning, no broken link, Lighthouse 100 on every page.
-- A reader can follow every how-to on a clean computer and get the stated result
-  (checked once per tutorial on macOS, Windows and Linux).
+- Every page of §2 in three languages; every screen and dialog annotated; every field of
+  every form explained; every format with a full example.
+- Generated pages produced by the generator and checked in CI; screenshots current.
+- No build warning, no broken link or anchor, Lighthouse 100 everywhere.
+- Every tutorial and how-to followed on a clean computer gives the stated result.
 
 ## 7. Open decisions
 
-- Whether the old "Get started" page becomes the Tutorial or leaves the header menu.
-- Whether release notes start now or at the first numbered release.
+- The old "Get started" page: becomes tutorial 1, or leaves the header menu.
+- Release notes: now, or from the first numbered release.

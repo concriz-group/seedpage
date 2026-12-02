@@ -340,6 +340,8 @@ Each round of the work adds a line here (newest last).
 - Phase 1: comparison tables done (feature 074, `table (compare)`). Code colours at
   build time done (feature 075), live.
 - Phase 1: link and anchor checker done (feature 076, `npm run check-links`); the site has
-  none broken. Phase 1 is complete. Next: phase 2, the references (§2.11), starting with
-  the warnings reference and its texts (why, how to fix).
+  none broken. Phase 1 is complete.
+- Phase 2: the Reference section and its warnings page (all 136, by subject) are live. The
+  warning texts already say what to do; longer "why" texts are added where a page needs
+  them. Next: site settings reference, then page properties, template columns, field kinds.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

@@ -327,4 +327,6 @@ Each phase ends published, the side menu grown to match.
 
 Each round of the work adds a line here (newest last).
 
-- Phase 1: `steps` component done (feature 070). Next: annotated screenshots by script.
+- Phase 1: `steps` component done (feature 070).
+- Phase 1: annotated screenshots by script done (feature 071, `npm run docs:shots`), console
+  views listed; more screens are added as their pages are written. Next: docs generator.

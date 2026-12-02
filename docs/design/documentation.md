@@ -352,4 +352,8 @@ Each round of the work adds a line here (newest last).
   tab, field attributes for developers; 77 pages, Lighthouse 100). A table row starting
   with `source` turns a table into a data list; a test now guards generated tables.
   Next: visitor texts.
+- Phase 2: visitor texts reference live (every site.* text by component; 78 pages,
+  Lighthouse 100). Removed the unused site.byline text. Found: i18n.js siteMessages (a
+  site's own visitor texts, a messages tab) is not wired into the build since the core
+  redesign; the page says a site cannot change these texts. Next: interface texts.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

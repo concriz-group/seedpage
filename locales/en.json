@@ -129,7 +129,6 @@
     "site.share.whatsapp": "WhatsApp",
     "editor.warning.unknown_share_network": "Unknown share network \"{network}\" was skipped.",
     "editor.warning.share_without_domain": "A share component needs the site's address: set domain in the site settings.",
-    "site.byline": "By {name}",
     "editor.warning.not_a_profile": "The linked file {fileId} is not a fragment with a profile.",
     "cli.sites.invalid_sites_file": "The sites file needs a \"sites\" list.",
     "cli.sites.invalid_site": "Site \"{site}\": invalid value for \"{field}\".",

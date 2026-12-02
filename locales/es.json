@@ -129,7 +129,6 @@
     "site.share.whatsapp": "WhatsApp",
     "editor.warning.unknown_share_network": "Se omitió la red social desconocida \"{network}\".",
     "editor.warning.share_without_domain": "Un componente share necesita la dirección del sitio: define domain en los ajustes del sitio.",
-    "site.byline": "Por {name}",
     "editor.warning.not_a_profile": "El archivo enlazado {fileId} no es un fragmento con un perfil.",
     "cli.sites.invalid_sites_file": "El archivo de sitios necesita una lista \"sites\".",
     "cli.sites.invalid_site": "Sitio \"{site}\": valor no válido para \"{field}\".",

@@ -46,7 +46,7 @@ function componentPage(entry, t) {
 }
 
 /** librarySite({ entries, t, theme, language }) -> { rootId, files, docs, sheets } for a FakeDrive */
-function librarySite({ entries, t, theme = 'base', language = 'en' }) {
+function librarySite({ entries, t, theme = 'base', language = 'en', domain = 'https://example.com' }) {
   const page = (title, blocks = []) => exampleDoc({ documentId: title, title, blocks: [MAIN, { h1: title }, ...blocks] });
   const list = [{ name: 'list-pages', variants: ['cards'], rows: [['components']] }];
   const pages = {
@@ -66,7 +66,7 @@ function librarySite({ entries, t, theme = 'base', language = 'en' }) {
   };
   const site = driveSite({
     id: SITE,
-    conf: { site: { site: [['key', 'value'], ['name', t('library.title')], ['default_language', language], ['domain', 'https://example.com'], ['theme', theme]] } },
+    conf: { site: { site: [['key', 'value'], ['name', t('library.title')], ['default_language', language], ['domain', domain], ['theme', theme]] } },
     content: {
       pages,
       pageSettings,

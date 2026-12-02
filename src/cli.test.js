@@ -71,9 +71,10 @@ test('parseMigrateArgs reads --root and --locale, and flags anything else', () =
   assert.strictEqual(parseMigrateArgs(['extra']).invalid, true);
 });
 
-test('parseLibraryArgs reads --theme, --out and --locale, and flags anything else', () => {
+test('parseLibraryArgs reads --theme, --out, --locale and --address, and flags anything else', () => {
   assert.deepStrictEqual(parseLibraryArgs([]), { theme: 'base', out: 'dist/library' });
   assert.deepStrictEqual(parseLibraryArgs(['--theme', 'senda', '--out', 'x', '--locale', 'pt-BR']), { theme: 'senda', out: 'x', locale: 'pt-BR' });
+  assert.strictEqual(parseLibraryArgs(['--address', 'https://demo.seedpage.uk/library']).address, 'https://demo.seedpage.uk/library');
   assert.strictEqual(parseLibraryArgs(['--theme']).invalid, true);
   assert.strictEqual(parseLibraryArgs(['--nope', 'x']).invalid, true);
 });

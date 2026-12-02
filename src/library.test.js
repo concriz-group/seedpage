@@ -16,6 +16,7 @@ const t = createTranslator({ catalogs: CATALOGS, locale: 'en' });
 test('library: a page per entry with the table to write and the fields, listed on the home page', async () => {
   const entries = siteCatalog({ components: { 'article-teaser': { extends: 'teaser', chain: ['article-teaser'], variants: ['featured'], defaults: {} } } });
   const site = librarySite({ entries, t, theme: 'base' });
+  assert.ok(JSON.stringify(librarySite({ entries, t, domain: 'https://demo.seedpage.uk/library' })).includes('https://demo.seedpage.uk/library'), 'its public address');
   assert.deepStrictEqual(site.files.LIBRARY_pages_dir_components.map((f) => f.id), [pageId('index'), ...entries.map((e) => pageId(e.name))]);
   const { loadTheme } = require('./themes');
   const withTeaser = (name) => {

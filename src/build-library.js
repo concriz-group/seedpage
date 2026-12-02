@@ -32,7 +32,7 @@ async function main() {
     process.exit(2);
   }
   const theme = resolveTheme(args.theme, loadTheme);
-  const site = librarySite({ entries: siteCatalog({ components: siteComponents(theme.components).components }), t, theme: args.theme, language: t.locale });
+  const site = librarySite({ entries: siteCatalog({ components: siteComponents(theme.components).components }), t, theme: args.theme, language: t.locale, ...(args.address ? { domain: args.address } : {}) });
   const { files, report } = await build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }), images: { fetchBytes: placeholderImage } });
   const out = path.resolve(args.out);
   const written = await writeFiles(files, out);

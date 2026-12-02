@@ -249,7 +249,7 @@
     "library.sample": "Página de exemplo",
     "library.sampleOther": "Outra página de exemplo",
     "library.description": "Todos os componentes do SeedPage: para que servem, como ficam e a tabela para escrever num Doc.",
-    "cli.library.usage": "uso: build-library.js [--theme <nome>] [--out <pasta>] [--locale <tag>]\n\n  --theme <nome>   tema para mostrar os componentes (padrão: base)\n  --out <pasta>    pasta de saída (padrão: dist/library)\n  --locale <tag>   idioma da biblioteca e destas mensagens (padrão: LANG, depois en)",
+    "cli.library.usage": "uso: build-library.js [--theme <nome>] [--out <pasta>] [--locale <tag>] [--address <url>]\n\n  --theme <nome>   tema para mostrar os componentes (padrão: base)\n  --out <pasta>    pasta de saída (padrão: dist/library)\n  --locale <tag>   idioma da biblioteca e destas mensagens (padrão: LANG, depois en)\n  --address <url>  o endereço público dela, com caminho se quiser (padrão: https://example.com)",
     "cli.library.written": "{count} arquivos gravados em {dir}.",
     "cli.library.failed": "não foi possível gerar a biblioteca de componentes: {error}",
     "cli.starters.usage": "uso: build-starters.js [--out <pasta>] [--address <url>] [--demos <domínio>] [--locale <tag>]\n\n  --out <pasta>    pasta de saída (padrão: dist/starters)\n  --address <url>  onde a galeria fica no ar (demos em <url>/<starter>/)\n  --demos <domínio> só a galeria, com os cards para a demo de cada starter em <nome>.<domínio>\n  --locale <tag>   idioma destas mensagens (padrão: LANG, depois en)",

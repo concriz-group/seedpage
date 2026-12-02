@@ -386,4 +386,8 @@ Each round of the work adds a line here (newest last).
 - §4 item 8, part 2: component pages show the HTML their example writes, read from a
   built component library (`npm run docs -- --library-dir`). Still not published. Next:
   the picture of the example.
+- §4 item 8, part 3: component pages show a picture of their example
+  (`npm run docs:examples`, from the built library into the site's assets; 36 of 38,
+  the navigation and the separator have nothing worth a picture). Still not published.
+  Next: the warnings each component raises and its data source.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

@@ -23,7 +23,21 @@ npm install
 npm start
 ```
 
-Starter sites, live: [Navalha](https://concriz-group.github.io/seedpage/barber/) · [Field Notes](https://concriz-group.github.io/seedpage/blog/) · [Clear Accounts](https://concriz-group.github.io/seedpage/business/) · [Folha](https://concriz-group.github.io/seedpage/menu/) · [Rio Vivo](https://concriz-group.github.io/seedpage/ngo/) · [Studio Norte](https://concriz-group.github.io/seedpage/portfolio/) · [Orbit](https://concriz-group.github.io/seedpage/product/) · [Bistro Verde](https://concriz-group.github.io/seedpage/restaurant/) · [Barro Studio](https://concriz-group.github.io/seedpage/shop/) · [Ama Studio](https://concriz-group.github.io/seedpage/wellness/).
+Starter sites, each a repository of its own to clone or fork, with its live demo
+(all at [demo.seedpage.uk](https://demo.seedpage.uk/)):
+
+| Kind | Demo | Repository |
+|---|---|---|
+| Barbershop or beauty salon | [Navalha](https://barber.demo.seedpage.uk/) | [seedpage-starter-barber](https://github.com/concriz-group/seedpage-starter-barber) |
+| Blog or magazine | [Field Notes](https://blog.demo.seedpage.uk/) | [seedpage-starter-blog](https://github.com/concriz-group/seedpage-starter-blog) |
+| Office or consultancy | [Clear Accounts](https://business.demo.seedpage.uk/) | [seedpage-starter-business](https://github.com/concriz-group/seedpage-starter-business) |
+| Digital menu for a QR code | [Folha](https://menu.demo.seedpage.uk/) | [seedpage-starter-menu](https://github.com/concriz-group/seedpage-starter-menu) |
+| Non-profit or community project | [Rio Vivo](https://ngo.demo.seedpage.uk/) | [seedpage-starter-ngo](https://github.com/concriz-group/seedpage-starter-ngo) |
+| Portfolio | [Studio Norte](https://portfolio.demo.seedpage.uk/) | [seedpage-starter-portfolio](https://github.com/concriz-group/seedpage-starter-portfolio) |
+| Software product or app | [Orbit](https://product.demo.seedpage.uk/) | [seedpage-starter-product](https://github.com/concriz-group/seedpage-starter-product) |
+| Restaurant or café | [Bistro Verde](https://restaurant.demo.seedpage.uk/) | [seedpage-starter-restaurant](https://github.com/concriz-group/seedpage-starter-restaurant) |
+| Small shop | [Barro Studio](https://shop.demo.seedpage.uk/) | [seedpage-starter-shop](https://github.com/concriz-group/seedpage-starter-shop) |
+| Yoga studio, clinic or therapist | [Ama Studio](https://wellness.demo.seedpage.uk/) | [seedpage-starter-wellness](https://github.com/concriz-group/seedpage-starter-wellness) |
 
 SeedPage opens in your browser. Choose a starter (restaurant, shop, blog, portfolio and
 more), keep the site on Google Drive, on GitHub or in a folder, write its pages, and press

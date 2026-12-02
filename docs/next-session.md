@@ -47,10 +47,12 @@ folder.
    scanning and push protection, private vulnerability reports, Discussions (#1 welcome,
    #2 sites made with SeedPage). Left: Cloudflare DNS and hello@seedpage.uk forwarding
    (owner), `llms.txt`, social image, adding a GitHub site by its address in the hub.
-   Starter demos: every starter live at https://concriz-group.github.io/seedpage/<name>/
-   (workflow `starters.yml`, noindex; the repository variable STARTERS_ADDRESS moves them,
-   e.g. to starters.seedpage.uk once its CNAME exists), linked from the README and the
-   seedpage.uk home.
+   Starter repositories (feature 068): `concriz-group/seedpage-starter-<name>`, generated from
+   starters/ (`npm run starter-repos`), demos at `<name>.demo.seedpage.uk`, gallery at
+   `demo.seedpage.uk` (product Pages, workflow `starters.yml`). Left: the Cloudflare CNAMEs
+   (`demo` and `<name>.demo` to concriz-group.github.io); the organization allowing deploy
+   keys, then each repo's key (private keys are the DEPLOY_KEY_<NAME> secrets) and the
+   variable SYNC_STARTER_REPOS=true, so CI keeps the repositories in step.
    Gaps (code block, steps, callout, comparison table, Learn sidebar) become
    product features as they appear.
 4. **056 build from pieces**: only Phase 1 (measurement, `npm run bench:build`) and the

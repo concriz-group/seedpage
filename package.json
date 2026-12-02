@@ -35,7 +35,8 @@
     "bench:build": "node scripts/build-bench.js",
     "docs": "node src/build-docs.js",
     "check-links": "node src/check-links.js",
-    "docs:shots": "node scripts/docs-shots.js"
+    "docs:shots": "node scripts/docs-shots.js",
+    "docs:examples": "node scripts/docs-examples.js"
   },
   "engines": {
     "node": ">=22"

@@ -344,3 +344,19 @@ test('componentPage and libraryExamples: the example\'s HTML under markup, read 
   const code = page.content[page.content.findIndex((b) => b.h2 === 'Markup and classes') + 4];
   assert.deepStrictEqual(code.rows, [['code', [{ text: '<ol class="steps"></ol>' }]], ['language', 'html']]);
 });
+
+test('componentPage and sitePictures: the example\'s picture under its live link when the site has one', () => {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const { sitePictures } = require('./build-docs');
+  const site = fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
+  fs.mkdirSync(path.join(site, 'content', 'assets', 'docs', 'components'), { recursive: true });
+  fs.writeFileSync(path.join(site, 'content', 'assets', 'docs', 'components', 'hero.png'), '');
+  const pictures = sitePictures(site, ['hero', 'steps']);
+  assert.deepStrictEqual(pictures, { hero: 'docs/components/hero.png' });
+  const page = componentPage(entry('hero'), t, { library: LIBRARY, pictures });
+  const image = page.content[page.content.findIndex((b) => b.h2 === 'See it live') + 2];
+  assert.deepStrictEqual(image, { name: 'image', rows: [[{ image: 'docs/components/hero.png', alt: `The ${t('component.hero.name').toLowerCase()} example as the component library shows it in the default theme` }]] });
+  assert.ok(!componentPage(entry('steps'), t, { library: LIBRARY, pictures }).content.some((b) => b.name === 'image'));
+});

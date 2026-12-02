@@ -101,6 +101,9 @@ function libraryExamples(dir, names) {
   return examples;
 }
 
+/** sitePictures(site, names) -> { name: asset path } for the components whose picture (npm run docs:examples) is in the site */
+const sitePictures = (site, names) => Object.fromEntries(names.filter((n) => fs.existsSync(path.join(site, 'content', 'assets', 'docs', 'components', `${n}.png`))).map((n) => [n, `docs/components/${n}.png`]));
+
 function writeJson(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
@@ -136,7 +139,7 @@ function main(argv = process.argv.slice(2), log = console.log) {
   if (!out) throw new Error('npm run docs -- --out <site folder> [--library <address>] [--library-dir <built library>]');
   const t = cliTranslator({ locale: 'en', env: {} });
   const entries = siteCatalog({ components: siteComponents().components });
-  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS, languages: languageNames(shippedLanguages()), mcpTools: createMcpTools({ sites: () => [], operations: {}, t }), componentFiles: Object.fromEntries(entries.map((e) => [e.base, componentFiles(e.base)])), uses: starterUses(), examples: arg('--library-dir') ? libraryExamples(arg('--library-dir'), entries.map((e) => e.name)) : {} }), 'en');
+  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS, languages: languageNames(shippedLanguages()), mcpTools: createMcpTools({ sites: () => [], operations: {}, t }), componentFiles: Object.fromEntries(entries.map((e) => [e.base, componentFiles(e.base)])), uses: starterUses(), examples: arg('--library-dir') ? libraryExamples(arg('--library-dir'), entries.map((e) => e.name)) : {}, pictures: sitePictures(out, entries.map((e) => e.name)) }), 'en');
   log(`${result.written.length} pages written${result.removed.length ? `, ${result.removed.length} removed` : ''}`);
   return result;
 }
@@ -150,4 +153,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { writeDocs, pageModel, languageNames, componentFiles, starterUses, libraryExamples, main };
+module.exports = { writeDocs, pageModel, languageNames, componentFiles, starterUses, libraryExamples, sitePictures, main };

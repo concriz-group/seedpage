@@ -50,6 +50,13 @@ Publish. On macOS, Windows and Linux you can also double-click `start.command`,
   a strict Content Security Policy, in several languages if you want.
 - AI agents can work on a site through SeedPage's MCP bridge.
 
+## Inspiration
+
+SeedPage borrows ideas from Adobe Experience Manager, Adobe Edge Delivery Services and
+OpenText: pages built from components, templates and layouts, authoring in documents,
+static delivery from a CDN. It is an independent project: no code, design or trademark of
+theirs is used, and it has no affiliation with Adobe or OpenText.
+
 ## Contributing and security
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request; report a vulnerability as

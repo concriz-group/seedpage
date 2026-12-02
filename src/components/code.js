@@ -8,6 +8,8 @@
 const { splitRows } = require('./fields');
 const { renderTemplate } = require('./render-template');
 const { decodeEntities } = require('../html');
+const { highlight } = require('../code-highlight');
+const { safe } = require('../component-templates');
 
 const KEYS = new Set(['code', 'language']);
 const LINE_END = /<\/(?:p|h[1-6]|li)>|<br\s*\/?>/g;
@@ -35,7 +37,7 @@ function codeFields(block) {
 const render = (b, { t, templates } = {}) => {
   const f = codeFields(b);
   if (!f.code) return '';
-  return renderTemplate(b, 'code', { ...f, copy: t('site.code.copy'), copied: t('site.code.copied') }, templates);
+  return renderTemplate(b, 'code', { ...f, html: safe(highlight(f.code, f.language)), copy: t('site.code.copy'), copied: t('site.code.copied') }, templates);
 };
 
 const css = `
@@ -43,6 +45,11 @@ const css = `
 .code__language { font-size: 0.8rem; color: var(--color-muted); margin-bottom: 0.25rem; }
 .code__pre { margin: 0; padding: var(--space); overflow-x: auto; border: 1px solid var(--color-line); border-radius: var(--radius); background: color-mix(in srgb, currentColor 5%, transparent); font-size: 0.9rem; line-height: 1.5; }
 .code__text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: inherit; white-space: pre; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
+.code__comment { color: color-mix(in srgb, currentColor 62%, #6b7280); font-style: italic; }
+.code__string { color: color-mix(in srgb, currentColor 35%, #0f7a3a); }
+.code__keyword { color: color-mix(in srgb, currentColor 35%, #7c3aed); }
+.code__key { color: color-mix(in srgb, currentColor 35%, #0b5fc4); }
+.code__number { color: color-mix(in srgb, currentColor 35%, #b4441a); }
 .code__copy { position: absolute; top: 0; inset-inline-end: 0; font: inherit; font-size: 0.8rem; padding: 0.2em 0.7em; border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-bg, Canvas); color: inherit; cursor: pointer; }
 `;
 

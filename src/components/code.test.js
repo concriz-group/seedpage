@@ -27,7 +27,7 @@ test('code: escaped in a focusable pre, its language named, the copy labels for 
   const html = renderBlock({ type: 'code', variants: [], rows: [[key('language'), cell('<p>HTML</p>')], [key('code'), cell('<p>&lt;p&gt;hi&lt;/p&gt;</p>')]] });
   assert.match(html, /<figure class="code" data-code data-copy="Copy" data-copied="Copied">/);
   assert.match(html, /<figcaption class="code__language">HTML<\/figcaption>/);
-  assert.match(html, /<pre class="code__pre" tabindex="0"><code class="code__text">&lt;p&gt;hi&lt;\/p&gt;<\/code><\/pre>/);
+  assert.match(html, /<pre class="code__pre" tabindex="0"><code class="code__text"><span class="code__keyword">&lt;p<\/span><span class="code__keyword">&gt;<\/span>hi/, 'escaped, and coloured at build time');
   assert.doesNotMatch(renderBlock({ type: 'code', variants: [], rows: [[cell('<p>x</p>')]] }), /figcaption/);
   assert.strictEqual(renderBlock({ type: 'code', variants: [], rows: [] }), '');
 });

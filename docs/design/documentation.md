@@ -361,4 +361,7 @@ Each round of the work adds a line here (newest last).
   warning). Next: keyboard shortcuts.
 - Phase 2: keyboard shortcuts reference live (95 pages, Lighthouse 100). Next: CLI
   commands, then MCP tools and the Docs table per component.
+- Phase 2: commands reference live (every npm script by use, usage from the catalogs;
+  96 pages, Lighthouse 100). Fixed stale usage texts (--draft, google connect) with a
+  test. Next: MCP tools, then the Docs table per component.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

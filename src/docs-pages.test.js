@@ -171,6 +171,13 @@ test('fieldKindsPage: every kind the components use and every model type, each w
   assert.deepStrictEqual(models.map((r) => r[0].text), TYPES);
   assert.ok([...components, ...models].every((r) => r[1] && r[2]), 'every kind and type is explained');
   assert.deepStrictEqual(columns.map((r) => r[0].text), ['name', 'type', 'label', 'label:<language>', 'required', 'translated', 'options']);
-  assert.deepStrictEqual(attributes.map((r) => r[0].text), ['name', 'kind', 'required', 'title', 'choices', 'source']);
+  assert.deepStrictEqual(attributes.map((r) => r[0].text.split(':')[0]), ['name', 'kind', 'required', 'title', 'choices', 'source'], 'written as code, so no row is read as a table setting');
   assert.deepStrictEqual(fieldKindsPage(['odd'], []).content[2].rows[1], [{ text: 'odd' }, '', '']);
+});
+
+test('docsPages: no table row starts with source, which would make the table read its rows as settings of a list', () => {
+  const { slugify } = require('./doc-content');
+  const pages = docsPages(entries, t, { library: LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS });
+  const taken = pages.flatMap((p) => p.content.filter((b) => b.name === 'table').flatMap((b) => b.rows.filter((r) => r.length >= 2 && slugify(r[0]?.text ?? r[0] ?? '') === 'source').map(() => p.slug)));
+  assert.deepStrictEqual(taken, []);
 });

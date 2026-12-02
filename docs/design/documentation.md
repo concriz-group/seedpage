@@ -390,4 +390,8 @@ Each round of the work adds a line here (newest last).
   (`npm run docs:examples`, from the built library into the site's assets; 36 of 38,
   the navigation and the separator have nothing worth a picture). Still not published.
   Next: the warnings each component raises and its data source.
+- Component pages, last part: "Warnings it can raise" (13 components, read from their
+  modules) and "From a collection" (cards, table, products, dishes, schedule: the source,
+  sort, limit, filter rows and those of the block). Still not published. Next: Phase 3,
+  getting started.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

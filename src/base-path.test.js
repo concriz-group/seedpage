@@ -19,6 +19,7 @@ const html = [
   '<link rel="stylesheet" href="/assets/theme/senda/css/base-1.css" integrity="sha256-x">',
   '<script src="//cdn.example/x.js"></script><form action="/busca/"></form><div data-index="/search-index.json"></div>',
   '<a href="/b/already/">A</a><video poster="/assets/img/p.webp"></video><a href="/">Home</a>',
+  '<html lang="en" data-translation-pt-br="/pt-br/surf/">',
 ].join('\n');
 
 test('withBasePath: site paths in HTML attributes get the base; everything else is untouched', () => {
@@ -29,6 +30,7 @@ test('withBasePath: site paths in HTML attributes get the base; everything else 
     '<link rel="stylesheet" href="/b/assets/theme/senda/css/base-1.css" integrity="sha256-x">',
     '<script src="//cdn.example/x.js"></script><form action="/b/busca/"></form><div data-index="/b/search-index.json"></div>',
     '<a href="/b/already/">A</a><video poster="/b/assets/img/p.webp"></video><a href="/b/">Home</a>',
+    '<html lang="en" data-translation-pt-br="/b/pt-br/surf/">',
   ].join('\n'));
 });
 

@@ -18,6 +18,13 @@ test('renderPage: the page language, the head, the template class and the body o
   assert.match(html, /<\/div>\n<script src="\/x.js"><\/script>\n<\/body>/);
 });
 
+test('renderPage: each translation of the page on <html>, for the language switcher\'s script; none in one language', () => {
+  const nodes = [];
+  const html = renderPage({ nodes, head: '', grid, lang: 'en', translations: [{ tag: 'pt-BR', path: '/pt-br/surf/' }, { tag: 'es', path: '/es/surf/' }] });
+  assert.match(html, /^<!DOCTYPE html>\n<html lang="en" data-translation-pt-br="\/pt-br\/surf\/" data-translation-es="\/es\/surf\/">/);
+  assert.match(renderPage({ nodes, head: '', grid, lang: 'en' }), /<html lang="en">/);
+});
+
 test('renderPage: the first image of the main content loads with high priority, the others lazily', () => {
   const image = (alt) => ({ type: 'image', variants: [], layout, rows: [[{ kind: 'image', src: `/${alt}.webp`, alt }]] });
   const nodes = [{ type: 'container', id: 'main', locked: true, variants: [], layout: { ...layout, element: 'main' }, resolved: { blocks: [image('hero'), image('card')] } }];
@@ -34,12 +41,12 @@ test('renderPage: headings follow the page outline, whatever level each componen
   assert.match(html, /<h2 class="title">Post<\/h2>/);
 });
 
-test('renderPage: each nav gets its own id and links to the page are marked current', () => {
+test('renderPage: each nav gets its own id; the current page is marked in the browser, not in the markup', () => {
   const nav = { type: 'nav', variants: [], layout, items: [{ text: 'FAQs', href: '/faqs/', children: [] }] };
   const html = renderPage({ nodes: [nav, nav], head: '', grid, path: '/faqs/' });
   assert.match(html, /id="nav-1"/);
   assert.match(html, /id="nav-2"/);
-  assert.strictEqual((html.match(/aria-current="page"/g) || []).length, 2);
+  assert.doesNotMatch(html, /aria-current/);
 });
 
 test('search: the block names its index and the script fetches that address', () => {

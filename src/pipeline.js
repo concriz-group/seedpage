@@ -461,6 +461,7 @@ async function build({
       title: parsed.title,
       templates: templates.withGlobals({ texts: texts.texts(page.language) }),
       language: languages.multilingual ? { tag: page.language, prefix: languages.languageOf(page).prefix } : null,
+      translations: alternates.filter((a) => a.path && !a.current),
       assetsHead: [assets.head, resources.head].filter(Boolean).join('\n'),
       bodyEnd: [assets.bodyEnd, componentScriptTags(pageBlocks, componentScripts.byName), resources.bodyEnd].filter(Boolean).join('\n'),
       hosts: annotate ? undefined : hosts,

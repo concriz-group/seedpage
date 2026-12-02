@@ -46,7 +46,7 @@ test('languages: each language under its prefix; the root leads to the home page
   const paths = out.files.map((f) => f.path);
   for (const p of ['/en/index.html', '/en/about/index.html', '/pt-br/index.html', '/pt-br/about/index.html']) assert.ok(paths.includes(p), p);
   assert.match(html(out, '/index.html'), /<meta http-equiv="refresh" content="0; url=\/en\/">/);
-  assert.match(html(out, '/pt-br/index.html'), /<html lang="pt-BR">/);
+  assert.match(html(out, '/pt-br/index.html'), /<html lang="pt-BR"[ >]/);
   assert.deepStrictEqual(out.report.warnings.filter((w) => /outside_language/.test(w.code)).map((w) => [w.code, w.path]), [['page_outside_language', 'index'], ['fragment_outside_language', 'footer']]);
 });
 

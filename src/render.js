@@ -12,14 +12,18 @@ const { outlineHeadings } = require('./heading-outline');
 const indent = (lines) => lines.split('\n').map((line) => `  ${line}`).join('\n');
 
 /**
- * renderPage({ nodes, head, grid, lang, template, t, path, url, title, templates, language, stylesheet, assetsHead, bodyEnd, hosts, annotate }) -> HTML
+ * renderPage({ nodes, head, grid, lang, template, t, path, url, title, templates, language, translations, stylesheet, assetsHead, bodyEnd, hosts, annotate }) -> HTML
+ * translations: [{ tag, path }] of the page's other languages
  * head: the page's <head> tags (head.js); language: { tag, prefix } on a site in several languages;
  * annotate: the author interface's render, which marks each component.
  */
-function renderPage({ nodes, head, grid, lang = 'en', template = null, t = defaultTranslator(), path = '/', url = null, title = '', templates, language = null, stylesheet = '/styles.css', assetsHead = '', bodyEnd = '', hosts, annotate = false }) {
+// the page's translations, where the language switcher's script leads (the switcher's markup is the same on every page)
+const translationAttributes = (translations) => translations.map((tr) => ` data-translation-${escapeHtml(tr.tag.toLowerCase())}="${escapeHtml(tr.path)}"`).join('');
+
+function renderPage({ nodes, head, grid, lang = 'en', template = null, t = defaultTranslator(), path = '/', url = null, title = '', templates, language = null, translations = [], stylesheet = '/styles.css', assetsHead = '', bodyEnd = '', hosts, annotate = false }) {
   const ctx = { t, path, nextId: counter(), page: { url, title }, templates, language, grid, annotate };
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(lang)}">
+<html lang="${escapeHtml(lang)}"${translationAttributes(translations)}>
 <head>
   <meta charset="utf-8">
   ${cspMeta(hosts)}

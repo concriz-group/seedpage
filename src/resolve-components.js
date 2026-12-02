@@ -294,7 +294,7 @@ function applyDerived(tree, components = {}) {
 function resolveLanguageSwitcher(tree, alternates = []) {
   const items =
     alternates.length > 1
-      ? alternates.map((a) => ({ tag: a.tag, name: a.name, code: a.tag.split('-')[0].toUpperCase(), href: a.path || a.prefix, current: Boolean(a.current), translated: Boolean(a.path) }))
+      ? alternates.map((a) => ({ tag: a.tag, name: a.name, code: a.tag.split('-')[0].toUpperCase(), href: a.prefix, current: Boolean(a.current), translated: Boolean(a.path) }))
       : [];
   return mapBlocks(tree, (block) => (block.type === 'language-switcher' ? { ...block, items } : block));
 }

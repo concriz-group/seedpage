@@ -28,9 +28,9 @@ test('renderNav: a labeled landmark with list, items and links', () => {
   assert.match(html, /<a class="nav__link" href="\/magazine\/surf\/waves\/">Waves<\/a>/);
 });
 
-test('renderNav: every link to the current page is marked', () => {
-  const html = renderNav(NAV, { t, path: '/faqs/', id: 'nav-1' });
-  assert.strictEqual((html.match(/aria-current="page"/g) || []).length, 2);
+test('renderNav: the same markup on every page; the browser marks the current one (nav.client.js)', () => {
+  assert.strictEqual(renderNav(NAV, { t, path: '/faqs/', id: 'nav-1' }), renderNav(NAV, { t, path: '/', id: 'nav-1' }));
+  assert.doesNotMatch(renderNav(NAV, { t, path: '/faqs/', id: 'nav-1' }), /aria-current/);
 });
 
 test('renderNav: the main menu is collapsible from the first paint, so its script moves nothing', () => {
@@ -50,7 +50,7 @@ test('renderNav: the side variant, the menu of a section, is labeled for it and 
   const html = renderNav({ ...NAV, variants: ['side'] }, { t, path: '/faqs/', id: 'nav-3' });
   assert.match(html, /^<nav class="nav nav--side side" aria-label="Section navigation" data-nav>/);
   assert.doesNotMatch(html, /nav__toggle/);
-  assert.match(html, /href="\/faqs\/" aria-current="page"/);
+  assert.doesNotMatch(html, /aria-current/);
 });
 
 test('renderNav: an empty menu renders nothing', () => {

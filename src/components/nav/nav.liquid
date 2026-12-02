@@ -1,11 +1,11 @@
 <nav class="{{ classes }}{% if toggle %} nav--enhanced{% endif %}" aria-label="{{ label }}" data-nav>
 {% if toggle %}<button class="nav__toggle" type="button" aria-expanded="false" aria-controls="{{ id }}">{{ menu }}</button>
 {% endif %}<ul class="nav__list" id="{{ id }}">
-{% for item in items %}<li class="nav__item"><a class="nav__link" href="{{ item.href }}"{% if item.href == path %} aria-current="page"{% endif %}>{{ item.text }}</a>{% if item.children.size > 0 %}
+{% for item in items %}<li class="nav__item"><a class="nav__link" href="{{ item.href }}">{{ item.text }}</a>{% if item.children.size > 0 %}
 <ul class="nav__sublist">
-{% for child in item.children %}<li class="nav__item"><a class="nav__link" href="{{ child.href }}"{% if child.href == path %} aria-current="page"{% endif %}>{{ child.text }}</a>{% if child.children.size > 0 %}
+{% for child in item.children %}<li class="nav__item"><a class="nav__link" href="{{ child.href }}">{{ child.text }}</a>{% if child.children.size > 0 %}
 <ul class="nav__sublist">
-{% for leaf in child.children %}<li class="nav__item"><a class="nav__link" href="{{ leaf.href }}"{% if leaf.href == path %} aria-current="page"{% endif %}>{{ leaf.text }}</a></li>{% unless forloop.last %}
+{% for leaf in child.children %}<li class="nav__item"><a class="nav__link" href="{{ leaf.href }}">{{ leaf.text }}</a></li>{% unless forloop.last %}
 {% endunless %}{% endfor %}
 </ul>{% endif %}</li>{% unless forloop.last %}
 {% endunless %}{% endfor %}

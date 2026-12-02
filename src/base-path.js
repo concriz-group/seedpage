@@ -6,7 +6,7 @@
  * output, so no renderer has to know about it.
  */
 
-const ATTRIBUTE_RE = /(\s(?:href|src|action|poster|data-index)=")(\/[^"]*)"/g;
+const ATTRIBUTE_RE = /(\s(?:href|src|action|poster|data-index|data-translation-[a-z0-9-]+)=")(\/[^"]*)"/g;
 const SRCSET_RE = /(\ssrcset=")([^"]*)"/g;
 // a redirect page: <meta http-equiv="refresh" content="0; url=/to/">
 const REFRESH_RE = /(<meta http-equiv="refresh" content="\d+; url=)(\/[^"]*)"/g;

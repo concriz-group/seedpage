@@ -9,7 +9,7 @@
 const { renderTemplate } = require('./render-template');
 
 /** The menu (`nav/nav.liquid`, one level of submenus); the footer and side variants have no toggle. */
-function renderNav(block, { t, path, id, templates }) {
+function renderNav(block, { t, id, templates }) {
   if (!block.items?.length) return '';
   const footer = block.variants.includes('footer');
   const side = block.variants.includes('side');
@@ -17,7 +17,7 @@ function renderNav(block, { t, path, id, templates }) {
   return renderTemplate(
     block,
     'nav',
-    { label: t(label), menu: t('site.nav.menu'), toggle: !footer && !side, id, path, items: block.items },
+    { label: t(label), menu: t('site.nav.menu'), toggle: !footer && !side, id, items: block.items },
     templates
   );
 }
@@ -93,7 +93,7 @@ const component = {
     variants: ['footer', 'side'],
     example: [['depth', '1']],
   },
-  render: (b, { t, path, nextId, templates }) => renderNav(b, { t, path, id: nextId('nav'), templates }),
+  render: (b, { t, nextId, templates }) => renderNav(b, { t, id: nextId('nav'), templates }),
   css: ({ navBreakpoint } = {}) => navCss(navBreakpoint),
   client: 'nav.client.js',
 };

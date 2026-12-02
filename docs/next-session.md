@@ -64,7 +64,9 @@ folder.
    steps and a comparison table.
 4. **056 build from pieces**: Phase 1 (measurement, `npm run bench:build`), Phase 2 (the
    build-equivalence test, 2026-12-02, starters as folder sites) and the kept copies of Docs
-   and Sheets are done; Phases 3 and 5 to 8 are open (`specs/056-build-pieces/tasks.md`).
+   and Sheets are done; Phase 3 (the header the same on every page: the menu's current page
+   and the switcher's translation set by their scripts) done 2026-12-02; Phases 5 to 8 are open
+   (`specs/056-build-pieces/tasks.md`).
 5. **Packaging for non-technical people**: a single executable or a small status window,
    Node included, macOS signing, icon.
 6. **Google access for other people**: the "unverified app" screen

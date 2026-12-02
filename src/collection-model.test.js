@@ -89,7 +89,7 @@ test('collection model: the shop\'s products in both languages become a content 
   assert.match(alone, />\[Price\]</);
   assert.match(alone, /<img[^>]+src="data:image\/svg\+xml/);
   assert.doesNotMatch(alone, /undefined/);
-  assert.match(page, /href="\/pt-br\/help\/serving-bowl\/" lang="pt-BR"/, 'the same product in Portuguese');
+  assert.match(page, /data-translation-pt-br="\/pt-br\/help\/serving-bowl\/"/, 'the same product in Portuguese');
   await assert.rejects(writes.modelFromCollection(await site(), { key, name: 'product', template: 'page' }), { code: 'exists' });
   await assert.rejects(writes.modelFromCollection(await site(), { key: 'nope', name: 'other', template: 'page' }), { code: 'not_found' });
 });

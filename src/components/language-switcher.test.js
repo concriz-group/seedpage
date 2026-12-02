@@ -16,12 +16,12 @@ const ALTERNATES = [
 const header = (variants = []) => ({ regions: [{ name: 'header', blocks: [{ type: 'fragment', resolved: { blocks: [{ type: 'language-switcher', variants, rows: [] }] } }] }] });
 const switcher = (tree) => tree.regions[0].blocks[0].resolved.blocks[0];
 
-test('language-switcher: every language, the same page or the language home, the current one marked', () => {
+test('language-switcher: every language\'s home, the same on every page (its script leads to the translation), the current one marked', () => {
   const block = switcher(resolveLanguageSwitcher(header(), ALTERNATES));
-  assert.deepStrictEqual(block.items.map((i) => [i.code, i.href, i.current, i.translated]), [['EN', '/magazine/', false, true], ['PT', '/pt-br/magazine/', true, true], ['ES', '/es/', false, false]]);
+  assert.deepStrictEqual(block.items.map((i) => [i.code, i.href, i.current, i.translated]), [['EN', '/', false, true], ['PT', '/pt-br/', true, true], ['ES', '/es/', false, false]]);
   const html = renderBlock(block, { t });
-  assert.match(html, /^<nav class="language-switcher" aria-label="Idioma">/);
-  assert.match(html, /<a class="language-switcher__link" href="\/magazine\/" lang="en" hreflang="en">English<\/a>/);
+  assert.match(html, /^<nav class="language-switcher" aria-label="Idioma" data-language-switcher>/);
+  assert.match(html, /<a class="language-switcher__link" href="\/" lang="en" hreflang="en">English<\/a>/);
   assert.match(html, /<span class="language-switcher__link" aria-current="true" lang="pt-BR">Português<\/span>/);
   assert.match(html, /href="\/es\/" lang="es" hreflang="es">Español/);
 });

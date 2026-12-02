@@ -71,7 +71,7 @@ for (const name of listStarters()) {
         const { files, report } = await build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }), images: { enabled: false } });
         assert.deepStrictEqual(report.warnings, [], `${main} + ${others}`);
         const home = files.find((f) => f.path === (others.length ? `/${main.toLowerCase()}/index.html` : '/index.html')).content;
-        assert.match(home, new RegExp(`<html lang="${main}">`));
+        assert.match(home, new RegExp(`<html lang="${main}"[ >]`));
         assert.strictEqual(files.some((f) => f.content?.includes?.('language-switcher__item')), others.length > 0, 'the switcher shows only with several languages');
       }
     }

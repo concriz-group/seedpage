@@ -138,6 +138,10 @@ test('gallerySite: a home page with a card per starter, leading to its folder', 
   const online = gallerySite([{ name: 'blog', title: 'Field Notes', description: 'A blog', cover }], { domain: 'https://concriz-group.github.io/seedpage' });
   const built = await build({ store: createDriveStore({ drive: createFakeDrive(online), rootFolderId: online.rootId }) });
   assert.match(built.files.find((f) => f.path === '/index.html').content, /<link rel="canonical" href="https:\/\/concriz-group\.github\.io\/seedpage\/">/);
+  // each card to the starter's own repository's demo
+  const linked = gallerySite([{ name: 'blog', title: 'Field Notes', description: 'A blog', cover }], { hrefOf: (name) => `https://x.github.io/seedpage-starter-${name}/` });
+  const out = await build({ store: createDriveStore({ drive: createFakeDrive(linked), rootFolderId: linked.rootId }) });
+  assert.match(out.files.find((f) => f.path === '/index.html').content, /href="https:\/\/x\.github\.io\/seedpage-starter-blog\/"/);
 });
 
 test('starterImages: a photo the package ships is used, cropped to the size asked; the others are placeholders', async () => {

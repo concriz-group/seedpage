@@ -10,9 +10,12 @@ const { driveSite, fileIdFor } = require('./drive-site');
 
 const SITE = 'GALLERY';
 
-/** gallerySite([{ name, title, description, cover }], { title, domain }) -> { rootId, files, docs, sheets, bytes }; domain: its public address */
-function gallerySite(starters, { title = 'Starter sites', domain = null } = {}) {
-  const cards = starters.map((s) => [{ image: `${s.name}.jpg`, alt: s.title }, { title: s.title, text: s.description }, { link: 'Preview', href: `${s.name}/` }]);
+/**
+ * gallerySite([{ name, title, description, cover }], { title, domain, hrefOf }) -> { rootId, files, docs, sheets, bytes }
+ * domain: its public address; hrefOf(name): where a card leads (the starter's folder beside it by default)
+ */
+function gallerySite(starters, { title = 'Starter sites', domain = null, hrefOf = (name) => `${name}/` } = {}) {
+  const cards = starters.map((s) => [{ image: `${s.name}.jpg`, alt: s.title }, { title: s.title, text: s.description }, { link: 'Preview', href: hrefOf(s.name) }]);
   const home = exampleDoc({
     documentId: '',
     title,

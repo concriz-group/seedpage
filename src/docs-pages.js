@@ -319,6 +319,8 @@ const TEXTS = {
     mcpErrorsTitle: 'Refusals',
     mcpErrorsText: 'When SeedPage refuses a call, the agent is told why and what to do, with a code:',
     mcpErrorsColumns: ['Code', 'What the agent is told'],
+    docsColumnsNote: 'The first row of the table here only names the columns; the Doc table is the rows below it.',
+    docsColumn: 'Column {n}',
     markup: 'Markup and classes',
     markupIntro: 'What the component writes takes these classes, for a theme’s CSS: the component’s own name, name__part for its parts and name--variant for each variant (the variant’s plain name is there too).',
     markupColumns: ['Class', 'What it marks'],
@@ -432,6 +434,17 @@ function sourceBlocks(facts, messages, x, language) {
   return out;
 }
 
+// the Doc table as a table of this page; three columns or more get a first row naming them, so each cell has a header
+function docsTableBlocks(entry, table, t, x) {
+  const rows = table.split('\n').map((line) => line.split('\t'));
+  const width = Math.max(...rows.map((r) => r.length));
+  if (width < 3) return [{ p: x.docsIntro }, { name: 'table', rows }];
+  const fields = entry.fields.filter((f) => f.kind !== 'option');
+  const label = (f) => f.label || t(`component.field.${f.name}`);
+  const header = Array.from({ length: width }, (_, i) => (fields.length >= width ? label(fields[i]) : x.docsColumn.replace('{n}', i + 1)));
+  return [{ p: `${x.docsIntro} ${x.docsColumnsNote}` }, { name: 'table', rows: [header, ...rows] }];
+}
+
 /** componentPage(entry, t, { language, library }) -> { slug, title, description, content } */
 function componentPage(entry, t, { language = 'en', library, componentFiles, messages = {} }) {
   const x = TEXTS[language];
@@ -450,8 +463,7 @@ function componentPage(entry, t, { language = 'en', library, componentFiles, mes
       ...fieldBlocks(entry, t, x),
       ...variantBlocks(entry, t, x),
       { h2: x.docs },
-      { p: x.docsIntro },
-      { name: 'table', rows: table.split('\n').map((line) => line.split('\t')) },
+      ...docsTableBlocks(entry, table, t, x),
       { h2: x.file },
       { p: x.fileIntro },
       code(JSON.stringify(block, null, 2), 'JSON'),

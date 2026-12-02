@@ -28,7 +28,7 @@ test('componentPage: purpose, the library link, fields with kinds, variants as w
   assert.deepStrictEqual(fields.rows[0], ['Field', 'Key', 'Kind', 'Required']);
   assert.deepStrictEqual(fields.rows[1], ['Image', 'image', 'An image from the assets, with its description', 'No']);
   assert.deepStrictEqual(variants.rows[1], ['Two columns', 'cards (2-colunas)']);
-  assert.deepStrictEqual(doc.rows[0], ['cards']);
+  assert.deepStrictEqual(doc.rows.slice(0, 2), [['Image', 'Text', 'Link'], ['cards']], 'the columns named, then the Doc table');
   const json = page.content.find((b) => b.name === 'code' && b.rows[1][1] === 'JSON');
   assert.strictEqual(JSON.parse(json.rows[0][1].map((l) => l.text).join('\n')).name, 'cards');
 });
@@ -276,4 +276,15 @@ test('componentPage with its files: markup, visitor texts, extending, and a note
   const steps = componentPage(entries.find((e) => e.name === 'steps'), t, { library: LIBRARY, componentFiles: { steps: componentFiles('steps') }, messages });
   assert.ok(!steps.content.some((b) => b.h2 === 'Visitor texts'), 'no texts, no section');
   assert.ok(!componentPage(carousel, t, { library: LIBRARY }).content.some((b) => b.h2 === 'Extending it'), 'without its files, nothing about them');
+});
+
+test('componentPage: a Doc table of three columns or more gets a header row, by field where the fields match', () => {
+  const tableOf = (name) => {
+    const page = componentPage(entries.find((e) => e.name === name), t, { library: LIBRARY });
+    return page.content[page.content.findIndex((b) => b.h2 === 'In Google Docs') + 2].rows;
+  };
+  assert.deepStrictEqual(tableOf('carousel')[0], ['Image', 'Text', 'Link']);
+  assert.deepStrictEqual(tableOf('carousel')[1], ['carousel']);
+  assert.deepStrictEqual(tableOf('table')[0], ['Column 1', 'Column 2', 'Column 3']);
+  assert.deepStrictEqual(tableOf('quote')[0], ['quote'], 'two columns: the Doc table as it is');
 });

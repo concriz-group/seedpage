@@ -1,0 +1,26 @@
+{
+  "title": "Página não encontrada",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "Esta página não está aqui"
+    },
+    {
+      "p": "O endereço pode ter sido digitado errado, ou a página mudou de lugar. O resto continua onde estava."
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "Ir para a página inicial",
+            "page": "pt-br/index"
+          }
+        ]
+      ]
+    }
+  ]
+}

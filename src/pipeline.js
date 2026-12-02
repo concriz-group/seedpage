@@ -30,6 +30,7 @@ const { CATALOGS } = require('./locales');
 const { pageAssets, publishClientScripts } = require('./site-theme');
 const { CLIENT_SCRIPTS } = require('./client-scripts');
 const { sitemapXml, rootRedirect, robotsTxt } = require('./site-files');
+const { isNotFound, notFoundSettings, defaultNotFound } = require('./not-found');
 const { createLimiter } = require('./map-limit');
 const { collectionFromRows, collectionFromJson } = require('./data-sources');
 const { createTemplates, themeTemplates, themeTexts, templatesStamp } = require('./component-templates');
@@ -226,7 +227,8 @@ async function build({
     // a type's template shows where each field goes: its name in place of a value (AEM's placeholders)
     if (page === preview) return { entry: null, ...pageSettings({ properties: [['key', 'value'], ['template', template]] }, context.breakpoints), sample: true };
     const entry = await settingsEntryOf(page);
-    return { entry, ...pageSettings(await readSheet(entry), context.breakpoints) };
+    const read = pageSettings(await readSheet(entry), context.breakpoints);
+    return { entry, ...read, properties: isNotFound(page) ? notFoundSettings(read.properties) : read.properties };
   };
 
   // what menus, lists and teasers show of each page, read once and only when a page needs them
@@ -425,7 +427,8 @@ async function build({
     let { tree } = built;
     const pageWarnings = [
       ...tree.warnings,
-      ...pageSeoWarnings({ title: parsed.title, description: own.properties.description }),
+      // search engines never see a not-found page
+      ...(isNotFound(page) ? [] : pageSeoWarnings({ title: parsed.title, description: own.properties.description })),
       // an item's images come from its fields, which hold no description
       ...(own.item ? [] : missingAlt(parsed.images || [])),
       ...brokenInternalLinks(parsed.links || [], pageAddresses),
@@ -465,6 +468,7 @@ async function build({
     });
     // the author interface shows links as written
     files.push({ path: `${page.address}index.html`, content: annotate ? html : addRelations(html, links) });
+    if (!annotate && isNotFound(page) && page.language === mainTag) files.push({ path: '/404.html', content: addRelations(html, links) });
     for (const file of assets.files) {
       if (!bundlesWritten.has(file.path)) files.push(file);
       bundlesWritten.add(file.path);
@@ -515,6 +519,7 @@ async function build({
     if (ownFavicon) files.push({ path: ownFavicon.href, content: await store.bytes(ownFavicon.fileId), binary: true });
     files.push(...context.theme.published.files, ...clientFiles.files, ...componentScripts.files);
     if (languages.multilingual) files.push({ path: '/index.html', content: rootRedirect(settings.homePage) });
+    if (!pages.some((p) => isNotFound(p) && p.language === mainTag)) files.push({ path: '/404.html', content: defaultNotFound({ name: settings.name, languages: languages.languages, favicon, translate: translatorFor }) });
     if (!noindex) {
       await loadSummaries();
       // a page whose canonical address is on another site is that site's to list

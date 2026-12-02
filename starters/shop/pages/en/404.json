@@ -1,0 +1,30 @@
+{
+  "title": "Page not found",
+  "content": [
+    {
+      "name": "main",
+      "rows": []
+    },
+    {
+      "h1": "This page is not here"
+    },
+    {
+      "p": "The address may be mistyped, or the page has moved. Everything else is still where it was."
+    },
+    {
+      "name": "buttons",
+      "rows": [
+        [
+          {
+            "link": "Go to the home page",
+            "page": "en/index"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "/main",
+      "rows": []
+    }
+  ]
+}

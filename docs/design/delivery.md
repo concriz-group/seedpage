@@ -118,6 +118,11 @@ both are always offered (owner's decision, 2026-11-30), never both at once.
 - **robots.txt**: crawlers only read it at the host root, so under a subfolder the sitemap
   is submitted through Search Console instead. On their own domain, the build writes one
   that allows everything and names the sitemap (feature 066); it is not editable.
+- **404.html** (feature 077): both hosts answer a missing address with `/404.html` and
+  status 404. A page at `/404/` inside a language is that language's not-found page
+  (always `noindex`, hidden from menus, out of the sitemap and the search index); the main
+  language's is also written as `/404.html`. A site without one gets a plain page in its
+  main language linking each language's home. Every starter has one.
 
 ### Preview and live targets
 

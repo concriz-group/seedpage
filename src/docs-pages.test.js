@@ -22,7 +22,7 @@ test('componentPage: purpose, the library link, fields with kinds, variants as w
   assert.strictEqual(page.slug, 'components/cards');
   assert.strictEqual(page.title, 'Cards');
   assert.strictEqual(page.description, t('component.cards.purpose'));
-  assert.deepStrictEqual(page.content.filter((b) => b.h2).map((b) => b.h2), ['When to use it', 'When not to', 'Accessibility', 'Related components', 'See it live', 'Fields', 'Variants', 'In Google Docs', 'In a page file']);
+  assert.deepStrictEqual(page.content.filter((b) => b.h2).map((b) => b.h2), ['When to use it', 'When not to', 'Accessibility', 'Related components', 'See it live', 'Fields', 'Variants', 'From a collection', 'In Google Docs', 'In a page file']);
   assert.match(text(page), /"href":"https:\/\/lib\.test\/components\/cards\/"/);
   const [fields, variants, doc] = page.content.filter((b) => b.name === 'table');
   assert.deepStrictEqual(fields.rows[0], ['Field', 'Key', 'Kind', 'Required']);
@@ -359,4 +359,17 @@ test('componentPage and sitePictures: the example\'s picture under its live link
   const image = page.content[page.content.findIndex((b) => b.h2 === 'See it live') + 2];
   assert.deepStrictEqual(image, { name: 'image', rows: [[{ image: 'docs/components/hero.png', alt: `The ${t('component.hero.name').toLowerCase()} example as the component library shows it in the default theme` }]] });
   assert.ok(!componentPage(entry('steps'), t, { library: LIBRARY, pictures }).content.some((b) => b.name === 'image'));
+});
+
+test('componentPage: the warnings its module names and, for a block filled from a collection, the rows that name it', () => {
+  const messages = { 'editor.warning.untitled_step': 'Step {number} has no title.', 'editor.warning.unknown_data_source': 'No collection named "{source}".', 'editor.warning.empty_teaser': 'Empty.' };
+  const steps = componentPage(entry('steps'), t, { library: LIBRARY, messages, componentFiles: { steps: { 'src/components/steps.js': "({ code: 'untitled_step', number })" } } });
+  const at = steps.content.findIndex((b) => b.h2 === 'Warnings it can raise');
+  assert.deepStrictEqual(steps.content[at + 2].rows.slice(1), [[{ text: 'untitled_step' }, 'Step {number} has no title.']]);
+  assert.ok(!steps.content.some((b) => b.h2 === 'From a collection'));
+  const table = componentPage(entry('table'), t, { library: LIBRARY, messages, componentFiles: { table: { 'src/components/table.js': '' } } });
+  const data = table.content.findIndex((b) => b.h2 === 'From a collection');
+  assert.deepStrictEqual(table.content[data + 2].ul.map((item) => item[0].text), ['source', 'sort', 'limit', 'filter', 'columns', 'labels']);
+  assert.deepStrictEqual(table.content[table.content.findIndex((b) => b.h2 === 'Warnings it can raise') + 2].rows.slice(1).map((r) => r[0].text), ['unknown_data_source']);
+  assert.ok(!componentPage(entry('hero'), t, { library: LIBRARY, messages }).content.some((b) => b.h2 === 'Warnings it can raise'));
 });

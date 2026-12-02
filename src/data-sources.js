@@ -196,4 +196,4 @@ function applySources(tree, { collections, assets, t = (key) => key }) {
   return { ...out, warnings: [...(tree.warnings || []), ...warnings] };
 }
 
-module.exports = { collectionFromRows, collectionFromJson, sourcesOf, applySources, whatsappHref };
+module.exports = { collectionFromRows, collectionFromJson, sourcesOf, applySources, whatsappHref, SOURCE_BLOCKS };

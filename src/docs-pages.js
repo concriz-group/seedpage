@@ -11,6 +11,7 @@ const { clipboardTable } = require('./catalog-table');
 const { ELEMENTS, WIDTHS } = require('./layout-rows');
 const { ADAPTERS } = require('./grid-adapters');
 const { TYPES: MODEL_TYPES } = require('./model-sheet');
+const { SOURCE_BLOCKS } = require('./data-sources');
 
 const WRITTEN = { en: require('./docs-texts/en.json') };
 
@@ -324,6 +325,21 @@ const TEXTS = {
     docsColumn: 'Column {n}',
     pictureAlt: 'The {name} example as the component library shows it in the default theme',
     uses: 'Where it is used',
+    warningsRaised: 'Warnings it can raise',
+    warningsRaisedIntro: 'The editor and the build say these when a block of this component needs a fix. All warnings are listed in',
+    warningsRaisedLink: 'the warnings reference',
+    dataSource: 'From a collection',
+    dataSourceIntro: 'Instead of writing its items one by one, the block can show the items of a collection: a Sheet tab or a JSON file in the content/data folder. Add these rows to the table, a name in the first cell and its value in the second:',
+    dataOptions: {
+      source: ['source', 'the name of the collection, such as menu (required)'],
+      sort: ['sort', 'the column to order the items by; a minus before it, such as -date, orders them backwards'],
+      limit: ['limit', 'the most items to show'],
+      filter: ['filter', 'keep only the items whose column has a value, such as category = Mains'],
+      columns: ['columns', 'the columns to show, separated by commas, in that order'],
+      labels: ['labels', 'the headings of those columns, separated by commas (a translated page writes its own)'],
+      whatsapp: ['whatsapp', 'a WhatsApp number: each product gets a link that opens a chat to order it'],
+    },
+    dataSourceNote: 'The first row of the collection names its columns. A name that matches no collection raises the warning unknown_data_source.',
     usesIntro: 'The starter sites that use it, each at a page that shows it:',
     usesHome: 'on every page',
     markup: 'Markup and classes',
@@ -481,6 +497,19 @@ function docsTableBlocks(entry, table, t, x) {
 }
 
 // the starter sites that use the component, linked to their demos
+const DATA_OPTIONS = { table: ['columns', 'labels'], products: ['whatsapp'] };
+
+// the rows that fill the block from a collection, for the components data-sources.js fills
+const dataBlocks = (entry, x) => (SOURCE_BLOCKS.has(entry.base) ? [{ h2: x.dataSource }, { p: x.dataSourceIntro }, { ul: ['source', 'sort', 'limit', 'filter', ...(DATA_OPTIONS[entry.base] || [])].map((o) => [{ text: x.dataOptions[o][0], bold: true }, `: ${x.dataOptions[o][1]}`]) }, { p: x.dataSourceNote }] : []);
+
+// the warnings its module names (and, filled from a collection, an unknown source), with what the editor says
+function warningBlocks(entry, files, messages, x, language) {
+  const all = Object.values(files || {}).join('\n');
+  const codes = Object.keys(messages).filter((k) => k.startsWith('editor.warning.')).map((k) => k.slice('editor.warning.'.length)).filter((c) => all.includes(`'${c}'`) || (c === 'unknown_data_source' && SOURCE_BLOCKS.has(entry.base))).sort();
+  if (!codes.length) return [];
+  return [{ h2: x.warningsRaised }, { p: [`${x.warningsRaisedIntro} `, { link: x.warningsRaisedLink, href: ref(pageFile(language, 'reference/warnings')) }, '.'] }, { name: 'table', rows: [x.warningColumns, ...codes.map((c) => [{ text: c }, placeholders(messages[`editor.warning.${c}`])])] }];
+}
+
 const usesBlocks = (uses, x) => (uses.length ? [{ h2: x.uses }, { p: x.usesIntro }, { ul: uses.map((u) => [{ link: `${u.starter}: ${u.page || x.usesHome}`, href: u.href }]) }] : []);
 
 /** componentPage(entry, t, { language, library }) -> { slug, title, description, content } */
@@ -502,6 +531,8 @@ function componentPage(entry, t, { language = 'en', library, componentFiles, mes
       ...usesBlocks(uses[entry.name] || [], x),
       ...fieldBlocks(entry, t, x),
       ...variantBlocks(entry, t, x),
+      ...dataBlocks(entry, x),
+      ...warningBlocks(entry, files, messages, x, language),
       { h2: x.docs },
       ...docsTableBlocks(entry, table, t, x),
       { h2: x.file },

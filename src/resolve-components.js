@@ -315,7 +315,7 @@ function resolveNav(tree, { pages, home, addressOf, current = null }) {
     }
     if (block.type !== 'nav') return block;
     const settings = navSettings(block);
-    const menu = navMenu({ settings, pages, home, addressOf });
+    const menu = navMenu({ settings, pages, home, addressOf, current });
     warnings.push(...settings.warnings, ...menu.warnings);
     return { ...block, items: menu.items };
   });

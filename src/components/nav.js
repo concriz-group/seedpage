@@ -87,6 +87,7 @@ const component = {
       { name: 'root', kind: 'link' },
       { name: 'depth', kind: 'option' },
       { name: 'order', kind: 'option' },
+      { name: 'open', kind: 'option' },
       { name: 'items', kind: 'list' },
     ],
     variants: ['footer', 'side'],

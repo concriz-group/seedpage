@@ -33,7 +33,9 @@ test('navSettings: root, depth, order and items from the table; bad values warn'
     { code: 'invalid_nav_setting', setting: 'depth', value: '9' },
     { code: 'invalid_nav_setting', setting: 'order', value: 'date' },
   ]);
-  assert.deepStrictEqual(navSettings({}), { root: null, depth: 1, order: 'title', items: [], warnings: [] });
+  assert.deepStrictEqual(navSettings({}), { root: null, depth: 1, order: 'title', open: 'all', items: [], warnings: [] });
+  assert.strictEqual(navSettings({ rows: [[text('open'), text('Current')]] }).open, 'current');
+  assert.deepStrictEqual(navSettings({ rows: [[text('open'), text('some')]] }).warnings, [{ code: 'invalid_nav_setting', setting: 'open', value: 'some' }]);
 });
 
 test('navMenu by title: the pages under the root, A to Z, submenus to the depth, hidden pages left out', () => {
@@ -57,6 +59,24 @@ test('navMenu manual: the listed pages in order with their children, by the labe
     { code: 'nav_item_hidden', path: '/privacy/' },
     { code: 'nav_item_not_page', href: DOC('GONE') },
   ]);
+});
+
+test('navMenu manual: a page listed after the page of its section goes in its submenu, in the order written', () => {
+  const ADDR = { ...ADDRESS, TEAM: '/about/team/', ANA: '/about/team/ana/', HIST: '/about/history/' };
+  const by = (l) => ADDR[l.fileId.replace(/x+$/, '')] || l.href;
+  const settings = { root: null, depth: 0, order: 'manual', items: ['HOME', 'ABOUT', 'TEAM', 'ANA', 'HIST', 'BLOG'].map(link) };
+  const { items } = navMenu({ settings, pages: PAGES, home: '/', addressOf: by });
+  assert.deepStrictEqual(shape(items), ['HOME', ['ABOUT', [['TEAM', ['ANA']], 'HIST']], 'BLOG'], 'the home is never a section; written order, not titles');
+  assert.deepStrictEqual(pagerLinks({ settings, pages: PAGES, home: '/', addressOf: by, current: '/about/history/' }).previous, { text: 'ANA', href: '/about/team/ana/' });
+});
+
+test('navMenu open current: only the submenus on the way to the current page stay open', () => {
+  const settings = { root: null, depth: 2, order: 'title', open: 'current', items: [] };
+  const at = (current) => shape(navMenu({ settings, pages: PAGES, home: '/', addressOf, current }).items);
+  assert.deepStrictEqual(at('/blog/'), ['About', 'Blog']);
+  assert.deepStrictEqual(at('/about/'), [['About', ['History', 'Team']], 'Blog']);
+  assert.deepStrictEqual(at('/about/team/ana/'), [['About', ['History', ['Team', ['Ana']]]], 'Blog']);
+  assert.deepStrictEqual(at(null), ['About', 'Blog']);
 });
 
 test('cellLinks: a link cell, links in rich text, nothing', () => {

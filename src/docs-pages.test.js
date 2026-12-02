@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, referenceIndex, variantLabel, WRITTEN } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, referenceIndex, variantLabel, WRITTEN } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -85,11 +85,11 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   const lines = [];
   const result = main(['--out', site], (l) => lines.push(l));
-  assert.strictEqual(result.written.length, entries.length + 3);
-  assert.deepStrictEqual(lines, [`${entries.length + 3} pages written`]);
+  assert.strictEqual(result.written.length, entries.length + 4);
+  assert.deepStrictEqual(lines, [`${entries.length + 4} pages written`]);
   fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
-  assert.strictEqual(lines[1], `${entries.length + 3} pages written, 1 removed`);
+  assert.strictEqual(lines[1], `${entries.length + 4} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
 });
 
@@ -120,7 +120,7 @@ test('referenceIndex and docsPages: the reference section links its pages, only 
   const index = referenceIndex([{ slug: 'reference/warnings', title: 'Warnings', description: 'All of them.' }]);
   assert.deepStrictEqual(index.content[2].ul[0], [{ link: 'Warnings', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Fwarnings.json' }, ': All of them.']);
   const slugs = docsPages(entries, t, { library: LIBRARY, messages: { 'editor.warning.a': 'A' } }).map((p) => p.slug);
-  assert.deepStrictEqual(slugs.slice(-3), ['reference/index', 'reference/site-settings', 'reference/warnings']);
+  assert.deepStrictEqual(slugs.slice(-4), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/warnings']);
 });
 
 test('settingsPage: every key of the site settings once, by the console group, with its label and default', () => {
@@ -133,4 +133,16 @@ test('settingsPage: every key of the site settings once, by the console group, w
   const unknown = settingsPage(['strange'], t).content;
   assert.deepStrictEqual(unknown.at(-2), { h2: 'Only in the file' });
   assert.deepStrictEqual(unknown.at(-1).rows[1], [{ text: 'strange' }, '', '', '']);
+});
+
+test('propertiesPage: every page property once with its dialog label and default, then meta tags', () => {
+  const { KEYS } = require('./page-settings');
+  const page = propertiesPage(KEYS, t);
+  const rows = page.content.find((b) => b.name === 'table').rows.slice(1);
+  assert.deepStrictEqual(rows.map((r) => r[0].text), KEYS);
+  assert.ok(rows.every((r) => r[2] && r[3]), 'every key says what to write and what empty means');
+  assert.strictEqual(rows.find((r) => r[0].text === 'og_image')[1], t('author.properties.ogImage'));
+  assert.strictEqual(rows.find((r) => r[0].text === 'doc_id')[1], '', 'not in the dialog');
+  assert.deepStrictEqual(propertiesPage(['odd'], t).content[2].rows[1], [{ text: 'odd' }, '', '', '']);
+  assert.match(JSON.stringify(page.content), /meta-author/);
 });

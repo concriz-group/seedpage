@@ -69,7 +69,7 @@ function main(argv = process.argv.slice(2), log = console.log) {
   if (!out) throw new Error('npm run docs -- --out <site folder> [--library <address>]');
   const t = cliTranslator({ locale: 'en', env: {} });
   const entries = siteCatalog({ components: siteComponents().components });
-  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS }), 'en');
+  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages, settingKeys: require('./site-settings').KEYS, propertyKeys: require('./page-settings').KEYS }), 'en');
   log(`${result.written.length} pages written${result.removed.length ? `, ${result.removed.length} removed` : ''}`);
   return result;
 }

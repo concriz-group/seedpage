@@ -79,6 +79,35 @@ const TEXTS = {
       ['Google', /google/],
     ],
     otherWarnings: 'Other',
+    properties: 'Page properties',
+    propertiesDescription: 'Every property of a page: what it does, what to write and what it is when left empty.',
+    propertiesIntro: 'A page\u2019s properties are in its Properties dialog, from the Pages section or the editor. They are kept beside the page, in content/page-settings: a Sheet on Google Drive, a JSON file in a folder or Git site, its properties tab as rows of key and value. A fragment has the same, in content/fragment-settings. A key SeedPage does not know is ignored with a warning.',
+    propertiesColumns: ['Key', 'In the dialog', 'What to write', 'When empty'],
+    propertyLabel: { template: 'template', description: 'description', date: 'date', tags: 'tags', noindex: 'noindex', canonical: 'canonical', og_image: 'ogImage', hide_in_navigation: 'hideInNavigation' },
+    propertyWrite: {
+      template: 'The name of a template of the site (conf/templates), such as page or article.',
+      description: 'One or two sentences that say what the page is about; about 155 characters at most.',
+      date: 'The content\u2019s own date, written YYYY-MM-DD: an article\u2019s or an event\u2019s. Lists sort by it.',
+      tags: 'Tags separated by commas, as their slugs in the tags list. Lists can filter by them.',
+      noindex: 'yes to ask search engines not to list the page. It stays published and linked.',
+      canonical: 'The address of the page this one repeats, when it does; search engines count that one.',
+      og_image: 'A file of content/assets or an https address, shown when the page is shared.',
+      hide_in_navigation: 'yes to leave the page out of menus. It stays published.',
+      doc_id: 'Written by SeedPage: which page file or Doc these properties belong to. Do not change it.',
+    },
+    propertyEmpty: {
+      template: 'page',
+      description: 'No description (a warning asks for one)',
+      date: 'The page\u2019s last change',
+      tags: 'No tags',
+      noindex: 'no',
+      canonical: 'The page\u2019s own address',
+      og_image: 'The page\u2019s first image, else the site\u2019s preview image',
+      hide_in_navigation: 'no',
+      doc_id: 'Found by the page\u2019s name',
+    },
+    metaTitle: 'Your own meta tags',
+    metaText: 'A key that starts with meta- becomes a meta tag of the page\u2019s head: meta-author with the value Ana Ruiz gives <meta name="author" content="Ana Ruiz">. Use it for tags SeedPage does not write itself, such as a site verification.',
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',
     settingsIntro: 'A site\u2019s settings are in the console\u2019s Settings section. They are kept in conf/site: a Sheet on Google Drive, conf/site.json in a folder or Git site, its site tab as rows of key and value. A key SeedPage does not know is ignored with a warning.',
@@ -230,6 +259,15 @@ function settingsPage(keys, t, { language = 'en' } = {}) {
   return { slug: 'reference/site-settings', title: x.settings, description: x.settingsDescription, content };
 }
 
+/** propertiesPage(keys, t, { language }) -> every key of a page's properties tab, and meta- keys */
+function propertiesPage(keys, t, { language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const label = (k) => (x.propertyLabel[k] ? t(`author.properties.${x.propertyLabel[k]}`) : '');
+  const rows = keys.map((k) => [{ text: k }, label(k), x.propertyWrite[k] || '', x.propertyEmpty[k] || '']);
+  const content = [{ p: x.propertiesIntro }, { h2: x.properties }, { name: 'table', rows: [x.propertiesColumns, ...rows] }, { h2: x.metaTitle }, { p: x.metaText }];
+  return { slug: 'reference/page-properties', title: x.properties, description: x.propertiesDescription, content };
+}
+
 /** referenceIndex(pages, { language }) -> the reference section's first page, linking each one */
 function referenceIndex(pages, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -240,7 +278,7 @@ function referenceIndex(pages, { language = 'en' } = {}) {
 /** docsPages(entries, t, options) -> the catalog and one page per component, fragments left out */
 function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
-  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), warningsPage(options.messages, options)] : [];
+  const reference = options.messages ? [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), warningsPage(options.messages, options)] : [];
   return [
     catalogPage(listed, t, options),
     ...listed.map((e) => componentPage(e, t, options)),
@@ -248,4 +286,4 @@ function docsPages(entries, t, options) {
   ];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, referenceIndex, variantLabel, TEXTS, WRITTEN };

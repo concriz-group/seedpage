@@ -383,4 +383,7 @@ Each round of the work adds a line here (newest last).
   per starter, read from the starters' English pages, fragments and templates). Still
   not published (101 pages built clean, Lighthouse 100): waiting on the home page and
   404 changes in the site folder. Next: the picture and the HTML of the example.
+- §4 item 8, part 2: component pages show the HTML their example writes, read from a
+  built component library (`npm run docs -- --library-dir`). Still not published. Next:
+  the picture of the example.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

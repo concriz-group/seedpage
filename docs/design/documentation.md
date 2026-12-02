@@ -329,4 +329,8 @@ Each round of the work adds a line here (newest last).
 
 - Phase 1: `steps` component done (feature 070).
 - Phase 1: annotated screenshots by script done (feature 071, `npm run docs:shots`), console
-  views listed; more screens are added as their pages are written. Next: docs generator.
+  views listed; more screens are added as their pages are written.
+- Phase 1: docs generator done (feature 072, `npm run docs -- --out <site>`): the English
+  component catalog (overview and 37 pages) is live at seedpage.uk/en/docs/components/.
+  Next: documentation texts per component and per warning.
+- To check: the publish panel shows the DNS "last step" even when the domain already works.

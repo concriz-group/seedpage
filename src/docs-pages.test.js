@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, variantLabel, WRITTEN } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, referenceIndex, variantLabel, WRITTEN } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -85,11 +85,11 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   const lines = [];
   const result = main(['--out', site], (l) => lines.push(l));
-  assert.strictEqual(result.written.length, entries.length);
-  assert.deepStrictEqual(lines, [`${entries.length} pages written`]);
+  assert.strictEqual(result.written.length, entries.length + 2);
+  assert.deepStrictEqual(lines, [`${entries.length + 2} pages written`]);
   fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
-  assert.strictEqual(lines[1], `${entries.length} pages written, 1 removed`);
+  assert.strictEqual(lines[1], `${entries.length + 2} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
 });
 
@@ -102,4 +102,23 @@ test('docs texts: every component has when to use it, when not and accessibility
   }
   const page = componentPage(entry('cards'), t, { library: LIBRARY });
   assert.deepStrictEqual(page.content.find((b) => b.ul).ul[0], [{ link: 'Teaser', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Fcomponents%2Fteaser.json' }]);
+});
+
+test('warningsPage: every warning once, by subject, the rest under Other', () => {
+  const messages = require('../locales/en.json').messages;
+  const page = warningsPage(messages);
+  const codes = page.content.filter((b) => b.name === 'table').flatMap((b) => b.rows.slice(1).map((r) => r[0].text));
+  const all = Object.keys(messages).filter((k) => k.startsWith('editor.warning.'));
+  assert.strictEqual(codes.length, all.length);
+  assert.strictEqual(new Set(codes).size, codes.length);
+  const odd = warningsPage({ 'editor.warning.zzz_strange': 'Odd {thing}.', 'editor.warning.missing_title': 'No title.', other: 'x' });
+  assert.deepStrictEqual(odd.content.filter((b) => b.h2).map((b) => b.h2), ['Pages and links', 'Other']);
+  assert.deepStrictEqual(odd.content.at(-1).rows[1], [{ text: 'zzz_strange' }, 'Odd {thing}.']);
+});
+
+test('referenceIndex and docsPages: the reference section links its pages, only when texts are given', () => {
+  const index = referenceIndex([{ slug: 'reference/warnings', title: 'Warnings', description: 'All of them.' }]);
+  assert.deepStrictEqual(index.content[2].ul[0], [{ link: 'Warnings', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Fwarnings.json' }, ': All of them.']);
+  const slugs = docsPages(entries, t, { library: LIBRARY, messages: { 'editor.warning.a': 'A' } }).map((p) => p.slug);
+  assert.deepStrictEqual(slugs.slice(-2), ['reference/index', 'reference/warnings']);
 });

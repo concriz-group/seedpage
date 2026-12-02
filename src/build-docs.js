@@ -18,7 +18,7 @@ const { siteComponents } = require('./component-specs');
 const { cliTranslator } = require('./cli');
 const { docsPages } = require('./docs-pages');
 
-const GENERATED = ['components'];
+const GENERATED = ['components', 'reference'];
 const LIBRARY = 'https://demo.seedpage.uk/library/components/';
 
 const id = (...parts) => crypto.createHash('sha256').update(parts.join(':')).digest('hex').slice(0, 12);
@@ -69,7 +69,7 @@ function main(argv = process.argv.slice(2), log = console.log) {
   if (!out) throw new Error('npm run docs -- --out <site folder> [--library <address>]');
   const t = cliTranslator({ locale: 'en', env: {} });
   const entries = siteCatalog({ components: siteComponents().components });
-  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY }), 'en');
+  const result = writeDocs(out, docsPages(entries, t, { language: 'en', library: arg('--library') || LIBRARY, messages: require('../locales/en.json').messages }), 'en');
   log(`${result.written.length} pages written${result.removed.length ? `, ${result.removed.length} removed` : ''}`);
   return result;
 }

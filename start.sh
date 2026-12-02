@@ -5,7 +5,7 @@
 cd "$(dirname "$0")" || exit 1
 pause() { printf '\nPress Enter to close. '; read -r _; }
 if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
-  echo "SeedPage needs Node.js 20 or later, with npm: https://nodejs.org"
+  echo "SeedPage needs Node.js 22 or later, with npm: https://nodejs.org"
   pause
   exit 1
 fi

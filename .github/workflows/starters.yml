@@ -49,9 +49,11 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # each repository through its own deploy key (secret DEPLOY_KEY_<NAME>); only what changed is committed
+  # each repository through its own deploy key (secret DEPLOY_KEY_<NAME>); only what changed is committed.
+  # On once the organization allows deploy keys and the repository variable SYNC_STARTER_REPOS is true.
   repos:
     needs: build
+    if: vars.SYNC_STARTER_REPOS == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

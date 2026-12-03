@@ -417,4 +417,8 @@ Each round of the work adds a line here (newest last).
   loaded) and `wizard-customize-github`; a screen may set its `height`, actions `gone`
   (wait until hidden) and `scroll`; a part outside the window gets no mark. Next: the
   wizard's pages (gallery, customize, then progress and done).
+- §2.3, part 2: "Create a site: pick a starter" (`sites/create`) and "Create a site: make
+  it yours" (`sites/customize`, with the GitHub options and their errors), annotated.
+  111 pages built clean, Lighthouse 100. Still not published. Next: the wizard's progress
+  and done steps (screens need a site really created, in the throwaway home).
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

@@ -141,7 +141,7 @@ content renders again.
 
 ## Phase 7: User Story 5 - Numbers before and after (Priority: P3)
 
-- [ ] T051 [US5] Compare the final numbers in specs/056-build-pieces/quickstart.md with SC-001 to SC-004; where a target is missed, record the measured cause beside it
+- [X] T051 [US5] (2026-12-03, quickstart.md: all met but SC-004 on the bench, whose posts all carry related lists) Compare the final numbers in specs/056-build-pieces/quickstart.md with SC-001 to SC-004; where a target is missed, record the measured cause beside it
 
 ---
 

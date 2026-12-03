@@ -70,8 +70,9 @@ folder.
    language: header change at 3000 pages 8 s -> 3 s, 36 s -> 7 s with a big menu). Keeping
    page content between builds is postponed (risk of stale pages for about 2 s at 3000
    pages); Phase 6 done 2026-12-03 (a page added, moved or removed rebuilds only the pages
-   whose menus, lists, links or switcher show it). Phases 7 and 8 (final numbers, docs) are
-   open (`specs/056-build-pieces/tasks.md`).
+   whose menus, lists, links or switcher show it). Phase 7 done 2026-12-03 (every target met
+   but SC-004 on the bench, whose posts all carry related lists). Phase 8 (docs) is open
+   (`specs/056-build-pieces/tasks.md`).
 5. **Packaging for non-technical people**: a single executable or a small status window,
    Node included, macOS signing, icon.
 6. **Google access for other people**: the "unverified app" screen

@@ -70,6 +70,26 @@ of that language watches it; on the starters a page outside menus and lists rebu
 Targets (spec SC-001 to SC-004): header change under 1 minute on Drive and under 10 s in a folder,
 page change under 5 s, new page outside a menu writes under 10 pages besides itself.
 
+## Final numbers against the targets (Phase 7, 2026-12-03)
+
+Bench of 3000 pages after Phases 4 to 6 (table above), the starters through
+src/build-equivalence.test.js and `npm run lighthouse`.
+
+| Target | Measured | Met |
+|---|---|---|
+| SC-001 header change on Drive under 1 minute (was 20 min of Google's limit) | 3.4 s building, 2 reads (0.4 s at the limit); publishing itself not timed | yes |
+| SC-002 header change in a folder under 10 s | 2.9 s (6.6 s with the blog's 1500-link menu, was 35.7 s) | yes |
+| SC-003 one page changed under 5 s | 0.2 s folder, 0.1 s Drive | yes |
+| SC-004 news page outside menus writes under 10 pages besides itself | blog starter: a post writes 8 others (posts list, home, the related lists of the 6 posts); a page outside menus and lists writes none. Bench: 1498 others | starters yes, bench no |
+| SC-005 nothing changed reads nothing from Google | 0 Docs read (Phase 4, kept Docs) | yes |
+| SC-006 every page equals a build from scratch | every starter, through every step of the sequence (fragment, page, page added, translation, moved, added in a folder, removed, settings) | yes |
+| SC-007 every starter at 100 | 40 pages at 100 in each category (2026-12-03) | yes |
+
+SC-004's miss on the bench is its content, not the build: every bench post carries a
+related-posts list over its whole language, and any of its 1500 posts may list the new one, so
+each is rebuilt. Knowing which related lists would really change needs each post's list resolved
+again, which is most of what rebuilding it costs (1.6 s for the 1499 pages).
+
 ## Guarantee
 
 ```bash

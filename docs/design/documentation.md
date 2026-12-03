@@ -523,3 +523,9 @@ Each round of the work adds a line here (newest last).
   toolbar does not have (it has Edit, Move up, Move down, Delete, Edit fragment or
   template, and Edit in Google Docs on Drive); the page describes what is there. Next: the
   component dialog.
+- 2026-12-03, §2.5 part 4: the component dialog (docs/editor/dialog), its tabs, items and
+  buttons. Found: 70 of the 95 style names the themes add have no label, so the Styles tab
+  showed them raw (cover, band-dark); a style without a label now shows its name made
+  readable (Cover, Band dark). For the owner: a theme cannot give its styles translated
+  labels; a place for them in the theme (theme.json or the theme's own locales) is still
+  to decide. Next: the dialog's field kinds, text first.

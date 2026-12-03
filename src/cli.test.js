@@ -16,6 +16,7 @@ test('parseBuildArgs reads every option, including --locale', () => {
   });
   assert.deepStrictEqual(parseBuildArgs([]), { out: 'dist' });
   assert.strictEqual(parseBuildArgs(['--watch']).watch, 60000);
+  assert.strictEqual(parseBuildArgs(['--folder', 'my-site']).folder, 'my-site');
 });
 
 test('parseAllArgs reads the sites file and --locale in any order', () => {

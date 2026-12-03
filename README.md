@@ -89,6 +89,7 @@ npm start              # SeedPage on this computer, in your browser (as AEM's qu
                        # or double-click start.command (macOS), start.bat (Windows), start.sh (Linux);
                        # settings of this computer in seedpage.env (see seedpage.env.example)
 node src/build-site.js --root <folderId> --out dist  # a site from the real Drive
+node src/build-site.js --folder <dir> --out dist     # a site kept in a folder or a Git checkout
 npm run migrate -- --root <folderId>                  # convert a site made before this model
 ```
 

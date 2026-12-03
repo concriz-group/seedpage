@@ -45,6 +45,7 @@ npm run wizard                                        # setup wizard in the brow
 npm start                                             # SeedPage on this computer, in the browser
 node src/mcp-bridge.js                                # stdio MCP bridge for AI agents (SEEDPAGE_HOME set)
 node src/build-site.js --root <folderId> --out dist   # real Drive
+node src/build-site.js --folder <dir> --out dist      # a folder or Git site
 node src/build-all.js sites.json                      # multi-site, see sites.example.json
 ```
 

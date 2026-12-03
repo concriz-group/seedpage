@@ -13,6 +13,7 @@ const FLAGS = {
 };
 const VALUES = {
   '--root': 'root',
+  '--folder': 'folder',
   '--out': 'out',
   '--credentials': 'credentials',
   '--branch': 'branch',

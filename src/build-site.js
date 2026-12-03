@@ -6,11 +6,13 @@
  *
  *   node src/build-site.js --demo            in-memory fake site, no credentials
  *   node src/build-site.js --root <folderId> real Drive
+ *   node src/build-site.js --folder <dir>    a site kept in a folder or a Git checkout
  */
 
 const path = require('path');
 const { build } = require('./pipeline');
 const { createDriveStore } = require('./drive-store');
+const { createFilesStore } = require('./files-store');
 const { writeFiles, writeState, readState } = require('./output-fs');
 const { formatReport } = require('./report');
 const { parseBuildArgs, cliTranslator, describeError, slowDownNotice } = require('./cli');
@@ -41,7 +43,7 @@ const args = parseBuildArgs(process.argv.slice(2));
 const t = cliTranslator({ locale: args.locale, env });
 
 async function main() {
-  if (!args.demo && !args.root) {
+  if (!args.demo && !args.root && !args.folder) {
     console.error(t('cli.build.usage'));
     process.exit(2);
   }
@@ -74,9 +76,8 @@ async function main() {
   }
 
   const started = Date.now();
-  const { drive, rootFolderId } = await makeDriveFromArgs(args);
   const { files, report, state } = await build({
-    store: createDriveStore({ drive, rootFolderId }),
+    store: args.folder ? createFilesStore({ dir: path.resolve(args.folder) }) : createDriveStore(await makeDriveFromArgs(args)),
     previousState,
     images: imagesOpt,
   });

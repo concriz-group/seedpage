@@ -672,5 +672,31 @@
       { "selector": "#create-missing", "name": "create" },
       { "selector": ".details", "name": "details" }
     ]
+  },
+  {
+    "id": "publish-first",
+    "path": "/#pages",
+    "height": 860,
+    "answers": {"/seedpage/api/publish": {"url": null, "host": null, "hosts": ["github-pages", "cloudflare-pages"], "cloudflare": {"connected": false}}},
+    "actions": [{"wait": ".publish__button"}, {"click": ".publish__button"}, {"wait": ".publish__panel"}],
+    "marks": [
+      { "selector": ".publish__button", "name": "button" },
+      { "selector": ".publish__panel > p >> nth=0", "name": "state" },
+      { "selector": ".publish__hosts", "name": "hosts" },
+      { "selector": ".publish__panel > p.publish__note", "name": "note" },
+      { "selector": ".publish__actions .button >> nth=1", "name": "publish" }
+    ]
+  },
+  {
+    "id": "publish-change",
+    "path": "/#settings",
+    "height": 860,
+    "answers": {"/seedpage/api/publish": {"url": "https://clear-accounts.github.io/", "host": "github-pages", "hosts": ["github-pages", "cloudflare-pages"], "cloudflare": {"connected": false}}},
+    "actions": [{"wait": ".settings__publishing"}, {"scroll": ".settings__publishing"}, {"click": ".settings__add .button >> nth=0"}, {"wait": ".publish__panel"}, {"click": ".publish__host:has-text('Cloudflare') input"}],
+    "marks": [
+      { "selector": ".publish__panel > p >> nth=0", "name": "where" },
+      { "selector": ".publish__host:has-text('Cloudflare')", "name": "other" },
+      { "selector": ".publish__panel > p.publish__note", "name": "note" }
+    ]
   }
 ]

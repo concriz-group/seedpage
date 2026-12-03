@@ -608,4 +608,10 @@ Each round of the work adds a line here (newest last).
   (a page's Languages, a page not translated yet). It documents what exists: the copy made
   from the console, translated in the editor or by an AI agent. Gaps against the plan: no
   side-by-side view, no marking a translation done, and a copy's links to pages still lead
-  to the source language's pages (only fragments are relinked). Next: §2.6 Publishing.
+  to the source language's pages (only fragments are relinked).
+
+  Part 19 (2026-12-03), Phase 5 begins: `docs/publishing` ("Publishing", in the side menu
+  after the page editor) with the Publish panel the first time; a second screenshot, the
+  panel switching hosts from Settings, is taken for the page on changing destination. The
+  panel's answers are given by the screens themselves, as the demo does not publish.
+  Next: GitHub Pages.

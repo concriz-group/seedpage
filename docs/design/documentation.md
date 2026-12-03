@@ -545,3 +545,9 @@ Each round of the work adds a line here (newest last).
   editor in the dialog: bold, italic and links on any words, headings, lists). The text
   fields page now shows its bar and its link form; the dialog's screenshot retaken. Next:
   choices, lists and code.
+- 2026-12-03, §2.5 part 8: choices, lists and code (docs/editor/choice-fields). Found: the
+  Navigation and Previous and next settings (depth, order, open submenus) were boxes to type
+  in, so a typo only showed as a build warning; they are now menus with labelled values. Two
+  hints of one field ran together on a line; each now has its own. Gap: no starter page has a
+  Code or Share component, so the code field is described without a screenshot. Next: fields
+  filled from a linked page (teaser).

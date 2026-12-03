@@ -658,3 +658,9 @@ Each round of the work adds a line here (newest last).
   components as tables, variants, keyed rows and rows in order, images and alt text, links
   to Docs, lists in cells, empty cells, the fragment table, container markers, named
   ranges, the warnings. Next: containers in a Doc.
+  Part 29 (2026-12-03): `docs/google/containers`: marker tables, two containers, simple and
+  nested (`container_mode`), a page's own group, each container warning and what to do.
+  Gap: the checker's fixes (`doc-check.js` offers them, `author-write.js fix` applies them)
+  have had no screen since the Chrome extension was removed: `checkPage` and `fix` are not
+  routed, so the page tells people to fix the Doc by hand from the Warnings list. Next: component
+  identity.

@@ -632,3 +632,8 @@ Each round of the work adds a line here (newest last).
   Part 23 (2026-12-03): `docs/publishing/own-domain` with the address setting and the end of
   a publish showing the DNS records (apex and subdomain, Cloudflare and other providers,
   HTTPS). Next: publishing from CI.
+  Part 24 (2026-12-03): `docs/publishing/ci` with GitHub Actions workflows that write the
+  pages where Publish does (docs/ of the pages repository): a GitHub site with everything
+  public, one with private sources (a fine-grained token), and a Drive site (a read-only
+  service account through Workload Identity Federation, on a schedule). Building a folder or
+  Git site from the command line needed `build-site --folder`, added. Next: what is published.

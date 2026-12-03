@@ -49,3 +49,8 @@ test('shotRecord: every mark in order, those not on screen marked as not shown',
     marks: [{ number: 1, name: 'x', selector: '#x', shown: false }, { number: 2, name: 'y', selector: '#y', shown: true }],
   });
 });
+
+test('checkScreens: a screen may name its app, the console or the list of sites', () => {
+  assert.deepStrictEqual(checkScreens([{ ...good, app: 'hub' }, { ...good, id: 'other', app: 'console' }]), []);
+  assert.deepStrictEqual(checkScreens([{ ...good, app: 'wizard' }]), ['screen console-pages: app is one of console, hub']);
+});

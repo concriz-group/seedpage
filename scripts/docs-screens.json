@@ -120,5 +120,43 @@
       { "selector": "#new-template", "name": "new-template" },
       { "selector": "#templates-browser .column__item", "name": "template" }
     ]
+  },
+  {
+    "id": "sites-list",
+    "app": "hub",
+    "path": "/",
+    "actions": [{ "wait": "#site-list tr" }],
+    "marks": [
+      { "selector": "#site-list tr .tree-title", "name": "site" },
+      { "selector": "#site-list tr td:nth-child(2) > span", "name": "kept-in" },
+      { "selector": "#site-list .hub__move", "name": "move" },
+      { "selector": "#site-list tr td:nth-child(3)", "name": "published-at" },
+      { "selector": "#site-list .hub__actions .icon-button", "name": "remove" },
+      { "selector": "#add-site", "name": "add" },
+      { "selector": "#create-site", "name": "create" },
+      { "selector": "#running", "name": "running" },
+      { "selector": "#shutdown", "name": "shut-down" },
+      { "selector": "#user", "name": "account" }
+    ]
+  },
+  {
+    "id": "sites-account",
+    "app": "hub",
+    "path": "/",
+    "actions": [{ "wait": "#site-list tr" }, { "click": "#user" }],
+    "marks": [
+      { "selector": "#user-menu", "name": "menu" }
+    ]
+  },
+  {
+    "id": "sites-add",
+    "app": "hub",
+    "path": "/",
+    "actions": [{ "wait": "#site-list tr" }, { "click": "#add-site" }],
+    "marks": [
+      { "selector": "#dialog-body input", "name": "address" },
+      { "selector": "#dialog-cancel", "name": "cancel" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
   }
 ]

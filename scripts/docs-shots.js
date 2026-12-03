@@ -3,7 +3,8 @@
 
 /**
  * The documentation's annotated screenshots: opens SeedPage's author interface on a starter
- * site in memory (src/author-demo.js), goes to each screen of scripts/docs-screens.json,
+ * site in memory (src/author-demo.js), or SeedPage itself on sample sites for the screens of
+ * the list of sites (`app: hub`), goes to each screen of scripts/docs-screens.json,
  * draws a numbered badge on each part the screen's page explains, and saves
  * <out>/<id>.png (twice the pixels) with <out>/<id>.json (the marks in order). Run again
  * when the interface changes.
@@ -14,10 +15,16 @@
  */
 
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { chromium } = require('playwright-core');
 const { checkScreens, placeMarks, shotRecord } = require('../src/docs-shots');
+const { loadStarter } = require('../src/starter-files');
+const { starterFolder, writeFolder } = require('../src/files-site');
+
+// the sites the list of sites shows: starters kept in a folder
+const HUB_SITES = [['restaurant', 'Bistro Verde'], ['blog', 'Field Notes']];
 
 const VIEWPORT = { width: 1280, height: 800 };
 const BADGE = 26;
@@ -44,6 +51,31 @@ function startDemo(starter) {
   });
 }
 
+// SeedPage itself (npm start) on a SeedPage home of its own with HUB_SITES; it prints its address with the key
+async function startHub() {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'seedpage-docs-hub-'));
+  const sites = [];
+  for (const [starter, name] of HUB_SITES) {
+    const folder = path.join(home, 'sites', starter);
+    const pkg = loadStarter(starter);
+    await writeFolder(folder, starterFolder(pkg, { images: pkg.photos }));
+    sites.push({ name, root: folder, folder, starter });
+  }
+  fs.writeFileSync(path.join(home, 'sites.json'), JSON.stringify({ sites }));
+  const child = spawn(process.execPath, [path.join(__dirname, '..', 'src', 'start.js'), '--no-open', '--locale', 'en'], { env: { ...process.env, SEEDPAGE_HOME: home }, stdio: ['ignore', 'pipe', 'inherit'] });
+  return new Promise((resolve, reject) => {
+    let out = '';
+    child.stdout.on('data', (d) => {
+      out += d;
+      const entry = out.match(/https?:\/\/\S+key=\S+/);
+      if (entry) resolve({ entry: entry[0], stop: () => { child.kill(); fs.rmSync(home, { recursive: true, force: true }); } });
+    });
+    child.on('exit', (code) => reject(new Error(`SeedPage stopped (${code})`)));
+  });
+}
+
+const STARTS = { console: (starter) => startDemo(starter), hub: () => startHub() };
+
 async function act(page, action) {
   if (action.click) await page.click(action.click);
   if (action.hover) await page.hover(action.hover);
@@ -69,7 +101,8 @@ function drawBadges({ placed, size }) {
     b.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;border-radius:50%;background:#d6336c;color:#fff;font:700 14px/${size}px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.4)`;
     layer.append(b);
   }
-  document.body.append(layer);
+  // an open modal dialog sits above the page, so its marks go inside it
+  (document.querySelector('dialog[open]') || document.body).append(layer);
 }
 
 async function shoot(page, origin, screen, out) {
@@ -96,21 +129,26 @@ async function main() {
   const errors = checkScreens(screens);
   if (errors.length) throw new Error(errors.join('\n'));
   fs.mkdirSync(out, { recursive: true });
-  const only = arg('--only');
-  const demo = await startDemo(arg('--starter', 'business'));
+  const wanted = screens.filter((s) => !arg('--only') || s.id === arg('--only'));
   const browser = await chromium.launch({ executablePath: chromePath() });
   try {
-    const page = await (await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 2, locale: 'en' })).newPage();
-    await page.goto(demo.entry);
-    const origin = new URL(page.url()).origin;
-    for (const screen of screens.filter((s) => !only || s.id === only)) {
-      const record = await shoot(page, origin, screen, out);
-      const hidden = record.marks.filter((m) => !m.shown).map((m) => m.name);
-      console.log(`${screen.id}${hidden.length ? `  not on screen: ${hidden.join(', ')}` : ''}`);
+    for (const app of [...new Set(wanted.map((s) => s.app || 'console'))]) {
+      const running = await STARTS[app](arg('--starter', 'business'));
+      try {
+        const page = await (await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 2, locale: 'en' })).newPage();
+        await page.goto(running.entry);
+        const origin = new URL(page.url()).origin;
+        for (const screen of wanted.filter((s) => (s.app || 'console') === app)) {
+          const record = await shoot(page, origin, screen, out);
+          const hidden = record.marks.filter((m) => !m.shown).map((m) => m.name);
+          console.log(`${screen.id}${hidden.length ? `  not on screen: ${hidden.join(', ')}` : ''}`);
+        }
+      } finally {
+        running.stop();
+      }
     }
   } finally {
     await browser.close();
-    demo.stop();
   }
 }
 

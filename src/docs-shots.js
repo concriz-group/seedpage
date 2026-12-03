@@ -8,6 +8,8 @@
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const ACTIONS = ['click', 'fill', 'hover', 'wait', 'press'];
+// where a screen is: a site's console (the author demo) or the list of sites (SeedPage started on sample sites)
+const APPS = ['console', 'hub'];
 
 function actionErrors(action, at) {
   const kinds = ACTIONS.filter((k) => k in (action || {}));
@@ -26,6 +28,7 @@ function checkScreens(list) {
     if (!ID.test(s?.id || '')) errors.push(`${at}: id is lowercase words joined by dashes`);
     else if (seen.has(s.id)) errors.push(`${at}: id used twice`);
     seen.add(s?.id);
+    if (s?.app !== undefined && !APPS.includes(s.app)) errors.push(`${at}: app is one of ${APPS.join(', ')}`);
     if (typeof s?.path !== 'string' || !s.path.startsWith('/')) errors.push(`${at}: path starts with /`);
     (s?.actions || []).forEach((a, j) => errors.push(...actionErrors(a, `${at} action ${j + 1}`)));
     if (!Array.isArray(s?.marks)) errors.push(`${at}: marks is a list`);
@@ -62,4 +65,4 @@ function shotRecord(screen, placed) {
   };
 }
 
-module.exports = { checkScreens, placeMarks, shotRecord };
+module.exports = { checkScreens, placeMarks, shotRecord, APPS };

@@ -580,3 +580,8 @@ Each round of the work adds a line here (newest last).
   widths that carry from the phone up, Hide here, container and fragment widths, what a style
   does instead), three screens. The plan's "reset" has no control in the product: a width is
   undone by dragging it back, which the page says. Next: Preview.
+- 2026-12-03, §2.5 part 14: docs/editor/preview (Preview mode, links in it, the site's
+  preview address, the building screen, who can see it), two screens. Product piece first:
+  nothing in the interface opened a page on its preview address (only the wizard's last
+  step did), so the page menu has See the preview in a new tab, through /seedpage/preview on
+  the author address, which hands over the key. Next: page properties, warnings, history.

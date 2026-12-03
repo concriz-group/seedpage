@@ -500,6 +500,10 @@ Each round of the work adds a line here (newest last).
   screen may now give the service's `answers` itself (Playwright routes), so the sync
   panel and a conflict are shot on the folder demo: `console-sync`, `console-sync-conflict`.
   Gaps seen: a conflict names the file (content/pages/en/index.json), not the page, and
-  cells by row and column, not by field. 128 pages built clean, Lighthouse 100. Next:
-  §2.5, the page editor tour.
+  cells by row and column, not by field. 128 pages built clean, Lighthouse 100. Published.
+  Publishing it found two service faults, both fixed: a route that threw stopped the whole
+  service (an async request handler with no catch); and a GitHub branch ref naming a commit
+  never fetched (an interrupted fetch) made every sync state throw. To check: the first
+  publish right after starting failed with only "could not publish", nothing in the log;
+  the second worked. Next: §2.5, the page editor tour.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

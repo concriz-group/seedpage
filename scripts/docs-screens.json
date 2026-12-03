@@ -292,6 +292,18 @@
     ]
   },
   {
+    "id": "console-settings-search",
+    "path": "/#settings",
+    "height": 900,
+    "actions": [{ "scroll": ".settings__group:nth-of-type(4)" }, { "fill": ".settings__group:nth-of-type(4) .field:nth-of-type(2) input", "value": "forum.example.com" }, { "fill": ".settings__group:nth-of-type(4) .field:nth-of-type(3) input", "value": "partner-shop.com, affiliate.example" }],
+    "marks": [
+      { "selector": ".settings__group:nth-of-type(4) .field:nth-of-type(1) select", "name": "generator" },
+      { "selector": ".settings__group:nth-of-type(4) .field:nth-of-type(2) input", "name": "nofollow" },
+      { "selector": ".settings__group:nth-of-type(4) .field:nth-of-type(3) input", "name": "sponsored" },
+      { "selector": "#settings-save", "name": "save" }
+    ]
+  },
+  {
     "id": "console-ai",
     "path": "/#agents",
     "actions": [],

@@ -46,6 +46,22 @@ SC-001 (header change on Drive under 1 minute) is met by kept Docs alone. The re
 is rendering every page; pieces (Phases 3, 5, 6) would cut that to a second or two and are
 postponed (owner's decision, 2026-11-29): rendering is cheap next to reading.
 
+After Phase 5 (pieces within a build), 2026-12-03, 3000 pages. Profiling the header change found
+`list-pages` checking each candidate against every page of its language (quadratic: 3.3 of the
+6.5 s); a set fixed it. Then the header and footer render once per language (4 pieces).
+
+| Build | Folder site | Fake Drive | Drive, kept |
+|---|---|---|---|
+| Full build | 2.9 s | 3.4 s | 3.9 s |
+| Header changed | 2.9 s | 3.3 s | 3.1 s (2 reads) |
+| Page changed | 0.2 s | 0.1 s | 0.1 s |
+| Page added | 2.9 s | 3.4 s | 3.1 s |
+
+With the blog's menu at depth 1 (1500 links on every page), the header change on the folder
+site went from 35.7 s to 6.6 s. The rest is resolving and rendering each page's own content
+(lists of 3000 pages on every post); keeping content pieces between builds would cut it to
+about a second and is postponed (tasks.md, Phase 5 status).
+
 Targets (spec SC-001 to SC-004): header change under 1 minute on Drive and under 10 s in a folder,
 page change under 5 s, new page outside a menu writes under 10 pages besides itself.
 

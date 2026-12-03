@@ -89,11 +89,18 @@ scripts off the menu has no mark and the switcher reaches the homes.
 **Independent Test**: on the generated site, change the header: the header renders once per
 language, no page Doc is read, every page equals a from-scratch build.
 
+2026-12-03 status: profiling the header change first found a quadratic lookup in list
+resolution (half the time); fixed. The pieces kept within a build (T031, T036, T039, T043 to
+T045) are done. Keeping page content between builds (T029, T030, T032 to T035, T037, T038,
+T040 to T042) is postponed: at 3000 pages it would save about 2 of the remaining 3 seconds,
+and needs each page's dependencies split between its content and its header and footer (the
+table of contents also anchors the footer's headings), a change with real risk of stale pages.
+
 ### Tests
 
 - [ ] T029 [P] [US1] Test the memory and file piece stores (`put(html) -> hash`, `get(hash)`, `keep(hashes)` deletes the rest; a missing or damaged file reads as absent) in src/piece-store.test.js
 - [ ] T030 [P] [US1] Test `fragmentKey` (changes with the fragment's stamp, its settings' stamp, the language, the resolved summary items it shows; equal otherwise) and `joinPage` (indents pieces into the shell, then runs `prioritizeFirstImage` and `outlineHeadings` over the joined body) in src/pieces.test.js
-- [ ] T031 [P] [US1] Test that components whose output depends on the page declare `pageBound: true` (breadcrumb, share, toc, and list-pages, teaser, carousel when relative to the current page) in src/components/namespace.test.js
+- [X] T031 [P] [US1] (2026-12-03: only `share` reads the page in its markup; the others' dependence on the page shows in their resolved block, which is the piece's key, see T039) Test that components whose output depends on the page declare `pageBound: true` (breadcrumb, share, toc, and list-pages, teaser, carousel when relative to the current page) in src/components/namespace.test.js
 - [ ] T032 [P] [US1] Test `cache.js` state version 2 (`pages`, `fragments`, `search`, `blocks`; a version 1 state plans a full build) in src/cache.test.js
 - [ ] T033 [US1] Test in src/pipeline-cache.test.js: after a header fragment change only the header piece is rendered (once per language), every page is joined again, no page Doc is read, and pages that do not show that fragment are not written
 - [ ] T034 [US1] Test in src/pipeline-cache.test.js that an edit to one page that is not a full build rewrites the search index and, for a new component type, the stylesheet (the bug found in research)
@@ -101,16 +108,16 @@ language, no page Doc is read, every page equals a from-scratch build.
 ### Implementation
 
 - [ ] T035 [P] [US1] Write src/piece-store.js (content-addressed `<state dir>/pieces/<hash>.html`; memory store for tests) and inject it from src/build-runner.js and src/build-site.js
-- [ ] T036 [P] [US1] Add `pageBound` to the registry entries of breadcrumb, share, toc, list-pages, teaser and carousel in src/components/*.js
+- [X] T036 [P] [US1] (2026-12-03: `share` only, as found by T031) Add `pageBound` to the registry entries of breadcrumb, share, toc, list-pages, teaser and carousel in src/components/*.js
 - [ ] T037 [US1] Move the shell of src/render.js into src/page-shell.js (html with lang and data-translations, head, assets, body class) and render the body from given pieces
 - [ ] T038 [US1] Write src/pieces.js: `fragmentKey`, `contentKey`, `joinPage({ shell, template, fragments, content })` with indentation and the two whole-body passes
-- [ ] T039 [US1] Resolve each fragment once per language per build in src/build-page.js unless it holds a `pageBound` component, and render it as a piece at depth 0
+- [X] T039 [US1] (2026-12-03, within a build: a template's fragment is resolved with each page as before, and rendered once per language, kept by the hash of its resolved content in `ctx.pieces`, render-nodes.js; exact by construction) Resolve each fragment once per language per build in src/build-page.js unless it holds a `pageBound` component, and render it as a piece at depth 0
 - [ ] T040 [US1] In src/pipeline.js: for each page, reuse its content pieces when its record's `inputs` are unchanged (no Doc read), render new fragment pieces by key, join, and write the page only when the joined HTML's pieces changed; keep per-page search entries and block types and rewrite the search index and stylesheet whenever one changed
 - [ ] T041 [US1] Extend `planBuild` and the state in src/cache.js to version 2 with `pages`, `fragments`, `search`, `blocks` as in data-model.md ("A page's content is rendered again when any `inputs` stamp changed, or when a summary block in it resolves to different items"; "Global changes ... clear `pages` and `fragments`")
 - [ ] T042 [US1] After each build keep only referenced pieces (`keep`) in src/pipeline.js
-- [ ] T043 [US1] Report pieces rendered and pages joined in the build report and the CLI line (`cli.build.pieces` in locales/en.json, locales/pt-BR.json, locales/es.json)
-- [ ] T044 [US1] Keep the author interface's renders (`annotate`, `only`, template and fragment previews) on the direct path, without the piece store, in src/pipeline.js
-- [ ] T045 [US1] Run `npm run bench:build` and record the numbers after pieces in specs/056-build-pieces/quickstart.md
+- [X] T043 [US1] (2026-12-03: `report.pieces`, `editor.report.pieces`, the CLI's report) Report pieces rendered and pages joined in the build report and the CLI line (`cli.build.pieces` in locales/en.json, locales/pt-BR.json, locales/es.json)
+- [X] T044 [US1] (2026-12-03: annotated renders get no piece map) Keep the author interface's renders (`annotate`, `only`, template and fragment previews) on the direct path, without the piece store, in src/pipeline.js
+- [X] T045 [US1] (2026-12-03) Run `npm run bench:build` and record the numbers after pieces in specs/056-build-pieces/quickstart.md
 
 **Checkpoint**: US1 shippable; comparison test green over demo and starters.
 

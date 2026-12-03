@@ -605,7 +605,12 @@
     "author.page.new": "Nova página",
     "author.page.properties": "Propriedades da página",
     "author.page.openDoc": "Abrir no Google Docs",
-    "author.page.warnings": "Esta página tem {count} avisos; veja o relatório do build.",
+    "author.page.warnings": {
+      "one": "Esta página tem {count} aviso; veja-o no menu da página.",
+      "other": "Esta página tem {count} avisos; veja-os no menu da página."
+    },
+    "author.page.showWarnings": "Avisos ({count})",
+    "author.warnings.title": "O que corrigir nesta página",
     "author.mode.edit": "Editar",
     "author.mode.layout": "Layout",
     "author.mode.preview": "Preview",

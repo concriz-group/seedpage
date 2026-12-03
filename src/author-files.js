@@ -18,10 +18,10 @@ function authorFiles(dir = DIR) {
   return Object.fromEntries(fs.readdirSync(dir).filter((f) => path.extname(f) in AUTHOR_TYPES).map((f) => [f, fs.readFileSync(path.join(dir, f), 'utf8')]));
 }
 
-/** authorTexts(lang, catalogs) -> { lang, messages, languages }: the interface's and the components' texts, in that language or its fallbacks; the languages it can be shown in, English first */
+/** authorTexts(lang, catalogs) -> { lang, messages, languages }: the interface's, the components' and the page warnings' texts, in that language or its fallbacks; the languages it can be shown in, English first */
 function authorTexts(lang, catalogs = CATALOGS) {
   const t = createTranslator({ catalogs, locale: lang });
-  const keys = Object.keys(catalogs.en.messages).filter((k) => k.startsWith('author.') || k.startsWith('component.'));
+  const keys = Object.keys(catalogs.en.messages).filter((k) => k.startsWith('author.') || k.startsWith('component.') || k.startsWith('editor.warning.'));
   return { lang: t.locale, messages: Object.fromEntries(keys.map((k) => [k, t.raw(k)])), languages: languageNames(shippedLanguages(catalogs)) };
 }
 

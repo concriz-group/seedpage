@@ -743,3 +743,9 @@ test('missingRequired: the required fields left empty, in order (a space alone i
   assert.deepStrictEqual(m.missingRequired(fields, {}), ['question', 'answer', 'image', 'link']);
   assert.deepStrictEqual(m.missingRequired(fields, { question: text('Q'), answer: text('A'), image: { kind: 'image', src: 'x' }, link: { kind: 'link', text: 'Go', href: '/x/' } }), []);
 });
+
+test('warningTexts: each warning of a page in words, with its details; a code without words is shown as it is', () => {
+  const t = (key, params) => (key === 'editor.warning.unclosed_container' ? `close ${params.container}` : key);
+  assert.deepStrictEqual(m.warningTexts([{ code: 'unclosed_container', container: 'band' }, { code: 'brand_new' }], t), ['close band', 'brand_new']);
+  assert.deepStrictEqual(m.warningTexts(undefined, t), []);
+});

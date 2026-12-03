@@ -185,6 +185,7 @@
       renderComponents();
       renderTree();
       renderFrame();
+      renderPageMenu();
       if (page.warnings.length) say(t('author.page.warnings', { count: page.warnings.length }), true);
     }, failed);
   }
@@ -334,6 +335,8 @@
         if (values) change(api.properties({ address: state.address, values: values }));
       });
     }));
+    // what the build found to fix on this page, in words
+    if (state.page && state.page.warnings.length) menu.appendChild(shell.menuItem(t('author.page.showWarnings', { count: state.page.warnings.length }), 'info', showWarnings));
     // the page's template, as AEM's page information offers it, whatever the advanced options
     menu.appendChild(shell.menuItem(t('author.page.editTemplate'), 'templates', function () {
       shell.go(model.editorUrl('template', state.page.template.name));
@@ -342,6 +345,11 @@
     menu.appendChild(shell.menuItem(t('author.page.openPreview'), 'eye', function () { window.open('/seedpage/preview?to=' + encodeURIComponent(state.address), '_blank', 'noopener'); }));
     if (hasDoc()) menu.appendChild(advancedOnly(shell.menuItem(t('author.page.openDoc'), 'doc', function () { window.open(state.page.page.docUrl, '_blank', 'noopener'); })));
     menu.appendChild(shell.menuItem(t('author.page.openConsole'), 'sites', function () { shell.go('/#pages'); }));
+  }
+
+  function showWarnings() {
+    var list = node('ul', { className: 'warnings' }, model.warningTexts(state.page.warnings, t).map(function (line) { return node('li', { text: line }); }));
+    dialogs.open(t('author.warnings.title'), [{ label: '', content: [list] }], function () { return true; }, { small: true });
   }
 
   function panelTab(which) {

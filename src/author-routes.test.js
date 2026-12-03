@@ -151,6 +151,7 @@ test('authorFiles and authorTexts: the interface\'s files; its texts in a langua
   const pt = authorTexts('pt-BR');
   assert.strictEqual(pt.messages['author.mode.edit'], 'Editar');
   assert.ok(pt.messages['component.teaser.purpose']);
+  assert.match(pt.messages['editor.warning.missing_alt'], /imagem/, 'the warnings of a page, in words');
   assert.ok(!('site.search.label' in pt.messages));
   assert.strictEqual(authorTexts('de').messages['author.mode.edit'], 'Edit');
   assert.deepStrictEqual(authorTexts('en', { 'pt-BR': { messages: {} }, en: { messages: {} }, es: { messages: {} } }).languages, [{ tag: 'en', name: 'English' }, { tag: 'es', name: 'Español' }, { tag: 'pt-BR', name: 'Português' }], 'the interface in every language SeedPage is translated into');

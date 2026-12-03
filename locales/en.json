@@ -605,7 +605,12 @@
     "author.page.new": "New page",
     "author.page.properties": "Page properties",
     "author.page.openDoc": "Open in Google Docs",
-    "author.page.warnings": "This page has {count} warnings; see the build report.",
+    "author.page.warnings": {
+      "one": "This page has {count} warning; see it in the page menu.",
+      "other": "This page has {count} warnings; see them in the page menu."
+    },
+    "author.page.showWarnings": "Warnings ({count})",
+    "author.warnings.title": "What to fix on this page",
     "author.mode.edit": "Edit",
     "author.mode.layout": "Layout",
     "author.mode.preview": "Preview",

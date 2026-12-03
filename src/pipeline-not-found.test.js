@@ -36,3 +36,27 @@ test('not found: a base path reaches /404.html like every page', async () => {
   const out = await buildOf(pkg([page('index', 'Home')], [['domain', 'https://example.github.io/mini']]));
   assert.match(file(out, '/404.html'), /href="\/mini\/styles\.css"/);
 });
+
+test('not found: when the site\'s own page goes, an ordinary build writes the default one again', async () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const { createFilesStore } = require('./files-store');
+  const { starterFolder, writeFolder } = require('./files-site');
+  const { build } = require('./pipeline');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'seedpage-404-'));
+  try {
+    let n = 0;
+    await writeFolder(dir, starterFolder(pkg([page('index', 'Home'), page('about', 'About'), page('404', 'Lost')]), { newId: () => `id${(n += 1)}` }));
+    const run = (previousState) => build({ store: createFilesStore({ dir }), images: { enabled: false }, previousState });
+    const first = await run();
+    assert.match(file(first, '/404.html'), /Lost/);
+    fs.rmSync(path.join(dir, 'content', 'pages', '404.json'));
+    const next = await run(first.state);
+    assert.strictEqual(next.report.full, false);
+    assert.deepStrictEqual(next.report.removed, ['/404/']);
+    assert.doesNotMatch(file(next, '/404.html'), /Lost/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

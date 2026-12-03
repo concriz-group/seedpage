@@ -165,6 +165,10 @@ test('content types: each model\'s complete items as /data/<model>.json', async 
   assert.strictEqual(html(again, '/data/event.json'), undefined);
   const edited = await buildItems({ previousState: out.state, files: touched(ID.BLUES) });
   assert.ok(html(edited, '/data/event.json'));
+  // an item's file gone: an ordinary build, the list without it
+  const removed = await buildItems({ previousState: out.state, files: Object.fromEntries(Object.entries(items.site.files).map(([folder, list]) => [folder, list.filter((f) => f.id !== ID.BLUES)])) });
+  assert.strictEqual(removed.report.full, false);
+  assert.deepStrictEqual(JSON.parse(html(removed, '/data/event.json')).map((d) => d.slug), ['jazz-festival', 'old-gig']);
 });
 
 test('content types: a model without a channel here still publishes its items; a collection of its name gives way', async () => {

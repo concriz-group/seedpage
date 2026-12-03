@@ -23,3 +23,17 @@ for (const name of listStarters()) {
     }
   });
 }
+
+test('build equivalence: a page added or moved rebuilds the pages that show it, not the whole site', async () => {
+  const steps = Object.fromEntries((await buildSequence(loadStarter('blog'))).map((s) => [s.step, s]));
+  // outside every menu and list: only itself
+  assert.deepStrictEqual(steps['page added'].built, ['/en/added/']);
+  // its translation names it in its switcher and head
+  assert.deepStrictEqual(steps['translation added'].built, ['/en/added/', '/pt-br/added/']);
+  assert.deepStrictEqual(steps['page moved'].built, ['/en/moved/', '/pt-br/added/']);
+  // a post: the posts list, the home's latest posts and the posts' related lists, never the about page
+  const post = steps['page added in a folder'];
+  assert.strictEqual(post.full, false);
+  assert.ok(post.built.includes('/en/posts/') && post.built.includes('/en/posts/added/'), post.built.join(' '));
+  assert.ok(!post.built.includes('/en/about/') && !post.built.some((p) => p.startsWith('/pt-br/')), post.built.join(' '));
+});

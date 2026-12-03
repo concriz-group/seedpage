@@ -43,6 +43,9 @@ function steps(dir, language) {
   const pages = path.join(dir, 'content', 'pages', language);
   const fragments = path.join(dir, 'content', 'fragments', language);
   const page = firstJson(pages);
+  const all = path.join(dir, 'content', 'pages');
+  const folder = fs.readdirSync(pages).map((name) => path.join(pages, name)).find((dir) => fs.statSync(dir).isDirectory() && firstJson(dir));
+  const otherLanguages = fs.readdirSync(all).filter((name) => name !== language && fs.statSync(path.join(all, name)).isDirectory()).map((name) => path.join(all, name));
   return [
     ['fragment text', () => {
       const file = path.join(fragments, firstJson(fragments));
@@ -53,7 +56,20 @@ function steps(dir, language) {
       writeJson(file, changeText(readJson(file)));
     }],
     ['page added', () => fs.copyFileSync(path.join(pages, page), path.join(pages, 'added.json'))],
-    ['page removed', () => fs.rmSync(path.join(pages, 'added.json'))],
+    // the same page in another language: the first one's switcher and head now name it
+    ['translation added', () => {
+      for (const other of otherLanguages) fs.copyFileSync(path.join(pages, page), path.join(other, 'added.json'));
+    }],
+    ['page moved', () => fs.renameSync(path.join(pages, 'added.json'), path.join(pages, 'moved.json'))],
+    // inside a folder a list or a submenu may show (a blog's posts)
+    ['page added in a folder', () => {
+      if (folder) fs.copyFileSync(path.join(folder, firstJson(folder)), path.join(folder, 'added.json'));
+    }],
+    ['page removed', () => {
+      fs.rmSync(path.join(pages, 'moved.json'));
+      if (folder) fs.rmSync(path.join(folder, 'added.json'));
+      for (const other of otherLanguages) fs.rmSync(path.join(other, 'added.json'));
+    }],
     ['page settings', () => {
       const file = path.join(dir, 'content', 'page-settings', language, page);
       const settings = fs.existsSync(file) ? readJson(file) : { properties: [['key', 'value']] };
@@ -66,7 +82,7 @@ function steps(dir, language) {
 const asMap = (files) => new Map(files.map((f) => [f.path, Buffer.isBuffer(f.content) ? f.content : Buffer.from(String(f.content))]));
 
 /**
- * buildSequence(pkg, { language }) -> [{ step, scratch: Map(path -> Buffer), incremental: Map }]
+ * buildSequence(pkg, { language }) -> [{ step, scratch: Map(path -> Buffer), incremental: Map, full, built: [address] }]
  * the first entry is the first build (both from scratch).
  */
 async function buildSequence(pkg, { language = 'en' } = {}) {
@@ -84,7 +100,7 @@ async function buildSequence(pkg, { language = 'en' } = {}) {
       kept = next.report.full ? asMap(next.files) : new Map([...kept, ...asMap(next.files)]);
       for (const page of next.report.removed || []) kept.delete(`${page}index.html`);
       state = next.state;
-      out.push({ step: name, scratch: asMap((await run()).files), incremental: kept });
+      out.push({ step: name, scratch: asMap((await run()).files), incremental: kept, full: next.report.full, built: next.report.pages.map((p) => p.path).sort() });
     }
     return out;
   } finally {

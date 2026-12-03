@@ -138,8 +138,6 @@ async function build({
     ...context.theme.externals,
     'base-path': { md5: applyBasePath ? basePath || '/' : 'site-paths' },
     ...(codeVersion ? { 'cms-code': { md5: codeVersion } } : {}),
-    // menus, switchers and lists show the site's pages: adding or removing one rebuilds every page
-    'site-pages': { md5: hash(pages.map((p) => p.address).sort()) },
     ...(ownFavicon ? { favicon: { md5: ownFavicon.stamp } } : {}),
     'component-templates': { md5: templatesStamp([...themeSources, ...themeScripts(context.theme.theme)], []) },
   };
@@ -296,6 +294,33 @@ async function build({
   const pageIdAt = new Map(languages.pages.map((p) => [p.address, p.fileId]));
   const pageAddresses = new Set(['/', ...languages.pages.map((p) => p.address)]);
   const localId = (id, tag) => pageIdAt.get(languages.localize(siteMap.byId[id]?.path || '', tag)) || id;
+  const pageById = new Map(languages.pages.map((p) => [p.fileId, p]));
+  // a page watches its translations (its place in every language), the levels above it, and the
+  // pages it links to: where they are, and their translations
+  const watchesOf = (page) => {
+    const home = languages.languageOf(page)?.prefix || '/';
+    const levels = page.address.slice(home.length).split('/').filter(Boolean).map((_, i, parts) => `a:${home}${parts.slice(0, i).map((part) => `${part}/`).join('')}`);
+    const found = new Set([`l:${page.local}`, ...levels]);
+    const linked = (id) => {
+      const target = id && siteMap.byId[id];
+      if (target?.kind !== 'page') return;
+      found.add(`f:${id}`);
+      const shown = pageById.get(id);
+      if (shown) found.add(`l:${shown.local}`);
+    };
+    return {
+      lookUp: (value, idOrWatch) => {
+        if (String(idOrWatch || '').startsWith('p:')) found.add(idOrWatch);
+        else linked(idOrWatch);
+        return value;
+      },
+      byId: (map) => new Proxy(map, { get: (target, id) => {
+        if (typeof id === 'string') linked(id);
+        return target[id];
+      } }),
+      list: (more = []) => [...new Set([...found, ...more])],
+    };
+  };
   // the levels above a page, titled as the breadcrumb component titles them
   const trailOf = async (page, prefix) => {
     const summaries = await loadSummaries();
@@ -395,6 +420,8 @@ async function build({
   const files = [];
   const builtDeps = {};
   const builtSummaryDeps = {};
+  // what each page shows of the site's set of pages (cache.js): a page added there rebuilds it
+  const builtWatches = {};
   const blocksUsed = new Set();
   const builtSearch = {};
   const builtBlocks = {};
@@ -411,6 +438,7 @@ async function build({
       parsed = page.item ? null : await readDoc(page.fileId);
     } catch (err) {
       report.warnings.push({ page: page.address, fileId: page.fileId, code: 'unreadable_page', detail: err.message });
+      builtWatches[page.fileId] = [];
       continue;
     }
     let own;
@@ -418,6 +446,7 @@ async function build({
       own = await settingsOf(page);
     } catch (err) {
       report.warnings.push({ page: page.address, fileId: page.fileId, code: 'unreadable_page', detail: err.message });
+      builtWatches[page.fileId] = [];
       continue;
     }
     if (own.item) {
@@ -428,12 +457,28 @@ async function build({
         if (!plan.full && !report.removed.includes(page.address)) report.removed.push(page.address);
         builtSearch[page.fileId] = null;
         builtBlocks[page.fileId] = [];
+        builtWatches[page.fileId] = [];
         continue;
       }
       const image = own.item.image;
       parsed = { title: own.item.title, blocks: own.item.blocks, images: [...(image ? [image] : []), ...own.item.images], links: [], warnings: [] };
     }
-    const site = { loadFragment, loadCollection, loadSummaries, summaryList, itemRef, byIdFor, addressOf, localId, pageIdAt, assets: siteMap.assets, logo, t, today: now.toISOString().slice(0, 10) };
+    const watching = watchesOf(page);
+    const site = {
+      loadFragment,
+      loadCollection,
+      loadSummaries,
+      summaryList,
+      itemRef: (model, slug, tag) => watching.lookUp(itemRef(model, slug, tag), `p:${languageOf(tag).prefix}`),
+      byIdFor: (tag) => watching.byId(byIdFor(tag)),
+      addressOf: (link, tag) => watching.lookUp(addressOf(link, tag), link.fileId || fileIdFromUrl(link.href)),
+      localId: (id, tag) => watching.lookUp(localId(id, tag), id),
+      pageIdAt,
+      assets: siteMap.assets,
+      logo,
+      t,
+      today: now.toISOString().slice(0, 10),
+    };
     const built = await buildPage({ page, parsed, settings: own, context, site });
     let { tree } = built;
     const pageWarnings = [
@@ -491,6 +536,7 @@ async function build({
     titles.push({ path: page.address, title: parsed.title, language: page.language });
     builtDeps[page.fileId] = [...new Set([...(own.entry ? [own.entry.fileId] : []), ...(page.item ? [page.fileId] : []), ...built.deps, ...shownAssets, ...built.deps.map((id) => fragmentSettingsIds.get(id)).filter(Boolean)])];
     builtSummaryDeps[page.fileId] = [...new Set([...built.summaryDeps, ...trail.deps])];
+    builtWatches[page.fileId] = watching.list(built.watches);
     report.pages.push({ path: page.address, warnings: pageWarnings.length });
     for (const w of pageWarnings) report.warnings.push({ page: page.address, fileId: page.fileId, ...w });
   }
@@ -544,8 +590,9 @@ async function build({
     if (ownFavicon) files.push({ path: ownFavicon.href, content: await store.bytes(ownFavicon.fileId), binary: true });
     files.push(...context.theme.published.files, ...clientFiles.files, ...componentScripts.files);
     if (languages.multilingual) files.push({ path: '/index.html', content: rootRedirect(settings.homePage) });
-    if (!pages.some((p) => isNotFound(p) && p.language === mainTag)) files.push({ path: '/404.html', content: defaultNotFound({ name: settings.name, languages: languages.languages, favicon, translate: translatorFor }) });
   }
+  // also when the site's own not-found page goes
+  if (wholeSite && !pages.some((p) => isNotFound(p) && p.language === mainTag)) files.push({ path: '/404.html', content: defaultNotFound({ name: settings.name, languages: languages.languages, favicon, translate: translatorFor }) });
   // the lists of the site's pages, again whenever a page's title, description or date may have changed
   if (wholeSite && !noindex) {
     await loadSummaries();
@@ -560,7 +607,8 @@ async function build({
   if (only || preview) return { files, siteMap, state: previousState, report, context, basePath };
 
   // each model's complete items as JSON, again whenever one of its pages is rebuilt
-  const modelFiles = await modelData({ context, siteMap, pages, toBuild, full: plan.full, itemOf, readDoc });
+  // an item's page gone: its model's list without it
+  const modelFiles = await modelData({ context, siteMap, pages, toBuild, full: plan.full || plan.removed.length > 0, itemOf, readDoc });
   files.push(...modelFiles.files);
   for (const w of modelFiles.warnings) report.warnings.push({ scope: 'site', ...w });
 
@@ -576,6 +624,7 @@ async function build({
   const state = nextState(cacheMap, previousState, builtDeps, new Date(), {
     externals,
     summaryDeps: builtSummaryDeps,
+    watches: builtWatches,
     summaries: hashesOf(summaries),
     summaryData: Object.fromEntries(summaries),
     search: builtSearch,

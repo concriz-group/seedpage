@@ -167,7 +167,7 @@ async function buildPage({ page, parsed, settings, context, site }) {
   tree = resolveToc(tree);
   tree = resolveLinks(tree, site.byIdFor(page.language));
   warnings.push(...tree.warnings);
-  return { tree: { ...tree, warnings }, template, deps: [...fragments.deps, ...people.deps, ...data, ...refs], summaryDeps: [...(tree.summaryDeps || []), ...shownPages(tree, site.pageIdAt)] };
+  return { tree: { ...tree, warnings }, template, deps: [...fragments.deps, ...people.deps, ...data, ...refs], summaryDeps: [...(tree.summaryDeps || []), ...shownPages(tree, site.pageIdAt)], watches: tree.watches || [] };
 }
 
 module.exports = { buildPage, fragmentTree };

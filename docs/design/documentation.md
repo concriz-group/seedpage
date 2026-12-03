@@ -654,3 +654,7 @@ Each round of the work adds a line here (newest last).
   role (Viewer on the site, Editor on content for editors), `npm run google -- create`.
   Gap: the plan said editors of content publish, but publishing is decided by access to the
   host, not by Drive (`rightsFolderId` is mapped and unused). Next: writing a page in Docs.
+  Part 28 (2026-12-03): `docs/google/write-page`: the Doc's name and Heading 1, text,
+  components as tables, variants, keyed rows and rows in order, images and alt text, links
+  to Docs, lists in cells, empty cells, the fragment table, container markers, named
+  ranges, the warnings. Next: containers in a Doc.

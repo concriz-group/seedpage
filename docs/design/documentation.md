@@ -570,3 +570,9 @@ Each round of the work adds a line here (newest last).
   after the Pages fix was GitHub refusing the site's git push (GitPushError) when another
   push had moved the branch a moment before; a refused push now brings GitHub's commits in
   and is sent again, as one found behind already was. Next: containers.
+- 2026-12-03, §2.5 part 12: docs/editor/containers (the template's open containers in the
+  Content tree, a container of the page's own in nested mode, its styles, policies, the Doc's
+  markers), with three screens of the business FAQ page. Two product fixes on the way: the
+  page Container now sits under Layout with a purpose (it was under This site, blank), and
+  removing a page container takes its closing marker too, keeping what it held (it left the
+  marker behind, with a warning on the page). Next: Layout mode.

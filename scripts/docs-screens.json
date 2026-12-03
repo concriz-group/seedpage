@@ -225,5 +225,44 @@
       { "selector": "#new-tab", "name": "new-tab" },
       { "selector": "#another", "name": "another" }
     ]
+  },
+  {
+    "id": "sites-move",
+    "app": "hub",
+    "path": "/",
+    "height": 1000,
+    "actions": [{ "wait": "#site-list tr" }, { "click": "#site-list .hub__move" }, { "wait": "#dialog-body" }],
+    "marks": [
+      { "selector": "#dialog-body label:has(input[value=git])", "name": "to-github" },
+      { "selector": "#dialog-body label:has(input[value=private])", "name": "private" },
+      { "selector": "#dialog-body label:has(input[value=public])", "name": "public" },
+      { "selector": "#dialog-body .hub__move-git input[type=text]", "name": "owner" },
+      { "selector": "#dialog-body .hub__move-git .field:nth-of-type(2) input", "name": "sources" },
+      { "selector": "#dialog-body .hub__move-git .field:nth-of-type(3) input", "name": "pages" },
+      { "selector": "#dialog-body label:has(input[value=drive])", "name": "to-drive" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
+  },
+  {
+    "id": "sites-remove",
+    "app": "hub",
+    "path": "/",
+    "actions": [{ "wait": "#site-list tr" }, { "click": "#site-list .hub__actions .icon-button" }, { "wait": "#dialog-body" }],
+    "marks": [
+      { "selector": "#dialog-body label:has(input[value=list])", "name": "list" },
+      { "selector": "#dialog-body label:has(input[value=delete])", "name": "delete" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
+  },
+  {
+    "id": "sites-deleted",
+    "app": "hub",
+    "path": "/",
+    "actions": [{ "wait": "#site-list tr" }, { "click": "#site-list .hub__actions .icon-button" }, { "wait": "#dialog-body" }, { "click": "#dialog-body input[value=delete]" }, { "click": "#dialog-done" }, { "wait": "#removed-list li" }],
+    "marks": [
+      { "selector": "#removed .hub__trash-title", "name": "deleted" },
+      { "selector": "#removed-list li .button:not(.hub__danger)", "name": "restore" },
+      { "selector": "#removed-list li .hub__danger", "name": "delete-now" }
+    ]
   }
 ]

@@ -518,3 +518,8 @@ Each round of the work adds a line here (newest last).
   canvas with `#frame >> internal:control=enter-frame >> ...`). The blue line of a drag in
   progress is described, not shown: a native drag into the canvas does not happen under
   Playwright. Next: the component toolbar.
+- 2026-12-03, §2.5 part 3: the component toolbar (docs/editor/toolbar), with a selected
+  component and a locked one. Gap: the plan names Duplicate and Select parent, which the
+  toolbar does not have (it has Edit, Move up, Move down, Delete, Edit fragment or
+  template, and Edit in Google Docs on Drive); the page describes what is there. Next: the
+  component dialog.

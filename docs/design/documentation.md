@@ -558,3 +558,8 @@ Each round of the work adds a line here (newest last).
   publish gave up on the first failed build; it now asks Pages to build again (twice at
   most). A publish failure with no known cause is now written to SeedPage's log. Next: the
   Styles tab, required fields and errors.
+- 2026-12-03, §2.5 part 10: required fields (docs/editor/required-fields). Found: the
+  component dialog ignored the fields a component marks required, so Done saved a Title with
+  no title or an accordion item with no answer; required fields now say Required, and Done
+  waits until they are filled (a field the linked page fills is not missing). The Styles tab
+  is already on the dialog page. Next: the text between components.

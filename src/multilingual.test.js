@@ -41,11 +41,12 @@ const run = () => {
 };
 const html = (out, path) => out.files.find((f) => f.path === path)?.content;
 
-test('languages: each language under its prefix; the root leads to the home page; stray pages warn', async () => {
+test('languages: each language under its prefix; the root shows the home page; stray pages warn', async () => {
   const out = await run();
   const paths = out.files.map((f) => f.path);
   for (const p of ['/en/index.html', '/en/about/index.html', '/pt-br/index.html', '/pt-br/about/index.html']) assert.ok(paths.includes(p), p);
-  assert.match(html(out, '/index.html'), /<meta http-equiv="refresh" content="0; url=\/en\/">/);
+  assert.strictEqual(html(out, '/index.html'), html(out, '/en/index.html'), 'no redirect page flashes before the home page');
+  assert.match(html(out, '/index.html'), /<link rel="canonical" href="https:\/\/senda\.example\/en\/">/);
   assert.match(html(out, '/pt-br/index.html'), /<html lang="pt-BR"[ >]/);
   assert.deepStrictEqual(out.report.warnings.filter((w) => /outside_language/.test(w.code)).map((w) => [w.code, w.path]), [['page_outside_language', 'index'], ['fragment_outside_language', 'footer']]);
 });
@@ -71,8 +72,17 @@ test('languages: hreflang alternates, a search index per language and a sitemap 
   assert.match(html(out, '/sitemap.xml'), /<xhtml:link rel="alternate" hreflang="pt-BR" href="https:\/\/senda\.example\/pt-br\/about\/"\/>/);
 });
 
-test('languages: home_page sets where the root leads', async () => {
-  const site = driveSite({ ...SPEC, conf: { ...SPEC.conf, site: { site: [...SPEC.conf.site.site, ['home_page', '/pt-br/']] } } });
-  const out = await build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }), images: { enabled: false } });
-  assert.match(html(out, '/index.html'), /url=\/pt-br\//);
+const runWithHome = (homePage) => {
+  const site = driveSite({ ...SPEC, conf: { ...SPEC.conf, site: { site: [...SPEC.conf.site.site, ['home_page', homePage]] } } });
+  return build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }), images: { enabled: false } });
+};
+
+test('languages: home_page sets which page the root shows', async () => {
+  const out = await runWithHome('/pt-br/');
+  assert.strictEqual(html(out, '/index.html'), html(out, '/pt-br/index.html'));
+});
+
+test('languages: a home_page that is no page of the site leaves the root leading there', async () => {
+  const out = await runWithHome('/elsewhere/');
+  assert.match(html(out, '/index.html'), /<meta http-equiv="refresh" content="0; url=\/elsewhere\/">/);
 });

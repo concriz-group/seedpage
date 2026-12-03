@@ -528,6 +528,8 @@ async function build({
     // the author interface shows links as written
     files.push({ path: `${page.address}index.html`, content: annotate ? html : addRelations(html, links) });
     if (!annotate && isNotFound(page) && page.language === mainTag) files.push({ path: '/404.html', content: addRelations(html, links) });
+    // the root of a site in several languages shows its home page: a redirect page would flash first
+    if (!annotate && languages.multilingual && page.address === settings.homePage) files.push({ path: '/index.html', content: addRelations(html, links) });
     for (const file of assets.files) {
       if (!bundlesWritten.has(file.path)) files.push(file);
       bundlesWritten.add(file.path);
@@ -589,7 +591,7 @@ async function build({
     files.push(...platformFiles(hosts));
     if (ownFavicon) files.push({ path: ownFavicon.href, content: await store.bytes(ownFavicon.fileId), binary: true });
     files.push(...context.theme.published.files, ...clientFiles.files, ...componentScripts.files);
-    if (languages.multilingual) files.push({ path: '/index.html', content: rootRedirect(settings.homePage) });
+    if (languages.multilingual && !pages.some((p) => p.address === settings.homePage)) files.push({ path: '/index.html', content: rootRedirect(settings.homePage) });
   }
   // also when the site's own not-found page goes
   if (wholeSite && !pages.some((p) => isNotFound(p) && p.language === mainTag)) files.push({ path: '/404.html', content: defaultNotFound({ name: settings.name, languages: languages.languages, favicon, translate: translatorFor }) });

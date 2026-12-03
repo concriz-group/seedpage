@@ -426,4 +426,8 @@ Each round of the work adds a line here (newest last).
   "Put it online" step is not on a folder site, so its screen waits for Phase 5
   (publishing). 112 pages built clean, Lighthouse 100. Still not published. Next: moving
   and removing a site, then the errors of the list and the wizard.
+- §2.3, part 4: "Move or remove a site" (`sites/move-remove`), with screens `sites-move`,
+  `sites-remove` and `sites-deleted`: moving to GitHub or Drive, removing, deleting,
+  restoring and deleting for good. 113 pages built clean, Lighthouse 100. Still not
+  published. Next: the errors of the list and the wizard.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

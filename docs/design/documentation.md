@@ -421,4 +421,9 @@ Each round of the work adds a line here (newest last).
   it yours" (`sites/customize`, with the GitHub options and their errors), annotated.
   111 pages built clean, Lighthouse 100. Still not published. Next: the wizard's progress
   and done steps (screens need a site really created, in the throwaway home).
+- §2.3, part 3: "Create a site: progress and done" (`sites/ready`), with screens
+  `wizard-progress` and `wizard-done` (a site really created in the throwaway home). The
+  "Put it online" step is not on a folder site, so its screen waits for Phase 5
+  (publishing). 112 pages built clean, Lighthouse 100. Still not published. Next: moving
+  and removing a site, then the errors of the list and the wizard.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

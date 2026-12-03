@@ -626,3 +626,30 @@ body[aria-busy="true"]::before { content: ''; position: fixed; top: 0; left: 0; 
 .translate__input { width: 100%; box-sizing: border-box; field-sizing: content; min-height: 0; resize: none; white-space: pre; overflow: hidden; font: inherit; }
 .translate__input.is-wrong { border-color: var(--danger, #c5221f); }
 .translate__more { padding: 12px 20px; }
+
+/* rich text fields (feature 081): the text as it will look, with its toolbar */
+.rich-text__toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.rich-text__kind { font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; }
+.rich-text__button { font: inherit; font-size: 13px; min-width: 30px; height: 28px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; color: var(--ink); cursor: pointer; }
+.rich-text__button--bold { font-weight: 700; }
+.rich-text__button--italic { font-style: italic; font-family: Georgia, serif; }
+.rich-text__button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.rich-text__button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rich-text__link { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.rich-text__link[hidden] { display: none; }
+.rich-text__label { font-size: 12px; color: var(--muted); }
+.rich-text__address { flex: 1 1 220px; font: inherit; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.rich-text__problem { flex-basis: 100%; color: #b42318; font-size: 12px; }
+.rich-text__problem:empty { display: none; }
+.rich-text__area .ProseMirror { min-height: 96px; max-height: 50vh; overflow: auto; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; line-height: 1.5; }
+.rich-text__area .ProseMirror:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rich-text__area .ProseMirror > :first-child { margin-top: 0; }
+.rich-text__area .ProseMirror > :last-child { margin-bottom: 0; }
+.rich-text__area .ProseMirror p { margin: 0 0 6px; }
+.rich-text__area .ProseMirror h1, .rich-text__area .ProseMirror h2, .rich-text__area .ProseMirror h3, .rich-text__area .ProseMirror h4, .rich-text__area .ProseMirror h5, .rich-text__area .ProseMirror h6 { margin: 10px 0 6px; line-height: 1.25; }
+.rich-text__area .ProseMirror h1 { font-size: 22px; }
+.rich-text__area .ProseMirror h2 { font-size: 19px; }
+.rich-text__area .ProseMirror h3 { font-size: 16px; }
+.rich-text__area .ProseMirror h4, .rich-text__area .ProseMirror h5, .rich-text__area .ProseMirror h6 { font-size: 14px; }
+.rich-text__area .ProseMirror ul { margin: 0 0 6px; padding-left: 22px; }
+.rich-text__area .ProseMirror a { color: var(--accent); text-decoration: underline; }

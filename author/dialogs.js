@@ -36,6 +36,15 @@
       input.id = input.id || 'f' + uid;
       return node('div', { className: 'field' }, [node('label', { className: 'field__label', for: input.id, text: label }), input, hint ? node('span', { className: 'field__hint', text: hint }) : null]);
     };
+    // the heading levels a text inside a component offers (the page's title is the text between components')
+    var TEXT_LEVELS = [2, 3, 4];
+    // a link to a page of the site, chosen in its window
+    var pageLink = {
+      label: t('author.choose.pageButton'),
+      pick: function (link) {
+        return choosePage(t('author.choose.page'), /^\//.test(link.href) ? link.href : null).then(function (p) { return p ? { text: p.title, href: p.address } : null; });
+      },
+    };
     var checkbox = function (label, checked) {
       var input = node('input', { type: 'checkbox' });
       input.checked = Boolean(checked);
@@ -382,6 +391,133 @@
       return select;
     }
 
+    /**
+     * richEditor(value, label, { levels, chooseLink, shownOf, pages }) -> { el, read }: a rich text field as
+     * it will look (Tiptap, author/tiptap.js): bold, italic and links on any words, headings of the
+     * given levels, bulleted lists. A page of the site is linked as that page (cms-ref), shown by its
+     * address. read() gives the paragraphs back, the same value when nothing was changed.
+     */
+    function richEditor(value, label, options) {
+      var T = self.SeedPageTiptap;
+      var levels = options.levels || [];
+      var shownOf = options.shownOf || function (href) { return href; };
+      var paragraphs = (value && value.paragraphs) || [];
+      // a heading level already in the text stays offered, so the text never changes by being opened
+      paragraphs.forEach(function (p) {
+        var level = /^HEADING_([1-6])$/.exec(p.style || '');
+        if (level && levels.indexOf(Number(level[1])) < 0) levels = levels.concat([Number(level[1])]).sort();
+      });
+      uid += 1;
+      var labelId = 'rt' + uid;
+      var changed = false;
+      var area = node('div', { className: 'rich-text__area' });
+      var editor = new T.Editor({
+        element: area,
+        extensions: [
+          T.Document, T.Paragraph, T.Text, T.Bold, T.Italic, T.BulletList, T.ListItem, T.UndoRedo,
+          T.Heading.configure({ levels: [1, 2, 3, 4, 5, 6] }),
+          T.Link.configure({ openOnClick: false, autolink: false, linkOnPaste: true, HTMLAttributes: { target: null, rel: null }, isAllowedUri: function (url) { return model.allowedHref(url); } }),
+        ],
+        content: model.paragraphsToDoc(paragraphs),
+        editorProps: { attributes: { role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': labelId, spellcheck: 'true' } },
+        onUpdate: function () { changed = true; },
+      });
+
+      var button = function (name, key, onClick) {
+        var b = node('button', { type: 'button', className: 'rich-text__button rich-text__button--' + name, title: t(key), 'aria-label': t(key), 'aria-pressed': 'false' });
+        b.textContent = t(key + 'Short');
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        b.addEventListener('click', onClick);
+        return b;
+      };
+      var chain = function () { return editor.chain().focus(); };
+      var bold = button('bold', 'author.richText.bold', function () { chain().toggleBold().run(); });
+      var italic = button('italic', 'author.richText.italic', function () { chain().toggleItalic().run(); });
+      var list = button('list', 'author.richText.list', function () { chain().toggleBulletList().run(); });
+      var link = button('link', 'author.richText.link', function () { openLink(); });
+      var kind = node('select', { className: 'rich-text__kind', 'aria-label': t('author.richText.kind') }, [node('option', { value: '0', text: t('author.richText.paragraph') })].concat(levels.map(function (l) {
+        return node('option', { value: String(l), text: t('author.richText.heading', { level: l }) });
+      })));
+      kind.addEventListener('change', function () {
+        var level = Number(kind.value);
+        if (level) chain().setHeading({ level: level }).run();
+        else chain().setParagraph().run();
+      });
+      if (!levels.length) kind.hidden = true;
+
+      // where a link goes: typed, or a page chosen in the site's window; refused when not a page, the web, an e-mail or a phone
+      var address = node('input', { type: 'text', className: 'rich-text__address', placeholder: t('author.richText.addressHint') });
+      uid += 1;
+      address.id = 'f' + uid;
+      var problem = node('span', { className: 'rich-text__problem', role: 'alert' });
+      var apply = node('button', { type: 'button', className: 'button', text: t('author.richText.apply') });
+      var remove = node('button', { type: 'button', className: 'button button--quiet', text: t('author.richText.remove') });
+      var pick = options.chooseLink ? node('button', { type: 'button', className: 'button button--quiet', text: options.chooseLink.label }) : null;
+      var form = node('div', { className: 'rich-text__link' }, [node('label', { for: address.id, className: 'rich-text__label', text: t('author.richText.address') }), address, pick, apply, remove, problem]);
+      form.hidden = true;
+      var kept = null;
+      var hrefOf = function (typed) { return kept && typed === kept.shown ? kept.href : model.hrefFor(typed, value, shownOf, options.pages ? options.pages() : []); };
+      function openLink() {
+        var href = editor.getAttributes('link').href || '';
+        kept = href ? { href: href, shown: shownOf(href) } : null;
+        address.value = kept ? kept.shown : '';
+        remove.hidden = !href;
+        problem.textContent = '';
+        form.hidden = false;
+        address.focus();
+      }
+      var closeLink = function () { form.hidden = true; editor.commands.focus(); };
+      var applyLink = function () {
+        var typed = address.value.trim();
+        if (!typed) return closeLink();
+        var href = hrefOf(typed);
+        if (!model.allowedHref(href)) {
+          problem.textContent = t('author.richText.badAddress');
+          return address.focus();
+        }
+        chain().extendMarkRange('link').setLink({ href: href }).run();
+        form.hidden = true;
+      };
+      apply.addEventListener('click', applyLink);
+      remove.addEventListener('click', function () { chain().extendMarkRange('link').unsetLink().run(); form.hidden = true; });
+      address.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); applyLink(); }
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeLink(); }
+      });
+      if (pick) pick.addEventListener('click', function () {
+        options.chooseLink.pick({ text: '', href: hrefOf(address.value.trim()) }).then(function (out) {
+          if (!out) return;
+          kept = { href: model.hrefFor(out.href, value, shownOf, options.pages ? options.pages() : []), shown: out.href };
+          address.value = kept.shown;
+          applyLink();
+        });
+      });
+      area.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); openLink(); }
+      });
+
+      // the toolbar says what is on where the cursor is
+      var show = function () {
+        bold.setAttribute('aria-pressed', String(editor.isActive('bold')));
+        italic.setAttribute('aria-pressed', String(editor.isActive('italic')));
+        list.setAttribute('aria-pressed', String(editor.isActive('bulletList')));
+        link.setAttribute('aria-pressed', String(editor.isActive('link')));
+        var at = levels.filter(function (l) { return editor.isActive('heading', { level: l }); })[0];
+        kind.value = String(at || 0);
+      };
+      editor.on('selectionUpdate', show);
+      editor.on('transaction', show);
+      show();
+
+      var toolbar = node('div', { className: 'rich-text__toolbar', role: 'toolbar', 'aria-label': t('author.richText.toolbar') }, [kind, bold, italic, list, link]);
+      var el = node('div', { className: 'field rich-text' }, [node('span', { className: 'field__label', id: labelId, text: label }), toolbar, form, area, node('span', { className: 'field__hint', text: t('author.richText.keys') })]);
+      return {
+        el: el,
+        editor: editor,
+        read: function () { return { kind: 'text', paragraphs: changed ? model.docToParagraphs(editor.getJSON()) : paragraphs }; },
+      };
+    }
+
     // a field's editor by its kind: text and rich text as lines, a link as text and address, an image as it is in Docs;
     // choices: { list, empty } when the field is picked from a list (its own, or the site's);
     // chooseLink(link) -> Promise<{ text, href } | null>: where a link may go, picked in a window (a page, a fragment)
@@ -437,17 +573,18 @@
         return { el: node('fieldset', { className: 'field field--group' }, [node('legend', { className: 'field__label', text: label }), node('div', { className: 'link-fields' }, [part('author.component.linkText', text), part('author.component.linkAddress', href), pick, go])]), read: function () { return { kind: 'link', text: text.value, href: written() }; } };
       }
       // a text whose first line is its title (field.title: true, or the heading level): the two apart
+      var rich = function (body) { return richEditor(body, label, { levels: TEXT_LEVELS, chooseLink: chooseLink && !chooseLink.retitle ? chooseLink : null, shownOf: shownOf, pages: pagesNow }); };
       if (f.kind === 'richtext' && f.title && v.kind === 'text') {
         var parts = model.titleParts(v);
         var heading = node('input', { type: 'text', value: parts.title ? parts.title.text : '' });
-        var body = node('textarea', { rows: '3' });
-        body.value = model.markedText(parts.body, shownOf);
+        var body = rich(parts.body);
         var level = typeof f.title === 'number' ? f.title : null;
         return {
-          el: node('div', { className: 'title-fields' }, [field(t('author.component.titlePart'), heading), field(label, body)]),
-          read: function () { return { kind: 'text', paragraphs: model.withTitle(parts, heading.value, marked(parts.body, body.value, false), level) }; },
+          el: node('div', { className: 'title-fields' }, [field(t('author.component.titlePart'), heading), body.el]),
+          read: function () { return { kind: 'text', paragraphs: model.withTitle(parts, heading.value, body.read().paragraphs, level) }; },
         };
       }
+      if (f.kind === 'richtext' && v.kind === 'text') return rich(v);
       if (f.kind === 'richtext' || f.kind === 'list') {
         var area = node('textarea', { rows: '3' });
         area.value = model.markedText(v, shownOf);
@@ -877,7 +1014,8 @@
      */
     function text(block) {
       var value = model.cellToValue({ kind: 'richtext', html: block.html || '' });
-      var editor = editorFor({ name: 'text', kind: 'richtext', title: 2 }, value, t('author.tree.text'), null, null, null);
+      // the text between components may hold the page's title (a first-level heading)
+      var editor = richEditor(value, t('author.tree.text'), { levels: [1].concat(TEXT_LEVELS), chooseLink: pageLink, shownOf: function (href) { return model.linkShown(href, opts.pages ? opts.pages() : [], opts.fragments ? opts.fragments().files : {}); }, pages: function () { return opts.pages ? opts.pages() : []; } });
       return open(t('author.tree.text'), [{ label: t('author.component.content'), content: [editor.el] }], function () { return editor.read().paragraphs; });
     }
 

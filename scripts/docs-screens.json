@@ -203,5 +203,27 @@
       { "selector": "#back", "name": "back" },
       { "selector": "#choices button.primary", "name": "create" }
     ]
+  },
+  {
+    "id": "wizard-progress",
+    "app": "hub",
+    "path": "/",
+    "actions": [{ "wait": "#create-site" }, { "click": "#create-site" }, { "wait": "#starters li" }, { "click": "#starters li button.primary" }, { "wait": "#name" }, { "fill": "#name", "value": "Progress Demo" }, { "click": "#choices button.primary" }, { "wait": "#steps li" }],
+    "marks": [
+      { "selector": "#progress-title", "name": "title" },
+      { "selector": "#steps", "name": "steps" }
+    ]
+  },
+  {
+    "id": "wizard-done",
+    "app": "hub",
+    "path": "/",
+    "actions": [{ "wait": "#create-site" }, { "click": "#create-site" }, { "wait": "#starters li" }, { "click": "#starters li button.primary" }, { "wait": "#name" }, { "fill": "#name", "value": "Done Demo" }, { "click": "#choices button.primary" }, { "wait": "#done h1" }],
+    "marks": [
+      { "selector": "#done-text", "name": "text" },
+      { "selector": "#edit", "name": "edit" },
+      { "selector": "#new-tab", "name": "new-tab" },
+      { "selector": "#another", "name": "another" }
+    ]
   }
 ]

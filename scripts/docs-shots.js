@@ -68,10 +68,18 @@ async function startHub() {
     child.stdout.on('data', (d) => {
       out += d;
       const entry = out.match(/https?:\/\/\S+key=\S+/);
-      if (entry) resolve({ entry: entry[0], stop: () => { child.kill(); fs.rmSync(home, { recursive: true, force: true }); } });
+      if (entry) resolve({ entry: entry[0], stop: () => stopHub(child, home) });
     });
     child.on('exit', (code) => reject(new Error(`SeedPage stopped (${code})`)));
   });
+}
+
+// SeedPage writes into its home until it has stopped, so the home goes only after that
+async function stopHub(child, home) {
+  const exited = new Promise((resolve) => child.once('exit', resolve));
+  child.kill();
+  await exited;
+  fs.rmSync(home, { recursive: true, force: true, maxRetries: 5 });
 }
 
 const STARTS = { console: (starter) => startDemo(starter), hub: () => startHub() };
@@ -150,7 +158,7 @@ async function main() {
           console.log(`${screen.id}${hidden.length ? `  not on screen: ${hidden.join(', ')}` : ''}`);
         }
       } finally {
-        running.stop();
+        await running.stop();
       }
     }
   } finally {

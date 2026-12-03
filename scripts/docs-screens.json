@@ -653,5 +653,24 @@
       { "selector": "#dialog-body .field >> visible=true >> nth=1", "name": "policy" },
       { "selector": "#dialog-tabs", "name": "tabs" }
     ]
+  },
+  {
+    "id": "translate-languages",
+    "path": "/#pages",
+    "actions": [{"wait": "#columns .column__item"}, {"click": "#columns .column__item >> nth=0"}, {"click": "#new-child"}, {"wait": "#dialog[open]"}, {"fill": "#dialog-body input >> nth=0", "value": "Prices"}, {"click": "#dialog-done"}, {"wait": "#components .component"}, {"click": "#back"}, {"wait": "#columns .column__item"}, {"click": "#columns .column__item >> nth=0"}, {"click": "#columns .column__item:has-text('Prices')"}, {"wait": ".details__languages"}],
+    "marks": [
+      { "selector": ".details__language >> nth=0", "name": "language" },
+      { "selector": ".details__language button >> nth=0", "name": "create" }
+    ]
+  },
+  {
+    "id": "translate-untranslated",
+    "path": "/#pages",
+    "actions": [{"wait": "#columns .column__item"}, {"click": "#columns .column__item >> nth=0"}, {"click": "#new-child"}, {"wait": "#dialog[open]"}, {"fill": "#dialog-body input >> nth=0", "value": "Opening hours"}, {"click": "#dialog-done"}, {"wait": "#components .component"}, {"click": "#back"}, {"wait": "#columns .column__item"}, {"click": "#columns .column__item >> nth=1"}, {"click": "#columns .column__item:has-text('Opening hours') >> nth=-1"}, {"wait": "#create-missing"}],
+    "marks": [
+      { "selector": "#columns .column__item:has-text('Opening hours') >> nth=-1", "name": "page" },
+      { "selector": "#create-missing", "name": "create" },
+      { "selector": ".details", "name": "details" }
+    ]
   }
 ]

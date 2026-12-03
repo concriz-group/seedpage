@@ -601,5 +601,23 @@
       { "selector": "#dialog-body .field >> visible=true >> nth=0", "name": "field" },
       { "selector": "#dialog-done", "name": "done" }
     ]
+  },
+  {
+    "id": "editor-fragment",
+    "path": "/fragment.html/en/header",
+    "actions": [{"wait": "#components .component"}, {"click": "#tab-tree"}, {"wait": ".content-tree__item"}],
+    "marks": [
+      { "selector": "#page-address", "name": "fragment" },
+      { "selector": ".content-tree__item >> nth=0", "name": "content" },
+      { "selector": ".box--component >> nth=1", "name": "component" }
+    ]
+  },
+  {
+    "id": "editor-fragment-menu",
+    "path": "/fragment.html/en/header",
+    "actions": [{"wait": "#components .component"}, {"click": "#page-info"}],
+    "marks": [
+      { "selector": "#page-menu .menu__item >> nth=-1", "name": "console" }
+    ]
   }
 ]

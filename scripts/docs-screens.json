@@ -75,6 +75,17 @@
     ]
   },
   {
+    "id": "console-fragment-selected",
+    "path": "/#fragments",
+    "actions": [{ "click": "#fragments-browser .column__item" }, { "click": "#fragments-browser .column:nth-child(2) .column__check" }],
+    "marks": [
+      { "selector": "#open-fragment", "name": "edit" },
+      { "selector": "#delete-fragment", "name": "delete" },
+      { "selector": "#fragments .details", "name": "details" },
+      { "selector": "#fragments .details__languages", "name": "languages" }
+    ]
+  },
+  {
     "id": "user-menu",
     "path": "/#pages",
     "actions": [{ "click": "#user" }],

@@ -495,5 +495,11 @@ Each round of the work adds a line here (newest last).
   `console-settings-look`: theme, logo, share image order, container markers. The
   Publishing group hidden in part 10 still showed: `.settings__group` sets `display: grid`,
   which beat `hidden`; it now has its own `[hidden]` rule, and `console-settings-general`
-  was taken again. 127 pages built clean, Lighthouse 100. Next: the AI section.
+  was taken again. 127 pages built clean, Lighthouse 100. Published.
+- §2.4, part 14: "Sync with GitHub" (`console/sync`). The AI item of §2.4 is §2.9. A
+  screen may now give the service's `answers` itself (Playwright routes), so the sync
+  panel and a conflict are shot on the folder demo: `console-sync`, `console-sync-conflict`.
+  Gaps seen: a conflict names the file (content/pages/en/index.json), not the page, and
+  cells by row and column, not by field. 128 pages built clean, Lighthouse 100. Next:
+  §2.5, the page editor tour.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

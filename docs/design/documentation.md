@@ -529,3 +529,6 @@ Each round of the work adds a line here (newest last).
   readable (Cover, Band dark). For the owner: a theme cannot give its styles translated
   labels; a place for them in the theme (theme.json or the theme's own locales) is still
   to decide. Next: the dialog's field kinds, text first.
+- 2026-12-03, §2.5 part 5: text and rich text fields (docs/editor/text-fields). Gap: a
+  rich text mark covers a whole line, so a link or bold word inside a sentence cannot be
+  written in the dialog (only in the Doc on Drive sites); the page says so. Next: links.

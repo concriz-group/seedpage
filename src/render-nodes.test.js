@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { renderNodes, renderNode } = require('./render-nodes');
 const { gridOf } = require('./grid-adapters');
+const { counter } = require('./render-blocks');
 
 const grid = gridOf();
 const layout = (extra = {}) => ({ spans: {}, hidden: [], ...extra });
@@ -68,4 +69,17 @@ test('renderNodes: a piece at the root at the reading width unless its layout sa
   assert.match(html, /class="container container-main container--width-content"/);
   assert.match(html, /class="container container-inner"/);
   assert.match(html, /class="container container-foot container--width-band"/);
+});
+
+test('renderNode: ids in a template fragment carry its place, and do not depend on what the page rendered before', () => {
+  const nav = { type: 'nav', variants: [], layout: layout(), items: [{ text: 'FAQs', href: '/faqs/', children: [] }] };
+  const footer = { type: 'fragment', id: 'footer', locked: true, name: 'site-footer', variants: [], layout: layout({ element: 'footer' }), resolved: { blocks: [nav] } };
+  const page = () => ({ grid, nextId: counter() });
+  const shortPage = renderNodes([footer], page());
+  const longPage = renderNodes([nav, nav, footer], page());
+  assert.match(shortPage, /id="footer-nav-1"/);
+  assert.match(longPage, /id="nav-1"[\s\S]*id="nav-2"[\s\S]*id="footer-nav-1"/);
+  // a fragment the page placed itself counts with the page's own components
+  const placed = { ...footer, id: 'kix.x', locked: false };
+  assert.match(renderNodes([nav, placed], page()), /id="nav-1"[\s\S]*id="nav-2"/);
 });

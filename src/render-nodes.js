@@ -6,7 +6,7 @@
  * span and visibility per breakpoint. Components render through the registry.
  */
 
-const { renderBlock } = require('./render-blocks');
+const { renderBlock, counter } = require('./render-blocks');
 const { rowClass, columnClasses } = require('./grid-adapters');
 const { classList } = require('./components/markup');
 const { escapeHtml, indentHtml: indent } = require('./html');
@@ -48,8 +48,10 @@ function renderNode(node, ctx, top = false) {
   if (node.type === 'container') return containerHtml(node, ctx, 'container', top);
   if (node.type === 'fragment') {
     if (!node.resolved) return `<!-- unresolved fragment: ${escapeHtml(node.name || node.ref || 'no reference')} -->`;
-    // a template's fragment is named after its place in the structure (fragment-header), whichever fragment fills it
-    return containerHtml({ ...node, id: node.locked ? node.id : null }, ctx, 'fragment', top);
+    // a template's fragment is named after its place in the structure (fragment-header), whichever fragment fills it;
+    // its ids too, so it renders the same on every page whatever comes before it
+    if (node.locked && node.id) return containerHtml(node, { ...ctx, nextId: counter(node.id) }, 'fragment', top);
+    return containerHtml({ ...node, id: null }, ctx, 'fragment', top);
   }
   return renderBlock(node, ctx);
 }

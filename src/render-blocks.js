@@ -10,9 +10,10 @@ const { cellHtml } = require('./components/atoms');
 const { classAttr } = require('./components/markup');
 const { COMPONENTS } = require('./components');
 
-const counter = () => {
+/** Ids unique in their piece: counter('footer') gives footer-nav-1, footer-tabs-1... */
+const counter = (scope = null) => {
   let n = 0;
-  return (prefix) => `${prefix}-${(n += 1)}`;
+  return (prefix) => `${scope ? `${scope}-` : ''}${prefix}-${(n += 1)}`;
 };
 const { CATALOGS } = require('./locales');
 const { CORE_TEMPLATES } = require('./core-templates');

@@ -47,7 +47,7 @@ scripts off the menu has no mark and the switcher reaches the homes.
 - [X] T010 [P] [US2] Test `language-switcher` links each other language to its home (`prefix`) and keeps the current one as `<span aria-current="true">`, in src/components/language-switcher.test.js
 - [X] T011 [P] [US2] Test language-switcher.client.js replaces each link's href with `JSON.parse(document.documentElement.dataset.translations)[tag]` when present and leaves the home otherwise, in src/components/language-switcher.client.test.js
 - [X] T012 [P] [US2] (done as one `data-translation-<tag>` attribute per language, so the base path rewrite reaches each path) Test that a multilingual page's `<html>` carries `data-translations` with every translated version (`{ "pt-BR": "/pt/sobre/" }`, escaped as an attribute) and a one-language page none, in src/render.test.js
-- [ ] T013 [P] [US2] (with T019, in Phase 5) Test that ids made by `nextId` carry the piece's name (`header-nav-1`; page content `content-tabs-1`), in src/render-nodes.test.js
+- [X] T013 [P] [US2] (2026-12-03: only a template's fragment, named by its place, gets its own counter; the page's content keeps plain ids, and a fragment placed in the content counts with it) Test that ids made by `nextId` carry the piece's name (`header-nav-1`; page content `content-tabs-1`), in src/render-nodes.test.js
 - [X] T014 [US2] Test in src/pipeline.test.js that on the demo site in two languages the rendered header (the `fragment-header` element) is identical on every page of a language
 
 ### Implementation
@@ -56,7 +56,7 @@ scripts off the menu has no mark and the switcher reaches the homes.
 - [X] T016 [US2] Mark the current link in src/components/nav.client.js (compare `a.pathname` with `location.pathname`, `index.html` stripped)
 - [X] T017 [US2] Make `resolveLanguageSwitcher` give every non-current language its `prefix` as href in src/resolve-components.js, and add src/components/language-switcher.client.js registered as `client` in src/components/language-switcher.js
 - [X] T018 [US2] Add `data-translations` to `<html>` in src/render.js from the page's alternates (pipeline passes `languages.alternates(page)` paths)
-- [ ] T019 [US2] (left for Phase 5: the header is rendered first, so its ids are already the same on every page) Give `counter` a prefix and start one per fragment (its structure name) and one for the page's own content in src/render-blocks.js and src/render-nodes.js
+- [X] T019 [US2] (2026-12-03, as in T013) Give `counter` a prefix and start one per fragment (its structure name) and one for the page's own content in src/render-blocks.js and src/render-nodes.js
 - [X] T020 [US2] Update every test that asserted the old nav `aria-current`, switcher hrefs or ids (src/*.test.js, src/components/*.test.js) to the new markup
 - [X] T021 [US2] (2026-12-02: 40 pages at 100; checked in Chrome on the built restaurant starter, with and without scripts) Run `npm run lighthouse` on every starter (all 100) and check in a browser with `npm run author:demo -- --starter restaurant`: current page marked, switcher reaches the translation, scripts off as in the Independent Test
 

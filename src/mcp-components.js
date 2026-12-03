@@ -13,8 +13,24 @@ const refused = (code, field) => Object.assign(new Error(`${code}: ${field}`), {
 
 const HEADING = /^(#{1,6}) (.*)$/;
 const BULLET = /^- (.*)$/;
-const BOLD = /^\*\*(.*)\*\*$/;
-const LINK = /^\[(.*)\]\((\S+)\)$/;
+// inside a line: [text](address), ***bold italic***, **bold**, *italic* (never around spaces: 5 * 3 stays)
+const INLINE = /\[([^\]]*)\]\((\S+?)\)|\*\*\*(\S(?:.*?\S)?)\*\*\*|\*\*(\S(?:.*?\S)?)\*\*|\*(\S(?:.*?\S)?)\*/g;
+
+/** The styled parts of a line's text: [{ text, bold?, italic?, href? }] */
+function inlineRuns(text, style = {}) {
+  const runs = [];
+  let at = 0;
+  for (const m of text.matchAll(INLINE)) {
+    if (m.index > at) runs.push({ text: text.slice(at, m.index), ...style });
+    if (m[1] !== undefined) runs.push(...inlineRuns(m[1], { ...style, href: m[2] }));
+    else if (m[3] !== undefined) runs.push(...inlineRuns(m[3], { ...style, bold: true, italic: true }));
+    else if (m[4] !== undefined) runs.push(...inlineRuns(m[4], { ...style, bold: true }));
+    else runs.push(...inlineRuns(m[5], { ...style, italic: true }));
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) runs.push({ text: text.slice(at), ...style });
+  return runs;
+}
 
 /** textToParagraphs(text) -> the paragraphs a text cell is written with: a line each, blank lines dropped. */
 function textToParagraphs(text) {
@@ -24,26 +40,38 @@ function textToParagraphs(text) {
     .filter(Boolean)
     .map((line) => {
       const heading = line.match(HEADING);
-      if (heading) return { text: heading[2], style: `HEADING_${heading[1].length}` };
-      const bullet = line.match(BULLET);
-      if (bullet) return { text: bullet[1], bullet: true };
-      const bold = line.match(BOLD);
-      if (bold) return { text: bold[1], bold: true };
-      const link = line.match(LINK);
-      if (link) return { text: link[1], href: link[2] };
-      return { text: line };
+      const bullet = !heading && line.match(BULLET);
+      const own = heading ? { style: `HEADING_${heading[1].length}` } : bullet ? { bullet: true } : {};
+      return model.compactParagraph({ ...own, runs: inlineRuns(heading ? heading[2] : bullet ? bullet[1] : line) });
     });
+}
+
+/** A paragraph's parts as an agent reads them: marks around styled words, a link around its words. */
+function inlineText(p) {
+  const runs = p.runs || [{ text: p.text, bold: p.bold, href: p.href }];
+  const marked = (r) => {
+    const mark = r.bold && r.italic ? '***' : r.bold ? '**' : r.italic ? '*' : '';
+    return `${mark}${r.text}${mark}`;
+  };
+  let out = '';
+  for (let i = 0; i < runs.length; ) {
+    const href = runs[i].href;
+    let j = i;
+    let words = '';
+    while (j < runs.length && runs[j].href === href) words += marked(runs[j++]);
+    out += href ? `[${words}](${href})` : words;
+    i = j;
+  }
+  return out;
 }
 
 /** paragraphsToText(paragraphs) -> the same text as an agent writes it */
 function paragraphsToText(paragraphs) {
   return paragraphs
     .map((p) => {
-      if (p.style && /^HEADING_\d$/.test(p.style)) return `${'#'.repeat(Number(p.style.slice(8)))} ${p.text}`;
-      if (p.bullet) return `- ${p.text}`;
-      if (p.href) return `[${p.text}](${p.href})`;
-      if (p.bold) return `**${p.text}**`;
-      return p.text;
+      if (p.style && /^HEADING_\d$/.test(p.style)) return `${'#'.repeat(Number(p.style.slice(8)))} ${inlineText(p)}`;
+      if (p.bullet) return `- ${inlineText(p)}`;
+      return inlineText(p);
     })
     .join('\n');
 }

@@ -23,6 +23,29 @@ test('text as the agent writes it: a line a paragraph, headings, bullets, bold a
   assert.deepStrictEqual(textToParagraphs('one\n\n  \ntwo'), [{ text: 'one' }, { text: 'two' }], 'blank lines are not paragraphs');
 });
 
+test('text as the agent writes it: bold, italic and links inside a line, and back', () => {
+  const text = 'We open **Monday** to ***Friday***, see [our *hours*](https://example.com/h/).\n- [Menu](/menu/) and *more*\n5 * 3 stays as it is';
+  const paragraphs = textToParagraphs(text);
+  assert.deepStrictEqual(paragraphs, [
+    {
+      text: 'We open Monday to Friday, see our hours.',
+      runs: [
+        { text: 'We open ' },
+        { text: 'Monday', bold: true },
+        { text: ' to ' },
+        { text: 'Friday', bold: true, italic: true },
+        { text: ', see ' },
+        { text: 'our ', href: 'https://example.com/h/' },
+        { text: 'hours', italic: true, href: 'https://example.com/h/' },
+        { text: '.' },
+      ],
+    },
+    { text: 'Menu and more', bullet: true, runs: [{ text: 'Menu', href: '/menu/' }, { text: ' and ' }, { text: 'more', italic: true }] },
+    { text: '5 * 3 stays as it is' },
+  ]);
+  assert.strictEqual(paragraphsToText(paragraphs), text);
+});
+
 test('a component as the agent reads it: its fields by name, its items as objects, its options', () => {
   const hero = { id: 'h1', type: 'hero', variants: ['dark'], rows: [[{ kind: 'image', src: 'https://x/img', alt: 'Dog' }, rich('<h2>Hi</h2><p>There</p>'), { kind: 'link', text: 'Go', href: 'https://x/' }]] };
   assert.deepStrictEqual(componentForAgent(hero, HERO), { id: 'h1', type: 'hero', variants: ['dark'], fields: { image: { image: 'https://x/img', alt: 'Dog' }, text: '## Hi\nThere', link: { text: 'Go', href: 'https://x/' } } });

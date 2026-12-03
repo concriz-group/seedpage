@@ -21,12 +21,12 @@ const str = (description) => ({ type: 'string', description });
 const SITE = { site: str('The site\'s name, from list_sites') };
 const ADDRESS = { address: str('A page address, e.g. /en/about/, or fragment:<key> for a fragment') };
 const CONTENT = {
-  fields: { type: 'object', description: 'Field values by name. Text: lines, with "# " headings, "- " bullets, **bold** or [text](url) per whole line. Link: { text, href } or a page address. Image: { asset: "<asset path>" }.' },
+  fields: { type: 'object', description: 'Field values by name. Text: lines, with "# " headings, "- " bullets, and inside a line **bold**, *italic* and [text](url). Link: { text, href } or a page address. Image: { asset: "<asset path>" }.' },
   items: { type: 'array', items: { type: 'object' }, description: 'The repeated items of a list component, each an object of its item fields' },
   options: { type: 'object', description: 'Option values by name' },
 };
 const VARIANTS = { variants: { type: 'array', items: { type: 'string' }, description: 'Variant names of the component, from get_site; an empty list for none' } };
-const VALUES = { type: 'object', description: 'Field values by name. Text, date (YYYY-MM-DD), datetime (YYYY-MM-DDTHH:MM), number, yes/no, choice: text. Tags: a list. Rich text: lines, with "# " headings, "- " bullets, **bold** or [text](url) per whole line. Link: { text, href } or an address. Picture: { asset: "<asset path>" }. A field left out keeps its value.' };
+const VALUES = { type: 'object', description: 'Field values by name. Text, date (YYYY-MM-DD), datetime (YYYY-MM-DDTHH:MM), number, yes/no, choice: text. Tags: a list. Rich text: lines, with "# " headings, "- " bullets, and inside a line **bold**, *italic* and [text](url). Link: { text, href } or an address. Picture: { asset: "<asset path>" }. A field left out keeps its value.' };
 const schema = (properties, required) => ({ type: 'object', properties, required });
 
 // a block of a page, found among its containers and the containers inside them
@@ -184,7 +184,7 @@ function createMcpTools({ sites, operations: ops, t }) {
       return {};
     }),
     // text between components: written whole, a line per paragraph ("# " a heading, "- " a bullet)
-    onSite('update_text', WRITE, { ...ADDRESS, id: str('The text\'s id, from get_page'), text: str('The whole text: a line per paragraph; "# ", "## " headings, "- " bullets, **bold** or [text](url) per whole line') }, ['address', 'id', 'text'], async (site, a) => {
+    onSite('update_text', WRITE, { ...ADDRESS, id: str('The text\'s id, from get_page'), text: str('The whole text: a line per paragraph; "# ", "## " headings, "- " bullets, and inside a line **bold**, *italic* and [text](url)') }, ['address', 'id', 'text'], async (site, a) => {
       await ops.write(site, 'text', { address: a.address, id: a.id, paragraphs: textToParagraphs(a.text) });
       return {};
     }),

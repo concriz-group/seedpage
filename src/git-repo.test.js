@@ -55,6 +55,14 @@ test('git repo: a change is a commit, sent to GitHub with the token, counted unt
   assert.strictEqual(await repoA.ahead(), 0);
 });
 
+test('git repo: a GitHub branch pointing to a commit never fetched counts every change as not sent', async (t) => {
+  const { a, repoA, write } = await twoCopies(t);
+  fs.writeFileSync(path.join(a, '.git/refs/remotes/origin/main'), 'c581a196efdb1569efc6fb5e96fa5a0d5678cf70\n');
+  write(a, PAGE, { title: 'Home 2', content: [] });
+  await repoA.commit('Edit /en/');
+  assert.strictEqual(await repoA.ahead(), 2);
+});
+
 test('git repo: two people\'s changes to different components merged; one sent after the other', async (t) => {
   const { a, b, repoA, repoB, write, read } = await twoCopies(t);
   write(a, PAGE, { title: 'Home', content: [c('x', 'X by A'), c('y', 'Y')] });

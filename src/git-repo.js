@@ -72,7 +72,11 @@ function createGitRepo({ dir, token = null, author = AUTHOR, http = nodeHttp }) 
     return git.commit({ ...base, message, author });
   }
 
-  const remoteHead = () => git.resolveRef({ ...base, ref: remoteRef }).catch(() => null);
+  // GitHub's branch as last fetched; null when never fetched, or when a fetch cut short left it naming a commit not here
+  const remoteHead = async () => {
+    const oid = await git.resolveRef({ ...base, ref: remoteRef }).catch(() => null);
+    return oid && (await git.readCommit({ ...base, oid }).then(() => oid, () => null));
+  };
 
   async function ahead() {
     const theirs = await remoteHead();

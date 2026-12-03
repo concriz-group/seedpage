@@ -453,4 +453,9 @@ Each round of the work adds a line here (newest last).
   and `console-tag-selected` (the shot makes a tag first: no starter has tags). Tags have
   no Move; the plan's "move" is left out. 119 pages built clean, Lighthouse 100. Still
   not published. Next: the Assets section.
+- §2.4, part 6: "Assets" (`console/assets`), with screen `console-assets`: folders,
+  upload (10 MB, names), delete, and what the build makes of an image (WebP 400/800/1600,
+  never upscaled, hashed names, lazy but the first, the 1200x630 share image). Alt text
+  lives on the component, not the asset. 120 pages built clean, Lighthouse 100. Still not
+  published. Next: the Content section.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

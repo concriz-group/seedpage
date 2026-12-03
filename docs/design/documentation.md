@@ -507,3 +507,9 @@ Each round of the work adds a line here (newest last).
   publish right after starting failed with only "could not publish", nothing in the log;
   the second worked. Next: §2.5, the page editor tour.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.
+- 2026-12-03, §2.5 part 1: the tour of the editor (docs/editor/), with three annotated
+  screens (editor, page menu, modes) and an entry in the docs menu. Found: the editor
+  opened right after start shows the page without its theme, since the canvas takes the
+  theme's files from the first preview, still building; a reload fixes it. The screenshots
+  now wait for that preview. To check: the canvas could reload itself when the first
+  preview ends. Next: the components panel.

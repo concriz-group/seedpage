@@ -315,6 +315,8 @@
       { "selector": ".settings__group:nth-of-type(6) select", "name": "containers" }
     ]
   },
+  {"id": "console-sync", "path": "/#pages", "height": 500, "answers": {"/seedpage/api/sync": {"state": {"ahead": 2, "conflicts": 0, "at": 1764750000000}}}, "actions": [{"click": ".sync__button"}], "marks": [{"selector": ".sync__button", "name": "state"}, {"selector": ".sync__panel > p", "name": "meaning"}, {"selector": ".sync__note", "name": "last"}, {"selector": ".sync__panel .sync__actions .button", "name": "now"}]},
+  {"id": "console-sync-conflict", "path": "/#pages", "height": 860, "answers": {"/seedpage/api/sync": {"state": {"ahead": 0, "conflicts": 1, "at": 1764750000000}}, "/seedpage/api/sync/conflicts": {"conflicts": [{"file": "content/pages/en/index.json", "at": ["content", "id:hero"], "ours": {"name": "hero", "rows": [["Clear numbers, calm decisions"], ["We keep the books of small businesses in order."]]}, "theirs": {"name": "hero", "rows": [["Accounts made simple"], ["We keep the books of small businesses in order."]]}}]}}, "actions": [{"click": ".sync__button"}, {"wait": ".sync__fields"}], "marks": [{"selector": ".sync__button", "name": "state"}, {"selector": ".sync__file", "name": "file"}, {"selector": ".sync__fields", "name": "fields"}, {"selector": ".sync__conflict .sync__actions .button:nth-child(1)", "name": "keep-yours"}, {"selector": ".sync__conflict .sync__actions .button:nth-child(2)", "name": "keep-theirs"}]},
   {
     "id": "console-ai",
     "path": "/#agents",

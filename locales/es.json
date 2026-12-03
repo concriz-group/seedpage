@@ -498,7 +498,6 @@
     "author.settings.publishing.live": "Publicado en {host} en {url}",
     "author.settings.publishing.choose": "Elegir dónde publicar",
     "author.settings.publishing.change": "Cambiar dónde se publica",
-    "author.settings.publishing.unknown": "No se pudo leer dónde se publica el sitio.",
     "wizard.where.title": "Publica tu sitio",
     "wizard.where.publish": "Publicar ahora",
     "wizard.where.back": "Volver",

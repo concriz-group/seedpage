@@ -75,7 +75,8 @@
     }
 
     // where the site is published, or that it is not online yet; the button opens the Publish panel
-    // on the host choice, where the choice is made and kept by publishing
+    // on the host choice, where the choice is made and kept by publishing. Hidden, as the Publish
+    // button is, where this service does not publish.
     function publishingGroup() {
       var publishing = opts.publishing;
       var line = node('p', { className: 'settings__publishing', text: '' });
@@ -94,10 +95,11 @@
             forget.addEventListener('click', function () { publishing.forget().then(fill); });
             buttons.appendChild(forget);
           }
-        }).catch(function () { line.textContent = t('author.settings.publishing.unknown'); });
+        }).catch(function () { section.hidden = true; });
       };
+      var section = group(t('author.settings.publishing'), [line, buttons]);
       fill();
-      return group(t('author.settings.publishing'), [line, buttons]);
+      return section;
     }
 
     var advancedOnly = function (el) { el.setAttribute('data-advanced', ''); return el; };

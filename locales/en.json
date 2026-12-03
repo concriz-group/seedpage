@@ -499,7 +499,6 @@
     "author.settings.publishing.live": "Published on {host} at {url}",
     "author.settings.publishing.choose": "Choose where to publish",
     "author.settings.publishing.change": "Change where it is published",
-    "author.settings.publishing.unknown": "Where the site is published could not be read.",
     "wizard.where.title": "Put your site online",
     "wizard.where.publish": "Publish now",
     "wizard.where.back": "Back",

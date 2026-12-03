@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-03
 
-**Status**: Draft
+**Status**: Implemented (2026-12-03)
 
 **Input**: User description: "Real rich text in the component dialog. Today a rich text field is a plain textarea with whole-line marks (## heading, - bullet, [text](address) link, **bold**), so a sentence cannot mix styles: a bold word, an italic phrase or a link inside a sentence cannot be written from the author interface (only in the Google Doc on Drive sites). Replace it with a WYSIWYG rich text editor in the dialog: select words and apply bold, italic or a link (the link picks a page of the site with the same Choose page window, or takes a web, mailto or tel address; a page is kept as that page, not its address); paragraphs can be a heading (levels the field allows) or a bulleted list item; paste from other apps keeps only these styles. The value keeps runs inside each paragraph (text with bold, italic, link), stored for Drive, folder and Git sites the same way and written back to Google Docs as text runs, so the build (which already renders inline runs from Docs) shows them on the published page. Existing values with whole-line marks open unchanged. Keyboard: Ctrl/Cmd+B, Ctrl/Cmd+I, Ctrl/Cmd+K for a link. Every new label in en, pt-BR and es. Accessible (toolbar buttons with names, pressed state). Lighthouse stays 100 on published pages."
 

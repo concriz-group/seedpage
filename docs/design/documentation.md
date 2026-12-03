@@ -627,4 +627,8 @@ Each round of the work adds a line here (newest last).
   The pages say so. For the owner: attach own domains on Cloudflare, or keep the setting.
 
   Part 22 (2026-12-03): `docs/publishing/change-destination` with the panel switching hosts
-  and the end of a move (the old copy still online). Next: own domain.
+  and the end of a move (the old copy still online).
+
+  Part 23 (2026-12-03): `docs/publishing/own-domain` with the address setting and the end of
+  a publish showing the DNS records (apex and subdomain, Cloudflare and other providers,
+  HTTPS). Next: publishing from CI.

@@ -16,7 +16,7 @@ const { siteCatalog } = require('./catalog');
 const { keyValues } = require('./sheet-tabs');
 const { KEYS: SETTING_KEYS } = require('./site-settings');
 const { tableOf } = require('./collections');
-const { missingAlt } = require('./seo-checks');
+const { missingAlt, linkedImages } = require('./seo-checks');
 
 /** loadSite({ store, loadTheme }) -> { store, siteMap, context } */
 async function loadSite({ store, loadTheme }) {
@@ -190,7 +190,7 @@ async function pageInfo({ store, siteMap, context }, address) {
     unnamed: blocks.filter((b) => !b.id).length,
     // a fragment is not a page: no title asked of it
     // an item's page has no Heading 1 (its title is a field), and its markers come with its first component
-    warnings: [...parsed.warnings.filter((w) => !(page.fragment || page.item) || w.code !== 'missing_title'), ...split.warnings.filter((w) => !page.item || w.code !== 'missing_container_marker'), ...(page.item ? [] : missingAlt(parsed.images || []))],
+    warnings: [...parsed.warnings.filter((w) => !(page.fragment || page.item) || w.code !== 'missing_title'), ...split.warnings.filter((w) => !page.item || w.code !== 'missing_container_marker'), ...(page.item ? [] : missingAlt([...(parsed.images || []), ...linkedImages(blocks)]))],
   };
 }
 

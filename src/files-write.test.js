@@ -143,3 +143,12 @@ test('files writes: a marker removed, renamed, inserted before a block or moved 
   await writes.insert(await site(), '/en/about/', { container: 'main', index: 0, type: 'title' });
   assert.ok(file(page).content.filter((c) => Array.isArray(c.rows)).every((c) => c.id), 'every component named before a change');
 });
+
+test('files writes: an image linked from a component with no alternative text is a warning of the page in the editor', async () => {
+  const { writes, site } = await folderSite();
+  const all = (list) => list.flatMap((c) => [c, ...all(c.children || [])]);
+  const image = all((await pageInfo(await site(), HOME)).containers.main).find((c) => c.type === 'image');
+  assert.deepStrictEqual((await pageInfo(await site(), HOME)).warnings, []);
+  await writes.update(await site(), HOME, image.id, { rows: [[{ text: 'dining-room.jpg', href: refUrl('content/assets/dining-room.jpg') }, 'The dining room.']], variants: [] });
+  assert.deepStrictEqual((await pageInfo(await site(), HOME)).warnings, [{ code: 'missing_alt', image: 'dining-room.jpg' }]);
+});

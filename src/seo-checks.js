@@ -38,6 +38,15 @@ function missingAlt(images) {
   return images.filter((img) => !text(img.alt) || FILE_NAME.test(text(img.alt))).map((img) => ({ code: 'missing_alt', image: text(img.alt) || img.src }));
 }
 
+/** linkedImages(blocks) -> { alt, src } of each image a component's cell links to (a folder or Git site's images): its text is the alt */
+function linkedImages(blocks) {
+  const cells = (value) => (Array.isArray(value) ? value.flatMap(cells) : [value]);
+  return blocks
+    .flatMap((b) => cells(b.rows || []))
+    .filter((cell) => cell && cell.kind === 'link' && FILE_NAME.test(cell.fileId || ''))
+    .map((cell) => ({ alt: cell.text, src: cell.fileId }));
+}
+
 // what a build publishes besides pages: images and other assets, collections, site files
 const PUBLISHED = [/^\/assets\//, /^\/data\//, /^\/[^/]+\.[a-z]+$/i, /search-index\.json$/];
 
@@ -55,4 +64,4 @@ function brokenInternalLinks(links, pages) {
   return out;
 }
 
-module.exports = { pageSeoWarnings, duplicateTitles, missingAlt, brokenInternalLinks };
+module.exports = { pageSeoWarnings, duplicateTitles, missingAlt, linkedImages, brokenInternalLinks };

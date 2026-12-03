@@ -32,7 +32,7 @@ test('duplicateTitles: the same title in two languages is no duplicate', () => {
 
 test('missingAlt: an image without a description, or described only by its file name', () => {
   const { missingAlt } = require('./seo-checks');
-  assert.deepStrictEqual(missingAlt([{ src: 'https://x/a', alt: '' }, { src: 'https://x/b', alt: 'hero.JPG' }, { src: 'https://x/c', alt: 'A surfer at dawn' }, { src: 'https://x/d', alt: '  ' }]), [
+  assert.deepStrictEqual(missingAlt([{ src: 'https://x/a', alt: '' }, { src: 'https://x/b', alt: 'hero.JPG' }, { src: 'https://x/c', alt: 'A surfer at dawn' }, { src: 'https://x/d', alt: '  ' }, { src: 'https://x/e', alt: 'A dialog naming the file team.jpg' }]), [
     { code: 'missing_alt', image: 'https://x/a' },
     { code: 'missing_alt', image: 'hero.JPG' },
     { code: 'missing_alt', image: 'https://x/d' },

@@ -31,7 +31,9 @@ function duplicateTitles(pages) {
   return [...byTitle.values()].filter((t) => t.paths.length > 1).map((t) => ({ code: 'duplicate_title', ...t }));
 }
 
-const FILE_NAME = /\.(jpe?g|png|gif|webp|avif|svg)$/i;
+const IMAGE_FILE = /\.(jpe?g|png|gif|webp|avif|svg)$/i;
+// an alt that is only a file name, with no space: what a folder site writes when nobody described the image
+const FILE_NAME = /^[^\s/]+\.(jpe?g|png|gif|webp|avif|svg)$/i;
 
 /** missingAlt(images) -> a warning for each image with no description, or only its file name (a folder site's default) */
 function missingAlt(images) {
@@ -43,7 +45,7 @@ function linkedImages(blocks) {
   const cells = (value) => (Array.isArray(value) ? value.flatMap(cells) : [value]);
   return blocks
     .flatMap((b) => cells(b.rows || []))
-    .filter((cell) => cell && cell.kind === 'link' && FILE_NAME.test(cell.fileId || ''))
+    .filter((cell) => cell && cell.kind === 'link' && IMAGE_FILE.test(cell.fileId || ''))
     .map((cell) => ({ alt: cell.text, src: cell.fileId }));
 }
 

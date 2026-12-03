@@ -541,3 +541,7 @@ Each round of the work adds a line here (newest last).
   image chooser and the editor's Assets tab. Gap: images are uploaded only in the console's
   Assets section, not from the editor's image field or Assets tab. Next: choices, lists and
   code.
+- 2026-12-03, §2.5 part 5 again: the whole-line gap closed by feature 081 (a rich text
+  editor in the dialog: bold, italic and links on any words, headings, lists). The text
+  fields page now shows its bar and its link form; the dialog's screenshot retaken. Next:
+  choices, lists and code.

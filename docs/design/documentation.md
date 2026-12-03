@@ -682,3 +682,7 @@ Each round of the work adds a line here (newest last).
   its columns), fragment settings, content/tags, conf/models (model, fields, channels) and
   data collections (Sheet or JSON), with examples. "Every Sheet and every tab" is done.
   Next: fragments and assets in Drive.
+  Part 34 (2026-12-04): `docs/google/fragments-and-files`: fragments as Docs (paths,
+  languages, placed by templates or a fragment table), content/assets (images resized,
+  other files as they are, only what is used, favicon PNG or ICO, fields keep the file),
+  images pasted in a Doc, sharing. Next: moving a site from Drive and back.

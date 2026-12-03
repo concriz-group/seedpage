@@ -45,3 +45,39 @@ test('planBuild: the addresses of deleted and moved pages are removed, and their
   assert.deepStrictEqual(planBuild(after, next, { externals: GRID }).removed, [], 'removed once');
   assert.deepStrictEqual(planBuild(siteMap, emptyState(), { externals: GRID }).removed, []);
 });
+
+test('planBuild: a page added, moved or removed rebuilds only the pages that watch it', () => {
+  const at = (fileId, path, local = path) => ({ fileId, path, local, modifiedTime: 't1' });
+  const home = at('H', '/');
+  const news = at('N', '/news/');
+  const post = at('P', '/news/a/');
+  const about = at('A', '/about/');
+  const watches = {
+    // the home's menu lists the site's first level; the news page lists its folder
+    H: ['p:/', 'l:/'],
+    N: ['a:/', 'p:/news/', 'l:/news/'],
+    P: ['a:/', 'a:/news/', 'l:/news/a/'],
+    // the about page links to the post
+    A: ['a:/', 'f:P', 'l:/about/'],
+  };
+  const before = nextState({ ...siteMap, pages: [home, news, post, about] }, emptyState(), { H: [], N: [], P: [], A: [] }, NOW, { externals: GRID, watches });
+  const plan = (pages) => planBuild({ ...siteMap, pages }, before, { externals: GRID });
+  const rebuilt = (p) => [p.full, p.pages.map((x) => x.fileId).sort()];
+
+  // a second post: itself, the news list and the home's menu (its prefix watches every address)
+  assert.deepStrictEqual(rebuilt(plan([home, news, post, about, at('B', '/news/b/')])), [false, ['B', 'H', 'N']]);
+  // the post moved: it, the pages that list its folder, and the page linking to it
+  assert.deepStrictEqual(rebuilt(plan([home, news, { ...post, path: '/news/c/', local: '/news/c/' }, about])), [false, ['A', 'H', 'N', 'P']]);
+  // the post removed: the same pages but itself, and its address goes
+  const gone = plan([home, news, about]);
+  assert.deepStrictEqual([rebuilt(gone), gone.removed], [[false, ['A', 'H', 'N']], ['/news/a/']]);
+  // a translation: the page with the same place in the site shows it in its switcher
+  assert.deepStrictEqual(rebuilt(plan([home, news, post, about, at('AP', '/pt/about/', '/about/')])), [false, ['A', 'AP', 'H']]);
+  // a state without watches (kept by an older SeedPage) rebuilds everything when the pages change
+  const old = { ...before, watches: undefined };
+  assert.strictEqual(planBuild({ ...siteMap, pages: [home, news, post, about, at('B', '/news/b/')] }, old, { externals: GRID }).full, true);
+  assert.strictEqual(planBuild({ ...siteMap, pages: [home, news, post, about] }, old, { externals: GRID }).full, false);
+  // known again once every page was built
+  assert.strictEqual(nextState({ ...siteMap, pages: [home, news] }, old, { H: [] }, NOW, { externals: GRID, watches: { H: [] } }).watches, undefined);
+  assert.deepStrictEqual(nextState({ ...siteMap, pages: [home, news] }, old, {}, NOW, { externals: GRID, watches: { H: [], N: [] } }).watches, { H: [], N: [] });
+});

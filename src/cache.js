@@ -5,7 +5,8 @@
  *
  *   { version, builtAt, files: { fileId: stamp }, deps: { pageId: [fileId] },
  *     summaryDeps: { pageId: [fileId] }, summaries: { fileId: hash },
- *     search: { pageId: { language, entry } | null }, blocks: { pageId: [type] } }
+ *     search: { pageId: { language, entry } | null }, blocks: { pageId: [type] },
+ *     pathOf: { pageId: address }, localOf: { pageId: local }, watches: { pageId: [watch] } }
  *
  * `deps` are files a page includes (settings, fragments, images, collections): any
  * change rebuilds it. `summaryDeps` are pages it only shows a summary of
@@ -71,6 +72,13 @@ function planBuild(siteMap, previousState, { externals = {} } = {}) {
     }
   }
 
+  // pages added, moved or gone: only the pages watching one of them are rebuilt (watchedBy)
+  const moved = pageSetChanges(siteMap, prev);
+  if (moved.keys.size && !prev.watches && !isNew && !full) {
+    full = true;
+    globalReasons.push('pages added or removed');
+  }
+
   const pages = [];
   const pending = [];
   // a summary dependency may name only part of a summary (`t:<fileId>`, its title); the file is the same
@@ -87,9 +95,15 @@ function planBuild(siteMap, previousState, { externals = {} } = {}) {
       reason[page.fileId] = globalReasons[0] || 'first build';
       continue;
     }
-    if (changed(page.fileId, page)) {
+    if (changed(page.fileId, page) || moved.addresses.has(page.path)) {
       pages.push(page);
       reason[page.fileId] = 'page changed';
+      continue;
+    }
+    const watched = (prev.watches?.[page.fileId] || []).find((w) => watches(w, moved));
+    if (watched) {
+      pages.push(page);
+      reason[page.fileId] = `pages changed (${watched})`;
       continue;
     }
     const deps = prev.deps[page.fileId] || [];
@@ -110,6 +124,31 @@ function planBuild(siteMap, previousState, { externals = {} } = {}) {
   return { pages, reason, full, removed, globalReasons, pending };
 }
 
+/**
+ * What a page watches of the site's set of pages (recorded by the pipeline): `a:<address>` a page
+ * at that address, `p:<prefix>` any page under it, `f:<fileId>` where that page is, `l:<local>`
+ * the page at that place in any language (translations).
+ */
+function pageSetChanges(siteMap, prev) {
+  const addresses = new Set();
+  const keys = new Set();
+  const note = (fileId, address, local) => {
+    addresses.add(address);
+    keys.add(`a:${address}`).add(`f:${fileId}`);
+    if (local) keys.add(`l:${local}`);
+  };
+  const before = prev.pathOf || {};
+  const current = new Map(siteMap.pages.map((p) => [p.fileId, p]));
+  if (!Object.keys(before).length) return { addresses, keys };
+  for (const page of siteMap.pages) if (before[page.fileId] !== page.path) note(page.fileId, page.path, page.local);
+  for (const [fileId, address] of Object.entries(before)) {
+    if (current.get(fileId)?.path !== address) note(fileId, address, prev.localOf?.[fileId]);
+  }
+  return { addresses, keys };
+}
+
+const watches = (watch, { addresses, keys }) => (watch.startsWith('p:') ? [...addresses].some((a) => a.startsWith(watch.slice(2))) : keys.has(watch));
+
 const KINDS = ['fragments', 'fragmentSettings', 'pageSettings', 'templates', 'assets', 'data'];
 
 /** byIdIndex(siteMap) -> fileId => its entry (a page first, then the other kinds, then the global files) */
@@ -128,7 +167,7 @@ function byIdIndex(siteMap) {
  * State after a build. `deps` maps page -> files it consumes (fragments,
  * template). Only rebuilt entries are overwritten; the rest is preserved.
  */
-function nextState(siteMap, previousState, builtDeps, now = new Date(), { externals = {}, summaryDeps = {}, summaries = {}, summaryData = {}, search = {}, blocks = {} } = {}) {
+function nextState(siteMap, previousState, builtDeps, now = new Date(), { externals = {}, summaryDeps = {}, summaries = {}, summaryData = {}, search = {}, blocks = {}, watches: built = {} } = {}) {
   const prev = previousState && previousState.version === STATE_VERSION
     ? previousState
     : emptyState();
@@ -146,12 +185,16 @@ function nextState(siteMap, previousState, builtDeps, now = new Date(), { extern
   // what a page that no longer exists consumed is forgotten
   const current = new Set(siteMap.pages.map((p) => p.fileId));
   const ofPages = (map) => Object.fromEntries(Object.entries(map).filter(([id]) => current.has(id)));
+  const complete = (map) => ([...current].every((id) => id in map) ? map : undefined);
   return {
     version: STATE_VERSION,
     builtAt: now.toISOString(),
     files,
     // each page's address, so a later build can unpublish the ones that go away
     pathOf: Object.fromEntries(siteMap.pages.map((p) => [p.fileId, p.path])),
+    localOf: Object.fromEntries(siteMap.pages.filter((p) => p.local).map((p) => [p.fileId, p.local])),
+    // known only once every page was built with them (a state kept by an older SeedPage has none)
+    watches: complete(ofPages({ ...prev.watches, ...built })),
     deps: ofPages({ ...prev.deps, ...builtDeps }),
     summaryDeps: ofPages({ ...prev.summaryDeps, ...summaryDeps }),
     summaries: { ...prev.summaries, ...summaries },

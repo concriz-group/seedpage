@@ -445,4 +445,8 @@ Each round of the work adds a line here (newest last).
   `console-template-selected` and `console-new-template`: what a template is, blank or a
   copy, what stops a delete. 117 pages built clean, Lighthouse 100. Still not published.
   Next: the Fragments section.
+- §2.4, part 4: "Fragments" (`console/fragments`), with screens `console-fragments` and
+  `console-fragment-selected`: folders by language, new fragment, details, languages,
+  delete. The console does not show where a fragment is used yet. 118 pages built clean,
+  Lighthouse 100. Still not published. Next: the Tags section.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

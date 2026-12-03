@@ -8,13 +8,13 @@
 
 const IMAGE_URI = 'https://seedpage.invalid/example-image.png';
 
-const run = (content, { link, bold } = {}) => ({
-  textRun: { content, textStyle: { ...(link ? { link: { url: link } } : {}), ...(bold ? { bold: true } : {}) } },
+const run = (content, { link, bold, italic } = {}) => ({
+  textRun: { content, textStyle: { ...(link ? { link: { url: link } } : {}), ...(bold ? { bold: true } : {}), ...(italic ? { italic: true } : {}) } },
 });
 // a run of a text: a string, a link ({ link, href | page }), or written text ({ text, bold, href })
 const itemRun = (item, hrefOf = (v) => v.href) => {
   if (typeof item !== 'object') return run(String(item));
-  if ('text' in item) return run(String(item.text), { bold: item.bold, link: item.href || item.page || item.fragment ? hrefOf(item) : undefined });
+  if ('text' in item) return run(String(item.text), { bold: item.bold, italic: item.italic, link: item.href || item.page || item.fragment ? hrefOf(item) : undefined });
   return run(item.link, { link: hrefOf(item) });
 };
 
@@ -24,10 +24,11 @@ function paragraph(elements, { style = 'NORMAL_TEXT', bullet = false } = {}) {
   return { paragraph: out };
 }
 
-// a paragraph as the author interface writes one (doc-edits.js): text, a heading, a bullet, bold, a link
+// a paragraph as the author interface writes one (doc-edits.js): text, a heading, a bullet, bold, a link, or its styled parts (runs)
 const written = (p) => {
   const item = typeof p === 'string' ? { text: p } : p;
-  return paragraph([run(String(item.text ?? ''), { link: item.href, bold: item.bold })], { style: item.style || 'NORMAL_TEXT', bullet: Boolean(item.bullet) });
+  const runs = item.runs ? item.runs.map((r) => run(String(r.text ?? ''), { link: r.href, bold: r.bold, italic: r.italic })) : [run(String(item.text ?? ''), { link: item.href, bold: item.bold })];
+  return paragraph(runs, { style: item.style || 'NORMAL_TEXT', bullet: Boolean(item.bullet) });
 };
 
 function cellOf(value, addImage, hrefOf) {

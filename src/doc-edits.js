@@ -24,16 +24,20 @@ const tableAt = (doc, start) => (doc.body?.content || []).find((el) => el.table 
 
 /**
  * A cell's new value as paragraphs: a string (lines), or
- * [{ text, style?: 'HEADING_1'…, bold?: true, href?: url, bullet?: true }];
+ * [{ text, style?: 'HEADING_1'…, bold?: true, href?: url, bullet?: true, runs?: [{ text, bold?, italic?, href? }] }];
  * or an image, { image: uri } (a Doc's own image moved: its address as the Docs API gives it).
  */
 function paragraphsOf(value) {
-  if (Array.isArray(value)) return value.map((p) => (typeof p === 'string' ? { text: p } : p));
+  // a paragraph with parts is their text, whatever its own says
+  if (Array.isArray(value)) return value.map((p) => (typeof p === 'string' ? { text: p } : p.runs ? { ...p, text: p.runs.map((r) => String(r.text ?? '')).join('') } : p));
   if (value && typeof value === 'object') return [value];
   return String(value ?? '').split('\n').map((text) => ({ text }));
 }
 
-/** Requests that write paragraphs from `start`, each saying its heading, bullet, bold and link. */
+/** A paragraph's styled parts: its runs, or the whole paragraph as one ({ text, bold?, href? }, as before runs). */
+const runsOf = (p) => p.runs || [{ text: p.text, bold: p.bold, href: p.href }];
+
+/** Requests that write paragraphs from `start`, each saying its heading, bullet, and the bold, italic and link of each part. */
 function paragraphRequests(start, paragraphs) {
   const out = [];
   const text = paragraphs.map((p) => p.text).join('\n');
@@ -41,12 +45,15 @@ function paragraphRequests(start, paragraphs) {
   // every paragraph says its heading, bullet, bold and link: new text would take the old text's, as typing in Docs does
   let at = start;
   for (const p of paragraphs) {
-    const range = { startIndex: at, endIndex: at + p.text.length };
     const paragraphRange = { startIndex: at, endIndex: at + p.text.length + 1 };
     out.push({ updateParagraphStyle: { range: paragraphRange, paragraphStyle: { namedStyleType: p.style || 'NORMAL_TEXT' }, fields: 'namedStyleType' } });
     out.push(p.bullet ? { createParagraphBullets: { range: paragraphRange, bulletPreset: 'BULLET_DISC_CIRCLE_SQUARE' } } : { deleteParagraphBullets: { range: paragraphRange } });
-    const textStyle = { ...(p.bold ? { bold: true } : {}), ...(p.href ? { link: { url: p.href } } : {}) };
-    if (p.text) out.push({ updateTextStyle: { range, textStyle, fields: 'bold,link' } });
+    let from = at;
+    for (const run of runsOf(p)) {
+      const textStyle = { ...(run.bold ? { bold: true } : {}), ...(run.italic ? { italic: true } : {}), ...(run.href ? { link: { url: run.href } } : {}) };
+      if (run.text) out.push({ updateTextStyle: { range: { startIndex: from, endIndex: from + run.text.length }, textStyle, fields: 'bold,italic,link' } });
+      from += run.text.length;
+    }
     at += p.text.length + 1;
   }
   return out;

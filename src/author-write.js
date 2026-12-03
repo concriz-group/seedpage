@@ -45,18 +45,18 @@ function exampleValue(cell) {
   return String(cell ?? '');
 }
 
-const TAGS = { p: null, h1: 'HEADING_1', h2: 'HEADING_2', h3: 'HEADING_3', h4: 'HEADING_4', h5: 'HEADING_5', h6: 'HEADING_6', li: null };
-const decode = (s) => s.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+const authorModel = require('../author/model');
+
+// a paragraph to write: its text, and its parts' texts making it up when it has parts
+const wellFormed = (p) => Boolean(p) && typeof p.text === 'string' && (p.runs === undefined || (Array.isArray(p.runs) && p.runs.every((r) => r && typeof r.text === 'string') && p.runs.map((r) => r.text).join('') === p.text));
 
 /** A parsed cell (doc-content) as the value that writes it back: its paragraphs, headings, lists, a link each, its image. */
 function cellValue(cell) {
   if (!cell || cell.kind === 'empty') return '';
   if (cell.kind === 'image') return cell.src ? { image: cell.src } : '';
   if (cell.kind === 'link') return { text: cell.text, href: cell.href };
-  return [...String(cell.html).matchAll(/<(p|h[1-6]|li)>([\s\S]*?)<\/\1>/g)].map(([, tag, inner]) => {
-    const href = inner.match(/<a href="([^"]+)"/)?.[1];
-    return { text: decode(inner), ...(TAGS[tag] ? { style: TAGS[tag] } : {}), ...(tag === 'li' ? { bullet: true } : {}), ...(/^<strong>[\s\S]*<\/strong>$/.test(inner) ? { bold: true } : {}), ...(href ? { href: decode(href) } : {}) };
-  });
+  // the author interface's reading: each paragraph's heading, bullet and styled parts
+  return authorModel.cellToValue({ kind: 'richtext', html: cell.html }).paragraphs;
 }
 
 // a value that writes nothing: no text, no link, no image
@@ -688,7 +688,7 @@ function createAuthorWrites({ drive, newId, pages = createDocPages({ drive, newI
   /** updateText(site, address, id, paragraphs): a page's run of text (named by identify) written again. */
   async function updateText(site, address, id, paragraphs) {
     const { page } = pageAt(site, address);
-    if (!Array.isArray(paragraphs) || !paragraphs.every((p) => p && typeof p.text === 'string')) throw Object.assign(new Error('paragraphs'), { code: BAD_TEXT });
+    if (!Array.isArray(paragraphs) || !paragraphs.every(wellFormed)) throw Object.assign(new Error('paragraphs'), { code: BAD_TEXT });
     if (!(await pages.text(page.fileId, id, paragraphs))) throw notFound(`text ${id}`);
   }
 

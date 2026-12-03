@@ -151,7 +151,7 @@ function createFilesPages({ dir, newId }) {
       while (isText(content[last + 1]) && !content[last + 1].id) last += 1;
       const items = [];
       for (const p of paragraphs) {
-        const run = p.bold || p.href ? [{ text: p.text, ...(p.bold ? { bold: true } : {}), ...(p.href ? { href: p.href } : {}) }] : p.text;
+        const run = p.runs || (p.bold || p.href ? [{ text: p.text, ...(p.bold ? { bold: true } : {}), ...(p.href ? { href: p.href } : {}) }] : p.text);
         const heading = /^HEADING_([1-6])$/.exec(p.style || '');
         // bullets next to each other are one list
         if (p.bullet && items.at(-1)?.ul) items.at(-1).ul.push(run);

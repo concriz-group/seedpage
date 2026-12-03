@@ -80,3 +80,14 @@ test('exampleDoc: a bulleted list in the running text, its items text or links',
   assert.strictEqual(block.type, 'text');
   assert.match(block.html, /<p>Where:<\/p>\s*<ul>\s*<li>On this computer<\/li>\s*<li><a href="https:\/\/github\.com\/">On GitHub<\/a>, with a commit per change<\/li>\s*<\/ul>/);
 });
+
+test('exampleDoc: a paragraph\'s styled parts, as the author interface writes them, read back the same', () => {
+  const { cellValue } = require('./author-write');
+  const styled = [{ text: 'We open Monday, see hours', runs: [{ text: 'We open ' }, { text: 'Monday', bold: true, italic: true }, { text: ', see ' }, { text: 'hours', href: 'cms-ref:content%2Fpages%2Fabout.json' }] }, { text: 'Plain' }];
+  const [block] = parse([{ name: 'teaser', rows: [[styled]] }]);
+  assert.strictEqual(block.rows[0][0].html, '<p>We open <em><strong>Monday</strong></em>, see <a href="cms-ref:content%2Fpages%2Fabout.json">hours</a></p><p>Plain</p>');
+  assert.deepStrictEqual(cellValue(block.rows[0][0]), styled);
+  // running text: a paragraph of runs with italic
+  const [text] = parse([{ p: [{ text: 'Very ', italic: true }, { text: 'good', bold: true }] }]);
+  assert.strictEqual(text.html, '<p><em>Very </em><strong>good</strong></p>');
+});

@@ -76,4 +76,19 @@ test('fillRequests: new text never takes the bold, link or bullet the cell\'s la
   doc = batchUpdate(doc, fillRequests(tableOf(doc, 't1'), [['teaser'], ['title', [{ text: 'Plain' }, { text: 'Strong', bold: true, href: 'https://x.example/' }]]]));
   doc = batchUpdate(doc, fillRequests(tableOf(doc, 't1'), [['teaser'], ['title', 'x']]));
   assert.strictEqual(blocks(doc).find((x) => x.type === 'teaser').rows[0][1].html, '<p>x</p>');
+  // the parts make the text
+  doc = batchUpdate(doc, fillRequests(tableOf(doc, 't1'), [['teaser'], ['title', [{ text: 'wrong', runs: [{ text: 'a' }, { text: 'b', italic: true }] }]]]));
+  assert.strictEqual(blocks(doc).find((x) => x.type === 'teaser').rows[0][1].html, '<p>a<em>b</em></p>');
+});
+
+test('fillRequests: a paragraph\'s styled parts are written as styled runs, and new text takes none of them', () => {
+  let doc = page();
+  const styled = [{ text: 'We open Monday', runs: [{ text: 'We open ' }, { text: 'Monday', bold: true, italic: true }] }, { text: 'see hours', style: 'HEADING_3', runs: [{ text: 'see ' }, { text: 'hours', href: 'https://x.example/' }] }];
+  doc = batchUpdate(doc, fillRequests(tableOf(doc, 't1'), [['teaser'], ['title', styled]]));
+  assert.strictEqual(blocks(doc).find((x) => x.type === 'teaser').rows[0][1].html, '<p>We open <em><strong>Monday</strong></em></p><h3>see <a href="https://x.example/">hours</a></h3>');
+  doc = batchUpdate(doc, fillRequests(tableOf(doc, 't1'), [['teaser'], ['title', 'x']]));
+  assert.strictEqual(blocks(doc).find((x) => x.type === 'teaser').rows[0][1].html, '<p>x</p>');
+  // the parts make the text
+  doc = batchUpdate(doc, fillRequests(tableOf(doc, 't1'), [['teaser'], ['title', [{ text: 'wrong', runs: [{ text: 'a' }, { text: 'b', italic: true }] }]]]));
+  assert.strictEqual(blocks(doc).find((x) => x.type === 'teaser').rows[0][1].html, '<p>a<em>b</em></p>');
 });

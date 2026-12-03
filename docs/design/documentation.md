@@ -664,3 +664,6 @@ Each round of the work adds a line here (newest last).
   have had no screen since the Chrome extension was removed: `checkPage` and `fix` are not
   routed, so the page tells people to fix the Doc by hand from the Warnings list. Next: component
   identity.
+  Part 30 (2026-12-03): `docs/google/identity`: the `cms:<id>` named range, when the editor
+  gives it, what it keeps (layout rows, edits by id), copying and retyping a table in Docs.
+  Next: editing in Docs and in SeedPage on the same site.

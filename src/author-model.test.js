@@ -730,3 +730,8 @@ test('paragraphsToDoc and docToParagraphs: the editor\'s document and back; neig
   assert.deepStrictEqual(m.docToParagraphs(edited), [{ text: 'Go', href: '/a/' }, { text: 'One', bullet: true }, { text: 'Two', bullet: true }]);
   assert.deepStrictEqual(m.paragraphsToDoc([]), { type: 'doc', content: [] });
 });
+
+test('allowedHref: a link in a text goes to a page of the site, the web, an e-mail or a phone, nowhere else', () => {
+  for (const ok of ['cms-ref:content%2Fpages%2Fa.json', '/en/about/', '#hours', 'https://example.com/', 'http://example.com', 'mailto:hello@example.com', 'tel:+351210000000']) assert.ok(m.allowedHref(ok), ok);
+  for (const no of ['javascript:alert(1)', 'data:text/html,x', 'example.com', '', '  ', 'JAVASCRIPT:x', '//evil.example/']) assert.ok(!m.allowedHref(no), no);
+});

@@ -487,4 +487,8 @@ Each round of the work adds a line here (newest last).
   links on folder and Git sites (ids are paths), is a feature for the owner to decide.
   125 pages built clean, Lighthouse 100. Still not published. Next: the Search engines
   settings.
+- §2.4, part 12: "Search engines settings" (`console/settings-search-engines`), screen
+  `console-settings-search`: the generator tag, nofollow (external or domains) and
+  sponsored, how domains match (subdomains, www, both rels, never internal). 126 pages
+  built clean, Lighthouse 100. Still not published. Next: the Look and Advanced settings.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

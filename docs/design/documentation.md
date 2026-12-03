@@ -458,4 +458,9 @@ Each round of the work adds a line here (newest last).
   never upscaled, hashed names, lazy but the first, the 1200x630 share image). Alt text
   lives on the component, not the asset. 120 pages built clean, Lighthouse 100. Still not
   published. Next: the Content section.
+- §2.4, part 7: "Content" (`console/content`), items: screens `console-content` and
+  `console-content-item`, on the Rio Vivo starter (a screen may now name its `starter`;
+  only ngo has a content type). The empty Content note said the advanced options were in
+  Settings; it now says the user menu, in every language. 121 pages built clean,
+  Lighthouse 100. Still not published. Next: content types (the type editor).
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

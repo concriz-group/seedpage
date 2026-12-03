@@ -576,3 +576,7 @@ Each round of the work adds a line here (newest last).
   page Container now sits under Layout with a purpose (it was under This site, blank), and
   removing a page container takes its closing marker too, keeping what it held (it left the
   marker behind, with a warning on the page). Next: Layout mode.
+- 2026-12-03, §2.5 part 13: docs/editor/layout (devices, columns and offsets by dragging,
+  widths that carry from the phone up, Hide here, container and fragment widths, what a style
+  does instead), three screens. The plan's "reset" has no control in the product: a width is
+  undone by dragging it back, which the page says. Next: Preview.

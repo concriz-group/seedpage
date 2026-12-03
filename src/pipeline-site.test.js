@@ -139,10 +139,10 @@ test('base path: a domain with a path serves the whole site under it, sitemap in
   assert.doesNotMatch(pageHtml(sitePaths, '/index.html'), /="\/loja\//);
 });
 
-test('favicon: a site without one gets a default icon in every page, so browsers ask no /favicon.ico', async () => {
+test('favicon: a site without one gets a default icon file named in every page, so browsers and search engines find one', async () => {
   const out = await buildDemo();
-  assert.match(pageHtml(out, '/index.html'), /<link rel="icon" href="data:image\/svg\+xml,[^"]+" type="image\/svg\+xml">/);
-  assert.ok(!out.files.some((f) => /^\/favicon\./.test(f.path)));
+  assert.match(pageHtml(out, '/index.html'), /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/);
+  assert.match(pageHtml(out, '/favicon.svg'), /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
 });
 
 test('favicon: content/assets/favicon.png is published as /favicon.png and named in every page', async () => {

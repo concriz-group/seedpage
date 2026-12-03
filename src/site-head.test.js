@@ -18,20 +18,19 @@ test('faviconOf: content/assets/favicon.png or .ico becomes /favicon.<ext>; othe
   assert.deepStrictEqual(faviconOf({}), { favicon: null, warnings: [] });
 });
 
-test('defaultFavicon: the site name\'s initial on the theme\'s primary color, inside the page', () => {
-  const { href, type } = defaultFavicon('clear Accounts', { 'color-primary': '#2f6b55' });
-  assert.strictEqual(type, 'image/svg+xml');
-  const svg = decodeURIComponent(href.replace('data:image/svg+xml,', ''));
+test('defaultFavicon: the site name\'s initial on the theme\'s primary color, a file search engines can fetch', () => {
+  const { href, type, content: svg } = defaultFavicon('clear Accounts', { 'color-primary': '#2f6b55' });
+  assert.deepStrictEqual([href, type], ['/favicon.svg', 'image/svg+xml']);
   assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 32 32">/);
   assert.match(svg, /fill="#2f6b55"/);
   assert.match(svg, />C<\/text>/);
 });
 
 test('defaultFavicon: a name starting with a symbol is escaped, a color that is not hex is not used', () => {
-  const svg = decodeURIComponent(defaultFavicon('<Shop>', { 'color-primary': 'url(x)' }).href.replace('data:image/svg+xml,', ''));
+  const svg = defaultFavicon('<Shop>', { 'color-primary': 'url(x)' }).content;
   assert.match(svg, />&lt;<\/text>/);
   assert.match(svg, /fill="#245b3a"/);
-  assert.match(decodeURIComponent(defaultFavicon('', {}).href), /fill="#245b3a"[^]*><\/text>/);
+  assert.match(defaultFavicon('', {}).content, /fill="#245b3a"[^]*><\/text>/);
 });
 
 test('shareImageSource: og_image, else the first image of the Doc, else the site default', () => {

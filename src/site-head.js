@@ -22,16 +22,17 @@ function faviconOf(assets) {
 const HEX = /^#[0-9a-f]{3,8}$/i;
 
 /**
- * defaultFavicon(name, tokens) -> { href, type }: the site name's initial on the
- * theme's primary color, written into the page, for a site without its own icon.
- * Without any icon named in the page, browsers ask for /favicon.ico and log a 404.
+ * defaultFavicon(name, tokens) -> { href, type, content }: the site name's initial on the
+ * theme's primary color, published as /favicon.svg, for a site without its own icon.
+ * Without any icon named in the page, browsers ask for /favicon.ico and log a 404;
+ * search engines show no icon written into the page itself (a data: address).
  */
 function defaultFavicon(name, tokens) {
   const color = HEX.test(tokens['color-primary'] || '') ? tokens['color-primary'] : DEFAULT_TOKENS['color-primary'];
   const initial = escapeHtml([...String(name || '').trim()][0]?.toUpperCase() || '');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${color}"/>`
     + `<text x="16" y="22" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">${initial}</text></svg>`;
-  return { href: `data:image/svg+xml,${encodeURIComponent(svg)}`, type: 'image/svg+xml' };
+  return { href: '/favicon.svg', type: 'image/svg+xml', content: svg };
 }
 
 /**

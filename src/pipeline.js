@@ -589,7 +589,7 @@ async function build({
   };
   if (plan.full) {
     files.push(...platformFiles(hosts));
-    if (ownFavicon) files.push({ path: ownFavicon.href, content: await store.bytes(ownFavicon.fileId), binary: true });
+    files.push(ownFavicon ? { path: ownFavicon.href, content: await store.bytes(ownFavicon.fileId), binary: true } : { path: favicon.href, content: favicon.content });
     files.push(...context.theme.published.files, ...clientFiles.files, ...componentScripts.files);
     if (languages.multilingual && !pages.some((p) => p.address === settings.homePage)) files.push({ path: '/index.html', content: rootRedirect(settings.homePage) });
   }

@@ -54,6 +54,27 @@
     ]
   },
   {
+    "id": "console-template-selected",
+    "path": "/#pages",
+    "actions": [{ "click": "#user" }, { "click": "label:has(#advanced)" }, { "press": "Escape" }, { "click": "#nav-templates" }, { "click": "#templates-browser .column__check" }],
+    "marks": [
+      { "selector": "#open-template", "name": "edit" },
+      { "selector": "#copy-template", "name": "copy" },
+      { "selector": "#delete-template", "name": "delete" },
+      { "selector": "#templates .details", "name": "details" }
+    ]
+  },
+  {
+    "id": "console-new-template",
+    "path": "/#pages",
+    "actions": [{ "click": "#user" }, { "click": "label:has(#advanced)" }, { "press": "Escape" }, { "click": "#nav-templates" }, { "click": "#new-template" }],
+    "marks": [
+      { "selector": "#dialog-body input", "name": "title" },
+      { "selector": "#dialog-body select", "name": "from" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
+  },
+  {
     "id": "user-menu",
     "path": "/#pages",
     "actions": [{ "click": "#user" }],

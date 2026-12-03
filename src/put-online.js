@@ -13,6 +13,8 @@ const { ownDomainOf, dnsRecords } = require('./own-domain');
 
 const DESCRIPTION = 'A site written in Google Docs and published with SeedPage';
 const WAIT_MS = 5000;
+// how many times a build GitHub failed is asked again before the publish gives up
+const REBUILDS = 2;
 // a publish error (its text in the publish panel and the wizard), not an editor warning
 const DOMAIN_REFUSED = 'pages_domain_refused';
 
@@ -62,13 +64,19 @@ async function putOnline({ site, github, currentAddress = '', setAddress, buildS
     throw Object.assign(new Error(err.message), { code: DOMAIN_REFUSED, details: { domain, message: err.message } });
   });
   say('waitingPages');
+  let rebuilds = 0;
   for (let i = 0; i < attempts; i += 1) {
     const state = await github.pagesBuild(owner, repo);
     if (state === 'built') break;
     if (state === 'errored') {
-      const err = new Error('GitHub Pages could not publish the site');
-      err.code = 'pages_failed';
-      throw err;
+      // GitHub fails a build pushed close behind others (the commits of changes made outside the console): built again
+      if (rebuilds === REBUILDS) {
+        const err = new Error('GitHub Pages could not publish the site');
+        err.code = 'pages_failed';
+        throw err;
+      }
+      rebuilds += 1;
+      await github.rebuildPages(owner, repo);
     }
     await sleep(WAIT_MS);
   }

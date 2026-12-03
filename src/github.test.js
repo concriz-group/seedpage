@@ -34,6 +34,8 @@ test('createGitHub: the account, a repository, its site in docs/ as one commit, 
   assert.strictEqual(await api.enablePages({ owner: 'ana', repo: 'bistro' }), 'https://ana.github.io/bistro/');
   assert.strictEqual(await api.enablePages({ owner: 'ana', repo: 'bistro' }), 'https://ana.github.io/bistro/', 'already on');
   assert.strictEqual(await api.pagesBuild('ana', 'bistro'), 'built');
+  await api.rebuildPages('ana', 'bistro');
+  assert.ok(gh.calls.includes('POST /repos/ana/bistro/pages/builds'), 'a new Pages build asked for');
 
   await api.setPagesDomain({ owner: 'ana', repo: 'bistro', domain: 'bistro.com' });
   assert.deepStrictEqual([gh.repos.get('ana/bistro').pages.cname, gh.repos.get('ana/bistro').pages.https_enforced], ['bistro.com', undefined], 'HTTPS waits for the certificate');

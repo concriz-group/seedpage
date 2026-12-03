@@ -93,6 +93,7 @@ function createFakeGitHub({ login = 'ana', token = 'TOKEN', orgs = [] } = {}) {
       return [204, null];
     }],
     ['GET', /^\/repos\/([^/]+)\/([^/]+)\/pages\/builds\/latest$/, (o, r) => (repos.get(`${o}/${r}`).pages ? { status: 'built' } : null)],
+    ['POST', /^\/repos\/([^/]+)\/([^/]+)\/pages\/builds$/, () => ({ status: 'queued' })],
   ];
 
   async function fetch(url, { method = 'GET', headers = {}, body } = {}) {

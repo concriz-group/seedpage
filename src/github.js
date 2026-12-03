@@ -115,6 +115,11 @@ function createGitHub({ token, fetch = globalThis.fetch, api = API }) {
 
     /** The state of the latest Pages build: built, building, errored... */
     pagesBuild: async (owner, repo) => (await request('GET', `/repos/${owner}/${repo}/pages/builds/latest`).catch(missing))?.status || null,
+
+    /** Asks GitHub Pages to build the site again from the branch as it is now. */
+    rebuildPages: async (owner, repo) => {
+      await request('POST', `/repos/${owner}/${repo}/pages/builds`);
+    },
   };
 }
 

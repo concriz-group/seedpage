@@ -50,8 +50,16 @@ test('putOnline: waits while Pages builds, stops when it fails', async () => {
   const github = { login: async () => 'ana', repo: async () => null, createRepo: async () => {}, publish: async () => 'C', enablePages: async () => '', setPagesDomain: async () => {}, pagesBuild: async () => states.shift() };
   await putOnline({ site: { root: 'R', name: 'x' }, github, setAddress: async () => {}, buildSite: async () => [], sleep: async (ms) => waits.push(ms) });
   assert.deepStrictEqual(waits, [5000, 5000]);
-  const failing = { ...github, pagesBuild: async () => 'errored' };
+  // a build GitHub failed (one of several pushed close together fails at once): built again, twice at most
+  const rebuilds = [];
+  const failing = { ...github, pagesBuild: async () => 'errored', rebuildPages: async (owner, repo) => rebuilds.push(`${owner}/${repo}`) };
   await assert.rejects(() => putOnline({ site: { root: 'R', name: 'x' }, github: failing, setAddress: async () => {}, buildSite: async () => [], sleep: async () => {} }), { code: 'pages_failed' });
+  assert.deepStrictEqual(rebuilds, ['ana/x', 'ana/x']);
+  const once = ['errored', 'building', 'built'];
+  const recovering = { ...failing, pagesBuild: async () => once.shift() };
+  const back = await putOnline({ site: { root: 'R', name: 'x' }, github: recovering, setAddress: async () => {}, buildSite: async () => [], sleep: async () => {} });
+  assert.strictEqual(back.url, 'https://ana.github.io/x/', 'published after a build again');
+  assert.strictEqual(rebuilds.length, 3);
   const slow = { ...github, pagesBuild: async () => 'building' };
   const out = await putOnline({ site: { root: 'R', name: 'x' }, github: slow, setAddress: async () => {}, buildSite: async () => [], sleep: async () => {}, attempts: 2 });
   assert.strictEqual(out.url, 'https://ana.github.io/x/', 'gives up waiting but the site is on its way');

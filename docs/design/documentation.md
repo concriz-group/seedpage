@@ -686,3 +686,8 @@ Each round of the work adds a line here (newest last).
   languages, placed by templates or a fragment table), content/assets (images resized,
   other files as they are, only what is used, favicon PNG or ICO, fields keep the file),
   images pasted in a Doc, sharing. Next: moving a site from Drive and back.
+  Part 35 (2026-12-04): `docs/google/troubleshooting`: sign-in, Google's limits, files
+  SeedPage cannot read, sharing, each with SeedPage's own message. Skipped, needs the owner:
+  "Moving a site from Drive to a folder or GitHub, and back" has no product behind it; Move
+  exists only for a site on this computer (to GitHub or Drive), and nothing converts a Drive
+  or GitHub site back. Section 2.7 is otherwise done. Next: 2.9 AI.

@@ -77,3 +77,11 @@ test('checkScreens: a screen may answer service requests itself, for states the 
     'screen other: answers maps service paths (/seedpage/api/...) to the JSON they answer',
   ]);
 });
+
+test('checkScreens: streams answer a service call with events, one JSON per line', () => {
+  assert.deepStrictEqual(checkScreens([{ ...good, streams: { '/seedpage/api/publish': [{ type: 'step', code: 'building' }] } }]), []);
+  assert.deepStrictEqual(checkScreens([{ ...good, streams: { '/seedpage/api/publish': {} } }, { ...good, id: 'other', streams: { '/elsewhere': [] } }]), [
+    'screen console-pages: streams maps service paths (/seedpage/api/...) to the events they send',
+    'screen other: streams maps service paths (/seedpage/api/...) to the events they send',
+  ]);
+});

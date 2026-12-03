@@ -132,7 +132,15 @@ async function shoot(page, origin, screen, out) {
   await page.goto('about:blank');
   // the service's answers a screen gives itself, such as a GitHub site's sync on a folder demo
   await page.unrouteAll();
-  for (const [at, body] of Object.entries(screen.answers || {})) await page.route(`${origin}${at}`, (route) => route.fulfill({ json: body }));
+  // a call that streams (publishing) gets its events, one JSON per line; other calls to that path the answer
+  const paths = new Set([...Object.keys(screen.answers || {}), ...Object.keys(screen.streams || {})]);
+  for (const at of paths) {
+    await page.route(`${origin}${at}`, (route) => {
+      const events = screen.streams?.[at];
+      if (events && route.request().method() === 'POST') return route.fulfill({ contentType: 'application/x-ndjson', body: events.map((e) => JSON.stringify(e)).join('\n') });
+      return at in (screen.answers || {}) ? route.fulfill({ json: screen.answers[at] }) : route.fallback();
+    });
+  }
   await page.goto(origin + screen.path);
   await page.waitForLoadState('networkidle');
   for (const action of screen.actions || []) await act(page, action);

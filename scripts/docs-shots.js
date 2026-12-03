@@ -82,6 +82,9 @@ async function act(page, action) {
   if (action.press) await page.keyboard.press(action.press);
   if (action.fill) await page.fill(action.fill, action.value);
   if (action.wait) await page.waitForSelector(action.wait, { state: 'visible' });
+  // gone: until it is hidden (a preview loading); scroll: that part at the top of the window
+  if (action.gone) await page.waitForSelector(action.gone, { state: 'hidden', timeout: 120000 });
+  if (action.scroll) await page.locator(action.scroll).first().evaluate((el) => el.scrollIntoView({ block: 'start' }));
 }
 
 async function boxOf(page, selector) {
@@ -106,6 +109,9 @@ function drawBadges({ placed, size }) {
 }
 
 async function shoot(page, origin, screen, out) {
+  // a screen may need a taller window to show all its parts
+  const viewport = { ...VIEWPORT, height: screen.height || VIEWPORT.height };
+  await page.setViewportSize(viewport);
   // a fresh page each time: the console changes views without loading
   await page.goto('about:blank');
   await page.goto(origin + screen.path);
@@ -114,7 +120,7 @@ async function shoot(page, origin, screen, out) {
   await page.waitForTimeout(400);
   const boxes = [];
   for (const mark of screen.marks) boxes.push(await boxOf(page, mark.selector));
-  const placed = placeMarks(boxes, VIEWPORT, BADGE);
+  const placed = placeMarks(boxes, viewport, BADGE);
   await page.evaluate(drawBadges, { placed, size: BADGE });
   await page.screenshot({ path: path.join(out, `${screen.id}.png`) });
   const record = shotRecord(screen, placed);

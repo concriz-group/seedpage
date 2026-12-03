@@ -159,5 +159,49 @@
       { "selector": "#dialog-cancel", "name": "cancel" },
       { "selector": "#dialog-done", "name": "done" }
     ]
+  },
+  {
+    "id": "wizard-gallery",
+    "app": "hub",
+    "path": "/",
+    "actions": [{ "wait": "#create-site" }, { "click": "#create-site" }, { "wait": "#starters li" }],
+    "marks": [
+      { "selector": "#all-sites", "name": "all-sites" },
+      { "selector": "#starters li .thumb", "name": "picture" },
+      { "selector": "#starters li button.primary", "name": "pick" }
+    ]
+  },
+  {
+    "id": "wizard-customize",
+    "app": "hub",
+    "height": 1100,
+    "path": "/",
+    "actions": [{ "wait": "#create-site" }, { "click": "#create-site" }, { "wait": "#starters li" }, { "click": "#starters li button.primary" }, { "wait": "#name" }, { "wait": "#previewing" }, { "gone": "#previewing" }],
+    "marks": [
+      { "selector": "#name", "name": "name" },
+      { "selector": "#language", "name": "language" },
+      { "selector": "#also", "name": "also" },
+      { "selector": "#storage", "name": "storage" },
+      { "selector": "#palette", "name": "palette" },
+      { "selector": "#preview", "name": "preview" }
+    ]
+  },
+  {
+    "id": "wizard-customize-github",
+    "app": "hub",
+    "height": 1380,
+    "path": "/",
+    "actions": [{ "wait": "#create-site" }, { "click": "#create-site" }, { "wait": "#starters li" }, { "click": "#starters li button.primary" }, { "wait": "#name" }, { "click": "label[data-storage=git]" }, { "wait": "#git-options" }, { "scroll": "#storage" }],
+    "marks": [
+      { "selector": "label[data-storage=git]", "name": "github" },
+      { "selector": "#visibility", "name": "visibility" },
+      { "selector": "#why-two", "name": "why-two" },
+      { "selector": "#owner", "name": "owner" },
+      { "selector": "#sources-repo", "name": "sources" },
+      { "selector": "#pages-repo", "name": "pages" },
+      { "selector": "#palette", "name": "palette" },
+      { "selector": "#back", "name": "back" },
+      { "selector": "#choices button.primary", "name": "create" }
+    ]
   }
 ]

@@ -21,7 +21,7 @@ test('checkScreens: a good list passes; each mistake is named with its screen', 
     'screen Bad Id: id is lowercase words joined by dashes',
     'screen Bad Id: path starts with /',
     'screen Bad Id: marks is a list',
-    'screen two action 1: one of click, fill, hover, wait, press',
+    'screen two action 1: one of click, fill, hover, wait, gone, scroll, press',
     'screen two action 2: fill needs a value',
     'screen two mark 1: selector and name',
     'screen 5: id is lowercase words joined by dashes',
@@ -53,4 +53,14 @@ test('shotRecord: every mark in order, those not on screen marked as not shown',
 test('checkScreens: a screen may name its app, the console or the list of sites', () => {
   assert.deepStrictEqual(checkScreens([{ ...good, app: 'hub' }, { ...good, id: 'other', app: 'console' }]), []);
   assert.deepStrictEqual(checkScreens([{ ...good, app: 'wizard' }]), ['screen console-pages: app is one of console, hub']);
+});
+
+test('checkScreens: gone waits for a part to hide and scroll brings one to the top', () => {
+  assert.deepStrictEqual(checkScreens([{ ...good, actions: [{ gone: '#previewing' }, { scroll: '#storage' }] }]), []);
+});
+
+test('placeMarks and checkScreens: a part outside the window has no badge; a screen may be taller', () => {
+  assert.deepStrictEqual(placeMarks([{ x: 10, y: 120, height: 20 }, { x: 10, y: -40, height: 20 }, { x: 10, y: 50 }], { width: 200, height: 100 }, 20), [{ number: 3, x: 0, y: 40 }]);
+  assert.deepStrictEqual(checkScreens([{ ...good, height: 1400 }]), []);
+  assert.deepStrictEqual(checkScreens([{ ...good, height: 90 }]), ['screen console-pages: height is a whole number of pixels from 400 to 2400']);
 });

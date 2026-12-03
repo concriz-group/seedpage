@@ -7,7 +7,7 @@
  */
 
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const ACTIONS = ['click', 'fill', 'hover', 'wait', 'press'];
+const ACTIONS = ['click', 'fill', 'hover', 'wait', 'gone', 'scroll', 'press'];
 // where a screen is: a site's console (the author demo) or the list of sites (SeedPage started on sample sites)
 const APPS = ['console', 'hub'];
 
@@ -30,6 +30,7 @@ function checkScreens(list) {
     seen.add(s?.id);
     if (s?.app !== undefined && !APPS.includes(s.app)) errors.push(`${at}: app is one of ${APPS.join(', ')}`);
     if (typeof s?.path !== 'string' || !s.path.startsWith('/')) errors.push(`${at}: path starts with /`);
+    if (s?.height !== undefined && !(Number.isInteger(s.height) && s.height >= 400 && s.height <= 2400)) errors.push(`${at}: height is a whole number of pixels from 400 to 2400`);
     (s?.actions || []).forEach((a, j) => errors.push(...actionErrors(a, `${at} action ${j + 1}`)));
     if (!Array.isArray(s?.marks)) errors.push(`${at}: marks is a list`);
     else s.marks.forEach((m, j) => { if (!m?.selector || !m?.name) errors.push(`${at} mark ${j + 1}: selector and name`); });
@@ -42,12 +43,12 @@ const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 /**
  * placeMarks(boxes, viewport, size) -> [{ number, x, y }]: the top left of each badge,
  * on its part's top left corner, inside the viewport, moved right past earlier badges.
- * A part that is not on screen (null box) gets no badge but keeps its number.
+ * A part that is not on screen (null box, or outside the window) gets no badge but keeps its number.
  */
 function placeMarks(boxes, { width, height }, size = 26) {
   const placed = [];
   boxes.forEach((box, i) => {
-    if (!box) return;
+    if (!box || box.x >= width || box.y >= height || box.y + (box.height || 0) < 0) return;
     let x = clamp(box.x - size / 2, 0, width - size);
     const y = clamp(box.y - size / 2, 0, height - size);
     while (placed.some((p) => Math.abs(p.x - x) < size && Math.abs(p.y - y) < size) && x + size <= width - size) x += size;

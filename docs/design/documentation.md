@@ -537,3 +537,7 @@ Each round of the work adds a line here (newest last).
   (rich text and Choose page kept the page); it now keeps the page too. The screenshots
   draw a window's marks in the topmost open dialog (the page chooser over the dialog).
   Next: image fields.
+- 2026-12-03, §2.5 part 7: image fields (docs/editor/image-fields), with the field, the
+  image chooser and the editor's Assets tab. Gap: images are uploaded only in the console's
+  Assets section, not from the editor's image field or Assets tab. Next: choices, lists and
+  code.

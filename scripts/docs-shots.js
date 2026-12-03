@@ -120,8 +120,8 @@ function drawBadges({ placed, size }) {
     b.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;border-radius:50%;background:#d6336c;color:#fff;font:700 14px/${size}px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff,0 1px 4px rgba(0,0,0,.4)`;
     layer.append(b);
   }
-  // an open modal dialog sits above the page, so its marks go inside it
-  (document.querySelector('dialog[open]') || document.body).append(layer);
+  // an open modal dialog sits above the page, so its marks go inside it: the last opened, on top
+  ([...document.querySelectorAll('dialog[open]')].pop() || document.body).append(layer);
 }
 
 async function shoot(page, origin, screen, out) {

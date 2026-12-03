@@ -83,3 +83,22 @@ test('renderNode: ids in a template fragment carry its place, and do not depend 
   const placed = { ...footer, id: 'kix.x', locked: false };
   assert.match(renderNodes([nav, placed], page()), /id="nav-1"[\s\S]*id="nav-2"/);
 });
+
+test('renderNode: with a piece store, a template fragment renders once for every page that shows it unchanged', () => {
+  const nav = { type: 'nav', variants: [], layout: layout(), items: [{ text: 'FAQs', href: '/faqs/', children: [] }] };
+  const header = { type: 'fragment', id: 'header', locked: true, name: 'site-header', variants: [], layout: layout({ element: 'header' }), resolved: { blocks: [nav] } };
+  const pieces = new Map();
+  const first = renderNodes([header, text('<p>a</p>')], { grid, nextId: counter(), pieces });
+  const second = renderNodes([header, text('<p>b</p>')], { grid, nextId: counter(), pieces });
+  assert.strictEqual(pieces.size, 1);
+  assert.strictEqual(first.replace('<p>a</p>', ''), second.replace('<p>b</p>', ''));
+  // what it shows changed: another piece
+  renderNodes([{ ...header, resolved: { blocks: [{ ...nav, items: [] }] } }], { grid, nextId: counter(), pieces });
+  assert.strictEqual(pieces.size, 2);
+  // a component that names the page it is on renders with each page
+  const share = { type: 'share', variants: [], layout: layout(), rows: [] };
+  const footer = { ...header, id: 'footer', resolved: { blocks: [share] } };
+  const on = (url) => renderNodes([footer], { grid, nextId: counter(), pieces, page: { url, title: 'T' } });
+  assert.notStrictEqual(on('https://example.com/a/'), on('https://example.com/b/'));
+  assert.strictEqual(pieces.size, 2);
+});

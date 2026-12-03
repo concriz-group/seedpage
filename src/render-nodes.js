@@ -6,7 +6,9 @@
  * span and visibility per breakpoint. Components render through the registry.
  */
 
+const crypto = require('crypto');
 const { renderBlock, counter } = require('./render-blocks');
+const { COMPONENTS } = require('./components');
 const { rowClass, columnClasses } = require('./grid-adapters');
 const { classList } = require('./components/markup');
 const { escapeHtml, indentHtml: indent } = require('./html');
@@ -43,6 +45,20 @@ function containerHtml(node, ctx, base, top = false) {
   return `<${element} class="${escapeHtml(classes)}">\n${indent(rowOf(node.resolved?.blocks || [], ctx, node.id))}\n</${element}>`;
 }
 
+// a component whose markup names the page it is on (COMPONENTS[type].pageBound)
+const boundToPage = (node) => Boolean(COMPONENTS[node.type]?.pageBound) || (node.resolved?.blocks || []).some(boundToPage);
+
+/**
+ * A template's fragment (the header, the footer) is the same on every page of a language unless
+ * what it shows differs: ctx.pieces, one Map per language and build, keeps its HTML by its content.
+ */
+function pieceOf(node, ctx, top, render) {
+  if (!ctx.pieces || boundToPage(node)) return render();
+  const key = crypto.createHash('sha256').update(JSON.stringify([node, top])).digest('hex');
+  if (!ctx.pieces.has(key)) ctx.pieces.set(key, render());
+  return ctx.pieces.get(key);
+}
+
 /** renderNode(node, ctx) -> HTML; ctx is render-blocks' context plus `grid`, and `annotate` for the author interface. */
 function renderNode(node, ctx, top = false) {
   if (node.type === 'container') return containerHtml(node, ctx, 'container', top);
@@ -50,7 +66,7 @@ function renderNode(node, ctx, top = false) {
     if (!node.resolved) return `<!-- unresolved fragment: ${escapeHtml(node.name || node.ref || 'no reference')} -->`;
     // a template's fragment is named after its place in the structure (fragment-header), whichever fragment fills it;
     // its ids too, so it renders the same on every page whatever comes before it
-    if (node.locked && node.id) return containerHtml(node, { ...ctx, nextId: counter(node.id) }, 'fragment', top);
+    if (node.locked && node.id) return pieceOf(node, ctx, top, () => containerHtml(node, { ...ctx, nextId: counter(node.id) }, 'fragment', top));
     return containerHtml({ ...node, id: null }, ctx, 'fragment', top);
   }
   return renderBlock(node, ctx);

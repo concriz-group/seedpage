@@ -386,6 +386,12 @@ async function build({
   const clientFiles = publishClientScripts(CLIENT_SCRIPTS);
   const hosts = resourceHosts(context.resources);
 
+  // the header and footer of each language, rendered once for the pages that show them the same
+  const pieceMaps = new Map();
+  const piecesOf = (tag) => {
+    if (!pieceMaps.has(tag)) pieceMaps.set(tag, new Map());
+    return pieceMaps.get(tag);
+  };
   const files = [];
   const builtDeps = {};
   const builtSummaryDeps = {};
@@ -471,6 +477,8 @@ async function build({
       bodyEnd: [assets.bodyEnd, componentScriptTags(pageBlocks, componentScripts.byName), resources.bodyEnd].filter(Boolean).join('\n'),
       hosts: annotate ? undefined : hosts,
       annotate,
+      // the author interface marks each component of the page, its header and footer too
+      pieces: annotate ? null : piecesOf(page.language),
     });
     // the author interface shows links as written
     files.push({ path: `${page.address}index.html`, content: annotate ? html : addRelations(html, links) });
@@ -487,6 +495,7 @@ async function build({
     for (const w of pageWarnings) report.warnings.push({ page: page.address, fileId: page.fileId, ...w });
   }
 
+  report.pieces = [...pieceMaps.values()].reduce((n, m) => n + m.size, 0);
   if (assetPipeline) {
     files.push(...assetPipeline.files());
     for (const w of assetPipeline.warnings()) report.warnings.push({ scope: 'images', ...w });

@@ -12,7 +12,10 @@ const headerOf = (html) => /<header class="fragment fragment-header[\s\S]*?<\/he
 
 test('header: the same HTML on every page of a language, so it can be built once; each page names its translations', async () => {
   const site = starterSite(loadStarter('restaurant'), { images: {} });
-  const { files } = await build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }), images: { enabled: false } });
+  const { files, report } = await build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }), images: { enabled: false } });
+  // the header and the footer, rendered once in each language for its ten pages
+  assert.strictEqual(report.pages.length, 10);
+  assert.strictEqual(report.pieces, 4);
   for (const prefix of ['/en/', '/pt-br/']) {
     const pages = files.filter((f) => f.path.startsWith(prefix) && f.path.endsWith('/index.html'));
     assert.ok(pages.length > 2, prefix);

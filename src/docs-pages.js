@@ -330,6 +330,7 @@ const TEXTS = {
         ['test', 'Runs every test. No network.', 'npm test'],
         ['test:coverage', 'Runs every test and fails when lines, functions or branches covered fall under 90%. Run it before every commit.', 'npm run test:coverage'],
         ['bench:build', 'Times four builds of a generated site, on a folder and on a fake Drive.', 'npm run bench:build [-- --pages <n>] [--reads-per-minute <n>]'],
+        ['vendor:tiptap', 'Bundles the rich text editor of the author interface (Tiptap) into author/tiptap.js again, after its versions in package.json change.', 'npm run vendor:tiptap'],
       ]],
     ],
     // npm scripts whose usage text is in the language catalogs

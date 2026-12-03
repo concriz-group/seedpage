@@ -36,7 +36,8 @@
     "docs": "node src/build-docs.js",
     "check-links": "node src/check-links.js",
     "docs:shots": "node scripts/docs-shots.js",
-    "docs:examples": "node scripts/docs-examples.js"
+    "docs:examples": "node scripts/docs-examples.js",
+    "vendor:tiptap": "node scripts/vendor-tiptap.js"
   },
   "engines": {
     "node": ">=22"
@@ -52,6 +53,18 @@
     "sharp": "^0.33.5"
   },
   "devDependencies": {
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extension-bold": "3.35.1",
+    "@tiptap/extension-document": "3.35.1",
+    "@tiptap/extension-heading": "3.35.1",
+    "@tiptap/extension-italic": "3.35.1",
+    "@tiptap/extension-link": "3.35.1",
+    "@tiptap/extension-list": "3.35.1",
+    "@tiptap/extension-paragraph": "3.35.1",
+    "@tiptap/extension-text": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "esbuild": "0.28.2",
     "playwright-core": "1.65.1"
   }
 }

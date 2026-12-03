@@ -412,7 +412,7 @@
         var shown = function (written) { return model.linkShown(written, opts.pages ? opts.pages() : [], opts.fragments ? opts.fragments().files : {}); };
         var kept = { href: link.href, shown: shown(link.href) };
         var href = node('input', { type: 'text', value: kept.shown, placeholder: t('author.component.linkAddressHint') });
-        var written = function () { var typed = href.value.trim(); return typed === kept.shown ? kept.href : typed; };
+        var written = function () { var typed = href.value.trim(); return typed === kept.shown ? kept.href : model.hrefFor(typed, null, shown, pagesNow()); };
         var part = function (name, input) {
           uid += 1;
           input.id = 'f' + uid;

@@ -36,7 +36,20 @@ function fragmentAt({ siteMap, context }, address) {
   return { page, settingsEntry: siteMap.fragmentSettings[key] || null };
 }
 
+/**
+ * fragmentTemplate(context, key) -> the fragment's own template, its container framed as the
+ * templates place that fragment (its element, fragment-<place>), so the theme styles it as on the pages
+ */
+function fragmentTemplate(context, key) {
+  const name = key.split('/').pop();
+  const place = Object.values(context.templates || {})
+    .flatMap((t) => t.structure)
+    .find((n) => n.type === 'fragment' && n.fragment === name);
+  if (!place) return FRAGMENT_TEMPLATE;
+  return { ...FRAGMENT_TEMPLATE, structure: [{ ...FRAGMENT_TEMPLATE.structure[0], element: place.element || 'div', frame: place.id }] };
+}
+
 /** targetTemplate(context, page, properties) -> the template that frames a page, or a fragment's own */
-const targetTemplate = (context, page, properties) => (page.fragment ? { template: FRAGMENT_TEMPLATE, warnings: [] } : templateFor(context, page, properties));
+const targetTemplate = (context, page, properties) => (page.fragment ? { template: fragmentTemplate(context, page.fragment), warnings: [] } : templateFor(context, page, properties));
 
 module.exports = { FRAGMENT_PREFIX, FRAGMENT_CONTAINER, FRAGMENT_TEMPLATE, isFragmentAddress, fragmentAt, targetTemplate };

@@ -198,6 +198,7 @@ test('pipeline: a fragment rendered alone for its editor: its Doc is the one ope
   assert.match(html, /data-seedpage-locked="no" data-seedpage-in="fragment"/, 'its components are the editor\'s');
   assert.doesNotMatch(html, /data-seedpage-type="fragment" data-seedpage-id="footer"/, 'no template around it');
   assert.match(html, /class="nav__link"/, 'the menu lists the site\'s pages');
+  assert.match(html, /<header class="container fragment fragment-header[^"]*"/, 'framed as the templates place it, so the theme styles it as on the pages');
   await assert.rejects(buildDemo({ fragment: 'nope', annotate: true }), { code: 'not_found' });
 });
 

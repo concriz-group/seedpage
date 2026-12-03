@@ -61,6 +61,8 @@ function composePage({ template, containers = {}, pageLayout = {}, policies = {}
       id: node.id,
       layout: { ...(template.layout[node.id] || EMPTY_LAYOUT), ...(node.element ? { element: node.element } : {}) },
       locked: true,
+      // a fragment's container in its editor, named as the template's place for it (fragment-target.js)
+      ...(node.frame ? { frame: node.frame } : {}),
       // the item fields it shows on a model's detail pages (item-binding.js)
       ...(node.fields ? { bind: node.fields } : {}),
     };

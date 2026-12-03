@@ -41,7 +41,7 @@ function rowOf(nodes, ctx, container = null, top = false) {
 function containerHtml(node, ctx, base, top = false) {
   const element = node.layout.element || 'div';
   const width = node.layout.width || (top ? 'content' : null);
-  const classes = [classList(base, node.variants), node.id && node.locked ? `${base}-${node.id}` : '', node.layout.background ? `${base}--bg-${node.layout.background}` : '', width ? `${base}--width-${width}` : ''].filter(Boolean).join(' ');
+  const classes = [classList(base, node.variants), node.frame ? `fragment fragment-${node.frame}` : '', node.id && node.locked && !node.frame ? `${base}-${node.id}` : '', node.layout.background ? `${base}--bg-${node.layout.background}` : '', width ? `${base}--width-${width}` : ''].filter(Boolean).join(' ');
   return `<${element} class="${escapeHtml(classes)}">\n${indent(rowOf(node.resolved?.blocks || [], ctx, node.id))}\n</${element}>`;
 }
 

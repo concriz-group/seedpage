@@ -467,4 +467,10 @@ Each round of the work adds a line here (newest last).
   `console-type-roles` on Rio Vivo: fields and their types, required and translated, the
   template, roles, channels and what a change does to existing items. 122 pages built
   clean, Lighthouse 100. Still not published. Next: the Data section.
+- §2.4, part 9: "Data" (`console/data`), collections on the Bistro Verde starter: screens
+  `console-collection`, `console-collection-row` (a wide table scrolls sideways; the image
+  column and row buttons are at its end) and `console-new-collection`; the components that
+  read a collection and their filter, sort, limit, columns and labels; making it a content
+  type. 123 pages built clean, Lighthouse 100. Still not published. Next: Settings, one
+  page per group.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

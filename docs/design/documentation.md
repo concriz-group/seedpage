@@ -434,4 +434,7 @@ Each round of the work adds a line here (newest last).
   `wizard.error.*` and `author.error.*` text, by subject, with what to do where the message
   does not say it; linked from the list of sites. 114 pages built clean, Lighthouse 100.
   Still not published. Next: Phase 4, the console.
+- §2.4, part 1: "Tour of the console" (`console/index`), with screens `console-pages` and
+  `user-menu`; in the side menu after the list of sites. 115 pages built clean,
+  Lighthouse 100. Still not published. Next: the Pages section.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

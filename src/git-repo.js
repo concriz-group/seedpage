@@ -40,6 +40,9 @@ const AUTH = 'auth';
 const MERGE_FAILED = 'merge_failed';
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
+// how many times a push GitHub refused is tried again after bringing in its commits
+const PUSH_TRIES = 3;
+
 function createGitRepo({ dir, token = null, author = AUTHOR, http = nodeHttp }) {
   const base = { fs, dir };
   // the token may be asked each time: a sign-in made after SeedPage started counts at once
@@ -172,12 +175,15 @@ function createGitRepo({ dir, token = null, author = AUTHOR, http = nodeHttp }) 
     head: () => git.resolveRef({ ...base, ref: BRANCH }).catch(() => null),
     async push() {
       if (!(await hasRemote()) || !(await ahead())) return;
-      try {
-        await send();
-      } catch (err) {
-        if (err.code !== 'PushRejectedError') throw err;
-        await pull();
-        await send();
+      // refused as behind (PushRejectedError), or by GitHub when another push moved the branch meanwhile
+      // (GitPushError): GitHub's commits brought in, then sent again, a few times at most
+      for (let tries = 1; ; tries += 1) {
+        try {
+          return await send();
+        } catch (err) {
+          if ((err.code !== 'PushRejectedError' && err.code !== 'GitPushError') || tries === PUSH_TRIES) throw err;
+          await pull();
+        }
       }
     },
     conflicts: readConflicts,

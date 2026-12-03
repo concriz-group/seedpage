@@ -159,3 +159,26 @@ test('git repo: a folder only on this computer gets GitHub\'s address and sends 
   await git.clone({ fs, http, dir: copy, url: server.url('moved'), onAuth: () => ({ username: 'x', password: 'tok' }) });
   assert.deepStrictEqual((await git.log({ fs, dir: copy })).map((c) => c.commit.message.trim()), ['Edit 2', 'Edit 1', 'Start the site']);
 });
+
+test('git repo: GitHub refusing a push because the branch moved meanwhile: brought in and sent again', async (t) => {
+  const { a, b, repoA, repoB, write, read } = await twoCopies(t);
+  // B's copy sends through a GitHub that refuses its first push, as when another push lands between its fetch and its push
+  let refused = false;
+  const flaky = { request: async (req) => {
+    if (!refused && req.method === 'POST' && req.url.endsWith('git-receive-pack')) {
+      refused = true;
+      throw Object.assign(new Error('One or more branches were not updated'), { code: 'GitPushError' });
+    }
+    return http.request(req);
+  } };
+  const repoFlaky = createGitRepo({ dir: b, token: 'tok2', http: flaky });
+  write(a, PAGE, { title: 'Home', content: [c('x', 'X by A'), c('y', 'Y')] });
+  await repoA.commit('A edits x');
+  await repoA.push();
+  write(b, PAGE, { title: 'Home', content: [c('x', 'X'), c('y', 'Y by B')] });
+  await repoFlaky.commit('B edits y');
+  await repoFlaky.push();
+  assert.ok(refused);
+  assert.strictEqual(await repoB.ahead(), 0);
+  assert.deepStrictEqual(read(b, PAGE).content, [c('x', 'X by A'), c('y', 'Y by B')]);
+});

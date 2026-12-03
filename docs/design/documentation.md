@@ -551,3 +551,10 @@ Each round of the work adds a line here (newest last).
   hints of one field ran together on a line; each now has its own. Gap: no starter page has a
   Code or Share component, so the code field is described without a screenshot. Next: fields
   filled from a linked page (teaser).
+- 2026-12-03, §2.5 part 9: fields from a linked page (docs/editor/linked-fields), the
+  teaser's From the linked page and Written here. Found while publishing: right after
+  SeedPage starts, the commits of changes made outside the console and the publish's commit
+  reach GitHub seconds apart, GitHub Pages fails the builds pushed close together, and the
+  publish gave up on the first failed build; it now asks Pages to build again (twice at
+  most). A publish failure with no known cause is now written to SeedPage's log. Next: the
+  Styles tab, required fields and errors.

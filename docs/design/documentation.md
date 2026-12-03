@@ -625,4 +625,6 @@ Each round of the work adds a line here (newest last).
   writes the pages.dev address in the settings, replacing a domain of your own there, and
   no domain is attached to the project (`cloudflare-online.js`); only GitHub Pages keeps one.
   The pages say so. For the owner: attach own domains on Cloudflare, or keep the setting.
-  Next: changing destination.
+
+  Part 22 (2026-12-03): `docs/publishing/change-destination` with the panel switching hosts
+  and the end of a move (the old copy still online). Next: own domain.

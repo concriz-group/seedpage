@@ -797,7 +797,7 @@
     "author.content.editPage": "Editar su página",
     "author.content.empty": "Aún no hay elementos. Elige Nuevo para escribir el primero.",
     "author.content.pick": "Elige un elemento a la izquierda, o Nuevo para escribir uno. Su página se crea con la plantilla de su tipo.",
-    "author.content.none": "Este sitio aún no tiene tipos de contenido. Quien construye el sitio los crea aquí, con las opciones avanzadas activadas en Configuración.",
+    "author.content.none": "Este sitio aún no tiene tipos de contenido. Quien construye el sitio los crea aquí, con Mostrar opciones avanzadas activado en el menú del usuario (arriba a la derecha).",
     "author.content.name": "Nombre (forma la dirección)",
     "author.content.folder": "Carpeta",
     "author.content.folderHint": "Un grupo, como 2027 o festival/jazz",

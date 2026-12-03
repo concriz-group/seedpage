@@ -798,7 +798,7 @@
     "author.content.editPage": "Editar a página",
     "author.content.empty": "Nenhum item ainda. Escolha Novo para escrever o primeiro.",
     "author.content.pick": "Escolha um item à esquerda, ou Novo para escrever um. A página dele é feita pela template do seu tipo.",
-    "author.content.none": "Este site ainda não tem tipos de conteúdo. Quem monta o site os cria aqui, com as opções avançadas ligadas em Configurações.",
+    "author.content.none": "Este site ainda não tem tipos de conteúdo. Quem monta o site os cria aqui, com Mostrar opções avançadas ligado no menu do usuário (no alto, à direita).",
     "author.content.name": "Nome (forma o endereço)",
     "author.content.folder": "Pasta",
     "author.content.folderHint": "Um grupo, como 2027 ou festival/jazz",

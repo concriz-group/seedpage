@@ -798,7 +798,7 @@
     "author.content.editPage": "Edit its page",
     "author.content.empty": "No items yet. Choose New to write the first one.",
     "author.content.pick": "Choose an item on the left, or New to write one. Its page is made from its type's template.",
-    "author.content.none": "This site has no content types yet. Whoever builds the site creates them here, with the advanced options turned on in Settings.",
+    "author.content.none": "This site has no content types yet. Whoever builds the site creates them here, with Show advanced options turned on in the user menu (top right).",
     "author.content.name": "Name (it makes the address)",
     "author.content.folder": "Folder",
     "author.content.folderHint": "A group, like 2027 or festival/jazz",

@@ -129,6 +129,13 @@ select, so each page ships only what it uses.
   the text shows at once in the fallback font. Their fonts use `font-display: optional`: a
   font that arrives late is used from the next page on instead of swapped in, so it never
   moves the page (a swap measured 0.1 of layout shift on the menu starter).
+- So the first page and the next look alike, the build gives each font a theme declares a
+  fallback face, `"<family> Fallback"`: a local Arial (Times New Roman when the theme's
+  stack for it ends in `serif`) with `size-adjust` and the ascent, descent and line-gap
+  overrides measured from the font file itself (`src/font-metrics.js`,
+  `src/font-fallbacks.js`). The font tokens get it right after the family. A variable
+  font is measured at its default instance, so one whose text is set far from it
+  (Fraunces) is matched less closely.
 
 ## 6. Build output
 

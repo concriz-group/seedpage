@@ -10,6 +10,7 @@
  */
 
 const { gridCss } = require('./grid-adapters');
+const { fontTokensWithFallbacks } = require('./font-fallbacks');
 const { COMPONENTS, componentCss } = require('./components');
 const { DEFAULT_TOKENS } = require('./design-tokens');
 const { readableOn } = require('./color-contrast');
@@ -124,10 +125,13 @@ function derivedTokens(tokens) {
 }
 
 /**
- * buildStylesheet({ theme, themeTokens, grid, blocksUsed, navBreakpoint }) -> CSS
+ * buildStylesheet({ theme, themeTokens, grid, blocksUsed, navBreakpoint, fontFamilies }) -> CSS
  * `theme` is the site's token tab, which wins over the installed theme's tokens.
  */
-function buildStylesheet({ theme = {}, themeTokens = {}, grid = null, blocksUsed = [], navBreakpoint = null } = {}) {
+function buildStylesheet({ theme: siteTokens = {}, themeTokens: ownTokens = {}, grid = null, blocksUsed = [], navBreakpoint = null, fontFamilies = [] } = {}) {
+  // the theme's fonts are followed by their sized fallbacks wherever a font stack names them
+  const theme = fontTokensWithFallbacks(siteTokens, fontFamilies);
+  const themeTokens = fontTokensWithFallbacks(ownTokens, fontFamilies);
   const used = [...new Set(blocksUsed)].sort();
   const blocks = used
     .map((name) => componentCss(name, { navBreakpoint }))

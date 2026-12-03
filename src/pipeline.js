@@ -574,6 +574,7 @@ async function build({
         grid: context.grid,
         blocksUsed: [...blocksUsed],
         navBreakpoint: collapseBreakpoint({ grid: context.grid, theme: context.theme.theme.navCollapse }),
+        fontFamilies: context.theme.published.fontFamilies,
       }),
     });
   }

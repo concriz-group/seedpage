@@ -109,3 +109,18 @@ test('publishFiles: hashes arbitrary files under a prefix, for SeedPage componen
   assert.match(out.byEntry.nav.path, /^\/assets\/core\/nav-[0-9a-f]{10}\.js$/);
   assert.strictEqual(out.files.length, 1);
 });
+
+test('publishTheme: a stylesheet declaring a font gets its sized fallback face, and the family is listed', () => {
+  const inter = require('fs').readFileSync(path.join(__dirname, '..', 'themes', 'launch', 'fonts', 'inter-latin-variable.woff2'));
+  const withFont = theme({
+    styles: [{ id: 'fonts', src: 'css/fonts.css', scope: 'global', theme: 'senda' }],
+    fonts: [],
+    scripts: [],
+    tokens: { 'font-body': 'Inter, sans-serif' },
+    files: new Map([['senda/fonts/inter.woff2', inter], ['senda/css/fonts.css', Buffer.from('@font-face { font-family: "Inter"; font-display: optional; src: url("../fonts/inter.woff2") format("woff2"); }')]]),
+  });
+  const out = publishTheme(withFont);
+  assert.deepStrictEqual(out.fontFamilies, ['Inter']);
+  assert.match(text(byPath(out, /fonts-/)), /src: url\("\.\.\/fonts\/inter-[0-9a-f]{10}\.woff2"\)[^]*@font-face \{ font-family: "Inter Fallback"; src: local\("Arial"\)[^]*\n\}\n$/);
+  assert.deepStrictEqual(publishTheme(theme()).fontFamilies, [], 'a font file it cannot read: no fallback');
+});

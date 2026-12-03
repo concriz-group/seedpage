@@ -141,3 +141,10 @@ test('styles: --color-accent-text is the accent made readable on the page backgr
   assert.notStrictEqual(value, '#d4a548');
   assert.match(require('./styles').buildStylesheet({}), /--color-accent-text: #245b3a;/);
 });
+
+test('the theme\'s fonts are followed by their sized fallbacks in the font tokens, the theme\'s and the site\'s', () => {
+  const css = buildStylesheet({ themeTokens: { 'font-body': 'Inter, sans-serif' }, theme: { 'font-heading': '"Inter", Georgia, serif' }, fontFamilies: ['Inter'] });
+  assert.match(css, /--font-body: Inter, "Inter Fallback", sans-serif;/);
+  assert.match(css, /--font-heading: "Inter", "Inter Fallback", Georgia, serif;/);
+  assert.match(buildStylesheet({ themeTokens: { 'font-body': 'Inter, sans-serif' } }), /--font-body: Inter, sans-serif;/);
+});

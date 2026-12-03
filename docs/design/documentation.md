@@ -437,4 +437,8 @@ Each round of the work adds a line here (newest last).
 - §2.4, part 1: "Tour of the console" (`console/index`), with screens `console-pages` and
   `user-menu`; in the side menu after the list of sites. 115 pages built clean,
   Lighthouse 100. Still not published. Next: the Pages section.
+- §2.4, part 2: "Pages" (`console/pages`), with screens `console-page-selected`,
+  `console-new-page` and `console-properties`: the tree, the selection bar, creating a
+  page, its properties, missing pages and translations. 116 pages built clean,
+  Lighthouse 100. Still not published. Next: the Templates section.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

@@ -672,3 +672,9 @@ Each round of the work adds a line here (newest last).
   rewrites the table), version history, when to use which. The per-component Docs tables of
   the plan are already in each catalog page ("In Google Docs"). Gap: the open editor does
   not notice a change made in Docs; it needs a reload. Next: every Sheet and every tab.
+  Part 32 (2026-12-03): `docs/google/sheets`, first half of "every Sheet": the list of Sheets
+  and tabs, the header row rule, conf/site (site tab pointing to the reference; theme tab
+  with the tokens), conf/policies, conf/resources (where patterns, CSP). Gaps: no console
+  screen edits the theme tab (only the wizard writes it); the messages tab of
+  `i18n.js siteMessages` is read by nothing. Next: the content Sheets (page and fragment
+  settings, tags, models, data).

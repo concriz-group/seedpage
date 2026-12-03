@@ -109,6 +109,44 @@
     ]
   },
   {
+    "id": "console-collection",
+    "starter": "restaurant",
+    "path": "/#pages",
+    "height": 1200,
+    "actions": [{ "click": "#user" }, { "click": "label:has(#advanced)" }, { "press": "Escape" }, { "click": "#nav-data" }, { "click": "#data-list > .data__item" }, { "wait": ".data__table" }],
+    "marks": [
+      { "selector": "#data-list > .data__item", "name": "collection" },
+      { "selector": ".data__table thead", "name": "columns" },
+      { "selector": ".data__table tbody tr:first-child td.is-long", "name": "long" },
+      { "selector": ".data__actions .button:nth-child(1)", "name": "add" },
+      { "selector": ".data__actions .button:nth-child(2)", "name": "make-type" },
+      { "selector": ".data__actions .button:nth-child(3)", "name": "delete" },
+      { "selector": "#data-save", "name": "save" }
+    ]
+  },
+  {
+    "id": "console-collection-row",
+    "starter": "restaurant",
+    "path": "/#data",
+    "height": 600,
+    "actions": [{ "click": "#data-list > .data__item" }, { "wait": ".data__table" }, { "scroll": ".data__table tbody tr:first-child .data__tools" }],
+    "marks": [
+      { "selector": ".data__table tbody tr:nth-child(2) select", "name": "image" },
+      { "selector": ".data__table tbody tr:nth-child(2) .data__tools", "name": "row" }
+    ]
+  },
+  {
+    "id": "console-new-collection",
+    "starter": "restaurant",
+    "path": "/#data",
+    "actions": [{ "click": "#data-new" }, { "fill": "#dialog-body .field:nth-child(2) input", "value": "Wines" }, { "fill": "#dialog-body textarea", "value": "Name\nRegion\nGlass\nBottle" }],
+    "marks": [
+      { "selector": "#dialog-body .field:nth-child(2) input", "name": "name" },
+      { "selector": "#dialog-body textarea", "name": "columns" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
+  },
+  {
     "id": "console-type",
     "starter": "ngo",
     "path": "/#pages",

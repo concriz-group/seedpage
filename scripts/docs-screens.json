@@ -698,5 +698,45 @@
       { "selector": ".publish__host:has-text('Cloudflare')", "name": "other" },
       { "selector": ".publish__panel > p.publish__note", "name": "note" }
     ]
+  },
+  {
+    "id": "publish-github-code",
+    "path": "/#pages",
+    "height": 860,
+    "answers": {"/seedpage/api/publish": {"url": null, "host": null, "hosts": ["github-pages", "cloudflare-pages"], "cloudflare": {"connected": false}}},
+    "streams": {"/seedpage/api/publish": [{"type": "step", "code": "githubCode", "params": {"code": "7C4F-92KD", "url": "https://github.com/login/device"}}]},
+    "actions": [{"wait": ".publish__button"}, {"click": ".publish__button"}, {"wait": ".publish__panel"}, {"click": ".publish__actions .button >> nth=1"}, {"wait": ".publish__code"}],
+    "marks": [
+      { "selector": ".publish__working", "name": "working" },
+      { "selector": ".publish__code strong", "name": "code" },
+      { "selector": ".publish__code a", "name": "link" }
+    ]
+  },
+  {
+    "id": "publish-github-done",
+    "path": "/#pages",
+    "height": 860,
+    "answers": {"/seedpage/api/publish": {"url": null, "host": null, "hosts": ["github-pages", "cloudflare-pages"], "cloudflare": {"connected": false}}},
+    "streams": {"/seedpage/api/publish": [{"type": "step", "code": "githubCode", "params": {"code": "7C4F-92KD", "url": "https://github.com/login/device"}}, {"type": "step", "code": "creatingRepo", "params": {"repo": "your-name/clear-accounts"}}, {"type": "step", "code": "settingAddress", "params": {"url": "https://your-name.github.io/clear-accounts/"}}, {"type": "step", "code": "building"}, {"type": "step", "code": "uploading", "params": {"count": 214}}, {"type": "step", "code": "enablingPages"}, {"type": "step", "code": "waitingPages"}, {"type": "done", "url": "https://your-name.github.io/clear-accounts/", "host": "github-pages"}]},
+    "actions": [{"wait": ".publish__button"}, {"click": ".publish__button"}, {"wait": ".publish__panel"}, {"click": ".publish__actions .button >> nth=1"}, {"wait": ".publish__done"}],
+    "marks": [
+      { "selector": ".publish__done", "name": "done" },
+      { "selector": ".publish__panel a >> nth=0", "name": "open" },
+      { "selector": ".publish__actions .button >> nth=0", "name": "change" }
+    ]
+  },
+  {
+    "id": "publish-github-steps",
+    "path": "/#pages",
+    "height": 860,
+    "answers": {"/seedpage/api/publish": {"url": null, "host": null, "hosts": ["github-pages", "cloudflare-pages"], "cloudflare": {"connected": false}}},
+    "streams": {"/seedpage/api/publish": [{"type": "step", "code": "githubCode", "params": {"code": "7C4F-92KD", "url": "https://github.com/login/device"}}, {"type": "step", "code": "creatingRepo", "params": {"repo": "your-name/clear-accounts"}}, {"type": "step", "code": "settingAddress", "params": {"url": "https://your-name.github.io/clear-accounts/"}}, {"type": "step", "code": "building"}, {"type": "step", "code": "uploading", "params": {"count": 214}}, {"type": "step", "code": "enablingPages"}, {"type": "step", "code": "waitingPages"}]},
+    "actions": [{"wait": ".publish__button"}, {"click": ".publish__button"}, {"wait": ".publish__panel"}, {"click": ".publish__actions .button >> nth=1"}, {"wait": ".publish__steps li >> nth=6"}],
+    "marks": [
+      { "selector": ".publish__steps li >> nth=1", "name": "repository" },
+      { "selector": ".publish__steps li >> nth=2", "name": "address" },
+      { "selector": ".publish__steps li >> nth=4", "name": "files" },
+      { "selector": ".publish__steps li >> nth=6", "name": "waiting" }
+    ]
   }
 ]

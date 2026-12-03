@@ -21,6 +21,9 @@ function writable(overrides = {}) {
   return { drive, writes, site };
 }
 
+// the demo site with other languages from the start (Settings will not add a site's first one)
+const withLanguages = (others) => writable({ sheets: { [fake.ID.SETTINGS]: { ...fake.sheets[fake.ID.SETTINGS], site: [...fake.sheets[fake.ID.SETTINGS].site, ['other_languages', others]] } } });
+
 const PRODUCT = '/produtos/racao-premium/';
 const types = (list) => list.map((n) => (n.children ? [n.type, types(n.children)] : n.id || n.type));
 
@@ -183,14 +186,24 @@ test('author: the site settings read as written, and saved by key; an empty valu
   const before = await siteInfo(await site());
   assert.strictEqual(before.settings.values.name, 'Agrocatanho');
   assert.ok(before.settings.keys.includes('other_languages'));
-  await writes.siteSettings(await site(), { name: 'Agro', other_languages: 'en, es', domain: '' });
+  await writes.siteSettings(await site(), { name: 'Agro', domain: '' });
   const after = await siteInfo(await site());
-  assert.deepStrictEqual([after.name, after.languages.map((l) => l.tag), after.settings.values.domain], ['Agro', ['pt-BR', 'en', 'es'], undefined]);
+  assert.deepStrictEqual([after.name, after.languages.map((l) => l.tag), after.settings.values.domain], ['Agro', ['pt-BR'], undefined]);
   await assert.rejects(writes.siteSettings(await site(), { colour: 'red' }), { code: 'invalid_setting', key: 'colour' });
   await assert.rejects(writes.siteSettings(await site(), { other_languages: 'en, xx-!!' }), { code: 'invalid_setting', key: 'other_languages' });
   await assert.rejects(writes.siteSettings(await site(), { container_mode: 'deep' }), { code: 'invalid_setting', key: 'container_mode' });
   const settingsId = fake.ID.SETTINGS;
   assert.ok((await drive.getSheet(settingsId)).site.some(([k, v]) => k === 'name' && v === 'Agro'));
+});
+
+test('author: a site with pages keeps its languages folders as they are: no first other language, nor taking the last away', async () => {
+  const { writes, site } = writable();
+  await assert.rejects(writes.siteSettings(await site(), { other_languages: 'en, es' }), { code: 'first_language' });
+  await writes.siteSettings(await site(), { other_languages: 'pt-BR' });
+  const several = withLanguages('en');
+  await assert.rejects(several.writes.siteSettings(await several.site(), { other_languages: '' }), { code: 'last_language' });
+  await several.writes.siteSettings(await several.site(), { other_languages: 'en, es', default_language: 'pt-BR' });
+  assert.deepStrictEqual((await siteInfo(await several.site())).languages.map((l) => l.tag), ['pt-BR', 'en', 'es']);
 });
 
 test('author: in nested mode a new page closes its containers, and a page container comes with its closing marker', async () => {
@@ -280,8 +293,7 @@ test('author: a page moved and renamed with its settings; copied with its own se
 });
 
 test('author: a page made in another language at its place, a copy of it to translate, from the top', async () => {
-  const { drive, writes, site } = writable();
-  await writes.siteSettings(await site(), { other_languages: 'en' });
+  const { drive, writes, site } = withLanguages('en');
   const pages = fake.fileIdFor('pages');
   const sobre = await drive.createFile({ folder: pages, path: ['pt-br'], name: 'index', kind: 'doc' });
   await drive.createFile({ folder: pages, path: ['pt-br', 'loja'], name: 'index', kind: 'doc' });
@@ -399,10 +411,9 @@ test('author: the catalog offers the theme\'s variants of a component too', asyn
 });
 
 test('author: a page translated links its fragments in the new language, when they are there', async () => {
-  const { drive, writes, site } = writable();
+  const { drive, writes, site } = withLanguages('en');
   const { insertTableRequests, fillRequests, tableOf } = require('./doc-edits');
   const { firstTab } = require('./doc-blocks');
-  await writes.siteSettings(await site(), { other_languages: 'en' });
   await writes.createFragmentFolder(await site(), { name: 'pt-br' });
   await writes.createFragmentFolder(await site(), { name: 'en' });
   await writes.createFragment(await site(), { folder: 'pt-br', name: 'rodape' });
@@ -463,8 +474,7 @@ test('author: an asset deleted goes to the trash and leaves the site', async () 
 });
 
 test('author: a fragment translated is a copy in the folder of the other language, made when missing', async () => {
-  const { writes, site } = writable();
-  await writes.siteSettings(await site(), { other_languages: 'en, es' });
+  const { writes, site } = withLanguages('en, es');
   await writes.createFragmentFolder(await site(), { name: 'pt-br' });
   await writes.createFragment(await site(), { folder: 'pt-br', name: 'rodape' });
   assert.deepStrictEqual(await writes.translatePage(await site(), 'fragment:pt-br/rodape', 'es'), { address: 'fragment:es/rodape' });

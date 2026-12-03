@@ -784,6 +784,8 @@
     "author.assets.uploading": "Uploading {name} ({n} of {count})…",
     "author.assets.uploaded": "{count} file(s) uploaded",
     "author.error.invalid_setting": "This setting cannot take that value.",
+    "author.error.first_language": "This site keeps its pages without a folder per language, so another language cannot be added here yet: its pages would stop being published.",
+    "author.error.last_language": "A site with languages keeps at least one besides the main one: taking the last away would publish every language's pages as the main one's.",
     "author.error.missing_parent": "The page above it is missing too: create that one first.",
     "author.error.has_children": "This page has pages inside: move or delete them first.",
     "author.error.too_large": "This file is larger than 10 MB.",

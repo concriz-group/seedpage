@@ -784,6 +784,8 @@
     "author.assets.uploading": "Enviando {name} ({n} de {count})…",
     "author.assets.uploaded": "{count} arquivo(s) enviado(s)",
     "author.error.invalid_setting": "Essa configuração não aceita esse valor.",
+    "author.error.first_language": "Este site guarda as páginas sem uma pasta por idioma, então ainda não dá para acrescentar outro idioma aqui: as páginas deixariam de ser publicadas.",
+    "author.error.last_language": "Um site com idiomas mantém pelo menos um além do principal: tirar o último publicaria as páginas de todos os idiomas como se fossem do principal.",
     "author.error.missing_parent": "A página acima dela também falta: crie essa primeiro.",
     "author.error.has_children": "Esta página tem páginas dentro: mova ou exclua essas antes.",
     "author.error.too_large": "Este arquivo tem mais de 10 MB.",

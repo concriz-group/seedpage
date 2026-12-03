@@ -25,7 +25,7 @@ const { collectionFile, collectionInfo, pageAt, notFound, missingPages, ownBlock
 const { modelFromTables } = require('./collection-model');
 const { createTranslator } = require('./i18n');
 const { CATALOGS } = require('./locales');
-const { validSetting } = require('./site-settings');
+const { validSetting, siteSettings: readSettings } = require('./site-settings');
 const { targetTemplate } = require('./fragment-target');
 const { tagKey, tagMatches, tagTaxonomy, taxonomyRows } = require('./tags');
 
@@ -242,10 +242,23 @@ function createAuthorWrites({ drive, newId, pages = createDocPages({ drive, newI
     await drive.setSheetTabs(entry.fileId, { properties: withKeys(tabs.properties, { ...values, doc_id: page.fileId }) });
   }
 
+  // a site with pages has a folder per language or none: its first other language, or its last one taken away,
+  // would leave every page in the wrong place, unpublished or published as the main language's
+  function languagesKept(site, values) {
+    if (!('other_languages' in values || 'default_language' in values) || !site.siteMap.pages.length) return;
+    const now = site.context.settings;
+    const main = 'default_language' in values ? values.default_language : now.defaultLanguage;
+    const others = 'other_languages' in values ? values.other_languages : now.otherLanguages.join(', ');
+    const next = readSettings({ site: [['key', 'value'], ['default_language', main], ['other_languages', others]] }).settings.multilingual;
+    if (next && !now.multilingual) throw refused('first_language');
+    if (!next && now.multilingual) throw refused('last_language');
+  }
+
   /** siteSettings(site, values): keys of conf/site, each checked; an empty value removes its key (its default again). */
   async function siteSettings(site, values) {
     const bad = Object.entries(values).find(([key, value]) => !validSetting(key, value));
     if (bad) throw refused('invalid_setting', { key: bad[0] });
+    languagesKept(site, values);
     let fileId = site.siteMap.settings?.fileId;
     if (!fileId) {
       fileId = (await drive.createFile({ folder: site.siteMap.folders.conf, path: [], name: 'site', kind: 'sheet' })).id;

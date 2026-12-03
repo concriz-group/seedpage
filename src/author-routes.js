@@ -25,7 +25,7 @@ const SITE_TTL_MS = 10000;
 const json = (status, body) => ({ status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }, body: JSON.stringify(body) });
 const failure = (status, code, extra = {}) => json(status, { error: { code, ...extra } });
 // what a refused change answers; any other error is SeedPage's own (500, `failed`)
-const STATUS = { read_only: 409, not_found: 404, not_allowed: 403, exists: 409, has_children: 409, missing_parent: 409, invalid_setting: 400, invalid_tag: 400, too_large: 413, invalid_name: 400, unknown_component: 400, model_has_items: 409 };
+const STATUS = { read_only: 409, not_found: 404, not_allowed: 403, exists: 409, has_children: 409, missing_parent: 409, invalid_setting: 400, first_language: 409, last_language: 409, invalid_tag: 400, too_large: 413, invalid_name: 400, unknown_component: 400, model_has_items: 409 };
 // a refused item or model names what is wrong (its field, template, parent page); the console says it
 const REFUSED = new Set(['item_missing_required', 'invalid_item_value', 'invalid_model_name', 'model_named_like_component', 'unknown_model_template', 'model_without_fields', 'invalid_field_name', 'duplicate_model_field', 'unknown_field_type', 'option_without_choices', 'item_field_without_model', 'duplicate_channel', 'channel_without_parent', 'no_canonical_channel', 'model_has_items']);
 const detailsOf = (err) => Object.fromEntries(Object.entries(err).filter(([key, value]) => key !== 'code' && ['string', 'number'].includes(typeof value)));

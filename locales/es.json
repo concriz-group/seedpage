@@ -783,6 +783,8 @@
     "author.assets.uploading": "Subiendo {name} ({n} de {count})…",
     "author.assets.uploaded": "{count} archivo(s) subido(s)",
     "author.error.invalid_setting": "Este ajuste no acepta ese valor.",
+    "author.error.first_language": "Este sitio guarda sus páginas sin una carpeta por idioma, así que aún no se puede añadir otro idioma aquí: sus páginas dejarían de publicarse.",
+    "author.error.last_language": "Un sitio con idiomas mantiene al menos uno además del principal: quitar el último publicaría las páginas de todos los idiomas como si fueran del principal.",
     "author.error.missing_parent": "También falta la página superior: créala primero.",
     "author.error.has_children": "Esta página tiene páginas dentro: muévelas o elimínalas primero.",
     "author.error.too_large": "Este archivo pesa más de 10 MB.",

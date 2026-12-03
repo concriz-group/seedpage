@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, exampleHtml, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
+const { docsPages, componentPage, catalogPage, warningsPage, errorsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, exampleHtml, referenceIndex, variantLabel, WRITTEN, TEXTS } = require('./docs-pages');
 const { writeDocs, pageModel, main } = require('./build-docs');
 const { siteCatalog } = require('./catalog');
 const { siteComponents } = require('./component-specs');
@@ -85,11 +85,11 @@ test('main: writes the whole catalog, says how many, and needs --out', () => {
   const site = fs.mkdtempSync(path.join(os.tmpdir(), 'docs-'));
   const lines = [];
   const result = main(['--out', site], (l) => lines.push(l));
-  assert.strictEqual(result.written.length, entries.length + 11 + TEXTS.en.interfaceScreens.length);
-  assert.deepStrictEqual(lines, [`${entries.length + 11 + TEXTS.en.interfaceScreens.length} pages written`]);
+  assert.strictEqual(result.written.length, entries.length + 12 + TEXTS.en.interfaceScreens.length);
+  assert.deepStrictEqual(lines, [`${entries.length + 12 + TEXTS.en.interfaceScreens.length} pages written`]);
   fs.writeFileSync(path.join(site, 'content/pages/en/docs/components/old.json'), '{}');
   main(['--out', site, '--library', LIBRARY], (l) => lines.push(l));
-  assert.strictEqual(lines[1], `${entries.length + 11 + TEXTS.en.interfaceScreens.length} pages written, 1 removed`);
+  assert.strictEqual(lines[1], `${entries.length + 12 + TEXTS.en.interfaceScreens.length} pages written, 1 removed`);
   assert.throws(() => main([]), /--out/);
 });
 
@@ -116,11 +116,24 @@ test('warningsPage: every warning once, by subject, the rest under Other', () =>
   assert.deepStrictEqual(odd.content.at(-1).rows[1], [{ text: 'zzz_strange' }, 'Odd {thing}.']);
 });
 
+test('errorsPage: every error of the list and the wizard once, by subject, with what to do', () => {
+  const messages = require('../locales/en.json').messages;
+  const page = errorsPage(messages);
+  const rows = page.content.filter((b) => b.name === 'table').flatMap((b) => b.rows.slice(1));
+  const texts = new Set(Object.keys(messages).filter((k) => /^(wizard|author)\.error\./.test(k)).map((k) => `${k.split('.').pop()} ${messages[k]}`));
+  assert.strictEqual(rows.length, texts.size);
+  for (const row of rows) assert.strictEqual(row.length, 3);
+  const odd = errorsPage({ 'wizard.error.repo_taken': 'Taken {repo}.', 'author.error.repo_taken': 'Taken {repo}.', 'author.error.zzz': 'Odd.', 'wizard.error.too_large': 'Big.', other: 'x' });
+  assert.deepStrictEqual(odd.content.filter((b) => b.h2).map((b) => b.h2), ['GitHub', 'Editing pages', 'Other']);
+  assert.deepStrictEqual(odd.content.find((b) => b.h2 === 'GitHub' ) && odd.content[odd.content.findIndex((b) => b.h2 === 'GitHub') + 1].rows[1], [{ text: 'repo_taken' }, 'Taken {repo}.', '']);
+  assert.ok(odd.content.at(-1).rows[1][2].length > 10);
+});
+
 test('referenceIndex and docsPages: the reference section links its pages, only when texts are given', () => {
   const index = referenceIndex([{ slug: 'reference/warnings', title: 'Warnings', description: 'All of them.' }]);
   assert.deepStrictEqual(index.content[2].ul[0], [{ link: 'Warnings', href: 'cms-ref:content%2Fpages%2Fen%2Fdocs%2Freference%2Fwarnings.json' }, ': All of them.']);
   const slugs = docsPages(entries, t, { library: LIBRARY, messages: { 'editor.warning.a': 'A' } }).map((p) => p.slug);
-  assert.deepStrictEqual(slugs.slice(slugs.indexOf('reference/index'), slugs.indexOf('reference/index') + 11), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/visitor-texts', 'reference/interface-texts/index', 'reference/keyboard-shortcuts', 'reference/commands', 'reference/mcp-tools']);
+  assert.deepStrictEqual(slugs.slice(slugs.indexOf('reference/index'), slugs.indexOf('reference/index') + 12), ['reference/index', 'reference/site-settings', 'reference/page-properties', 'reference/templates', 'reference/field-kinds', 'reference/warnings', 'reference/errors', 'reference/visitor-texts', 'reference/interface-texts/index', 'reference/keyboard-shortcuts', 'reference/commands', 'reference/mcp-tools']);
 });
 
 test('settingsPage: every key of the site settings once, by the console group, with its label and default', () => {

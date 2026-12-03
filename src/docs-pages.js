@@ -83,6 +83,38 @@ const TEXTS = {
       ['Google', /google/],
     ],
     otherWarnings: 'Other',
+    errors: 'Errors',
+    errorsDescription: 'Every error the list of sites, the setup wizard and the editor can show, and what to do about it.',
+    errorsIntro: 'When SeedPage cannot do what was asked, it says why with one of these messages and nothing is changed. Most messages say what to do; the last column adds what a message leaves out. Words in braces are filled in with the name, file or value concerned.',
+    errorColumns: ['Code', 'What it says', 'What to do'],
+    errorGroups: [
+      ['Creating a site', /^(unknown_starter|unknown_palette|folder_taken)$/],
+      ['Adding an existing site', /^(invalid_folder|no_access|not_a_site|no_repo)$/],
+      ['Moving a site', /^(not_local|convert_blocked)$/],
+      ['GitHub', /^(invalid_owner|github_owner|invalid_repo|repo_taken|same_repo|partial|no_github_client|access_denied|expired_token)$/],
+      ['Publishing', /^(pages_|own_domain|cloudflare_|move_first|unknown_host)/],
+      ['Languages', /language$/],
+      ['Signing in', /^(signed_out|read_only)$/],
+      ['Editing pages', /^(invalid_tag|invalid_setting|missing_parent|has_children|too_large|invalid_collection|not_allowed|exists|invalid_name|unknown_component)$/],
+    ],
+    errorAdvice: {
+      unknown_starter: 'The page was left open from an older SeedPage. Reload it and pick again.',
+      unknown_palette: 'The page was left open from an older SeedPage. Reload it and pick again.',
+      not_local: 'Nothing to move: the site is already on GitHub or Google Drive.',
+      convert_blocked: 'Take those files out of the site, or move it to GitHub, which keeps every file.',
+      pages_domain_refused: 'Check how the domain is written, and that no other GitHub Pages site uses it.',
+      cloudflare_too_many_files: 'Take out files the site does not use, or publish it on GitHub Pages.',
+      cloudflare_file_too_big: 'Make the file smaller, or take it out of the site.',
+      unknown_host: 'Reload the page and choose GitHub Pages or Cloudflare Pages.',
+      invalid_language: 'Reload the page and choose a language from the list.',
+      main_language: 'Nothing to do: the main language is always there. Choose another one to add.',
+      invalid_setting: 'Look up what the setting takes in Site settings.',
+      too_large: 'Make the file smaller (an image can be saved smaller or as JPEG or WebP) and upload it again.',
+      not_allowed: 'Put the component in another container.',
+      exists: 'Choose another name.',
+      unknown_component: 'Reload the page and choose a component from the list.',
+    },
+    errorAdviceOther: 'Reload the page and try again. If it happens again, start SeedPage again.',
     properties: 'Page properties',
     propertiesDescription: 'Every property of a page: what it does, what to write and what it is when left empty.',
     propertiesIntro: 'A page\u2019s properties are in its Properties dialog, from the Pages section or the editor. They are kept beside the page, in content/page-settings: a Sheet on Google Drive, a JSON file in a folder or Git site, its properties tab as rows of key and value. A fragment has the same, in content/fragment-settings. A key SeedPage does not know is ignored with a warning.',
@@ -576,6 +608,24 @@ function warningsPage(messages, { language = 'en' } = {}) {
   return { slug: 'reference/warnings', title: x.warnings, description: x.warningsDescription, content };
 }
 
+/** errorsPage(messages, { language }) -> every wizard.error and author.error text once, by subject, with what to do */
+function errorsPage(messages, { language = 'en' } = {}) {
+  const x = TEXTS[language];
+  const seen = new Set();
+  const groups = new Map([...x.errorGroups.map(([label]) => [label, []]), [x.otherWarnings, []]]);
+  for (const key of Object.keys(messages).filter((k) => /^(wizard|author)\.error\./.test(k)).sort((a, b) => a.split('.').pop().localeCompare(b.split('.').pop()))) {
+    const code = key.split('.').pop();
+    if (seen.has(`${code}\n${messages[key]}`)) continue;
+    seen.add(`${code}\n${messages[key]}`);
+    const group = x.errorGroups.find(([, re]) => re.test(code));
+    const label = group ? group[0] : x.otherWarnings;
+    groups.get(label).push([{ text: code }, placeholders(messages[key]), x.errorAdvice[code] || (group ? '' : x.errorAdviceOther)]);
+  }
+  const content = [{ p: x.errorsIntro }];
+  for (const [label, rows] of groups) if (rows.length) content.push({ h2: label }, { name: 'table', rows: [x.errorColumns, ...rows] });
+  return { slug: 'reference/errors', title: x.errors, description: x.errorsDescription, content };
+}
+
 /** settingsPage(keys, t, { language }) -> every key of conf/site, by the console's groups */
 function settingsPage(keys, t, { language = 'en' } = {}) {
   const x = TEXTS[language];
@@ -732,8 +782,8 @@ function docsPages(entries, t, options) {
   const listed = entries.filter((e) => e.name !== 'fragment');
   if (!options.messages) return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options))];
   const [interfaceIndex, ...screens] = interfaceTextsPages(options.messages, options);
-  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex, shortcutsPage(options), cliPage(options.messages, options), mcpPage(options.mcpTools || [], options.messages, options)];
+  const reference = [settingsPage(options.settingKeys || [], t, options), propertiesPage(options.propertyKeys || [], t, options), templatePage(options), fieldKindsPage(fieldKindsOf(entries), MODEL_TYPES, options), warningsPage(options.messages, options), errorsPage(options.messages, options), visitorTextsPage(options.messages, t, options), interfaceIndex, shortcutsPage(options), cliPage(options.messages, options), mcpPage(options.mcpTools || [], options.messages, options)];
   return [catalogPage(listed, t, options), ...listed.map((e) => componentPage(e, t, options)), referenceIndex(reference, options), ...reference, ...screens];
 }
 
-module.exports = { docsPages, componentPage, catalogPage, warningsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, exampleHtml, referenceIndex, variantLabel, TEXTS, WRITTEN };
+module.exports = { docsPages, componentPage, catalogPage, warningsPage, errorsPage, settingsPage, propertiesPage, templatePage, fieldKindsPage, visitorTextsPage, interfaceTextsPages, shortcutsPage, cliPage, mcpPage, sourceFacts, exampleHtml, referenceIndex, variantLabel, TEXTS, WRITTEN };

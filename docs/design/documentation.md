@@ -592,4 +592,9 @@ Each round of the work adds a line here (newest last).
   a component with no description now warns in the editor on folder and Git sites (only Doc
   images did); an alt that merely ends in .jpg is no longer taken for a file name. Gap for the
   owner: the editor has no Undo nor a history view; the page points to Drive's version history
-  and the site's Git history. Next: the fragment editor.
+  and the site's Git history.
+
+  Part 16 (2026-12-03): `docs/editor/fragment` ("The fragment editor") with two screenshots
+  (the fragment in its editor, its menu). Writing it showed the fragment drawn unstyled in its
+  editor; the editor now frames it as the templates place it (a header as the site's header),
+  so the theme styles it as on the pages. Next: the template editor.

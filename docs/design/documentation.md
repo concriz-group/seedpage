@@ -566,4 +566,7 @@ Each round of the work adds a line here (newest last).
 - 2026-12-03, §2.5 part 11: text between components (docs/editor/text), selected and
   edited in the rich text box (Heading 1 offered there). Gap: in the editor a run of text
   is only changed, never moved, removed or added between components; on folder and Git
-  sites there is no other place to do it. Next: containers.
+  sites there is no other place to do it. Found while publishing: the generic failure left
+  after the Pages fix was GitHub refusing the site's git push (GitPushError) when another
+  push had moved the branch a moment before; a refused push now brings GitHub's commits in
+  and is sent again, as one found behind already was. Next: containers.

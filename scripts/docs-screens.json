@@ -558,5 +558,22 @@
     "marks": [
       { "selector": ".width-choice >> nth=0", "name": "width" }
     ]
+  },
+  {
+    "id": "editor-preview",
+    "path": "/editor.html/en/about/",
+    "actions": [{"wait": "#components .component"}, {"click": "#mode-button"}, {"click": "#mode-menu .menu__item:has-text('Preview')"}, {"wait": "#mode-button:has-text('Preview')"}],
+    "marks": [
+      { "selector": "#mode-button", "name": "mode" },
+      { "selector": "#frame", "name": "page" }
+    ]
+  },
+  {
+    "id": "editor-page-preview",
+    "path": "/editor.html/en/about/",
+    "actions": [{"wait": "#components .component"}, {"click": "#page-info"}],
+    "marks": [
+      { "selector": "#page-menu .menu__item:has-text('preview')", "name": "preview" }
+    ]
   }
 ]

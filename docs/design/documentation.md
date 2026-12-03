@@ -449,4 +449,8 @@ Each round of the work adds a line here (newest last).
   `console-fragment-selected`: folders by language, new fragment, details, languages,
   delete. The console does not show where a fragment is used yet. 118 pages built clean,
   Lighthouse 100. Still not published. Next: the Tags section.
+- §2.4, part 5: "Tags" (`console/tags`), with screens `console-tags`, `console-new-tag`
+  and `console-tag-selected` (the shot makes a tag first: no starter has tags). Tags have
+  no Move; the plan's "move" is left out. 119 pages built clean, Lighthouse 100. Still
+  not published. Next: the Assets section.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

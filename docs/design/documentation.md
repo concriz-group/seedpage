@@ -513,3 +513,8 @@ Each round of the work adds a line here (newest last).
   theme's files from the first preview, still building; a reload fixes it. The screenshots
   now wait for that preview. To check: the canvas could reload itself when the first
   preview ends. Next: the components panel.
+- 2026-12-03, §2.5 part 2: the components panel (docs/editor/components-panel), with the
+  panel filtered and a container's drop zone (a screen's selector can reach into the
+  canvas with `#frame >> internal:control=enter-frame >> ...`). The blue line of a drag in
+  progress is described, not shown: a native drag into the canvas does not happen under
+  Playwright. Next: the component toolbar.

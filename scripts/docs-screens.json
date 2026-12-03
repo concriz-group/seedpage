@@ -575,5 +575,31 @@
     "marks": [
       { "selector": "#page-menu .menu__item:has-text('preview')", "name": "preview" }
     ]
+  },
+  {
+    "id": "editor-warnings-menu",
+    "path": "/editor.html/en/about/",
+    "actions": [{"wait": "#components .component"}, {"click": ".box--component:not(.is-locked) >> nth=1"}, {"click": "#toolbar button >> nth=0"}, {"wait": "#dialog[open]"}, {"fill": "#dialog-body .field input[id^=image-alt]", "value": ""}, {"click": "#dialog-done"}, {"gone": "#dialog[open]"}, {"click": "#page-info"}, {"wait": "#page-menu .menu__item:has-text('Warnings')"}],
+    "marks": [
+      { "selector": "#page-menu .menu__item:has-text('Warnings')", "name": "warnings" }
+    ]
+  },
+  {
+    "id": "editor-warnings",
+    "path": "/editor.html/en/about/",
+    "actions": [{"wait": "#components .component"}, {"click": ".box--component:not(.is-locked) >> nth=1"}, {"click": "#toolbar button >> nth=0"}, {"wait": "#dialog[open]"}, {"fill": "#dialog-body .field input[id^=image-alt]", "value": ""}, {"click": "#dialog-done"}, {"gone": "#dialog[open]"}, {"click": "#page-info"}, {"wait": "#page-menu .menu__item:has-text('Warnings')"}, {"click": "#page-menu .menu__item:has-text('Warnings')"}, {"wait": "#dialog[open] .warnings"}],
+    "marks": [
+      { "selector": "#dialog-body .warnings li >> nth=0", "name": "warning" }
+    ]
+  },
+  {
+    "id": "editor-properties",
+    "path": "/editor.html/en/about/",
+    "actions": [{"wait": "#components .component"}, {"click": "#page-info"}, {"click": "#page-menu .menu__item:has-text('Page properties')"}, {"wait": "#dialog[open]"}],
+    "marks": [
+      { "selector": "#dialog-tabs", "name": "tabs" },
+      { "selector": "#dialog-body .field >> visible=true >> nth=0", "name": "field" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
   }
 ]

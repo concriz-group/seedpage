@@ -441,4 +441,8 @@ Each round of the work adds a line here (newest last).
   `console-new-page` and `console-properties`: the tree, the selection bar, creating a
   page, its properties, missing pages and translations. 116 pages built clean,
   Lighthouse 100. Still not published. Next: the Templates section.
+- §2.4, part 3: "Templates" (`console/templates`), with screens `console-templates`,
+  `console-template-selected` and `console-new-template`: what a template is, blank or a
+  copy, what stops a delete. 117 pages built clean, Lighthouse 100. Still not published.
+  Next: the Fragments section.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

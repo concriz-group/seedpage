@@ -145,7 +145,8 @@
     "path": "/",
     "actions": [{ "wait": "#site-list tr" }, { "click": "#user" }],
     "marks": [
-      { "selector": "#user-menu", "name": "menu" }
+      { "selector": "#user-menu select", "name": "language" },
+      { "selector": "#user-menu input[type=checkbox]", "name": "advanced" }
     ]
   },
   {

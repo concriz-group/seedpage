@@ -289,7 +289,7 @@ const TEXTS = {
         ['thumbs', 'Takes the pictures of each starter that the setup wizard shows. Needs Chrome.', 'npm run thumbs [-- --only <starter>]'],
         ['docs', 'Writes the generated pages of this documentation (components and reference) into a folder site. With the component library built (npm run library), each component page shows the HTML its example writes.', 'npm run docs -- --out <site folder> [--library <address of the component library>] [--library-dir <the library, built>]'],
         ['docs:examples', 'Takes a picture of each component\u2019s example in a built component library, for the component pages of this documentation. Needs Chrome.', 'npm run docs:examples -- --library <built library> --out <site folder> [--only <name>]'],
-        ['docs:shots', 'Takes the documentation’s screenshots of the console, with numbered marks. Needs Chrome.', 'npm run docs:shots -- --out <folder> [--only <screen>] [--starter <name>]'],
+        ['docs:shots', 'Takes the documentation’s screenshots of the console and the list of sites, with numbered marks. Needs Chrome.', 'npm run docs:shots -- --out <folder> [--only <screen>] [--starter <name>]'],
         ['check-links', 'Checks every link of a built site: pages that exist and parts of pages that exist. Fails when one is broken.', 'npm run check-links -- <built folder> [--origin https://example.com]'],
         ['lighthouse', 'Builds the starter sites and measures their pages with Lighthouse. Fails under 100 in any category.', 'npm run lighthouse [-- --out <folder>] [--only <starter>]'],
         ['preview', 'Writes one page of the demo site as a single HTML file, to look at.', 'npm run preview [-- <path>]'],

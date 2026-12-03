@@ -503,5 +503,31 @@
       { "selector": "#removed-list li .button:not(.hub__danger)", "name": "restore" },
       { "selector": "#removed-list li .hub__danger", "name": "delete-now" }
     ]
+    },
+  {
+    "id": "editor-containers-tree",
+    "path": "/editor.html/en/faq/",
+    "actions": [{ "wait": "#components .component" }, { "click": "#tab-tree" }, { "wait": ".content-tree__item" }],
+    "marks": [
+      { "selector": ".content-tree__item >> nth=0", "name": "main" },
+      { "selector": ".content-tree__item:has-text('Container') >> nth=1", "name": "band" }
+    ]
+  },
+  {
+    "id": "editor-containers-own",
+    "path": "/editor.html/en/faq/",
+    "actions": [{ "wait": "#components .component" }, { "click": "#tab-tree" }, { "wait": ".content-tree__item" }, { "click": ".content-tree__item:has-text('Container') >> nth=1" }, { "wait": ".box--own.is-selected" }],
+    "marks": [
+      { "selector": ".box--own.is-selected", "name": "container" },
+      { "selector": "#toolbar .toolbar__name", "name": "name" }
+    ]
+  },
+  {
+    "id": "editor-containers-add",
+    "path": "/editor.html/en/faq/",
+    "actions": [{ "wait": "#components .component" }, { "hover": "#components .component:has-text('Container')" }],
+    "marks": [
+      { "selector": "#components .component:has-text('Container')", "name": "container" }
+    ]
   }
 ]

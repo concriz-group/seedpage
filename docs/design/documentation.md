@@ -602,4 +602,10 @@ Each round of the work adds a line here (newest last).
   Part 17 (2026-12-03): `docs/editor/template` ("The template editor") with three
   screenshots (the template as a page, a container's toolbar, its properties). Gap seen:
   the lists of allowed components (conf/policies) have no screen in the console; they are
-  edited in the settings files or by an AI agent. Next: Translate a page.
+  edited in the settings files or by an AI agent.
+
+  Part 18 (2026-12-03): `docs/editor/translate` ("Translate a page") with two screenshots
+  (a page's Languages, a page not translated yet). It documents what exists: the copy made
+  from the console, translated in the editor or by an AI agent. Gaps against the plan: no
+  side-by-side view, no marking a translation done, and a copy's links to pages still lead
+  to the source language's pages (only fragments are relinked). Next: §2.6 Publishing.

@@ -473,4 +473,9 @@ Each round of the work adds a line here (newest last).
   read a collection and their filter, sort, limit, columns and labels; making it a content
   type. 123 pages built clean, Lighthouse 100. Still not published. Next: Settings, one
   page per group.
+- §2.4, part 10: "Settings" (`console/settings`), screen `console-settings-general`: the
+  General group, the address and robots.txt, Publishing, a line per other group. The
+  Publishing group said "could not be read" where the service does not publish (the demo);
+  it is now hidden there, as the Publish button is, and that text is gone. 124 pages built
+  clean, Lighthouse 100. Still not published. Next: the Languages settings.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

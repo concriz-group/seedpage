@@ -1253,6 +1253,7 @@
     "component.list-pages.sort.title": "By title",
     "component.list-pages.sort.date": "Newest first",
     "author.component.choose": "Choose…",
+    "author.component.required": "Required",
     "component.share.network.email": "E-mail",
     "component.share.network.facebook": "Facebook",
     "component.share.network.x": "X",

@@ -1252,6 +1252,7 @@
     "component.list-pages.sort.title": "Por título",
     "component.list-pages.sort.date": "Más recientes primero",
     "author.component.choose": "Elige…",
+    "author.component.required": "Obligatorio",
     "component.share.network.email": "Correo",
     "component.share.network.facebook": "Facebook",
     "component.share.network.x": "X",

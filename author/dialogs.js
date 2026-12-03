@@ -55,6 +55,34 @@
 
     // opens the dialog with its sections (one per tab) and resolves with collect() on Done
     // a short dialog (a question, a name) takes the height of what it asks
+    // what a dialog's collect() gives back to stay open: a field to fix, shown where it is
+    var KEEP_OPEN = {};
+
+    /** required(editor): a field's label says it must be filled */
+    function markRequired(editor) {
+      var label = editor.el.querySelector('.field__label');
+      if (label) label.appendChild(node('span', { className: 'field__required', text: t('author.component.required') }));
+    }
+
+    /**
+     * refuseEmpty(editors) -> true when some must be filled: each gets its message, its tab is shown
+     * and the first is focused; earlier messages go first
+     */
+    function refuseEmpty(editors) {
+      Array.prototype.forEach.call(el.body.querySelectorAll('.field__error--required'), function (e) { e.remove(); });
+      editors.forEach(function (editor) {
+        editor.el.appendChild(node('span', { className: 'field__error field__error--required', role: 'alert', text: t('author.content.error.required') }));
+      });
+      if (!editors.length) return false;
+      var first = editors[0].el;
+      var panel = first.closest('.dialog__panel');
+      var at = Array.prototype.indexOf.call(el.body.children, panel);
+      if (panel && panel.hidden && el.tabs.children[at]) el.tabs.children[at].click();
+      var focus = first.querySelector('input, textarea, select, [contenteditable], button');
+      if (focus) focus.focus();
+      return true;
+    }
+
     function open(title, sections, collect, options) {
       el.dialog.classList.toggle('dialog--small', Boolean(options && options.small));
       el.title.textContent = title;
@@ -85,7 +113,9 @@
         };
         el.form.onsubmit = function (e) {
           e.preventDefault();
-          done(collect());
+          var value = collect();
+          // a form with something to fix stays open (collect said where)
+          if (value !== KEEP_OPEN) done(value);
         };
         el.close.onclick = function () { done(null); };
         el.cancel.onclick = function () { done(null); };
@@ -733,7 +763,8 @@
       var values = model.contentFields(entry).filter(function () { return entry.form === 'row' || entry.form === 'keyed'; }).map(function (f) {
         var editor = editorFor(f, content.values[f.name], labelOf(f.name), choiceLabel, choicesOf(f), linkTo);
         if (hintOf(f)) editor.el.appendChild(node('span', { className: 'field__hint', text: hintOf(f) }));
-        return { name: f.name, editor: editor };
+        if (f.required) markRequired(editor);
+        return { name: f.name, editor: editor, required: Boolean(f.required) };
       });
       var sections = [];
       var linked = entry.linked ? linkedFields(entry, values, content, function (f, value) { return editorFor(f, value, labelOf(f.name), choiceLabel, choicesOf(f), linkTo); }) : null;
@@ -763,7 +794,11 @@
           });
         };
         var addItem = function (row) {
-          var editors = itemFields.map(function (f, c) { return editorFor(f, row[c], labelOf(f.name), choiceLabel, null, linkTo); });
+          var editors = itemFields.map(function (f, c) {
+            var editor = editorFor(f, row[c], labelOf(f.name), choiceLabel, null, linkTo);
+            if (f.required) markRequired(editor);
+            return editor;
+          });
           var up = node('button', { type: 'button', className: 'icon-button', text: '↑', 'aria-label': t('author.component.up') });
           var down = node('button', { type: 'button', className: 'icon-button', text: '↓', 'aria-label': t('author.component.down') });
           var remove = node('button', { type: 'button', className: 'icon-button', text: '✕', 'aria-label': t('author.component.removeItem') });
@@ -805,9 +840,22 @@
       if (!sections.length) sections.push({ label: t('author.component.content'), content: [node('p', { className: 'field__hint', text: t(auto) === auto ? t('author.component.nothing') : t(auto) })] });
 
       return open(componentName(block.type, entry.base), sections, function () {
-        values.forEach(function (v) { content.values[v.name] = v.editor.read(); });
-        if (linked) linked.taken().forEach(function (name) { content.values[name] = model.emptyValue(); });
-        content.items = items.map(function (it) { return it.editors.map(function (e) { return e.read(); }); });
+        var read = {};
+        values.forEach(function (v) { read[v.name] = v.editor.read(); });
+        // a field the linked page fills is not missing
+        var taken = linked ? linked.taken() : [];
+        var rows = items.map(function (it) { return it.editors.map(function (e) { return e.read(); }); });
+        var byName = function (list) { var out = {}; list.forEach(function (x) { out[x.name] = x; }); return out; };
+        var missing = model.missingRequired(values.filter(function (v) { return taken.indexOf(v.name) < 0; }), read).map(function (name) { return byName(values)[name].editor; });
+        rows.forEach(function (row, i) {
+          var named = {};
+          itemFields.forEach(function (f, c) { named[f.name] = row[c]; });
+          model.missingRequired(itemFields, named).forEach(function (name) { missing.push(items[i].editors[itemFields.map(function (f) { return f.name; }).indexOf(name)]); });
+        });
+        if (refuseEmpty(missing)) return KEEP_OPEN;
+        values.forEach(function (v) { content.values[v.name] = read[v.name]; });
+        taken.forEach(function (name) { content.values[name] = model.emptyValue(); });
+        content.items = rows;
         options.forEach(function (o) { content.options[o.name] = o.input.value.trim(); });
         if (picks) content.picked = picks.read();
         return {

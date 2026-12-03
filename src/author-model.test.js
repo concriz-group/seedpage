@@ -735,3 +735,11 @@ test('allowedHref: a link in a text goes to a page of the site, the web, an e-ma
   for (const ok of ['cms-ref:content%2Fpages%2Fa.json', '/en/about/', '#hours', 'https://example.com/', 'http://example.com', 'mailto:hello@example.com', 'tel:+351210000000']) assert.ok(m.allowedHref(ok), ok);
   for (const no of ['javascript:alert(1)', 'data:text/html,x', 'example.com', '', '  ', 'JAVASCRIPT:x', '//evil.example/']) assert.ok(!m.allowedHref(no), no);
 });
+
+test('missingRequired: the required fields left empty, in order (a space alone is empty)', () => {
+  const fields = [{ name: 'question', required: true }, { name: 'note' }, { name: 'answer', required: true }, { name: 'image', required: true }, { name: 'link', required: true }];
+  const text = (t) => ({ kind: 'text', paragraphs: t === null ? [] : [{ text: t }] });
+  assert.deepStrictEqual(m.missingRequired(fields, { question: text('Why?'), note: text(null), answer: text('  '), image: { kind: 'image', src: 'x' }, link: { kind: 'link', text: '', href: '' } }), ['answer', 'link']);
+  assert.deepStrictEqual(m.missingRequired(fields, {}), ['question', 'answer', 'image', 'link']);
+  assert.deepStrictEqual(m.missingRequired(fields, { question: text('Q'), answer: text('A'), image: { kind: 'image', src: 'x' }, link: { kind: 'link', text: 'Go', href: '/x/' } }), []);
+});

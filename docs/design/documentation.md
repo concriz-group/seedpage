@@ -532,3 +532,8 @@ Each round of the work adds a line here (newest last).
 - 2026-12-03, §2.5 part 5: text and rich text fields (docs/editor/text-fields). Gap: a
   rich text mark covers a whole line, so a link or bold word inside a sentence cannot be
   written in the dialog (only in the Doc on Drive sites); the page says so. Next: links.
+- 2026-12-03, §2.5 part 6: link fields (docs/editor/link-fields). Found: a page address
+  typed by hand in a link field was kept as text, so the link broke when the page moved
+  (rich text and Choose page kept the page); it now keeps the page too. The screenshots
+  draw a window's marks in the topmost open dialog (the page chooser over the dialog).
+  Next: image fields.

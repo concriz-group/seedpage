@@ -153,13 +153,29 @@
   },
   {
     "id": "console-content",
+    "starter": "ngo",
     "path": "/#content",
     "actions": [],
     "marks": [
-      { "selector": "#nav-content", "name": "section" },
-      { "selector": "#content-list", "name": "items" },
+      { "selector": "#content-list > .data__item", "name": "type" },
+      { "selector": ".content__search", "name": "search" },
+      { "selector": ".content__items", "name": "items" },
       { "selector": "#content-new", "name": "new" },
       { "selector": "#content-editor", "name": "editor" }
+    ]
+  },
+  {
+    "id": "console-content-item",
+    "starter": "ngo",
+    "path": "/#content",
+    "actions": [{ "click": ".content__items .data__item" }, { "wait": ".content__form" }],
+    "marks": [
+      { "selector": "#content-editor .data__head", "name": "item" },
+      { "selector": "#item-folder", "name": "folder" },
+      { "selector": ".content__form .field:nth-child(2)", "name": "fields" },
+      { "selector": "#content-preview", "name": "see-page" },
+      { "selector": "#content-remove", "name": "delete" },
+      { "selector": "#content-save", "name": "save" }
     ]
   },
   {

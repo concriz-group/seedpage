@@ -463,4 +463,8 @@ Each round of the work adds a line here (newest last).
   only ngo has a content type). The empty Content note said the advanced options were in
   Settings; it now says the user menu, in every language. 121 pages built clean,
   Lighthouse 100. Still not published. Next: content types (the type editor).
+- §2.4, part 8: "Content types" (`console/content-types`), screens `console-type` and
+  `console-type-roles` on Rio Vivo: fields and their types, required and translated, the
+  template, roles, channels and what a change does to existing items. 122 pages built
+  clean, Lighthouse 100. Still not published. Next: the Data section.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

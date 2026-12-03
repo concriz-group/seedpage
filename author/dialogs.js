@@ -660,10 +660,7 @@
       if (options.length) sections.push({ label: t('author.component.options'), content: options.map(function (o) { return o.el; }) });
 
       var variants = (entry.variants || []).map(function (v) {
-        var key = 'component.' + (entry.base || entry.name) + '.variant.' + v;
-        var shared = 'component.variant.' + v;
-        var label = t(key) !== key ? t(key) : t(shared) !== shared ? t(shared) : v;
-        return { name: v, box: checkbox(label, block.variants.indexOf(v) >= 0) };
+        return { name: v, box: checkbox(model.variantLabel(t, entry.base || entry.name, v), block.variants.indexOf(v) >= 0) };
       });
       if (variants.length) sections.push({ label: t('author.component.styles'), content: [node('div', { className: 'variants' }, variants.map(function (v) { return v.box.el; }))] });
       // nothing to fill: what makes it, when the component says (component.<name>.auto)

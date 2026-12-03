@@ -218,7 +218,7 @@
     var boxes = available.map(function (v) {
       var input = node('input', { type: 'checkbox', id: 'v-' + v });
       input.checked = (n.variants || []).indexOf(v) >= 0;
-      return { name: v, input: input, el: node('div', { className: 'field field--inline' }, [input, node('label', { for: 'v-' + v, text: t('component.variant.' + v) === 'component.variant.' + v ? v : t('component.variant.' + v) })]) };
+      return { name: v, input: input, el: node('div', { className: 'field field--inline' }, [input, node('label', { for: 'v-' + v, text: model.variantLabel(t, n.type, v) })]) };
     });
     var binding = bindingEditor(n);
     var sections = [];

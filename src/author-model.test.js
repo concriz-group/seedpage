@@ -654,3 +654,12 @@ test('markedText and markedParagraphs: a text in the editor with its headings, b
     { text: 'Open source', href: '/en/open-source/', bullet: true },
   ], 'a list: every line an item');
 });
+
+test('variantLabel: the component\'s own label, else the shared one, else the name made readable', () => {
+  const texts = { 'component.hero.variant.cover': 'Photo behind the text', 'component.variant.dark': 'Dark' };
+  const t = (key) => texts[key] || key;
+  assert.strictEqual(m.variantLabel(t, 'hero', 'cover'), 'Photo behind the text');
+  assert.strictEqual(m.variantLabel(t, 'cards', 'dark'), 'Dark');
+  assert.strictEqual(m.variantLabel(t, 'cards', 'band-dark'), 'Band dark');
+  assert.strictEqual(m.variantLabel(t, null, 'last-button'), 'Last button');
+});

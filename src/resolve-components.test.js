@@ -70,3 +70,18 @@ test('applyDerived: a template component keeps its own type', () => {
   assert.strictEqual(out.regions[0].blocks[0].type, 'price-box');
   assert.strictEqual(out.regions[0].blocks[0].derived, undefined);
 });
+
+const { resolveNav, resolveListPages } = require('./resolve-components');
+
+test('resolveNav and resolveListPages: record the addresses whose pages they show (cache.js watches)', () => {
+  const row = (key, value) => [{ kind: 'richtext', text: key, html: key }, typeof value === 'string' ? text(value) : value];
+  const pages = [{ address: '/', title: 'Home' }, { address: '/news/', title: 'News' }, { address: '/about/', title: 'About' }];
+  const at = (href) => ({ kind: 'link', href, text: href });
+  const addressOf = (l) => l.href;
+  const nav = (rows) => ({ type: 'nav', variants: [], rows });
+  const navTree = { regions: [{ name: 'main', blocks: [nav([]), nav([row('root', at('/news/'))]), nav([row('order', 'manual'), row('items', at('/about/')), row('depth', '0')]), { type: 'pager', variants: [], rows: [row('order', 'manual'), row('items', at('/news/'))] }] }], watches: ['l:/'] };
+  assert.deepStrictEqual(resolveNav(navTree, { pages, home: '/', addressOf }).watches, ['l:/', 'p:/', 'p:/news/', 'a:/about/', 'p:/news/']);
+  const list = (rows) => ({ type: 'list-pages', variants: [], rows });
+  const listTree = { regions: [{ name: 'main', blocks: [list([[text('news')]]), list([[at('/about/')]])] }] };
+  assert.deepStrictEqual(resolveListPages(listTree, { pages: [] }, '/').watches, ['p:/news/', 'p:/', 'a:/about/']);
+});

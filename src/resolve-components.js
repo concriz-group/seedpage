@@ -124,6 +124,7 @@ const ONE_LANGUAGE = { prefix: '/', has: () => true };
 /** tagOf(written) -> the slug of the tag a list asks for (by the site's tags, resolveTag); a tag takes the ones under it */
 function resolveListPages(tree, siteMap, currentPath = '/', summaries = new Map(), language = ONE_LANGUAGE, tagOf = tagKey, { models = {}, today = '' } = {}) {
   const warnings = [...(tree.warnings || [])];
+  const watches = [...(tree.watches || [])];
   const fill = (block) => {
     if (block.type !== 'list-pages') return block;
     const { folder, sort, limit, tag, model: modelName, filter, picked } = listSettings(block, warnings);
@@ -133,6 +134,8 @@ function resolveListPages(tree, siteMap, currentPath = '/', summaries = new Map(
     // a folder is read in the page's language: "magazine" is /pt-br/magazine/ on a Portuguese page; "/" is the whole language
     const whole = folder && !folder.replace(/^\/|\/$/g, '');
     const prefix = whole ? language.prefix : folder && !model ? `${language.prefix}${folder.replace(/^\/|\/$/g, '')}/` : isRelated || model ? language.prefix : currentPath;
+    // a page added under the prefix, or one of those picked moved: the list again (cache.js)
+    watches.push(`p:${prefix}`, ...picked.flatMap((link) => [link.href && `a:${link.href}`, link.fileId && `f:${link.fileId}`]).filter(Boolean));
     const summaryOf = (p) =>
       summaries.get(p.fileId) || { fileId: p.fileId, path: p.path, title: p.title || p.slug, description: null, image: null, date: null, tags: [] };
     const fieldOf = (name) => {
@@ -192,7 +195,7 @@ function resolveListPages(tree, siteMap, currentPath = '/', summaries = new Map(
       ...(dated ? { variants: [...block.variants, 'dated'], dated: { op: parsedFilter.op, limit: limit || null } } : {}),
     };
   };
-  return { ...mapBlocks(tree, fill), warnings };
+  return { ...mapBlocks(tree, fill), warnings, watches };
 }
 
 /**
@@ -306,7 +309,14 @@ function resolveLanguageSwitcher(tree, alternates = []) {
  */
 function resolveNav(tree, { pages, home, addressOf, current = null }) {
   const warnings = [...(tree.warnings || [])];
+  const watches = [...(tree.watches || [])];
+  // the pages a menu may show: those it names, and the ones under its root or its opened items
+  const watch = (settings) => {
+    if (settings.order !== 'manual') return watches.push(`p:${settings.root ? addressOf(settings.root) : home}`);
+    return watches.push(...settings.items.map((link) => `${settings.depth > 0 ? 'p' : 'a'}:${addressOf(link)}`));
+  };
   const out = mapBlocks(tree, (block) => {
+    if (block.type === 'nav' || block.type === 'pager') watch(navSettings(block));
     if (block.type === 'pager') {
       const settings = navSettings(block);
       const links = pagerLinks({ settings, pages, home, addressOf, current });
@@ -319,7 +329,7 @@ function resolveNav(tree, { pages, home, addressOf, current = null }) {
     warnings.push(...settings.warnings, ...menu.warnings);
     return { ...block, items: menu.items };
   });
-  return { ...out, warnings };
+  return { ...out, warnings, watches };
 }
 
 /** Fills `site-logo` blocks without an image of their own with the site's logo, or its name. */

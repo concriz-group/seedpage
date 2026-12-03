@@ -131,11 +131,11 @@ table of contents also anchors the footer's headings), a change with real risk o
 written besides it; add one under the menu: the header renders once per language and no page
 content renders again.
 
-- [ ] T046 [P] [US3] Test in src/cache.test.js that a new page address no longer forces a full build (`site-pages` is not an external)
-- [ ] T047 [US3] Test in src/pipeline-cache.test.js: a news page added outside the menu rewrites the news list page, the sitemap and the search index and no other page; a page added under the menu's root renders the header once per language and joins every page without rendering any page content again
-- [ ] T048 [US3] Remove `site-pages` from the externals in src/pipeline.js and re-resolve summary blocks of fragments and page contents from kept summaries, rendering again only those whose resolved items' hash changed (`shown` in the page record)
-- [ ] T049 [US3] Rewrite the sitemap, search index and root redirect whenever a page was added, removed, moved or changed, from kept per-page entries, in src/pipeline.js
-- [ ] T050 [US3] Run `npm run bench:build` and record the new-page numbers in specs/056-build-pieces/quickstart.md
+- [X] T046 [P] [US3] (2026-12-03) Test in src/cache.test.js that a new page address no longer forces a full build (`site-pages` is not an external)
+- [X] T047 [US3] (2026-12-03, in src/build-equivalence.test.js on the blog starter, with page moved, translation added and page added in a folder joining the sequence; the menu case renders every page again, content pieces being postponed) Test in src/pipeline-cache.test.js: a news page added outside the menu rewrites the news list page, the sitemap and the search index and no other page; a page added under the menu's root renders the header once per language and joins every page without rendering any page content again
+- [X] T048 [US3] (2026-12-03, done as watches: each page records the addresses its menus, lists, links, translations and levels above show, `a:`, `p:`, `f:`, `l:`; cache.js rebuilds the pages watching an address added, moved or removed; a state without watches rebuilds everything once) Remove `site-pages` from the externals in src/pipeline.js and re-resolve summary blocks of fragments and page contents from kept summaries, rendering again only those whose resolved items' hash changed (`shown` in the page record)
+- [X] T049 [US3] (2026-12-03: sitemap, search index and llms.txt already followed every page change; the default 404.html and each model's JSON now too) Rewrite the sitemap, search index and root redirect whenever a page was added, removed, moved or changed, from kept per-page entries, in src/pipeline.js
+- [X] T050 [US3] (2026-12-03) Run `npm run bench:build` and record the new-page numbers in specs/056-build-pieces/quickstart.md
 
 ---
 

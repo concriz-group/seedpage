@@ -62,6 +62,11 @@ site went from 35.7 s to 6.6 s. The rest is resolving and rendering each page's 
 (lists of 3000 pages on every post); keeping content pieces between builds would cut it to
 about a second and is postponed (tasks.md, Phase 5 status).
 
+After Phase 6 (pages watch the addresses they show), 2026-12-03: a post added rebuilds 1499 of
+3001 pages, 1.6 s on the folder site and 1.7 s on the kept Drive (was every page, 2.9 s and
+3.1 s). Every post of the bench has a related-posts list over its whole language, so every post
+of that language watches it; on the starters a page outside menus and lists rebuilds only itself.
+
 Targets (spec SC-001 to SC-004): header change under 1 minute on Drive and under 10 s in a folder,
 page change under 5 s, new page outside a menu writes under 10 pages besides itself.
 

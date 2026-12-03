@@ -55,6 +55,11 @@ test('checkScreens: a screen may name its app, the console or the list of sites'
   assert.deepStrictEqual(checkScreens([{ ...good, app: 'wizard' }]), ['screen console-pages: app is one of console, hub']);
 });
 
+test('checkScreens: a console screen may open another starter site', () => {
+  assert.deepStrictEqual(checkScreens([{ ...good, starter: 'ngo' }]), []);
+  assert.deepStrictEqual(checkScreens([{ ...good, starter: 'No Such' }, { ...good, id: 'other', app: 'hub', starter: 'ngo' }]), ['screen console-pages: starter is the folder name of a starter site', 'screen other: starter is only for console screens']);
+});
+
 test('checkScreens: gone waits for a part to hide and scroll brings one to the top', () => {
   assert.deepStrictEqual(checkScreens([{ ...good, actions: [{ gone: '#previewing' }, { scroll: '#storage' }] }]), []);
 });

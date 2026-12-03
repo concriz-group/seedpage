@@ -29,6 +29,8 @@ function checkScreens(list) {
     else if (seen.has(s.id)) errors.push(`${at}: id used twice`);
     seen.add(s?.id);
     if (s?.app !== undefined && !APPS.includes(s.app)) errors.push(`${at}: app is one of ${APPS.join(', ')}`);
+    if (s?.starter !== undefined && !ID.test(s.starter)) errors.push(`${at}: starter is the folder name of a starter site`);
+    else if (s?.starter !== undefined && (s.app || 'console') !== 'console') errors.push(`${at}: starter is only for console screens`);
     if (typeof s?.path !== 'string' || !s.path.startsWith('/')) errors.push(`${at}: path starts with /`);
     if (s?.height !== undefined && !(Number.isInteger(s.height) && s.height >= 400 && s.height <= 2400)) errors.push(`${at}: height is a whole number of pixels from 400 to 2400`);
     (s?.actions || []).forEach((a, j) => errors.push(...actionErrors(a, `${at} action ${j + 1}`)));

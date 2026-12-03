@@ -146,13 +146,16 @@ async function main() {
   const wanted = screens.filter((s) => !arg('--only') || s.id === arg('--only'));
   const browser = await chromium.launch({ executablePath: chromePath() });
   try {
-    for (const app of [...new Set(wanted.map((s) => s.app || 'console'))]) {
-      const running = await STARTS[app](arg('--starter', 'business'));
+    // one run of the app per starter its screens open
+    const runOf = (s) => `${s.app || 'console'} ${s.starter || arg('--starter', 'business')}`;
+    for (const run of [...new Set(wanted.map(runOf))]) {
+      const [app, starter] = run.split(' ');
+      const running = await STARTS[app](starter);
       try {
         const page = await (await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 2, locale: 'en' })).newPage();
         await page.goto(running.entry);
         const origin = new URL(page.url()).origin;
-        for (const screen of wanted.filter((s) => (s.app || 'console') === app)) {
+        for (const screen of wanted.filter((s) => runOf(s) === run)) {
           const record = await shoot(page, origin, screen, out);
           const hidden = record.marks.filter((m) => !m.shown).map((m) => m.name);
           console.log(`${screen.id}${hidden.length ? `  not on screen: ${hidden.join(', ')}` : ''}`);

@@ -563,3 +563,7 @@ Each round of the work adds a line here (newest last).
   no title or an accordion item with no answer; required fields now say Required, and Done
   waits until they are filled (a field the linked page fills is not missing). The Styles tab
   is already on the dialog page. Next: the text between components.
+- 2026-12-03, §2.5 part 11: text between components (docs/editor/text), selected and
+  edited in the rich text box (Heading 1 offered there). Gap: in the editor a run of text
+  is only changed, never moved, removed or added between components; on folder and Git
+  sites there is no other place to do it. Next: containers.

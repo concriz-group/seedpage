@@ -478,4 +478,13 @@ Each round of the work adds a line here (newest last).
   Publishing group said "could not be read" where the service does not publish (the demo);
   it is now hidden there, as the Publish button is, and that text is gone. 124 pages built
   clean, Lighthouse 100. Still not published. Next: the Languages settings.
+- §2.4, part 11: "Languages settings" (`console/settings-languages`), screen
+  `console-settings-languages` on Bistro Verde. Found: adding the first other language to a
+  one-language site with pages only wrote the setting, and every page (at the root, not in
+  a language folder) stopped being published; taking the last one away published every
+  language's pages as the main one's. Settings now refuses both (`first_language`,
+  `last_language`) and says why. Moving a site's content into language folders, with its
+  links on folder and Git sites (ids are paths), is a feature for the owner to decide.
+  125 pages built clean, Lighthouse 100. Still not published. Next: the Search engines
+  settings.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

@@ -85,9 +85,9 @@ const component = {
     form: 'keyed',
     fields: [
       { name: 'root', kind: 'link' },
-      { name: 'depth', kind: 'option' },
-      { name: 'order', kind: 'option' },
-      { name: 'open', kind: 'option' },
+      { name: 'depth', kind: 'option', choices: ['1', '2'] },
+      { name: 'order', kind: 'option', choices: ['title', 'manual'] },
+      { name: 'open', kind: 'option', choices: ['all', 'current'] },
       { name: 'items', kind: 'list' },
     ],
     variants: ['footer', 'side'],

@@ -114,3 +114,15 @@ test('resolveNav: pager blocks get their links, nav blocks their menu', () => {
   assert.deepStrictEqual([pager.previous.href, pager.next.href], ['/about/history/', '/about/team/ana/']);
   assert.ok(nav.items.length > 0);
 });
+
+test('navSettings: every choice the nav and pager dialogs offer is a setting it accepts', () => {
+  for (const name of ['nav', 'pager']) {
+    const mod = require(`./components/${name}`);
+    const { fields } = (mod.component || mod).editor;
+    // a setting with fixed values is picked from a list, not typed
+    for (const f of fields.filter((x) => x.kind === 'option')) assert.ok(f.choices?.length, `${name} ${f.name}: choices`);
+    for (const f of fields.filter((x) => x.choices)) {
+      for (const c of f.choices) assert.deepStrictEqual(navSettings({ rows: [[text(f.name), text(c)]] }).warnings, [], `${name} ${f.name} ${c}`);
+    }
+  }
+});

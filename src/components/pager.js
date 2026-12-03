@@ -31,7 +31,7 @@ const editor = {
   form: 'keyed',
   fields: [
     { name: 'root', kind: 'link' },
-    { name: 'order', kind: 'option' },
+    { name: 'order', kind: 'option', choices: ['title', 'manual'] },
     { name: 'items', kind: 'list' },
   ],
   variants: [],

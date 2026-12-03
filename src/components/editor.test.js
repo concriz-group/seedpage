@@ -37,7 +37,7 @@ test('editor: purposes, field and variant labels exist in every locale', () => {
       const editor = editorOf(name);
       assert.ok(has(`component.${name}.purpose`), `${locale}: component.${name}.purpose`);
       for (const field of editor.fields) assert.ok(has(`component.field.${field.name}`), `${locale}: component.field.${field.name}`);
-      for (const field of editor.fields.filter((f) => f.kind === 'choice')) for (const c of field.choices) assert.ok(has(`component.${name}.${field.name}.${c}`), `${locale}: ${name} ${field.name} ${c}`);
+      for (const field of editor.fields.filter((f) => f.kind === 'choice' || f.choices)) for (const c of field.choices) assert.ok(has(`component.${name}.${field.name}.${c}`), `${locale}: ${name} ${field.name} ${c}`);
       for (const variant of editor.variants) {
         assert.ok(has(`component.${name}.variant.${variant}`) || has(`component.variant.${variant}`), `${locale}: ${name} variant ${variant}`);
       }

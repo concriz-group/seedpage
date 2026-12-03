@@ -140,6 +140,67 @@
 
   var sameStyle = function (a, b) { return Boolean(a.bold) === Boolean(b.bold) && Boolean(a.italic) === Boolean(b.italic) && (a.href || '') === (b.href || ''); };
 
+  /** The rich text editor's document (Tiptap, ProseMirror JSON) for a text's paragraphs; bullets next to each other are one list. */
+  function paragraphsToDoc(paragraphs) {
+    var inline = function (p) {
+      return (p.runs || [{ text: p.text, bold: p.bold, href: p.href }]).filter(function (r) { return r.text; }).map(function (r) {
+        var marks = [];
+        if (r.bold) marks.push({ type: 'bold' });
+        if (r.italic) marks.push({ type: 'italic' });
+        if (r.href) marks.push({ type: 'link', attrs: { href: r.href } });
+        var node = { type: 'text', text: r.text };
+        if (marks.length) node.marks = marks;
+        return node;
+      });
+    };
+    var block = function (type, p, attrs) {
+      var node = { type: type };
+      if (attrs) node.attrs = attrs;
+      var content = inline(p);
+      if (content.length) node.content = content;
+      return node;
+    };
+    var content = [];
+    (paragraphs || []).forEach(function (p) {
+      var heading = /^HEADING_([1-6])$/.exec(p.style || '');
+      if (p.bullet) {
+        var last = content[content.length - 1];
+        if (!last || last.type !== 'bulletList') content.push((last = { type: 'bulletList', content: [] }));
+        last.content.push({ type: 'listItem', content: [block('paragraph', p)] });
+      } else content.push(heading ? block('heading', p, { level: Number(heading[1]) }) : block('paragraph', p));
+    });
+    return { type: 'doc', content: content };
+  }
+
+  /** A text's paragraphs from the rich text editor's document: empty paragraphs dropped, list items at any depth bullets. */
+  function docToParagraphs(doc) {
+    var out = [];
+    var runs = function (node) {
+      return (node.content || []).filter(function (n) { return n.type === 'text'; }).map(function (n) {
+        var run = { text: n.text };
+        (n.marks || []).forEach(function (mark) {
+          if (mark.type === 'bold') run.bold = true;
+          if (mark.type === 'italic') run.italic = true;
+          if (mark.type === 'link' && mark.attrs && mark.attrs.href) run.href = mark.attrs.href;
+        });
+        return run;
+      });
+    };
+    var walk = function (nodes, bullet) {
+      (nodes || []).forEach(function (node) {
+        if (node.type === 'paragraph' || node.type === 'heading') {
+          var p = { runs: runs(node) };
+          if (node.type === 'heading') p.style = 'HEADING_' + node.attrs.level;
+          if (bullet) p.bullet = true;
+          var compact = compactParagraph(p);
+          if (compact.text.trim()) out.push(compact);
+        } else walk(node.content, bullet || node.type === 'bulletList');
+      });
+    };
+    walk(doc && doc.content, false);
+    return out;
+  }
+
   /**
    * A paragraph with its runs joined where their styles are the same and empty ones dropped; with one
    * run and no italic, the shape kept before runs existed ({ text, bold?, href? }), so a text saved
@@ -1081,5 +1142,5 @@
     });
   }
 
-  return { translationAreas: translationAreas, translationShown: translationShown, needsGoogle: needsGoogle, TEXT_TYPES: TEXT_TYPES, bindingOf: bindingOf, bindingText: bindingText, bindingTargets: bindingTargets, bindable: bindable, itemPages: itemPages, modelForm: modelForm, fieldName: fieldName, modelChanges: modelChanges, parseItemValue: parseItemValue, itemValueError: itemValueError, titleParts: titleParts, withTitle: withTitle, collectionKey: collectionKey, linkShown: linkShown, publishingLine: publishingLine, storageKey: storageKey, markedText: markedText, markedParagraphs: markedParagraphs, hrefFor: hrefFor, fragmentTranslations: fragmentTranslations, collectionName: collectionName, isImageColumn: isImageColumn, moveRow: moveRow, fileIdOf: fileIdOf, syncView: syncView, conflictFields: conflictFields, refUrl: refUrl, openUrl: openUrl, consoleView: consoleView, CONSOLE_VIEWS: CONSOLE_VIEWS, ADVANCED_VIEWS: ADVANCED_VIEWS, pageLevel: pageLevel, translations: translations, agentSetups: agentSetups, matches: matches, tagSlug: tagSlug, fragmentLevel: fragmentLevel, tagOf: tagOf, tagTitle: tagTitle, folderChoices: folderChoices, fragmentKeyOf: fragmentKeyOf, linkedPage: linkedPage, linkedValues: linkedValues, linkMode: linkMode, tagChoices: tagChoices, languageList: languageList, settingsChanges: settingsChanges, languagesLeaving: languagesLeaving, editorUrl: editorUrl, editorTarget: editorTarget, offsetAt: offsetAt, withOffset: withOffset, assetsIn: assetsIn, trailOf: trailOf, imageSource: imageSource, imageAlt: imageAlt, withImageAlt: withImageAlt, groupsOf: groupsOf, variantLabel: variantLabel, assetValue: assetValue, assetIdOf: assetIdOf, newNodeId: newNodeId, insertNode: insertNode, moveNode: moveNode, removeNode: removeNode, contentOf: contentOf, rowsOf: rowsOf, itemFields: itemFields, contentFields: contentFields, optionsOf: optionsOf, isEmpty: isEmpty, emptyValue: EMPTY, spanFor: spanFor, breakpointFor: breakpointFor, devices: devices, spanAt: spanAt, withSpan: withSpan, toggledHidden: toggledHidden, dropIndex: dropIndex, cellToValue: cellToValue, valueToCell: valueToCell, compactParagraph: compactParagraph, textOf: textOf, formOf: formOf, COLUMNS: COLUMNS };
+  return { translationAreas: translationAreas, translationShown: translationShown, needsGoogle: needsGoogle, TEXT_TYPES: TEXT_TYPES, bindingOf: bindingOf, bindingText: bindingText, bindingTargets: bindingTargets, bindable: bindable, itemPages: itemPages, modelForm: modelForm, fieldName: fieldName, modelChanges: modelChanges, parseItemValue: parseItemValue, itemValueError: itemValueError, titleParts: titleParts, withTitle: withTitle, collectionKey: collectionKey, linkShown: linkShown, publishingLine: publishingLine, storageKey: storageKey, markedText: markedText, markedParagraphs: markedParagraphs, hrefFor: hrefFor, fragmentTranslations: fragmentTranslations, collectionName: collectionName, isImageColumn: isImageColumn, moveRow: moveRow, fileIdOf: fileIdOf, syncView: syncView, conflictFields: conflictFields, refUrl: refUrl, openUrl: openUrl, consoleView: consoleView, CONSOLE_VIEWS: CONSOLE_VIEWS, ADVANCED_VIEWS: ADVANCED_VIEWS, pageLevel: pageLevel, translations: translations, agentSetups: agentSetups, matches: matches, tagSlug: tagSlug, fragmentLevel: fragmentLevel, tagOf: tagOf, tagTitle: tagTitle, folderChoices: folderChoices, fragmentKeyOf: fragmentKeyOf, linkedPage: linkedPage, linkedValues: linkedValues, linkMode: linkMode, tagChoices: tagChoices, languageList: languageList, settingsChanges: settingsChanges, languagesLeaving: languagesLeaving, editorUrl: editorUrl, editorTarget: editorTarget, offsetAt: offsetAt, withOffset: withOffset, assetsIn: assetsIn, trailOf: trailOf, imageSource: imageSource, imageAlt: imageAlt, withImageAlt: withImageAlt, groupsOf: groupsOf, variantLabel: variantLabel, assetValue: assetValue, assetIdOf: assetIdOf, newNodeId: newNodeId, insertNode: insertNode, moveNode: moveNode, removeNode: removeNode, contentOf: contentOf, rowsOf: rowsOf, itemFields: itemFields, contentFields: contentFields, optionsOf: optionsOf, isEmpty: isEmpty, emptyValue: EMPTY, spanFor: spanFor, breakpointFor: breakpointFor, devices: devices, spanAt: spanAt, withSpan: withSpan, toggledHidden: toggledHidden, dropIndex: dropIndex, cellToValue: cellToValue, valueToCell: valueToCell, compactParagraph: compactParagraph, paragraphsToDoc: paragraphsToDoc, docToParagraphs: docToParagraphs, textOf: textOf, formOf: formOf, COLUMNS: COLUMNS };
 })());

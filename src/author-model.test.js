@@ -698,3 +698,35 @@ test('compactParagraph: neighbouring runs with the same styles join, empty ones 
   assert.deepStrictEqual(m.valueToCell(styled, ['abc']), [{ text: 'abc', style: 'HEADING_2' }]);
   assert.deepStrictEqual(m.compactParagraph({ style: 'HEADING_2', runs: [{ text: 'x' }, { text: 'y', italic: true }] }), { text: 'xy', style: 'HEADING_2', runs: [{ text: 'x' }, { text: 'y', italic: true }] });
 });
+
+test('paragraphsToDoc and docToParagraphs: the editor\'s document and back; neighbouring bullets are one list', () => {
+  const paragraphs = [
+    { text: 'Hours', style: 'HEADING_2' },
+    { text: 'We open Monday, see hours', runs: [{ text: 'We open ' }, { text: 'Monday', bold: true, italic: true }, { text: ', see ' }, { text: 'hours', href: 'cms-ref:P1' }] },
+    { text: 'Lunch', bullet: true },
+    { text: 'Dinner', bullet: true, bold: true },
+    { text: 'Book', href: 'https://book.example/' },
+  ];
+  const doc = m.paragraphsToDoc(paragraphs);
+  assert.deepStrictEqual(doc, {
+    type: 'doc',
+    content: [
+      { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'Hours' }] },
+      { type: 'paragraph', content: [{ type: 'text', text: 'We open ' }, { type: 'text', text: 'Monday', marks: [{ type: 'bold' }, { type: 'italic' }] }, { type: 'text', text: ', see ' }, { type: 'text', text: 'hours', marks: [{ type: 'link', attrs: { href: 'cms-ref:P1' } }] }] },
+      { type: 'bulletList', content: [
+        { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Lunch' }] }] },
+        { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Dinner', marks: [{ type: 'bold' }] }] }] },
+      ] },
+      { type: 'paragraph', content: [{ type: 'text', text: 'Book', marks: [{ type: 'link', attrs: { href: 'https://book.example/' } }] }] },
+    ],
+  });
+  assert.deepStrictEqual(m.docToParagraphs(doc), paragraphs);
+  // what the editor adds is ignored: empty paragraphs, a link's other attributes, a list inside a list item
+  const edited = { type: 'doc', content: [
+    { type: 'paragraph' },
+    { type: 'paragraph', content: [{ type: 'text', text: 'Go', marks: [{ type: 'link', attrs: { href: '/a/', target: '_blank', rel: null } }] }] },
+    { type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'One' }] }, { type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Two' }] }] }] }] }] },
+  ] };
+  assert.deepStrictEqual(m.docToParagraphs(edited), [{ text: 'Go', href: '/a/' }, { text: 'One', bullet: true }, { text: 'Two', bullet: true }]);
+  assert.deepStrictEqual(m.paragraphsToDoc([]), { type: 'doc', content: [] });
+});

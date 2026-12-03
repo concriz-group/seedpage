@@ -69,3 +69,11 @@ test('placeMarks and checkScreens: a part outside the window has no badge; a scr
   assert.deepStrictEqual(checkScreens([{ ...good, height: 1400 }]), []);
   assert.deepStrictEqual(checkScreens([{ ...good, height: 90 }]), ['screen console-pages: height is a whole number of pixels from 400 to 2400']);
 });
+
+test('checkScreens: a screen may answer service requests itself, for states the demo cannot reach', () => {
+  assert.deepStrictEqual(checkScreens([{ ...good, answers: { '/seedpage/api/sync': { state: { ahead: 2 } } } }]), []);
+  assert.deepStrictEqual(checkScreens([{ ...good, answers: { '/elsewhere': {} } }, { ...good, id: 'other', answers: [] }]), [
+    'screen console-pages: answers maps service paths (/seedpage/api/...) to the JSON they answer',
+    'screen other: answers maps service paths (/seedpage/api/...) to the JSON they answer',
+  ]);
+});

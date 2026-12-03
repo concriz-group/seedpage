@@ -32,6 +32,8 @@ function checkScreens(list) {
     if (s?.starter !== undefined && !ID.test(s.starter)) errors.push(`${at}: starter is the folder name of a starter site`);
     else if (s?.starter !== undefined && (s.app || 'console') !== 'console') errors.push(`${at}: starter is only for console screens`);
     if (typeof s?.path !== 'string' || !s.path.startsWith('/')) errors.push(`${at}: path starts with /`);
+    const answers = s?.answers;
+    if (answers !== undefined && (!answers || typeof answers !== 'object' || Array.isArray(answers) || !Object.keys(answers).every((k) => k.startsWith('/seedpage/api/')))) errors.push(`${at}: answers maps service paths (/seedpage/api/...) to the JSON they answer`);
     if (s?.height !== undefined && !(Number.isInteger(s.height) && s.height >= 400 && s.height <= 2400)) errors.push(`${at}: height is a whole number of pixels from 400 to 2400`);
     (s?.actions || []).forEach((a, j) => errors.push(...actionErrors(a, `${at} action ${j + 1}`)));
     if (!Array.isArray(s?.marks)) errors.push(`${at}: marks is a list`);

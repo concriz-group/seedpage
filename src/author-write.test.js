@@ -222,6 +222,23 @@ test('author: in nested mode a new page closes its containers, and a page contai
   assert.deepStrictEqual(kinds(page.containers.main), ['text', ['container', ['separator']]]);
 });
 
+test('author: removing a page container takes both its markers away and keeps what it held in its place', async () => {
+  const sheets = { [fake.ID.SETTINGS]: { ...fake.sheets[fake.ID.SETTINGS], site: [...fake.sheets[fake.ID.SETTINGS].site, ['container_mode', 'nested']] } };
+  const { writes, site } = writable({ sheets });
+  const { address } = await writes.createPage(await site(), { parent: '/', name: 'Sobre', template: 'page' });
+  const { id } = await writes.insert(await site(), address, { container: 'main', index: 1, type: 'container' });
+  const inner = await writes.insert(await site(), address, { container: id, index: 0, type: 'container' });
+  await writes.insert(await site(), address, { container: inner.id, index: 0, type: 'separator' });
+  await writes.insert(await site(), address, { container: 'main', index: 2, type: 'separator' });
+  await writes.remove(await site(), address, id);
+  const page = await pageInfo(await site(), address);
+  assert.deepStrictEqual(page.warnings, []);
+  const kinds = (list) => list.map((n) => (n.children ? [n.type, kinds(n.children)] : n.type));
+  assert.deepStrictEqual(kinds(page.containers.main), ['text', ['container', ['separator']], 'separator']);
+  await writes.remove(await site(), address, page.containers.main[2].id);
+  assert.deepStrictEqual(kinds((await pageInfo(await site(), address)).containers.main), ['text', ['container', ['separator']]], 'a component is removed alone');
+});
+
 test('author: a template\'s structure and layout written as the interface has them', async () => {
   const { writes, site } = writable();
   const s = await site();

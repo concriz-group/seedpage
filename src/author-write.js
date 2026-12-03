@@ -195,10 +195,12 @@ function createAuthorWrites({ drive, newId, pages = createDocPages({ drive, newI
     await pages.update(page.fileId, id, [[nameOf(type || block.type, variants)], ...rows.map(withoutEmptyEnd)]);
   }
 
-  /** remove(site, address, id): a component's table out of the Doc. */
+  /** remove(site, address, id): a component's table out of the Doc; a page container's two markers, what it held kept in its place. */
   async function remove(site, address, id) {
     const { page } = pageAt(site, address);
     if (!(await pages.has(page.fileId, id))) throw notFound(`component ${id}`);
+    const closing = site.context.settings.containerMode === 'nested' ? closingOf((await pages.identified(page.fileId)).blocks, id) : null;
+    if (closing) await pages.remove(page.fileId, closing.id);
     await pages.remove(page.fileId, id);
   }
 
@@ -693,6 +695,17 @@ function createAuthorWrites({ drive, newId, pages = createDocPages({ drive, newI
   }
 
   return { ...items, ...models, ...templates, modelFromCollection, templateModels, updateText, createCollection, saveCollection, deleteCollection, createFragmentFolder, createFragment, deleteFragment, saveTag, deleteTag, savePolicy, fix, identify, insert, update, remove, move, layout, properties, siteSettings, createPage, createMissingPage, translatePage, movePage, copyPage, deletePage, createAssetFolder, uploadAsset, deleteAsset, saveStructure, templateLayout };
+}
+
+// the closing marker of a page container (nested mode), past the containers opened inside it
+function closingOf(blocks, id) {
+  const at = blocks.findIndex((b) => b.id === id);
+  if (blocks[at].type !== 'container' || !blocks[at].single) return null;
+  let depth = 0;
+  return blocks.slice(at).filter((b) => b.single).find((b) => {
+    depth += b.label.trim().toLowerCase() === '/container' ? -1 : b.type === 'container' ? 1 : 0;
+    return depth === 0;
+  });
 }
 
 module.exports = { createAuthorWrites, exampleValue, cellValue };

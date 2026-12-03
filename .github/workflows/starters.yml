@@ -30,7 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run starter-repos -- --out dist/starter-repos
       - run: npm run starters -- --out dist/gallery --address https://demo.seedpage.uk --demos demo.seedpage.uk
-      - run: npm run library -- --theme seedpage --out dist/gallery/library --address https://demo.seedpage.uk/library
+      - run: npm run library -- --theme seedpage --out dist/gallery/library --address https://demo.seedpage.uk/library --sitemap dist/gallery/sitemap.xml
       - uses: actions/upload-artifact@v4
         with:
           name: starter-repos

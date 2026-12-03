@@ -6,9 +6,10 @@ const { createDriveStore } = require('./drive-store');
 /**
  * Builds the component library with a theme:
  *
- *   node src/build-library.js [--theme base] [--out dist/library] [--locale <tag>]
+ *   node src/build-library.js [--theme base] [--out dist/library] [--locale <tag>] [--address <url>] [--sitemap <file>]
  */
 
+const fs = require('fs');
 const path = require('path');
 const { build } = require('./pipeline');
 const { createFakeDrive } = require('./drive-client');
@@ -20,6 +21,7 @@ const { resolveTheme } = require('./theme-manifest');
 const { loadTheme } = require('./themes');
 const { placeholderImage } = require('./placeholder-image');
 const { formatReport } = require('./report');
+const { mergeSitemaps } = require('./site-files');
 const { parseLibraryArgs, cliTranslator, describeError } = require('./cli');
 const { readEnvironment } = require('./config');
 
@@ -36,6 +38,11 @@ async function main() {
   const { files, report } = await build({ store: createDriveStore({ drive: createFakeDrive(site), rootFolderId: site.rootId }), images: { fetchBytes: placeholderImage } });
   const out = path.resolve(args.out);
   const written = await writeFiles(files, out);
+  // served under another site: its pages listed in that site's sitemap too
+  if (args.sitemap) {
+    const own = files.find((f) => f.path === '/sitemap.xml');
+    if (own) fs.writeFileSync(args.sitemap, mergeSitemaps(fs.readFileSync(args.sitemap, 'utf8'), own.content));
+  }
   console.log(formatReport(report));
   console.log(t('cli.library.written', { count: written, dir: out }));
 }

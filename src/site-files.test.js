@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { robotsTxt, llmsTxt } = require('./site-files');
+const { robotsTxt, llmsTxt, sitemapXml, mergeSitemaps } = require('./site-files');
 
 test('robotsTxt: every crawler allowed, the sitemap at its absolute address', () => {
   assert.strictEqual(robotsTxt('https://senda.com'), 'User-agent: *\nAllow: /\n\nSitemap: https://senda.com/sitemap.xml\n');
@@ -26,4 +26,13 @@ test('llmsTxt: a section per language, and no summary when there is none', () =>
     sections: [{ title: 'English', pages: [{ path: '/en/', title: 'Home' }] }, { title: 'português', pages: [{ path: '/pt-br/', title: 'Início' }] }],
   });
   assert.strictEqual(txt, '# Senda\n\n## English\n\n- [Home](https://senda.example/en/)\n\n## português\n\n- [Início](https://senda.example/pt-br/)\n');
+});
+
+test('mergeSitemaps: the pages of a site served under another are added to its sitemap', () => {
+  const gallery = sitemapXml([{ address: '/', modifiedTime: '2026-09-14' }], 'https://demo.example');
+  const library = sitemapXml([{ address: '/', modifiedTime: '2026-09-14' }, { address: '/button/', modifiedTime: '2026-09-15' }], 'https://demo.example/library');
+  const merged = mergeSitemaps(gallery, library);
+  assert.deepStrictEqual(merged.match(/<loc>[^<]*<\/loc>/g), ['<loc>https://demo.example/</loc>', '<loc>https://demo.example/library/</loc>', '<loc>https://demo.example/library/button/</loc>']);
+  assert.match(merged, /^<\?xml[^]*<\/urlset>$/);
+  assert.strictEqual(merged.match(/<urlset/g).length, 1);
 });

@@ -260,7 +260,7 @@
     "library.sample": "Sample page",
     "library.sampleOther": "Another sample page",
     "library.description": "Every component in SeedPage: what it is for, how it looks and the table to write in a Doc.",
-    "cli.library.usage": "usage: build-library.js [--theme <name>] [--out <dir>] [--locale <tag>] [--address <url>]\n\n  --theme <name>   theme to render the components with (default: base)\n  --out <dir>      output directory (default: dist/library)\n  --locale <tag>   language of the library and of these messages (default: LANG, then en)\n  --address <url>  its public address, a path allowed (default: https://example.com)",
+    "cli.library.usage": "usage: build-library.js [--theme <name>] [--out <dir>] [--locale <tag>] [--address <url>] [--sitemap <file>]\n\n  --theme <name>   theme to render the components with (default: base)\n  --out <dir>      output directory (default: dist/library)\n  --locale <tag>   language of the library and of these messages (default: LANG, then en)\n  --address <url>  its public address, a path allowed (default: https://example.com)\n  --sitemap <file> the sitemap of the site it is served under, its pages added there",
     "cli.library.written": "{count} files written to {dir}.",
     "cli.library.failed": "could not build the component library: {error}",
     "cli.starters.usage": "usage: build-starters.js [--out <dir>] [--address <url>] [--demos <domain>] [--locale <tag>]\n\n  --out <dir>      output directory (default: dist/starters)\n  --address <url>  where the gallery is served (demos at <url>/<starter>/)\n  --demos <domain> only the gallery, its cards to each starter's demo at <name>.<domain>\n  --locale <tag>   language of these messages (default: LANG, then en)",

@@ -53,7 +53,7 @@ function parseValueArgs(argv, names, defaults) {
 
 
 const parseLibraryArgs = (argv) =>
-  parseValueArgs(argv, { '--theme': 'theme', '--out': 'out', '--locale': 'locale', '--address': 'address' }, { theme: 'base', out: 'dist/library' });
+  parseValueArgs(argv, { '--theme': 'theme', '--out': 'out', '--locale': 'locale', '--address': 'address', '--sitemap': 'sitemap' }, { theme: 'base', out: 'dist/library' });
 
 /** google-access.js: `client --file`, `login`, `create --starter`, `online --root <folderId>` or `status`. */
 function parseGoogleArgs(argv) {

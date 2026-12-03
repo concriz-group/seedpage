@@ -18,6 +18,12 @@ function sitemapXml(pages, address = '', alternatesOf = null) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>`;
 }
 
+/** mergeSitemaps(base, extra) -> base with extra's pages added: a site served under another (the library under the starter gallery) listed in its sitemap. */
+function mergeSitemaps(base, extra) {
+  const urls = extra.match(/ {2}<url>[^]*?<\/url>/g) || [];
+  return base.replace(/\n?<\/urlset>$/, `\n${urls.join('\n')}\n</urlset>`);
+}
+
 /** The site's root on a site in several languages: it leads to the home page (`home_page`). */
 function rootRedirect(target) {
   const href = escapeHtml(target);
@@ -64,4 +70,4 @@ function llmsTxt({ name, summary, address, sections }) {
   return `${parts.join('\n\n')}\n`;
 }
 
-module.exports = { sitemapXml, rootRedirect, robotsTxt, llmsTxt };
+module.exports = { sitemapXml, mergeSitemaps, rootRedirect, robotsTxt, llmsTxt };

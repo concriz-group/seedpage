@@ -29,12 +29,13 @@ const parsed = (body) => {
 };
 
 /**
- * createPublishRoutes({ publish, stateOf, cloudflare }) -> { handle(site, { method, path, headers, body }) -> response or null }
+ * createPublishRoutes({ publish, stateOf, cloudflare, log }) -> { handle(site, { method, path, headers, body }) -> response or null }
  *   publish(site, say(code, params), { host }) -> { url, host, left? }: builds the site and puts it online
  *   stateOf(site) -> { url, host, hosts, cloudflare }: where it is published, fresh from the list of sites
  *   cloudflare: { connect(token, account), forget() } the kept Cloudflare token, null where not offered
+ *   log(err): where a failure with no known cause is written, so it can be found later
  */
-function createPublishRoutes({ publish, stateOf = (site) => ({ url: site.url || null }), cloudflare = null }) {
+function createPublishRoutes({ publish, stateOf = (site) => ({ url: site.url || null }), cloudflare = null, log = (err) => console.error(err) }) {
   const underway = new Set();
 
   async function token(path, request) {
@@ -64,7 +65,9 @@ function createPublishRoutes({ publish, stateOf = (site) => ({ url: site.url || 
           const out = await publish(site, (code, params = {}) => emit({ type: 'step', code, params }), { host: request.host || null });
           emit({ type: 'done', url: out.url, ...(out.host ? { host: out.host } : {}), ...(out.left ? { left: out.left } : {}) });
         } catch (err) {
-          throw Object.assign(err, { code: codeOf(err) });
+          const code = codeOf(err);
+          if (code === 'failed') log(err);
+          throw Object.assign(err, { code });
         } finally {
           underway.delete(site.root);
         }

@@ -120,3 +120,12 @@ test('publish: the Cloudflare token pasted or forgotten from the console', async
   assert.deepStrictEqual(await handle('/seedpage/api/cloudflare/forget', {}), { status: 200, body: { connected: false } });
   assert.strictEqual((await handle('/seedpage/api/cloudflare', { token: 'good' }, { host: HOST, origin: 'http://evil.example' })).status, 403);
 });
+
+test('publish: a failure with no known cause is written to the log, to find it later', async () => {
+  const logged = [];
+  const routes = createPublishRoutes({ publish: async (site) => { throw site.root === 'ODD' ? new Error('socket hang up') : Object.assign(new Error('pages'), { code: 'pages_failed' }); }, log: (err) => logged.push(err.message) });
+  const run = async (root) => (await routes.handle({ ...SITE, root }, { method: 'POST', path: '/seedpage/api/publish', headers: SAME, body: '' })).stream(() => {});
+  await run('ODD');
+  await run('BAD');
+  assert.deepStrictEqual(logged, ['socket hang up']);
+});

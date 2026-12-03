@@ -156,7 +156,8 @@ async function buildPage({ page, parsed, settings, context, site }) {
     const summaries = await site.loadSummaries();
     const language = context.languages.languageOf(page);
     const pages = site.summaryList(page.language);
-    const inLanguage = { prefix: language.prefix, has: (path) => pages.some((p) => p.path === path) };
+    const paths = new Set(pages.map((p) => p.path));
+    const inLanguage = { prefix: language.prefix, has: (path) => paths.has(path) };
     const view = { pages: pages.map((p) => ({ fileId: p.fileId, path: p.path, title: p.title, slug: p.path })) };
     tree = resolveNav(tree, { pages: pages.map((p) => ({ address: p.path, title: p.title, hidden: p.hidden })), home: language.prefix, addressOf: (link) => site.addressOf(link, page.language), current: page.address });
     tree = resolveListPages(tree, view, page.address, summaries, inLanguage, (written) => resolveTag(context.tags, written), { models: context.models, today: site.today });

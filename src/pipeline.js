@@ -273,7 +273,12 @@ async function build({
     }
     return summariesLoaded;
   };
-  const summaryList = (tag) => languages.pages.filter((p) => p.language === tag).map((p) => summaries.get(p.fileId)).filter(Boolean);
+  // asked once the summaries are loaded, which then stay as they are for the build
+  const summaryLists = new Map();
+  const summaryList = (tag) => {
+    if (!summaryLists.has(tag)) summaryLists.set(tag, languages.pages.filter((p) => p.language === tag).map((p) => summaries.get(p.fileId)).filter(Boolean));
+    return summaryLists.get(tag);
+  };
 
   const byIdCache = new Map();
   const byIdFor = (tag) => {

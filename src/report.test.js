@@ -11,6 +11,8 @@ test('report: summary line and no warnings', () => {
   const out = formatReport(report());
   assert.match(out, /Full build: 1 page generated, 2 unchanged\./);
   assert.match(out, /No warnings\./);
+  assert.doesNotMatch(out, /Headers and footers/);
+  assert.match(formatReport(report({ pieces: 4 })), /Headers and footers: 4 rendered, shared by the pages that show them\./);
 });
 
 test('report: each warning names the page, code, extra fields and the Doc to fix', () => {

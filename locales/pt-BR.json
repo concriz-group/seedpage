@@ -21,6 +21,10 @@
       "one": "Build incremental: {count} página gerada, {skipped} sem alteração.",
       "other": "Build incremental: {count} páginas geradas, {skipped} sem alteração."
     },
+    "editor.report.pieces": {
+      "one": "Cabeçalhos e rodapés: {count} gerado, usado por todas as páginas que o mostram.",
+      "other": "Cabeçalhos e rodapés: {count} gerados, usados por todas as páginas que os mostram."
+    },
     "editor.report.removed": "Removido do Drive: {paths}",
     "editor.report.noWarnings": "Nenhum aviso.",
     "editor.report.warnings": {

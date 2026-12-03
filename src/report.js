@@ -33,6 +33,7 @@ function formatReport(report, { t = translatorFor(report.editorLocale), linkTo =
     }),
   ];
 
+  if (report.pieces) lines.push(t('editor.report.pieces', { count: report.pieces }));
   if (report.removed?.length) lines.push(t('editor.report.removed', { paths: report.removed.join(', ') }));
 
   if (report.warnings.length === 0) {

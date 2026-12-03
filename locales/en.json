@@ -21,6 +21,10 @@
       "one": "Incremental build: {count} page generated, {skipped} unchanged.",
       "other": "Incremental build: {count} pages generated, {skipped} unchanged."
     },
+    "editor.report.pieces": {
+      "one": "Headers and footers: {count} rendered, shared by the pages that show them.",
+      "other": "Headers and footers: {count} rendered, shared by the pages that show them."
+    },
     "editor.report.removed": "Removed from Drive: {paths}",
     "editor.report.noWarnings": "No warnings.",
     "editor.report.warnings": {

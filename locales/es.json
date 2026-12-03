@@ -21,6 +21,10 @@
       "one": "Build incremental: {count} página generada, {skipped} sin cambios.",
       "other": "Build incremental: {count} páginas generadas, {skipped} sin cambios."
     },
+    "editor.report.pieces": {
+      "one": "Encabezados y pies: {count} generado, compartido por las páginas que lo muestran.",
+      "other": "Encabezados y pies: {count} generados, compartidos por las páginas que los muestran."
+    },
     "editor.report.removed": "Eliminado de Drive: {paths}",
     "editor.report.noWarnings": "Sin advertencias.",
     "editor.report.warnings": {

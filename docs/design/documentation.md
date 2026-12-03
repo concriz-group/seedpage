@@ -637,3 +637,6 @@ Each round of the work adds a line here (newest last).
   public, one with private sources (a fine-grained token), and a Drive site (a read-only
   service account through Workload Identity Federation, on a schedule). Building a folder or
   Git site from the command line needed `build-site --folder`, added. Next: what is published.
+  Part 25 (2026-12-03): `docs/publishing/what-is-published`: pages, images, styles and
+  scripts, sitemap, robots.txt, llms.txt, structured data, search index, CSP and `_headers`,
+  and checking a site with Lighthouse. Section 2.6 is done. Next: 2.7 Google Drive, setup.

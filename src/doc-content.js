@@ -64,8 +64,15 @@ function fileIdFromUrl(url) {
 
 function inlineHtml(paragraph, doc, ctx) {
   let html = '';
+  // the words of one link, styled apart in Docs, stay one link
+  let open = null;
+  const close = () => {
+    if (open !== null) html += '</a>';
+    open = null;
+  };
   for (const el of paragraph.elements || []) {
     if (el.inlineObjectElement) {
+      close();
       const img = resolveInlineImage(el.inlineObjectElement.inlineObjectId, doc);
       if (img) {
         ctx.images.push(img);
@@ -84,13 +91,18 @@ function inlineHtml(paragraph, doc, ctx) {
     if (st.bold) text = `<strong>${text}</strong>`;
     if (st.italic) text = `<em>${text}</em>`;
     if (st.underline && !st.link) text = `<u>${text}</u>`;
-    if (st.link && st.link.url) {
-      const href = st.link.url;
-      ctx.links.push(href);
-      text = `<a href="${escapeHtml(href)}">${text}</a>`;
+    const href = st.link?.url || null;
+    if (href !== open) {
+      close();
+      if (href) {
+        ctx.links.push(href);
+        html += `<a href="${escapeHtml(href)}">`;
+        open = href;
+      }
     }
     html += text;
   }
+  close();
   return html;
 }
 

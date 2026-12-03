@@ -12,3 +12,10 @@ test('refUrl and fileIdFromUrl: a file of any store named by its id, read back a
   assert.strictEqual(fileIdFromUrl('see cms-ref:x'), null);
   assert.strictEqual(fileIdFromUrl(null), null);
 });
+
+test('a link whose words are styled apart is one link', () => {
+  const { parseDocBlocks } = require('./doc-blocks');
+  const b = require('../fixtures/docs-builder');
+  const doc = b.doc('D', 'd', [b.p([b.t('see '), b.t('our ', { link: 'https://x.example/' }), b.t('hours', { link: 'https://x.example/', italic: true }), b.t(' or ', {}), b.t('here', { link: 'https://y.example/' })])]);
+  assert.strictEqual(parseDocBlocks(doc).blocks[0].html, '<p>see <a href="https://x.example/">our <em>hours</em></a> or <a href="https://y.example/">here</a></p>');
+});

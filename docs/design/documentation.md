@@ -405,4 +405,8 @@ Each round of the work adds a line here (newest last).
   written from start.bat, not yet followed on a real Windows machine (Phase 8). Still not
   published. Next: §2.3, the list of sites and the setup wizard, which need the annotated
   screenshots of §4 item 2.
+- §4 item 2 grown for §2.3: `docs:shots` also starts SeedPage itself on a home of its own
+  with two starter sites (screens with `app: hub`): the list of sites, its account menu and
+  "Add existing site"; marks of an open dialog are drawn inside it. Next: the list of sites
+  page (annotated), then the wizard's screens.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

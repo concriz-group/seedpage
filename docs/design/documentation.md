@@ -678,3 +678,7 @@ Each round of the work adds a line here (newest last).
   screen edits the theme tab (only the wizard writes it); the messages tab of
   `i18n.js siteMessages` is read by nothing. Next: the content Sheets (page and fragment
   settings, tags, models, data).
+  Part 33 (2026-12-03): `docs/google/sheets-content`: page settings (properties, layout and
+  its columns), fragment settings, content/tags, conf/models (model, fields, channels) and
+  data collections (Sheet or JSON), with examples. "Every Sheet and every tab" is done.
+  Next: fragments and assets in Drive.

@@ -597,4 +597,9 @@ Each round of the work adds a line here (newest last).
   Part 16 (2026-12-03): `docs/editor/fragment` ("The fragment editor") with two screenshots
   (the fragment in its editor, its menu). Writing it showed the fragment drawn unstyled in its
   editor; the editor now frames it as the templates place it (a header as the site's header),
-  so the theme styles it as on the pages. Next: the template editor.
+  so the theme styles it as on the pages.
+
+  Part 17 (2026-12-03): `docs/editor/template` ("The template editor") with three
+  screenshots (the template as a page, a container's toolbar, its properties). Gap seen:
+  the lists of allowed components (conf/policies) have no screen in the console; they are
+  edited in the settings files or by an AI agent. Next: Translate a page.

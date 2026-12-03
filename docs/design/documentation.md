@@ -413,4 +413,8 @@ Each round of the work adds a line here (newest last).
   three annotated screenshots (the list, preferences, Add existing site) with a table per
   picture. 109 pages built clean, Lighthouse 100. Still not published. Next: the wizard,
   one page per step.
+- §4 item 2 for the wizard: screens `wizard-gallery`, `wizard-customize` (its preview
+  loaded) and `wizard-customize-github`; a screen may set its `height`, actions `gone`
+  (wait until hidden) and `scroll`; a part outside the window gets no mark. Next: the
+  wizard's pages (gallery, customize, then progress and done).
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

@@ -289,7 +289,8 @@ The core is pure (no Google APIs, filesystem or network); adapters are injected.
 | `site-files.js` | sitemap, robots.txt and the root redirect of a site with languages |
 | `link-rules.js` | `nofollow` and `sponsored` on outgoing links, by site rules |
 | `structured-data.js` | a page's schema.org data (JSON-LD): site, organization, article, breadcrumb trail |
-| `cache.js` | incremental builds: what changed and what depends on it |
+| `cache.js` | incremental builds: what changed and what depends on it (files, summaries, and the addresses each page watches) |
+| `cached-drive.js` | Docs and Sheets kept between builds, read again only when Drive shows them changed |
 | `doc-edits.js`, `sheet-edits.js` | the author's changes as Docs API requests and Sheet rows |
 | `author-read.js`, `author-write.js` | what the author interface reads and changes |
 | `author-routes.js`, `author-files.js` | the author interface over HTTP, its files and texts |

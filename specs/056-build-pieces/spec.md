@@ -2,7 +2,7 @@
 
 **Feature Branch**: `056-build-pieces`
 **Created**: 2026-11-29
-**Status**: Draft
+**Status**: Implemented (2026-12-03), except page content kept between builds (postponed, tasks.md Phase 5)
 **Input**: User description: "Build from precompiled HTML pieces, like Adobe's Sling Dynamic Include but at build time: the static output stays full HTML on every page, but the build keeps rendered pieces with what each used, rebuilds only the pieces whose inputs changed and joins them into the pages. The menu's current page and the language switcher's targets are set by their scripts so the header is the same on every page. Parsed Docs are kept between builds. A test compares joined pages with pages rendered from scratch. Measure before and after on a generated 3000-page site."
 
 ## Problem

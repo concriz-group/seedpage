@@ -123,6 +123,15 @@ aemcomponents.dev and the `/components/catalog` of the original plan:
   always resolved first.
 - Composites may contain other components' markup (a carousel slide is a teaser). The
   namespace test allows these declared nestings.
+- A template's header and footer are rendered once per language and placed on every page
+  (feature 056), so a component renders a block the same on any page. One whose markup names
+  the page it is on (its address or title) declares `pageBound: true` and is rendered with each
+  page; only `share` does today, and the namespace test fails for any other that reads the page.
+  Ids from `nextId` are unique in their piece (`header-nav-1` in the header).
+- What depends on the current page is done in the browser: `nav.client.js` marks the current
+  link with `aria-current="page"`, `language-switcher.client.js` points each language at the
+  page's translation from `<html data-translation-<tag>>`. A theme's menu or switcher styles
+  `[aria-current]` and works without scripts (no mark, links to each language's home).
 - Derived components resolve right after parsing, so later steps see the core type. The
   root gets the derived name as its first class, and theme scopes accept derived names.
 

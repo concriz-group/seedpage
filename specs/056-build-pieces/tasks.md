@@ -147,9 +147,9 @@ content renders again.
 
 ## Phase 8: Polish
 
-- [ ] T052 [P] Document pieces, kept Docs and the client-side current-page mark in docs/design/delivery.md and README.md (module table: pieces, piece-store, page-shell)
-- [ ] T053 [P] Mention the menu and switcher scripts for theme authors in docs/design/components.md
-- [ ] T054 Run quickstart.md's browser checks and a real Drive site in SeedPage (header change published; report shows pieces); set the spec's status to Implemented
+- [X] T052 [P] (2026-12-03: delivery.md "Incremental builds", README module table with cache.js and cached-drive.js; piece-store and page-shell were not made) Document pieces, kept Docs and the client-side current-page mark in docs/design/delivery.md and README.md (module table: pieces, piece-store, page-shell)
+- [X] T053 [P] (2026-12-03: components.md 4b, with `pageBound`) Mention the menu and switcher scripts for theme authors in docs/design/components.md
+- [ ] T054 (2026-12-03: browser checks done in Phase 3, Chrome on the restaurant starter; the real Drive site with a header change published is left for the owner, it needs their Google sign-in; spec status set to Implemented, content pieces postponed) Run quickstart.md's browser checks and a real Drive site in SeedPage (header change published; report shows pieces); set the spec's status to Implemented
 
 ## Dependencies
 

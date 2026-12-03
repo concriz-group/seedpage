@@ -124,6 +124,32 @@ both are always offered (owner's decision, 2026-11-30), never both at once.
   language's is also written as `/404.html`. A site without one gets a plain page in its
   main language linking each language's home. Every starter has one.
 
+### Incremental builds (feature 056)
+
+A build writes again only what a change touched, and the result always equals a build from
+scratch (`src/build-equivalence.test.js` compares them, byte for byte, on every starter through a
+sequence of edits).
+
+- **Kept Docs**: on a Drive site the service keeps each Doc and Sheet it read
+  (`<workspace>/drive-cache/<site>`, `--cache <dir>` on the command line) and reads again only the
+  ones whose `modifiedTime` changed. A header change on 3000 pages reads 2 files, not 6000.
+- **What a page depends on**: the files it includes (its settings, fragments, images, data) rebuild
+  it when they change; the pages it only shows a summary of (lists, menus, teasers) rebuild it when
+  that summary changed; the addresses it watches (`a:`, `p:` a prefix, `f:` a file, `l:` its place
+  in every language) rebuild it when a page appears there, moves or goes. Site settings,
+  templates, theme and SeedPage's own version rebuild everything.
+- **Header and footer once**: a template's fragment is rendered once per language and build and
+  placed on every page that shows it the same (kept by its resolved content); its ids are named
+  after its place (`header-nav-1`). A component whose markup names the page it is on declares
+  `pageBound` (only `share` today) and is rendered with each page.
+- **The same header on every page**: the menu's current page (`aria-current`) and the language
+  switcher's link to the page's own translation are set in the browser (`nav.client.js`,
+  `language-switcher.client.js`, from `<html data-translation-<tag>>`). Without scripts the menu
+  marks nothing and the switcher leads to each language's home.
+- Kept between builds but not yet: each page's own rendered content (it would save about 2 of
+  the 3 seconds a header change takes at 3000 pages; postponed for the risk of stale pages).
+  Numbers: `specs/056-build-pieces/quickstart.md`, `npm run bench:build`.
+
 ### Preview and live targets
 
 Since feature 010, a site declares only `targets.live`, a branch of the site repository

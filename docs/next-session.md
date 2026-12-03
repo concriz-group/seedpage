@@ -71,8 +71,9 @@ folder.
    page content between builds is postponed (risk of stale pages for about 2 s at 3000
    pages); Phase 6 done 2026-12-03 (a page added, moved or removed rebuilds only the pages
    whose menus, lists, links or switcher show it). Phase 7 done 2026-12-03 (every target met
-   but SC-004 on the bench, whose posts all carry related lists). Phase 8 (docs) is open
-   (`specs/056-build-pieces/tasks.md`).
+   but SC-004 on the bench, whose posts all carry related lists) and Phase 8 (docs) done
+   2026-12-03. Left: a header change published on a real Drive site (owner's sign-in), and
+   page content kept between builds if ever needed (`specs/056-build-pieces/tasks.md`).
 5. **Packaging for non-technical people**: a single executable or a small status window,
    Node included, macOS signing, icon.
 6. **Google access for other people**: the "unverified app" screen

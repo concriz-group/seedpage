@@ -22,6 +22,7 @@ const FIXTURES = {
   breadcrumb: { items: [{ text: 'Home', href: '/', current: false }, { text: 'Here', href: null, current: true }] },
   toc: { items: [{ text: 'A', id: 'a', level: 2 }, { text: 'B', id: 'b', level: 3 }] },
   code: { rows: [[text('npm start'), text('Bash')]] },
+  share: { rows: [] },
   pager: { previous: { text: 'A', href: '/a/' }, next: { text: 'B', href: '/b/' } },
   profiles: { resolved: { blocks: [{ type: 'profile', variants: [], rows }] } },
   'language-switcher': { items: [{ tag: 'en', name: 'English', code: 'EN', href: '/', current: true }, { tag: 'pt-BR', name: 'Português', code: 'PT', href: '/pt-br/', current: false }] },
@@ -51,4 +52,21 @@ test('namespace: every component emits only its own classes, atoms and its varia
       }
     }
   }
+});
+
+test('namespace: a component renders the same block the same on every page, unless it declares pageBound', () => {
+  // a template's header or footer is rendered once per language and placed on every page (build pieces)
+  const pageA = { path: '/a/', page: { url: 'https://example.com/a/', title: 'A' } };
+  const pageB = { path: '/b/', page: { url: 'https://example.com/b/', title: 'B' } };
+  const bound = [];
+  for (const name of Object.keys(COMPONENTS)) {
+    const raw = { type: name, variants: [], rows, ...FIXTURES[name] };
+    const block = prepareTree({ regions: [{ name: 'main', blocks: [raw] }] }).regions[0].blocks[0];
+    const same = renderBlock(block, pageA) === renderBlock(block, pageB);
+    if (!same) bound.push(name);
+    if (COMPONENTS[name].pageBound) continue;
+    assert.ok(same, `${name} reads the page: declare pageBound`);
+  }
+  assert.deepStrictEqual(bound, ['share']);
+  assert.deepStrictEqual(Object.keys(COMPONENTS).filter((name) => COMPONENTS[name].pageBound), ['share']);
 });

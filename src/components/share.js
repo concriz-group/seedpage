@@ -74,4 +74,5 @@ const editor = {
   example: [['email'], ['facebook'], ['x'], ['linkedin']],
 };
 
-module.exports = { name: 'share', editor, prepare, render, css, NETWORKS };
+// its links name the page it is on: rendered with each page, never as a shared piece
+module.exports = { name: 'share', editor, prepare, render, css, NETWORKS, pageBound: true };

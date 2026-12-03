@@ -649,3 +649,8 @@ Each round of the work adds a line here (newest last).
   of the docs reached the nav's 50-link warning on component pages, so its "Documentation"
   entry (also in the header and breadcrumb) was dropped; the next section will reach it
   again unless the catalog stops opening there. Next: the site folder in Drive.
+  Part 27 (2026-12-03): `docs/google/site-folder`: the tree, each file and folder of conf and
+  content, names (addresses, _ and ~ left out, eight levels), languages, Drive sharing per
+  role (Viewer on the site, Editor on content for editors), `npm run google -- create`.
+  Gap: the plan said editors of content publish, but publishing is decided by access to the
+  host, not by Drive (`rightsFolderId` is mapped and unused). Next: writing a page in Docs.

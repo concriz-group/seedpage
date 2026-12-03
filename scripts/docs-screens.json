@@ -619,5 +619,39 @@
     "marks": [
       { "selector": "#page-menu .menu__item >> nth=-1", "name": "console" }
     ]
+  },
+  {
+    "id": "editor-template",
+    "path": "/template.html/page",
+    "actions": [{"wait": "#pieces .component"}],
+    "marks": [
+      { "selector": "#template-title", "name": "template" },
+      { "selector": "#pieces", "name": "pieces" },
+      { "selector": "#components", "name": "components" },
+      { "selector": ".box--fragment >> nth=0", "name": "fragment" },
+      { "selector": ".lock >> nth=0", "name": "padlock" },
+      { "selector": "#mode-button", "name": "modes" }
+    ]
+  },
+  {
+    "id": "editor-template-toolbar",
+    "path": "/template.html/page",
+    "actions": [{"wait": "#pieces .component"}, {"click": ".box--container >> nth=0"}, {"wait": "#toolbar"}],
+    "marks": [
+      { "selector": "#toolbar button >> nth=0", "name": "edit" },
+      { "selector": "#toolbar button >> nth=1", "name": "lock" },
+      { "selector": "#toolbar button >> nth=2", "name": "move" },
+      { "selector": "#toolbar button >> nth=4", "name": "delete" }
+    ]
+  },
+  {
+    "id": "editor-template-container",
+    "path": "/template.html/page",
+    "actions": [{"wait": "#pieces .component"}, {"click": ".box--container >> nth=0"}, {"wait": "#toolbar"}, {"click": "#toolbar button >> nth=0"}, {"wait": "#dialog[open]"}],
+    "marks": [
+      { "selector": "#dialog-body .field >> visible=true >> nth=0", "name": "element" },
+      { "selector": "#dialog-body .field >> visible=true >> nth=1", "name": "policy" },
+      { "selector": "#dialog-tabs", "name": "tabs" }
+    ]
   }
 ]

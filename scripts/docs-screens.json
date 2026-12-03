@@ -86,6 +86,29 @@
     ]
   },
   {
+    "id": "console-tag-selected",
+    "path": "/#tags",
+    "actions": [{ "click": "#new-tag" }, { "fill": "#dialog-body .field:nth-child(1) input", "value": "Taxes" }, { "click": "#dialog-done" }, { "wait": "#tags-browser .column__check" }, { "gone": "#dialog[open]" }, { "click": "#tags-browser .column__check" }, { "click": "#tags-browser .column__check" }, { "wait": "#edit-tag" }],
+    "marks": [
+      { "selector": "#new-subtag", "name": "subtag" },
+      { "selector": "#edit-tag", "name": "edit" },
+      { "selector": "#delete-tag", "name": "delete" },
+      { "selector": "#tags .details", "name": "details" },
+      { "selector": "#tags .tag-uses", "name": "uses" }
+    ]
+  },
+  {
+    "id": "console-new-tag",
+    "path": "/#tags",
+    "actions": [{ "click": "#new-tag" }, { "fill": "#dialog-body .field:nth-child(1) input", "value": "Small business" }],
+    "marks": [
+      { "selector": "#dialog-body .field:nth-child(1) input", "name": "title" },
+      { "selector": "#dialog-body .field:nth-child(2) input", "name": "slug" },
+      { "selector": "#dialog-body .items__title", "name": "per-language" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
+  },
+  {
     "id": "user-menu",
     "path": "/#pages",
     "actions": [{ "click": "#user" }],

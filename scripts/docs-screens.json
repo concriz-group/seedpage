@@ -109,6 +109,35 @@
     ]
   },
   {
+    "id": "console-type",
+    "starter": "ngo",
+    "path": "/#pages",
+    "height": 1600,
+    "actions": [{ "click": "#user" }, { "click": "label:has(#advanced)" }, { "press": "Escape" }, { "click": "#nav-content" }, { "click": ".content__models .button" }, { "wait": ".model" }],
+    "marks": [
+      { "selector": ".content__models", "name": "type-buttons" },
+      { "selector": ".model .model__part:nth-of-type(1) legend", "name": "the-type" },
+      { "selector": ".model .model__part:nth-of-type(1) select", "name": "template" },
+      { "selector": ".model .model__part:nth-of-type(2) legend", "name": "fields" },
+      { "selector": ".model .model__field select", "name": "field-type" },
+      { "selector": ".model .model__check", "name": "required" },
+      { "selector": ".model .model__moves", "name": "moves" }
+    ]
+  },
+  {
+    "id": "console-type-roles",
+    "starter": "ngo",
+    "path": "/#pages",
+    "height": 1200,
+    "actions": [{ "click": "#user" }, { "click": "label:has(#advanced)" }, { "press": "Escape" }, { "click": "#nav-content" }, { "click": ".content__models .button" }, { "wait": ".model" }, { "scroll": ".model .model__part:nth-of-type(3)" }],
+    "marks": [
+      { "selector": ".model .model__part:nth-of-type(3) legend", "name": "roles" },
+      { "selector": ".model .model__part:nth-of-type(4) legend", "name": "channels" },
+      { "selector": ".model .model__channel", "name": "place" },
+      { "selector": ".model__actions", "name": "save" }
+    ]
+  },
+  {
     "id": "user-menu",
     "path": "/#pages",
     "actions": [{ "click": "#user" }],

@@ -417,6 +417,7 @@ body.editor { grid-template-rows: var(--bar-h) auto 1fr; }
 .hub__account p { margin: 0; flex: 1; }
 .settings { display: grid; gap: 24px; max-width: 640px; padding: 4px 16px 32px; }
 .settings__group { display: grid; gap: 16px; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px 20px; margin: 0; }
+.settings__group[hidden] { display: none; }
 .settings__legend { font-weight: 700; padding: 0 6px; }
 .settings__languages { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .settings__language { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 4px 4px 4px 10px; border: 1px solid var(--line); border-radius: var(--radius); }

@@ -103,16 +103,72 @@
     var re = /<(p|h[1-6]|li)>([\s\S]*?)<\/\1>/g;
     var m;
     while ((m = re.exec(String(cell.html)))) {
-      var inner = m[2];
-      var href = inner.match(/<a href="([^"]+)"/);
-      var p = { text: decode(inner) };
+      var p = { runs: runsOf(m[2]) };
       if (/^h[1-6]$/.test(m[1])) p.style = 'HEADING_' + m[1].slice(1);
       if (m[1] === 'li') p.bullet = true;
-      if (/^<strong>[\s\S]*<\/strong>$/.test(inner)) p.bold = true;
-      if (href) p.href = decode(href[1]);
-      paragraphs.push(p);
+      paragraphs.push(compactParagraph(p));
     }
     return { kind: 'text', paragraphs: paragraphs };
+  }
+
+  /** The styled parts of a paragraph's HTML (strong, em, a; other tags are dropped): [{ text, bold?, italic?, href? }] */
+  function runsOf(html) {
+    var runs = [];
+    var bold = 0;
+    var italic = 0;
+    var links = [];
+    var tag = /<(\/?)([a-z]+)\b([^>]*)>|([^<]+)/gi;
+    var m;
+    while ((m = tag.exec(String(html)))) {
+      if (m[4] !== undefined) {
+        var run = { text: decode(m[4]) };
+        if (bold) run.bold = true;
+        if (italic) run.italic = true;
+        if (links.length) run.href = links[links.length - 1];
+        runs.push(run);
+        continue;
+      }
+      var name = m[2].toLowerCase();
+      var step = m[1] ? -1 : 1;
+      if (name === 'strong' || name === 'b') bold += step;
+      else if (name === 'em' || name === 'i') italic += step;
+      else if (name === 'a' && step > 0) links.push(decode((m[3].match(/href="([^"]*)"/) || [])[1] || ''));
+      else if (name === 'a') links.pop();
+    }
+    return runs;
+  }
+
+  var sameStyle = function (a, b) { return Boolean(a.bold) === Boolean(b.bold) && Boolean(a.italic) === Boolean(b.italic) && (a.href || '') === (b.href || ''); };
+
+  /**
+   * A paragraph with its runs joined where their styles are the same and empty ones dropped; with one
+   * run and no italic, the shape kept before runs existed ({ text, bold?, href? }), so a text saved
+   * unchanged is stored as it was.
+   */
+  function compactParagraph(p) {
+    var runs = [];
+    (p.runs || [{ text: p.text, bold: p.bold, href: p.href }]).forEach(function (r) {
+      if (!r.text) return;
+      var last = runs[runs.length - 1];
+      if (last && sameStyle(last, r)) last.text += r.text;
+      else runs.push(Object.assign({}, r));
+    });
+    var out = {};
+    Object.keys(p).forEach(function (k) { if (k !== 'runs' && k !== 'text' && k !== 'bold' && k !== 'href') out[k] = p[k]; });
+    out.text = runs.map(function (r) { return r.text; }).join('');
+    if (runs.length > 1 || (runs.length === 1 && runs[0].italic)) {
+      out.runs = runs.map(function (r) {
+        var run = { text: r.text };
+        if (r.bold) run.bold = true;
+        if (r.italic) run.italic = true;
+        if (r.href) run.href = r.href;
+        return run;
+      });
+      return out;
+    }
+    if (runs.length && runs[0].bold) out.bold = true;
+    if (runs.length && runs[0].href) out.href = runs[0].href;
+    return out;
   }
 
   /** A dialog value as what the service writes into the cell; text edited line by line keeps each line's style. */
@@ -123,7 +179,10 @@
     var source = lines === undefined ? value.paragraphs.map(function (p) { return p.text; }) : lines;
     return source.map(function (text, i) {
       var before = value.paragraphs[i] || {};
-      return Object.assign({}, before, { text: text });
+      var out = Object.assign({}, before, { text: text });
+      // a line typed again loses the styles of its parts
+      if (before.runs && before.text !== text) delete out.runs;
+      return out;
     });
   }
 
@@ -1022,5 +1081,5 @@
     });
   }
 
-  return { translationAreas: translationAreas, translationShown: translationShown, needsGoogle: needsGoogle, TEXT_TYPES: TEXT_TYPES, bindingOf: bindingOf, bindingText: bindingText, bindingTargets: bindingTargets, bindable: bindable, itemPages: itemPages, modelForm: modelForm, fieldName: fieldName, modelChanges: modelChanges, parseItemValue: parseItemValue, itemValueError: itemValueError, titleParts: titleParts, withTitle: withTitle, collectionKey: collectionKey, linkShown: linkShown, publishingLine: publishingLine, storageKey: storageKey, markedText: markedText, markedParagraphs: markedParagraphs, hrefFor: hrefFor, fragmentTranslations: fragmentTranslations, collectionName: collectionName, isImageColumn: isImageColumn, moveRow: moveRow, fileIdOf: fileIdOf, syncView: syncView, conflictFields: conflictFields, refUrl: refUrl, openUrl: openUrl, consoleView: consoleView, CONSOLE_VIEWS: CONSOLE_VIEWS, ADVANCED_VIEWS: ADVANCED_VIEWS, pageLevel: pageLevel, translations: translations, agentSetups: agentSetups, matches: matches, tagSlug: tagSlug, fragmentLevel: fragmentLevel, tagOf: tagOf, tagTitle: tagTitle, folderChoices: folderChoices, fragmentKeyOf: fragmentKeyOf, linkedPage: linkedPage, linkedValues: linkedValues, linkMode: linkMode, tagChoices: tagChoices, languageList: languageList, settingsChanges: settingsChanges, languagesLeaving: languagesLeaving, editorUrl: editorUrl, editorTarget: editorTarget, offsetAt: offsetAt, withOffset: withOffset, assetsIn: assetsIn, trailOf: trailOf, imageSource: imageSource, imageAlt: imageAlt, withImageAlt: withImageAlt, groupsOf: groupsOf, variantLabel: variantLabel, assetValue: assetValue, assetIdOf: assetIdOf, newNodeId: newNodeId, insertNode: insertNode, moveNode: moveNode, removeNode: removeNode, contentOf: contentOf, rowsOf: rowsOf, itemFields: itemFields, contentFields: contentFields, optionsOf: optionsOf, isEmpty: isEmpty, emptyValue: EMPTY, spanFor: spanFor, breakpointFor: breakpointFor, devices: devices, spanAt: spanAt, withSpan: withSpan, toggledHidden: toggledHidden, dropIndex: dropIndex, cellToValue: cellToValue, valueToCell: valueToCell, textOf: textOf, formOf: formOf, COLUMNS: COLUMNS };
+  return { translationAreas: translationAreas, translationShown: translationShown, needsGoogle: needsGoogle, TEXT_TYPES: TEXT_TYPES, bindingOf: bindingOf, bindingText: bindingText, bindingTargets: bindingTargets, bindable: bindable, itemPages: itemPages, modelForm: modelForm, fieldName: fieldName, modelChanges: modelChanges, parseItemValue: parseItemValue, itemValueError: itemValueError, titleParts: titleParts, withTitle: withTitle, collectionKey: collectionKey, linkShown: linkShown, publishingLine: publishingLine, storageKey: storageKey, markedText: markedText, markedParagraphs: markedParagraphs, hrefFor: hrefFor, fragmentTranslations: fragmentTranslations, collectionName: collectionName, isImageColumn: isImageColumn, moveRow: moveRow, fileIdOf: fileIdOf, syncView: syncView, conflictFields: conflictFields, refUrl: refUrl, openUrl: openUrl, consoleView: consoleView, CONSOLE_VIEWS: CONSOLE_VIEWS, ADVANCED_VIEWS: ADVANCED_VIEWS, pageLevel: pageLevel, translations: translations, agentSetups: agentSetups, matches: matches, tagSlug: tagSlug, fragmentLevel: fragmentLevel, tagOf: tagOf, tagTitle: tagTitle, folderChoices: folderChoices, fragmentKeyOf: fragmentKeyOf, linkedPage: linkedPage, linkedValues: linkedValues, linkMode: linkMode, tagChoices: tagChoices, languageList: languageList, settingsChanges: settingsChanges, languagesLeaving: languagesLeaving, editorUrl: editorUrl, editorTarget: editorTarget, offsetAt: offsetAt, withOffset: withOffset, assetsIn: assetsIn, trailOf: trailOf, imageSource: imageSource, imageAlt: imageAlt, withImageAlt: withImageAlt, groupsOf: groupsOf, variantLabel: variantLabel, assetValue: assetValue, assetIdOf: assetIdOf, newNodeId: newNodeId, insertNode: insertNode, moveNode: moveNode, removeNode: removeNode, contentOf: contentOf, rowsOf: rowsOf, itemFields: itemFields, contentFields: contentFields, optionsOf: optionsOf, isEmpty: isEmpty, emptyValue: EMPTY, spanFor: spanFor, breakpointFor: breakpointFor, devices: devices, spanAt: spanAt, withSpan: withSpan, toggledHidden: toggledHidden, dropIndex: dropIndex, cellToValue: cellToValue, valueToCell: valueToCell, compactParagraph: compactParagraph, textOf: textOf, formOf: formOf, COLUMNS: COLUMNS };
 })());

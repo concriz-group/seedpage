@@ -663,3 +663,38 @@ test('variantLabel: the component\'s own label, else the shared one, else the na
   assert.strictEqual(m.variantLabel(t, 'cards', 'band-dark'), 'Band dark');
   assert.strictEqual(m.variantLabel(t, null, 'last-button'), 'Last button');
 });
+
+test('cellToValue: styled parts inside a paragraph are kept as runs; a paragraph of one plain run keeps the old shape', () => {
+  const v = m.cellToValue({ kind: 'richtext', html: '<p>We open <strong>Monday</strong> to <em><strong>Friday</strong></em>, see <a href="cms-ref:P1">our <em>hours</em></a>.</p><p><a href="/x/">All a link</a></p><p><strong>All bold</strong></p><p>Plain &amp; <u>underlined</u></p>' });
+  assert.deepStrictEqual(v.paragraphs, [
+    {
+      text: 'We open Monday to Friday, see our hours.',
+      runs: [
+        { text: 'We open ' },
+        { text: 'Monday', bold: true },
+        { text: ' to ' },
+        { text: 'Friday', bold: true, italic: true },
+        { text: ', see ' },
+        { text: 'our ', href: 'cms-ref:P1' },
+        { text: 'hours', italic: true, href: 'cms-ref:P1' },
+        { text: '.' },
+      ],
+    },
+    { text: 'All a link', href: '/x/' },
+    { text: 'All bold', bold: true },
+    { text: 'Plain & underlined' },
+  ]);
+  // one italic run stays a run: the old shape has no italic
+  assert.deepStrictEqual(m.cellToValue({ kind: 'richtext', html: '<h3><em>Soon</em></h3>' }).paragraphs, [{ text: 'Soon', style: 'HEADING_3', runs: [{ text: 'Soon', italic: true }] }]);
+});
+
+test('compactParagraph: neighbouring runs with the same styles join, empty ones go, one plain run is the old shape', () => {
+  assert.deepStrictEqual(m.compactParagraph({ bullet: true, runs: [{ text: 'a', bold: true }, { text: 'b', bold: true }, { text: '' }] }), { text: 'ab', bold: true, bullet: true });
+  assert.deepStrictEqual(m.compactParagraph({ runs: [] }), { text: '' });
+  assert.deepStrictEqual(m.compactParagraph({ text: 'old', href: '/a/', bullet: true }), { text: 'old', href: '/a/', bullet: true });
+  // a line edited as plain text keeps its paragraph's look but not the styles of its parts
+  const styled = { kind: 'text', paragraphs: [{ text: 'ab', style: 'HEADING_2', runs: [{ text: 'a' }, { text: 'b', bold: true }] }] };
+  assert.deepStrictEqual(m.valueToCell(styled, ['ab']), styled.paragraphs);
+  assert.deepStrictEqual(m.valueToCell(styled, ['abc']), [{ text: 'abc', style: 'HEADING_2' }]);
+  assert.deepStrictEqual(m.compactParagraph({ style: 'HEADING_2', runs: [{ text: 'x' }, { text: 'y', italic: true }] }), { text: 'xy', style: 'HEADING_2', runs: [{ text: 'x' }, { text: 'y', italic: true }] });
+});

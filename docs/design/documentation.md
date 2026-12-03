@@ -490,5 +490,10 @@ Each round of the work adds a line here (newest last).
 - §2.4, part 12: "Search engines settings" (`console/settings-search-engines`), screen
   `console-settings-search`: the generator tag, nofollow (external or domains) and
   sponsored, how domains match (subdomains, www, both rels, never internal). 126 pages
-  built clean, Lighthouse 100. Still not published. Next: the Look and Advanced settings.
+  built clean, Lighthouse 100. Published 2026-12-03 with rounds 19 to 44.
+- §2.4, part 13: "Look and advanced settings" (`console/settings-look`), screen
+  `console-settings-look`: theme, logo, share image order, container markers. The
+  Publishing group hidden in part 10 still showed: `.settings__group` sets `display: grid`,
+  which beat `hidden`; it now has its own `[hidden]` rule, and `console-settings-general`
+  was taken again. 127 pages built clean, Lighthouse 100. Next: the AI section.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

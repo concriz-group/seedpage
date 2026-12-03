@@ -614,4 +614,8 @@ Each round of the work adds a line here (newest last).
   after the page editor) with the Publish panel the first time; a second screenshot, the
   panel switching hosts from Settings, is taken for the page on changing destination. The
   panel's answers are given by the screens themselves, as the demo does not publish.
-  Next: GitHub Pages.
+
+  Part 20 (2026-12-03): `docs/publishing/github-pages` with three screenshots (the code,
+  the steps of a first publish, the end). A screen may now give a streamed answer
+  (`streams` in `scripts/docs-screens.json`: the events of a POST, one JSON per line), so
+  the publish steps are drawn without publishing. Next: Cloudflare Pages.

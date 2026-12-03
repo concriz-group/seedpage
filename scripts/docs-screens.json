@@ -28,6 +28,32 @@
     ]
   },
   {
+    "id": "console-new-page",
+    "path": "/#pages",
+    "actions": [{ "click": "#new-page" }],
+    "marks": [
+      { "selector": "#dialog-body .chosen .button", "name": "under" },
+      { "selector": "#dialog-body .field:nth-child(2) input", "name": "title" },
+      { "selector": "#dialog-body .field:nth-child(3) input", "name": "name" },
+      { "selector": "#dialog-body select", "name": "template" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
+  },
+  {
+    "id": "console-properties",
+    "path": "/#pages",
+    "actions": [{ "click": "#columns .column__check" }, { "click": "#page-properties" }],
+    "marks": [
+      { "selector": "#dialog-tabs", "name": "tabs" },
+      { "selector": "#dialog-body select", "name": "template" },
+      { "selector": "#dialog-body textarea", "name": "description" },
+      { "selector": "#dialog-body input[type=date]", "name": "date" },
+      { "selector": "#dialog-body .field--inline", "name": "hide" },
+      { "selector": "#dialog-body .field--inline:last-child", "name": "noindex" },
+      { "selector": "#dialog-done", "name": "done" }
+    ]
+  },
+  {
     "id": "user-menu",
     "path": "/#pages",
     "actions": [{ "click": "#user" }],

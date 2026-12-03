@@ -125,7 +125,7 @@ async function siteInfo({ store, siteMap, context }) {
     templates: Object.values(context.templates).map((t) => ({ name: t.name, label: t.label, editable: editableContainers(t) })),
     policies: context.policies,
     // in nested mode a page may group its components in containers of its own
-    components: [...siteCatalog({ components: context.components }).map((c) => ({ ...c, variants: [...new Set([...c.variants, ...context.variantsOf(c.name)])].filter((v) => !c.fixed.includes(v)) })), ...(context.settings.containerMode === 'nested' ? [{ name: 'container', base: 'container', fixed: [], variants: context.variantsOf('container'), defaults: {}, fields: [], example: [] }] : [])],
+    components: [...siteCatalog({ components: context.components }).map((c) => ({ ...c, variants: [...new Set([...c.variants, ...context.variantsOf(c.name)])].filter((v) => !c.fixed.includes(v)) })), ...(context.settings.containerMode === 'nested' ? [{ name: 'container', base: 'container', group: 'layout', fixed: [], variants: context.variantsOf('container'), defaults: {}, fields: [], example: [] }] : [])],
     pages,
     // the holes in the page tree, and the pages under them, which are not published
     missing: missingPages(context),

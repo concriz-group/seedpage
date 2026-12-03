@@ -210,7 +210,8 @@ test('author: in nested mode a new page closes its containers, and a page contai
   const sheets = { [fake.ID.SETTINGS]: { ...fake.sheets[fake.ID.SETTINGS], site: [...fake.sheets[fake.ID.SETTINGS].site, ['container_mode', 'nested']] } };
   const { writes, site } = writable({ sheets });
   const { address } = await writes.createPage(await site(), { parent: '/', name: 'Sobre', template: 'page' });
-  assert.ok((await siteInfo(await site())).components.some((c) => c.name === 'container'), 'the side bar offers containers');
+  const offered = (await siteInfo(await site())).components.find((c) => c.name === 'container');
+  assert.strictEqual(offered.group, 'layout', 'the side bar offers containers among the layout components');
   let page = await pageInfo(await site(), address);
   assert.deepStrictEqual(page.warnings, []);
   const { id } = await writes.insert(await site(), address, { container: 'main', index: 1, type: 'container' });

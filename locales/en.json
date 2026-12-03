@@ -1163,6 +1163,7 @@
     "component.schedule.name": "Timetable",
     "component.fragment.name": "Fragment",
     "component.container.name": "Container",
+    "component.container.purpose": "A band of its own around components, with a style of the theme such as a coloured background.",
     "cli.migrate.usage": "usage: npm run migrate -- --root <folderId> [--locale <tag>]\n\nConverts a site made before the core model (site.config, template Docs, metadata tables) in place, with your Google sign-in.",
     "cli.migrate.step.settings": "Site settings written to conf/site.",
     "cli.migrate.step.templates": "Templates written to conf/templates (the old template Docs are in conf/templates-v0).",

@@ -1162,6 +1162,7 @@
     "component.schedule.name": "Horario",
     "component.fragment.name": "Fragmento",
     "component.container.name": "Contenedor",
+    "component.container.purpose": "Una franja propia alrededor de componentes, con un estilo del tema, como un fondo de color.",
     "cli.migrate.usage": "uso: npm run migrate -- --root <folderId> [--locale <tag>]\n\nConvierte en su lugar un sitio hecho antes del modelo nuevo (site.config, plantillas en Doc, tablas de metadatos), con tu inicio de sesión de Google.",
     "cli.migrate.step.settings": "Configuración del sitio guardada en conf/site.",
     "cli.migrate.step.templates": "Plantillas guardadas en conf/templates (las plantillas antiguas en Doc están en conf/templates-v0).",

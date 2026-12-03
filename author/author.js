@@ -338,6 +338,8 @@
     menu.appendChild(shell.menuItem(t('author.page.editTemplate'), 'templates', function () {
       shell.go(model.editorUrl('template', state.page.template.name));
     }));
+    // the page as the site's preview has it, in a tab of its own (the latest build, links that work)
+    menu.appendChild(shell.menuItem(t('author.page.openPreview'), 'eye', function () { window.open('/seedpage/preview?to=' + encodeURIComponent(state.address), '_blank', 'noopener'); }));
     if (hasDoc()) menu.appendChild(advancedOnly(shell.menuItem(t('author.page.openDoc'), 'doc', function () { window.open(state.page.page.docUrl, '_blank', 'noopener'); })));
     menu.appendChild(shell.menuItem(t('author.page.openConsole'), 'sites', function () { shell.go('/#pages'); }));
   }

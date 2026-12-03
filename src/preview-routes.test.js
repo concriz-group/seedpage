@@ -106,6 +106,15 @@ test('preview routes: the preview address has no author interface: the site\'s s
   assert.deepStrictEqual(seen, []);
 });
 
+test('preview routes: the author address opens a page on the site\'s preview, let in with its key', async () => {
+  const { r, seen } = authorRoutes();
+  const out = await r.handle(at(AUTHOR, '/seedpage/preview', { headers: withKey, query: { to: '/en/about/' } }));
+  assert.deepStrictEqual([out.status, out.headers.location], [302, `http://senda.localhost:8787/seedpage/enter?key=${KEY}&to=%2Fen%2Fabout%2F`]);
+  assert.strictEqual((await r.handle(at(AUTHOR, '/seedpage/preview', { headers: withKey, query: { to: '//evil.example/' } }))).headers.location, `http://senda.localhost:8787/seedpage/enter?key=${KEY}&to=%2F`);
+  assert.strictEqual((await r.handle(at(AUTHOR, '/seedpage/preview', { query: { to: '/' } }))).status, 404, 'no key, no way to the preview');
+  assert.deepStrictEqual(seen, []);
+});
+
 test('preview routes: the author address serves the preview\'s files for its canvas, never a page', async () => {
   const { r } = authorRoutes({ 'styles.css': 'b{}', 'assets/a.svg': '<svg/>', 'magazine/index.html': '<html>m</html>' });
   const css = await r.handle(at(AUTHOR, '/styles.css', { headers: withKey }));

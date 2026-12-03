@@ -13,7 +13,7 @@
 
 const { previewFile, contentTypeOf } = require('./preview-file');
 const { escapeHtml } = require('./html');
-const { SERVICE_PATH, AUTHOR_LABEL, HUB_SITE, authorEntryUrl, hubEntryUrl } = require('./service-path');
+const { SERVICE_PATH, AUTHOR_LABEL, HUB_SITE, authorEntryUrl, hubEntryUrl, previewEntryUrl } = require('./service-path');
 
 const COOKIE = 'seedpage_preview';
 const LABEL_RE = /^[a-z0-9][a-z0-9-]*$/;
@@ -94,6 +94,8 @@ function createPreviewRoutes({ workspace, sites, previewUrl, buildStateOf = () =
   async function authorAddress(site, files, request) {
     // back to the list of sites, let in with its key
     if (hub && request.path === `${SERVICE_PATH}/sites`) return { status: 302, headers: { location: hubEntryUrl(previewUrl, await workspace.forSite(HUB_SITE).key(), request.query.signed_out ? '/?signed_out=1' : '/') }, body: null };
+    // a page of the site as it is built, on the preview address, in a tab of its own
+    if (request.path === `${SERVICE_PATH}/preview`) return { status: 302, headers: { location: previewEntryUrl(previewUrl, site, await workspace.forSite(site).key(), safeTarget(request.query.to)) }, body: null };
     const authored = author && (await author(site, request));
     if (authored) return { ...authored, headers: { 'content-security-policy': AUTHOR_POLICY, ...authored.headers } };
     const rel = request.method === 'GET' || request.method === 'HEAD' ? previewFile(request.path, '') : null;

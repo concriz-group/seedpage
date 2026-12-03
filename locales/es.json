@@ -756,6 +756,7 @@
     "author.console.clear": "Borrar la selección",
     "author.page.info": "Información de la página",
     "author.page.openConsole": "Abrir en la consola",
+    "author.page.openPreview": "Ver la vista previa en una pestaña nueva",
     "author.editor.back": "Volver a la consola del sitio",
     "author.template.structureGroup": "Estructura",
     "author.assets.delete": "Borrar el archivo",

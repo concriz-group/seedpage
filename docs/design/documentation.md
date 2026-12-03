@@ -640,3 +640,12 @@ Each round of the work adds a line here (newest last).
   Part 25 (2026-12-03): `docs/publishing/what-is-published`: pages, images, styles and
   scripts, sitemap, robots.txt, llms.txt, structured data, search index, CSP and `_headers`,
   and checking a site with Lighthouse. Section 2.6 is done. Next: 2.7 Google Drive, setup.
+  Part 26 (2026-12-03): `docs/google/index` (the section, in the side menu) and
+  `docs/google/setup`: why a project of your own, the project and the three APIs, the consent
+  screen (Internal, External published, Testing), the Desktop app client, `npm run google`
+  `client`, `login` and `status`, a team, signing out, CI. Written as steps without
+  screenshots: Google Cloud's screens need a real Google account to capture (owner). Gaps:
+  no way to sign out of Google in SeedPage (only deleting `google-user.json`); the side menu
+  of the docs reached the nav's 50-link warning on component pages, so its "Documentation"
+  entry (also in the header and breadcrumb) was dropped; the next section will reach it
+  again unless the catalog stops opening there. Next: the site folder in Drive.

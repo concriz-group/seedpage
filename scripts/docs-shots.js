@@ -82,6 +82,14 @@ async function stopHub(child, home) {
   fs.rmSync(home, { recursive: true, force: true, maxRetries: 5 });
 }
 
+async function previewBuilt(page, origin) {
+  for (let i = 0; i < 120; i += 1) {
+    if ((await page.request.get(`${origin}/styles.css`)).ok()) return;
+    await page.waitForTimeout(500);
+  }
+  throw new Error('the demo built no preview');
+}
+
 const STARTS = { console: (starter) => startDemo(starter), hub: () => startHub() };
 
 async function act(page, action) {
@@ -158,6 +166,8 @@ async function main() {
         const page = await (await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 2, locale: 'en' })).newPage();
         await page.goto(running.entry);
         const origin = new URL(page.url()).origin;
+        // the editor's canvas takes the theme from the first preview, built just after start
+        if (app === 'console') await previewBuilt(page, origin);
         for (const screen of wanted.filter((s) => runOf(s) === run)) {
           const record = await shoot(page, origin, screen, out);
           const hidden = record.marks.filter((m) => !m.shown).map((m) => m.name);

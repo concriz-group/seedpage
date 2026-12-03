@@ -14,6 +14,13 @@ function filterData(b, t) {
   return { tag_labels: JSON.stringify(labels), messages: JSON.stringify(messages) };
 }
 
+// made once per language: a list of a thousand pages formats a thousand dates
+const formats = new Map();
+const dateFormat = (locale) => {
+  if (!formats.has(locale)) formats.set(locale, new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }));
+  return formats.get(locale);
+};
+
 const modeOf = (variants) => ['dates', 'teasers', 'cards'].find((v) => variants.includes(v)) || 'plain';
 
 /**
@@ -24,7 +31,7 @@ const modeOf = (variants) => ['dates', 'teasers', 'cards'].find((v) => variants.
 const render = (b, { t, templates } = {}) => {
   if (!b.rows?.length) return '<!-- list-pages: no pages found -->';
   const mode = modeOf(b.variants);
-  const format = new Intl.DateTimeFormat(t?.intlLocale || t?.locale, { dateStyle: 'medium', timeZone: 'UTC' });
+  const format = dateFormat(t?.intlLocale || t?.locale);
   const items = b.rows.map(([title, desc, img], i) => {
     const meta = b.meta?.[i] || {};
     const item = {
@@ -83,10 +90,12 @@ const css = `
 
 
 /** The orders a list may take (`sort`), each comparing two page summaries. */
+// localeCompare's own order, without making a collator for every comparison
+const { compare } = new Intl.Collator();
 const SORTS = {
-  path: (a, b) => a.path.localeCompare(b.path),
-  title: (a, b) => a.title.localeCompare(b.title) || a.path.localeCompare(b.path),
-  date: (a, b) => (b.date || '').localeCompare(a.date || '') || a.path.localeCompare(b.path),
+  path: (a, b) => compare(a.path, b.path),
+  title: (a, b) => compare(a.title, b.title) || compare(a.path, b.path),
+  date: (a, b) => compare(b.date || '', a.date || '') || compare(a.path, b.path),
 };
 
 /** What editors see in the component catalog. */

@@ -618,4 +618,11 @@ Each round of the work adds a line here (newest last).
   Part 20 (2026-12-03): `docs/publishing/github-pages` with three screenshots (the code,
   the steps of a first publish, the end). A screen may now give a streamed answer
   (`streams` in `scripts/docs-screens.json`: the events of a POST, one JSON per line), so
-  the publish steps are drawn without publishing. Next: Cloudflare Pages.
+  the publish steps are drawn without publishing.
+
+  Part 21 (2026-12-03): `docs/publishing/cloudflare-pages` with two screenshots (the token,
+  with the account choice; the steps). Gap found: publishing on Cloudflare Pages always
+  writes the pages.dev address in the settings, replacing a domain of your own there, and
+  no domain is attached to the project (`cloudflare-online.js`); only GitHub Pages keeps one.
+  The pages say so. For the owner: attach own domains on Cloudflare, or keep the setting.
+  Next: changing destination.

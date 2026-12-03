@@ -86,6 +86,8 @@ function createServiceApp({
   history,
   exec = promisify(execFile),
   onWatchError = () => {},
+  // a request whose route failed: told, answered 500, the service kept running
+  onRequestError = () => {},
   t = createTranslator({ catalogs: CATALOGS, locale: 'en' }),
   codeVersion = null,
   feedKeyOf = () => 'builder',
@@ -230,7 +232,14 @@ function createServiceApp({
   });
   const service = createBuildService({ sites, queue, history });
 
-  const server = http.createServer(async (req, res) => {
+  const server = http.createServer((req, res) => {
+    answer(req, res).catch((err) => {
+      onRequestError(err);
+      if (!res.headersSent) res.writeHead(500, { 'content-type': 'application/json; charset=utf-8' });
+      res.end(res.headersSent ? undefined : JSON.stringify(refusal('failed')));
+    });
+  });
+  async function answer(req, res) {
     const url = new URL(req.url, 'http://service');
     const body = req.method === 'POST' ? await readBody(req, url.pathname === UPLOAD_PATH || (wizard && url.pathname.startsWith(WIZARD_API)) ? MAX_UPLOAD_BODY : MAX_BODY) : '';
     // a starter's preview in the wizard, on its own address (b-<id>.localhost)
@@ -260,7 +269,7 @@ function createServiceApp({
     }
     res.writeHead(404, { 'content-type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify(refusal('not_found')));
-  });
+  }
 
   // A Drive change to a site rebuilds its preview, as if someone pressed Preview. Sites
   // read through the same identity share one change list; a person's
@@ -334,6 +343,7 @@ async function main() {
           ? createGcsHistory({ storage: await createHistoryStorage(), bucket: settings.history.location })
           : createFsHistory({ dir: settings.history.location }),
       onWatchError: (err) => console.error(t('cli.service.watchFailed', { error: err.message })),
+      onRequestError: (err) => console.error(t('cli.service.requestFailed', { error: err.stack || err.message })),
       t,
       codeVersion: await codeStamp(path.join(__dirname, '..'), ['src', 'themes', 'locales']),
     });

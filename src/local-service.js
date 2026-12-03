@@ -87,6 +87,7 @@ async function startLocalService({ home, files, makeDrive, makeWizard = () => nu
       // the list changes in the registry, which starts the service again with the site in it
       addSite: (text) => addExisting({ text, makeDrive, registry, git: { sitesDir: path.join(home, 'sites'), token: gitToken } }),
       onWatchError: onError,
+      onRequestError: onError,
       shutdown,
       agents,
       ai,

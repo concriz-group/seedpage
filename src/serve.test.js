@@ -21,6 +21,27 @@ test('serve: a path no route answers is not found, over a real socket that close
   await app.close();
 });
 
+test('serve: a route that fails answers 500 and the service keeps running', async () => {
+  const said = [];
+  const app = createServiceApp({
+    settings: { deployToken: 't', gitEnv: {}, workspace: require('path').join(require('os').tmpdir(), `cms-ws-fail-${process.pid}`) },
+    sites: SITES,
+    makeDrive: async () => null,
+    history: { append: async () => {}, latest: async () => [] },
+    exec: async () => ({ stdout: '' }),
+    wizard: { routes: { handle: async () => { throw new Error('broken repository'); } }, actions: {} },
+    onRequestError: (err) => said.push(err.message),
+  });
+  await new Promise((resolve) => app.server.listen(0, '127.0.0.1', resolve));
+  const port = app.server.address().port;
+  const ask = () => new Promise((resolve) => require('http').get({ port, path: '/', headers: { host: `b-1a.localhost:${port}` } }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)); }));
+  assert.strictEqual(await ask(), 500);
+  const res = await fetch(`http://127.0.0.1:${port}/v1/sites`);
+  assert.strictEqual(res.status, 404, 'still answering');
+  assert.deepStrictEqual(said, ['broken repository']);
+  await app.close();
+});
+
 test('serve: a built preview opens on the site address from its key and is served at the root', async () => {
   const fs = require('fs/promises');
   const os = require('os');

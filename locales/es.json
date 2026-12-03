@@ -280,6 +280,7 @@
     "cli.google.not_signed_in": "No iniciaste sesión, o la iniciaste antes de que SeedPage pudiera escribir: ejecuta npm run google -- login.",
     "cli.google.missing_client": "No se encontró el archivo de cliente de Google en {file}. Crea un cliente OAuth \"App de escritorio\" en tu propio proyecto de Google Cloud (ver README, Google access) y ejecuta npm run google -- client --file <downloaded.json>.",
     "cli.service.watchFailed": "Falló la búsqueda de cambios en Drive: {error}",
+    "cli.service.requestFailed": "Una solicitud falló y se respondió con un error; SeedPage sigue funcionando: {error}",
     "cli.local.created": "Se creó {file}. Revisa SEEDPAGE_SITES_FILE y vuelve a ejecutar esto.",
     "cli.local.missing": "Completa {names} en {file}.",
     "cli.local.noGitHub": "Para publicar se necesita un token de GitHub: instala GitHub CLI y ejecuta `gh auth login`.",

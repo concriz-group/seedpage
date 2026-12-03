@@ -585,3 +585,11 @@ Each round of the work adds a line here (newest last).
   nothing in the interface opened a page on its preview address (only the wizard's last
   step did), so the page menu has See the preview in a new tab, through /seedpage/preview on
   the author address, which hands over the key. Next: page properties, warnings, history.
+- 2026-12-03, §2.5 part 15: docs/editor/page (page properties from the editor, warnings,
+  history), four screens. Product pieces first: the editor said "see the build report", which
+  no screen shows, so the page menu now has Warnings (n) with each warning in words (the
+  interface gets the editor.warning texts; the message has plural forms); an image linked from
+  a component with no description now warns in the editor on folder and Git sites (only Doc
+  images did); an alt that merely ends in .jpg is no longer taken for a file name. Gap for the
+  owner: the editor has no Undo nor a history view; the page points to Drive's version history
+  and the site's Git history. Next: the fragment editor.

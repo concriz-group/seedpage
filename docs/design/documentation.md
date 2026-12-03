@@ -409,4 +409,8 @@ Each round of the work adds a line here (newest last).
   with two starter sites (screens with `app: hub`): the list of sites, its account menu and
   "Add existing site"; marks of an open dialog are drawn inside it. Next: the list of sites
   page (annotated), then the wizard's screens.
+- §2.3, part 1: "The list of sites" (`sites/index`, in the side menu after the tutorial):
+  three annotated screenshots (the list, preferences, Add existing site) with a table per
+  picture. 109 pages built clean, Lighthouse 100. Still not published. Next: the wizard,
+  one page per step.
 - To check: the publish panel shows the DNS "last step" even when the domain already works.

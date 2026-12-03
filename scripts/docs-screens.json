@@ -529,5 +529,34 @@
     "marks": [
       { "selector": "#components .component:has-text('Container')", "name": "container" }
     ]
+  },
+  {
+    "id": "editor-layout",
+    "path": "/editor.html/en/about/",
+    "actions": [{"click": "#user"}, {"click": "label:has(#advanced)"}, {"press": "Escape"}, {"wait": "#components .component"}, {"click": "#mode-button"}, {"click": "#mode-menu .menu__item:nth-child(2)"}, {"wait": ".handle"}, {"hover": ".box:has(.handle) >> nth=0"}],
+    "marks": [
+      { "selector": "#devices", "name": "devices" },
+      { "selector": ".span-badge >> nth=0", "name": "columns" },
+      { "selector": ".handle:not(.handle--offset) >> nth=0", "name": "resize" },
+      { "selector": ".handle--offset >> nth=0", "name": "offset" },
+      { "selector": ".hide-toggle >> nth=0", "name": "hide" }
+    ]
+  },
+  {
+    "id": "editor-layout-phone",
+    "path": "/editor.html/en/about/",
+    "actions": [{"click": "#user"}, {"click": "label:has(#advanced)"}, {"press": "Escape"}, {"wait": "#components .component"}, {"click": "#mode-button"}, {"click": "#mode-menu .menu__item:nth-child(2)"}, {"wait": ".handle"}, {"click": "#devices .device >> nth=0"}, {"wait": ".handle"}, {"hover": ".box:has(.handle) >> nth=2"}],
+    "marks": [
+      { "selector": "#devices .device >> nth=0", "name": "phone" },
+      { "selector": ".span-badge >> nth=2", "name": "columns" }
+    ]
+  },
+  {
+    "id": "editor-layout-width",
+    "path": "/editor.html/en/faq/",
+    "actions": [{"click": "#user"}, {"click": "label:has(#advanced)"}, {"press": "Escape"}, {"wait": "#components .component"}, {"click": "#mode-button"}, {"click": "#mode-menu .menu__item:nth-child(2)"}, {"wait": ".handle"}, {"click": "#tab-tree"}, {"click": ".content-tree__item:has-text('Container') >> nth=1"}, {"wait": ".box--own.is-selected"}],
+    "marks": [
+      { "selector": ".width-choice >> nth=0", "name": "width" }
+    ]
   }
 ]

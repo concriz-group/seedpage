@@ -667,3 +667,8 @@ Each round of the work adds a line here (newest last).
   Part 30 (2026-12-03): `docs/google/identity`: the `cms:<id>` named range, when the editor
   gives it, what it keeps (layout rows, edits by id), copying and retyping a table in Docs.
   Next: editing in Docs and in SeedPage on the same site.
+  Part 31 (2026-12-03): `docs/google/docs-and-seedpage`: what each writes, the preview
+  following Drive's changes, reloading the editor, two people on the same component (Done
+  rewrites the table), version history, when to use which. The per-component Docs tables of
+  the plan are already in each catalog page ("In Google Docs"). Gap: the open editor does
+  not notice a change made in Docs; it needs a reload. Next: every Sheet and every tab.

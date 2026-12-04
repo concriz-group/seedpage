@@ -787,3 +787,8 @@ Each round of the work adds a line here (newest last).
   server's guards, previews that follow changes (Drive every 3 s, GitHub every 5 min),
   stopping. The page says the editor's API may change and points programs to MCP. Next:
   CLI.
+  Part 52 (2026-12-04): CLI. `docs/reference/commands` is the generated CLI page; it was
+  regenerated (`npm run docs` with `--library https://demo.seedpage.uk/library/components/`
+  and `--library-dir`; the address needs that trailing path) and now has `vendor:tiptap`,
+  `build --folder` and `library --sitemap`; the same run refreshed errors, MCP tools and
+  interface texts. The developers page links to it. Next: contributing.

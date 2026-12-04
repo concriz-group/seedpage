@@ -40,7 +40,7 @@ folder.
    tests pass on windows-latest; on a real Windows machine (2026-12-04) `start.bat`, the
    wizard and a folder site in the editor work, after two fixes found there (no HOME: the
    SeedPage home moves to USERPROFILE; a relative workspace hid the preview's files, so the
-   editor showed pages without styles). Left: a GitHub site and a Publish from Windows.
+   editor showed pages without styles). A GitHub site and a Publish from Windows checked the same day: done.
 2. **Image descriptions in the editor**: done 2026-12-02 (feature 079): a Description field
    under the image in the component dialog, written as the text of the link to the image
    (the published alt) on Drive, folders and GitHub; a Doc's own image says to change it in
@@ -97,7 +97,7 @@ folder.
 ## 3. Checks still open
 
 - [x] Git sync against the real GitHub (2026-12-02, src/git-repo.js on a private test repo): init, clone, push, merge of different components, a conflict on one component kept as ours and resolved to theirs, an edit made on github.com merged with an unpushed one, a wrong token refused (401). The seedpage-site repository has 100+ commits made by SeedPage. Left: publishing a GitHub-stored site, and deleting `concriz-group/seedpage-sync-test-pode-apagar` (the gh token lacks delete_repo).
-- [ ] SeedPage on Windows (see §2.1): `npm ci` and all tests pass on windows-latest (manual `Windows` workflow, 2026-12-02, after `.npmrc` ignore-scripts, `.gitattributes` and templates read with any line endings); `start.bat`, the wizard and a folder site checked on a real machine 2026-12-04; a GitHub site and a Publish still to check.
+- [x] SeedPage on Windows (see §2.1): `npm ci` and all tests pass on windows-latest (manual `Windows` workflow, 2026-12-02, after `.npmrc` ignore-scripts, `.gitattributes` and templates read with any line endings); `start.bat`, the wizard and a folder site checked on a real machine 2026-12-04 with a GitHub site and a Publish.
 - [ ] 037 T034: content types on a Drive copy of Senda.
 - [ ] 029 T006: **update** a translation after changing one sentence of the original.
 - [ ] A **second Google account** with read-only access: no Publish button, a forced

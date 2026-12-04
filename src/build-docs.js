@@ -113,7 +113,7 @@ function writeJson(file, value) {
 function slugsUnder(docs, folder) {
   const dir = path.join(docs, folder);
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => `${folder}/${f.slice(0, -5)}`);
+  return fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.json')).map((f) => `${folder}/${f.slice(0, -5).split(path.sep).join('/')}`);
 }
 
 /** writeDocs(site, pages, language) -> { written, removed } slugs */

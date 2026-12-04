@@ -705,3 +705,9 @@ Each round of the work adds a line here (newest last).
   screenshots: that needs real accounts (owner). Found: only Anthropic reports a
   conversation's cost in the console (the other providers' `cost` is 0, so the figure is
   hidden); the chat page now says so. Next: MCP per agent, 2.9.
+  Part 39 (2026-12-04): `docs/ai/agents/index` (turning agents on, the key, by command
+  through the bridge or by address, what an agent can do, safety) and one page per agent:
+  `claude-code`, `claude-desktop`, `codex`, `gemini-cli`, `antigravity`, `other`, with the
+  exact configuration from `agentSetups`. New screens `ai-agents-off`, `ai-agents-on`.
+  The MCP tool reference exists (`reference/mcp-tools`); safety is on the agents page.
+  Next: the 2.9 overview of what the AI can do, by task.

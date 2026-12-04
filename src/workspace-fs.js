@@ -53,7 +53,9 @@ async function swap(dir, next) {
 
 /** createWorkspace({ dir, randomBytes }) -> { forSite(name) } */
 function createWorkspace({ dir, randomBytes = crypto.randomBytes }) {
-  const siteDir = (name) => path.join(dir, name);
+  // absolute, as readPreviewFile compares it with path.resolve's answers
+  const base = path.resolve(dir);
+  const siteDir = (name) => path.join(base, name);
 
   function forSite(name) {
     const root = siteDir(name);

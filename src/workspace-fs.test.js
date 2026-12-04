@@ -68,6 +68,15 @@ test('workspace: preview reads never leave the preview folder', async () => {
   assert.strictEqual(await site.readPreviewFile('magazine'), null);
 });
 
+// start.bat runs where cmd.exe has no HOME, so SeedPage home and its workspace are relative there
+test('workspace: a workspace given as a relative folder still serves its preview', async () => {
+  const { dir } = await setup();
+  const site = createWorkspace({ dir: path.relative(process.cwd(), dir) }).forSite('senda');
+  await site.applyRelease({ files: [{ path: '/styles.css', content: 'body{}' }], state: {}, meta: { id: 'r1' } });
+  assert.strictEqual(String(await site.readPreviewFile('styles.css')), 'body{}');
+  assert.strictEqual(await site.readPreviewFile('../state.json'), null);
+});
+
 test('workspace: the release text files, for rewriting the live base path when publishing', async () => {
   const { site } = await setup();
   await site.applyRelease({

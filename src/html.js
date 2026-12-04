@@ -15,6 +15,27 @@ const decodeEntities = (s) =>
 /** Text of an HTML fragment: tags dropped, entities decoded, spaces collapsed. */
 const htmlToText = (html) => decodeEntities(String(html || '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
+// what a reader of the page does not read as its content
+const UNREAD = /<(script|style|template|noscript|svg|nav|button)\b[\s\S]*?<\/\1>/gi;
+const LINE = '\u0000';
+const BLOCK = /<\/?(p|h[1-6]|li|dt|dd|tr|blockquote|figcaption|pre|div|section|article|aside|header|footer|table|ul|ol|dl|details|summary|br|hr)\b[^>]*>/gi;
+
+/**
+ * readableText(pageHtml) -> the text of a page's main content as a reader sees it: a line per
+ * block (paragraph, heading, list item, table row), menus, scripts and buttons left out, and a
+ * line said again right after itself kept once.
+ */
+function readableText(html) {
+  const page = String(html || '');
+  const start = page.search(/<main\b/i);
+  const end = page.lastIndexOf('</main>');
+  const body = start >= 0 && end > start ? page.slice(start, end) : page;
+  // a code block's lines are its own: kept through the spaces collapsed around them
+  const kept = body.replace(/<pre\b[\s\S]*?<\/pre>/gi, (pre) => pre.replace(/\n/g, LINE));
+  const lines = kept.replace(/\s+/g, ' ').replace(UNREAD, ' ').replace(BLOCK, '\n').split('\n').map(htmlToText).filter(Boolean);
+  return lines.filter((line, i) => line !== lines[i - 1]).join('\n').split(LINE).join('\n');
+}
+
 const OPENS = /<(pre|textarea)\b/gi;
 const CLOSES = /<\/(pre|textarea)>/gi;
 
@@ -31,4 +52,4 @@ function indentHtml(html, pad = '  ') {
     .join('\n');
 }
 
-module.exports = { escapeHtml, decodeEntities, htmlToText, indentHtml };
+module.exports = { escapeHtml, decodeEntities, htmlToText, readableText, indentHtml };

@@ -716,3 +716,7 @@ Each round of the work adds a line here (newest last).
   2.9 is done. Gaps for the owner, the plan lists them as AI tasks but no tool exists: fill a
   Data collection, create or change content types, write image descriptions (an image value
   from an agent is `{ asset }` only). Next: 2.10 Developing.
+  Part 41 (2026-12-04): 2.10 begins. `docs/developers/model` (every concept with its AEM
+  and EDS term, content and configuration, where a site lives) and
+  `docs/developers/site-files` (the folder file by file, settings files as tabs, the page
+  file's entries and cells, collections), linked from `docs/developers`. Next: templates.

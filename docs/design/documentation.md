@@ -327,7 +327,7 @@ Each phase ends published, the side menu grown to match.
 ## 7. Open decisions
 
 - The old "Get started" page: becomes tutorial 1, or leaves the header menu.
-- Release notes: now, or from the first numbered release.
+- Release notes: decided by the owner 2026-12-04: now, as 0.1.0, the first public version.
 
 ## 8. Progress
 
@@ -828,3 +828,6 @@ Each round of the work adds a line here (newest last).
   Part 59 (2026-12-04): `docs/help/getting-help` (Discussions, Issues, what a bug report
   includes and leaves out) and `docs/help/security` (private advisory, from SECURITY.md),
   both linked from the help index. Next: release notes, which needs the owner (§7).
+  Part 60 (2026-12-04): `docs/help/release-notes`, the owner's choice (§7): 0.1.0, the
+  first public version, what it brings with a link per area, linked from the help index.
+  Every page of §2.12 is written.

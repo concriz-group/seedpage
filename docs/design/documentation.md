@@ -699,3 +699,9 @@ Each round of the work adds a line here (newest last).
   Part 37 (2026-12-04): `docs/ai/plans`: reading a plan, Deletes, Apply and each step's
   result (a failed step does not stop the others), the report, undoing, conversations per
   site. New screen `ai-plan-applied`. Next: the per-provider key pages of 2.9.
+  Part 38 (2026-12-04): the key pages `docs/ai/anthropic`, `anthropic-signin`, `openai`,
+  `gemini`, `openrouter`, each with SeedPage's setup screen for that provider (new screens
+  `ai-key-*`), models, and what each error means. The providers' own sites have no
+  screenshots: that needs real accounts (owner). Found: only Anthropic reports a
+  conversation's cost in the console (the other providers' `cost` is 0, so the figure is
+  hidden); the chat page now says so. Next: MCP per agent, 2.9.

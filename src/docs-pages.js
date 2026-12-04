@@ -385,7 +385,7 @@ const TEXTS = {
     textsUsedIntro: 'Texts it shows visitors, in the page’s language. Every one is in the',
     textsUsedLink: 'visitor texts reference',
     extending: 'Extending it',
-    extendingIntro: 'Its files in SeedPage. A theme or a site changes the markup by giving a file of the same name (the Liquid part), and a new component can extend this one.',
+    extendingIntro: 'Its files in SeedPage. A theme changes the markup by giving a file of the same name (a Liquid part), and a new component can extend this one.',
     scriptText: 'It has a browser script, the .client.js file above. Without it the component still shows all its content; the script only adds behaviour.',
     settings: 'Site settings',
     settingsDescription: 'Every setting of a site: what it does, what to write and what it is when left empty.',

@@ -40,7 +40,8 @@
     var TEXT_LEVELS = [2, 3, 4];
     // a link to a page of the site, chosen in its window
     var pageLink = {
-      label: t('author.choose.pageButton'),
+      // read when shown: the language's texts may load after the dialogs are made
+      get label() { return t('author.choose.pageButton'); },
       pick: function (link) {
         return choosePage(t('author.choose.page'), /^\//.test(link.href) ? link.href : null).then(function (p) { return p ? { text: p.title, href: p.address } : null; });
       },
@@ -425,7 +426,8 @@
      * richEditor(value, label, { levels, chooseLink, shownOf, pages }) -> { el, read }: a rich text field as
      * it will look (Tiptap, author/tiptap.js): bold, italic and links on any words, headings of the
      * given levels, bulleted lists. A page of the site is linked as that page (cms-ref), shown by its
-     * address. read() gives the paragraphs back, the same value when nothing was changed.
+     * address. read() gives the paragraphs back, the same value when nothing was changed; onChange()
+     * is called on each change.
      */
     function richEditor(value, label, options) {
       var T = self.SeedPageTiptap;
@@ -450,7 +452,7 @@
         ],
         content: model.paragraphsToDoc(paragraphs),
         editorProps: { attributes: { role: 'textbox', 'aria-multiline': 'true', 'aria-labelledby': labelId, spellcheck: 'true' } },
-        onUpdate: function () { changed = true; },
+        onUpdate: function () { changed = true; if (options.onChange) options.onChange(); },
       });
 
       var button = function (name, key, onClick) {
@@ -1067,6 +1069,17 @@
       return open(t('author.tree.text'), [{ label: t('author.component.content'), content: [editor.el] }], function () { return editor.read().paragraphs; });
     }
 
+    /**
+     * richText(paragraphs, label, { pages, onChange }) -> { el, read }: a rich text field outside a dialog
+     * (an item's), with the component fields' headings and links to the given pages.
+     */
+    function richText(paragraphs, label, options) {
+      var pages = options.pages || function () { return []; };
+      var shownOf = function (href) { return model.linkShown(href, pages(), {}); };
+      var pick = { label: pageLink.label, pick: function (link) { return choosePage(t('author.choose.page'), /^\//.test(link.href) ? link.href : null, pages()).then(function (p) { return p ? { text: p.title, href: p.address } : null; }); } };
+      return richEditor({ kind: 'text', paragraphs: paragraphs || [] }, label, { levels: TEXT_LEVELS, chooseLink: pick, shownOf: shownOf, pages: pages, onChange: options.onChange });
+    }
+
     /** confirm(title, message, doneLabel) -> true | null */
     function confirm(title, message, doneLabel) {
       el.form.querySelector('#dialog-done').textContent = doneLabel;
@@ -1082,7 +1095,7 @@
       return open(title, [{ label: '', content: [field(label, input, hint)] }], function () { return input.value.trim(); }, { small: true });
     }
 
-    return { text: text, choose: choose, choosePage: choosePage, chooseFragment: chooseFragment, chosen: chosen, tag: tag, component: component, properties: properties, newPage: newPage, pageTarget: pageTarget, confirm: confirm, ask: ask, open: open, node: node, field: field };
+    return { text: text, richText: richText, choose: choose, choosePage: choosePage, chooseFragment: chooseFragment, chosen: chosen, tag: tag, component: component, properties: properties, newPage: newPage, pageTarget: pageTarget, confirm: confirm, ask: ask, open: open, node: node, field: field };
   }
 
   return { create: create };

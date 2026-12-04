@@ -80,7 +80,7 @@ folder.
    (`docs/design/distribution.md`).
 7. **A visual rich text editor**: done 2026-12-03 (feature 081). Tiptap (MIT, pinned,
    bundled into `author/tiptap.js` by `npm run vendor:tiptap`, author interface only) edits
-   rich text fields, the text of title-and-text and Edit text: paragraphs, headings, lists,
+   rich text fields (of components and of content items), the text of title-and-text and Edit text: paragraphs, headings, lists,
    bold, italic and links inside a line, kept as `runs` in the same cell (Docs, page files,
    agents). Published pages stay script-free. List fields keep the plain box.
 8. Larger, already designed: forms (`forms.md`), governance (`governance.md`), new

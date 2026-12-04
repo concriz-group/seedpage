@@ -92,13 +92,6 @@
       var value = current.values[field.name];
       var set = function (v) { current.values[field.name] = v; setDirty(true); };
       var id = 'item-' + field.name;
-      if (field.type === 'richtext') {
-        var before = { kind: 'text', paragraphs: value || [] };
-        var area = node('textarea', { id: id, rows: '5' });
-        area.value = model.textOf(before);
-        area.addEventListener('input', function () { set(model.valueToCell(before, area.value.split('\n'))); });
-        return area;
-      }
       if (field.type === 'link') {
         var link = value || { text: '', href: '' };
         var text = node('input', { type: 'text', id: id, placeholder: t('author.content.linkText') });
@@ -158,6 +151,14 @@
       return input;
     }
 
+    function richField(field, label) {
+      var rich = dialogs.richText(current.values[field.name], label, {
+        pages: function () { return site.pages || []; },
+        onChange: function () { current.values[field.name] = rich.read().paragraphs; setDirty(true); },
+      });
+      return rich.el;
+    }
+
     // what is wrong with a field's value, said under it (the same rules as the service's)
     function check(field) {
       var error = model.TEXT_TYPES.indexOf(field.type) >= 0 ? model.itemValueError(field, asInput(field, current.values[field.name])) : null;
@@ -190,11 +191,11 @@
       where.push(node('label', { className: 'field' }, [node('span', { className: 'field__label', text: t('author.content.folder') }), folder]));
       editor.appendChild(node('div', { className: 'data__head' }, [node('h2', { className: 'data__title', text: current.id ? current.slug : t('author.content.new', { model: m.label }) }), current.address ? node('span', { className: 'data__folder', text: current.address }) : null, pageEditor(m)]));
       var fields = m.fields.map(function (f) {
-        return node('div', { className: 'field' }, [
-          node('label', { className: 'field__label', for: 'item-' + f.name, text: f.label + (f.required ? ' *' : '') }),
-          fieldInput(f),
-          node('span', { className: 'field__error', id: 'item-error-' + f.name, role: 'status' }),
-        ]);
+        var label = f.label + (f.required ? ' *' : '');
+        var error = node('span', { className: 'field__error', id: 'item-error-' + f.name, role: 'status' });
+        // rich text in the same editor as a component's, which carries its own label
+        if (f.type === 'richtext') return node('div', {}, [richField(f, label), error]);
+        return node('div', { className: 'field' }, [node('label', { className: 'field__label', for: 'item-' + f.name, text: label }), fieldInput(f), error]);
       });
       editor.appendChild(node('form', { className: 'content__form' }, where.concat(fields)));
       var languages = languagesOf(current);

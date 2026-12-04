@@ -691,3 +691,8 @@ Each round of the work adds a line here (newest last).
   "Moving a site from Drive to a folder or GitHub, and back" has no product behind it; Move
   exists only for a site on this computer (to GitHub or Drive), and nothing converts a Drive
   or GitHub site back. Section 2.7 is otherwise done. Next: 2.9 AI.
+  Part 36 (2026-12-04): `docs/ai/chat`, the chat in the console, with two new screens
+  (`ai-setup`, `ai-chat` in `scripts/docs-screens.json`, answered so no key is needed):
+  providers, the key and its test, model and cost, plans with Apply and Cancel, where keys
+  and conversations are kept. `docs/ai` stays the section's overview and links it. Next:
+  the plans page of 2.9.

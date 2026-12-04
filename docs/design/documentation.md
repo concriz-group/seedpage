@@ -736,3 +736,11 @@ Each round of the work adds a line here (newest last).
   live in git"), so a component is made in a theme; a theme component.json takes `fields`,
   `items`, `variants`, `description` only (no example, group or form: those are core
   `editor` keys). Next: extending a component.
+  Part 45 (2026-12-04): `docs/developers/extending-components`: layers, the lightest change
+  first (variant, theme CSS, one Liquid part, `{{ core }}`, `extends`, a script), with
+  Senda's `trip-teaser` and `article-teaser`; updates and undoing. Differs from the plan:
+  derived components in site settings are gone (the `components` tab, core-model §10), and
+  `extends` cannot add fields (component.json with `extends` takes only variants and
+  defaults), so "a new field in the dialog" means a new component. The generated component
+  pages still say "a theme or a site" changes a part: only a theme can now (docs generator,
+  `build-docs.js`). Next: styling.

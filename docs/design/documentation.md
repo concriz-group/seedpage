@@ -808,3 +808,9 @@ Each round of the work adds a line here (newest last).
   documentation home) and `docs/help/troubleshooting`, by symptom: start, opening a page
   (the key), the preview, sign-in, publishing, domain and HTTPS, sync, Google, still stuck.
   Next: FAQ.
+  Part 56 (2026-12-04): `docs/help/faq` ("Questions and answers"): the basics, your
+  content, publishing, working together, features. The scripts page now lists every embed
+  host (Spotify, SoundCloud, Google Docs were missing). For the owner: no analytics is
+  possible (a host's injected beacon is blocked too, by `script-src`/`connect-src`); no
+  form component yet (forms.md is a proposal); no approval step before publishing. Next:
+  glossary.

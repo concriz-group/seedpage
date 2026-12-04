@@ -797,3 +797,10 @@ Each round of the work adds a line here (newest last).
   starter, a theme or a component, security reports. This ends 2.10. For the owner: the
   constitution says Node.js 20 or later, `package.json` and CI say 22 (the page says 22).
   Next: 2.11 Reference, checking what is generated against the plan.
+  Part 54 (2026-12-04): 2.11 Reference checked against the plan. Every item is generated
+  (site settings, page properties with fragment settings, template columns, field kinds,
+  warnings, errors, visitor and interface texts, shortcuts, commands, MCP tools). The
+  warnings were missing "how to fix": a third column now comes from
+  `src/docs-warning-fixes.js` (English, one line per code, a test fails when a code has
+  none), on the warnings page and in each component page's warnings. "Where it shows" stays
+  the page's opening paragraph (the editor and the build report). Next: 2.12 Help.

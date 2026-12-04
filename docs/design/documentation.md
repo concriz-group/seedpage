@@ -711,3 +711,8 @@ Each round of the work adds a line here (newest last).
   exact configuration from `agentSetups`. New screens `ai-agents-off`, `ai-agents-on`.
   The MCP tool reference exists (`reference/mcp-tools`); safety is on the agents page.
   Next: the 2.9 overview of what the AI can do, by task.
+  Part 40 (2026-12-04): `docs/ai` rewritten as the section's overview: what the AI does by
+  task, with requests to copy, what it does not do, and every page of the section. Section
+  2.9 is done. Gaps for the owner, the plan lists them as AI tasks but no tool exists: fill a
+  Data collection, create or change content types, write image descriptions (an image value
+  from an agent is `{ asset }` only). Next: 2.10 Developing.

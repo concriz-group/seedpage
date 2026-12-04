@@ -66,7 +66,8 @@ const TEXTS = {
     warnings: 'Warnings',
     warningsDescription: 'Every warning SeedPage can show while editing or building a site, and what to do about it.',
     warningsIntro: 'SeedPage checks a site every time it builds it. What it finds shows in the editor, next to the page or component it is about, and in the build report. A warning never stops the build: the site is published, with what the warning names left out or replaced. Words in braces are filled in with the page, file or value concerned.',
-    warningColumns: ['Code', 'What it says'],
+    warningColumns: ['Code', 'What it says', 'How to fix'],
+    warningFixes: require('./docs-warning-fixes'),
     warningGroups: [
       ['Pages and links', /^(missing_title|missing_template|duplicate_url|max_depth|missing_folder|broken_link|page_|unreadable_page|empty_list_pages|invalid_list_setting|invalid_date|unknown_page_property)/],
       ['Search engines', /^(duplicate_title|missing_alt|broken_internal_link|missing_description|long_|invalid_link_rule|sponsored_)/],
@@ -540,7 +541,7 @@ function warningBlocks(entry, files, messages, x, language) {
   const all = Object.values(files || {}).join('\n');
   const codes = Object.keys(messages).filter((k) => k.startsWith('editor.warning.')).map((k) => k.slice('editor.warning.'.length)).filter((c) => all.includes(`'${c}'`) || (c === 'unknown_data_source' && SOURCE_BLOCKS.has(entry.base))).sort();
   if (!codes.length) return [];
-  return [{ h2: x.warningsRaised }, { p: [`${x.warningsRaisedIntro} `, { link: x.warningsRaisedLink, href: ref(pageFile(language, 'reference/warnings')) }, '.'] }, { name: 'table', rows: [x.warningColumns, ...codes.map((c) => [{ text: c }, placeholders(messages[`editor.warning.${c}`])])] }];
+  return [{ h2: x.warningsRaised }, { p: [`${x.warningsRaisedIntro} `, { link: x.warningsRaisedLink, href: ref(pageFile(language, 'reference/warnings')) }, '.'] }, { name: 'table', rows: [x.warningColumns, ...codes.map((c) => [{ text: c }, placeholders(messages[`editor.warning.${c}`]), x.warningFixes[c] || ''])] }];
 }
 
 const usesBlocks = (uses, x) => (uses.length ? [{ h2: x.uses }, { p: x.usesIntro }, { ul: uses.map((u) => [{ link: `${u.starter}: ${u.page || x.usesHome}`, href: u.href }]) }] : []);
@@ -603,7 +604,7 @@ function warningsPage(messages, { language = 'en' } = {}) {
   const content = [{ p: x.warningsIntro }];
   for (const [label, members] of groups) {
     if (!members.length) continue;
-    const rows = members.sort().map((code) => [{ text: code }, placeholders(messages[`editor.warning.${code}`])]);
+    const rows = members.sort().map((code) => [{ text: code }, placeholders(messages[`editor.warning.${code}`]), x.warningFixes[code] || '']);
     content.push({ h2: label }, { name: 'table', rows: [x.warningColumns, ...rows] });
   }
   return { slug: 'reference/warnings', title: x.warnings, description: x.warningsDescription, content };

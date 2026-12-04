@@ -113,7 +113,16 @@ test('warningsPage: every warning once, by subject, the rest under Other', () =>
   assert.strictEqual(new Set(codes).size, codes.length);
   const odd = warningsPage({ 'editor.warning.zzz_strange': 'Odd {thing}.', 'editor.warning.missing_title': 'No title.', other: 'x' });
   assert.deepStrictEqual(odd.content.filter((b) => b.h2).map((b) => b.h2), ['Pages and links', 'Other']);
-  assert.deepStrictEqual(odd.content.at(-1).rows[1], [{ text: 'zzz_strange' }, 'Odd {thing}.']);
+  assert.deepStrictEqual(odd.content.at(-1).rows[1], [{ text: 'zzz_strange' }, 'Odd {thing}.', '']);
+});
+
+test('warningsPage: what to do about every warning SeedPage has', () => {
+  const messages = require('../locales/en.json').messages;
+  const rows = warningsPage(messages).content.filter((b) => b.name === 'table').flatMap((b) => b.rows);
+  assert.ok(rows.filter((r) => r[0] === 'Code').every((r) => r.length === 3 && r[2] === 'How to fix'));
+  const missing = rows.filter((r) => r[0] !== 'Code' && !r[2]).map((r) => r[0].text);
+  assert.deepStrictEqual(missing, []);
+  assert.match(rows.find((r) => r[0].text === 'missing_title')[2], /Heading 1/);
 });
 
 test('errorsPage: every error of the list and the wizard once, by subject, with what to do', () => {
@@ -378,7 +387,7 @@ test('componentPage: the warnings its module names and, for a block filled from 
   const messages = { 'editor.warning.untitled_step': 'Step {number} has no title.', 'editor.warning.unknown_data_source': 'No collection named "{source}".', 'editor.warning.empty_teaser': 'Empty.' };
   const steps = componentPage(entry('steps'), t, { library: LIBRARY, messages, componentFiles: { steps: { 'src/components/steps.js': "({ code: 'untitled_step', number })" } } });
   const at = steps.content.findIndex((b) => b.h2 === 'Warnings it can raise');
-  assert.deepStrictEqual(steps.content[at + 2].rows.slice(1), [[{ text: 'untitled_step' }, 'Step {number} has no title.']]);
+  assert.deepStrictEqual(steps.content[at + 2].rows.slice(1), [[{ text: 'untitled_step' }, 'Step {number} has no title.', 'Write the step\'s title in its first cell.']]);
   assert.ok(!steps.content.some((b) => b.h2 === 'From a collection'));
   const table = componentPage(entry('table'), t, { library: LIBRARY, messages, componentFiles: { table: { 'src/components/table.js': '' } } });
   const data = table.content.findIndex((b) => b.h2 === 'From a collection');

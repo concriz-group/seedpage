@@ -776,3 +776,8 @@ Each round of the work adds a line here (newest last).
   `security.md` lists link schemes (`javascript:`, `data:`) as "to add"; only a theme
   component's rendered markup is checked (`component-templates.js`, `unsafe_component_template`),
   not core components' links. Next: storage.
+  Part 50 (2026-12-04): `docs/developers/storage`: the store's operations as built
+  (`drive-store.js`; `changes(since)` and `linkOf` of storage.md §3 were not built), the
+  folder, Git and GitHub (commits, 5 s push, 5 min pull, two repositories), the outbox,
+  merging by component and conflicts, Drive (stamps, kept Docs, 30-minute image addresses,
+  slowing down), moving a site. Next: the service.

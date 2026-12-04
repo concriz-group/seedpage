@@ -792,3 +792,8 @@ Each round of the work adds a line here (newest last).
   and `--library-dir`; the address needs that trailing path) and now has `vendor:tiptap`,
   `build --folder` and `library --sitemap`; the same run refreshed errors, MCP tools and
   interface texts. The developers page links to it. Next: contributing.
+  Part 53 (2026-12-04): `docs/developers/contributing`: getting the code, the rules in
+  short, before a pull request, CI, commits, Spec Kit, translating (`/translate`), adding a
+  starter, a theme or a component, security reports. This ends 2.10. For the owner: the
+  constitution says Node.js 20 or later, `package.json` and CI say 22 (the page says 22).
+  Next: 2.11 Reference, checking what is generated against the plan.

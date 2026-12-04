@@ -21,6 +21,7 @@ const { signIn } = require('./desktop-auth');
 const { desktopClient, googleFiles, createSiteDrive, saveDesktopClient, USER_SCOPES } = require('./google-clients');
 const { createGoogleSetup } = require('./google-setup');
 const { openUrl } = require('./open-url');
+const { settleHome } = require('./home-move');
 const { loadStarter } = require('./starter-files');
 const { starterImages } = require('./placeholder-image');
 const { chooseLanguages } = require('./starter-languages');
@@ -73,7 +74,7 @@ async function main() {
     console.error(t('cli.google.usage'));
     process.exit(2);
   }
-  const google = readGoogleAccess();
+  const google = settleHome(readGoogleAccess(), (key, params) => console.log(t(key, params)));
   const files = googleFiles(google.home);
   if (args.command === 'status') {
     console.log(t('cli.google.status', { access: google.access, signedIn: readSecret(files.user) ? 'yes' : 'no' }));

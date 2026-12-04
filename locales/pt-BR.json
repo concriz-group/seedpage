@@ -440,6 +440,8 @@
     "cli.start.running": "O SeedPage está rodando. Abra em {url} (este link deixa este navegador entrar). Deixe esta janela aberta; Ctrl+C aqui ou \"Desligar\" na lista de sites o desliga.",
     "cli.start.stopping": "Desligando o SeedPage…",
     "cli.start.failed": "O SeedPage parou: {error}",
+    "cli.home.moved": "Os arquivos do SeedPage (seus logins e sites) foram movidos de {from} para {to}.",
+    "cli.home.left": "O SeedPage agora guarda seus arquivos em {to}. Os de {from} ficaram onde estavam, porque {to} já existe: mova à mão o que precisar.",
     "editor.warning.invalid_language": "Nas configurações do site, \"{value}\" não é um código de idioma (use códigos como en, pt-BR, es).",
     "editor.warning.duplicate_language": "Nas configurações do site, o idioma \"{value}\" aparece duas vezes ou repete o idioma padrão; foi ignorado.",
     "site.languages.label": "Idioma",

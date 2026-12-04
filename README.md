@@ -304,6 +304,7 @@ The core is pure (no Google APIs, filesystem or network); adapters are injected.
 | `drive-store.js`, `files-store.js` | the site store (docs/design/storage.md): what the build and the author interface read and write of a site, in Google Drive or in a folder of readable files |
 | `doc-pages.js`, `files-pages.js`, `files-drive.js` | a page's content changed in a Google Doc or in a page file; the files of a folder site made, moved and removed |
 | `git-repo.js`, `json-merge.js`, `site-sync.js`, `outbox.js`, `sync-routes.js` | a folder site as a Git repository kept in step with GitHub: a commit per change, pushes through a SQLite outbox that survives restarts and waits out limits, pulls merged by component, conflicts settled in the console |
+| `home-move.js` | SeedPage home made beside SeedPage (start.bat, before USERPROFILE was read) moved once to the person's folder, its sites' paths with it |
 | `files-site.js` | a starter written as a folder site, and a site folder read back as a package (to move it into Drive) |
 | `starter-files.js`, `starter-site.js`, `starter-languages.js`, `drive-writer.js` | starter packages, their languages, and writing one into Drive |
 | `serve.js`, `build-*.js`, `preview-routes.js` | the service, previews and builds |

@@ -15,13 +15,14 @@ const { createWizard } = require('./wizard-server');
 const { startLocalService } = require('./local-service');
 const { googleFiles, createSiteDrive } = require('./google-clients');
 const { openUrl } = require('./open-url');
+const { settleHome } = require('./home-move');
 
 const argv = process.argv.slice(2);
 const valueOf = (name) => (argv.indexOf(name) >= 0 ? argv[argv.indexOf(name) + 1] : null);
 const t = cliTranslator({ locale: valueOf('--locale'), env: readEnvironment() });
 
 async function main() {
-  const google = readGoogleAccess();
+  const google = settleHome(readGoogleAccess(), (key, params) => console.log(t(key, params)));
   let service = null;
   let stopping = false;
   const stop = () => {

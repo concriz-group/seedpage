@@ -69,6 +69,19 @@ test('readGoogleAccess: the person\u2019s own sign-in by default; the service ac
   for (const gone of ['magic', 'connector']) assert.throws(() => readGoogleAccess({ SEEDPAGE_GOOGLE_ACCESS: gone }), (err) => err.code === 'invalid_access');
 });
 
+// cmd.exe, where start.bat runs, has USERPROFILE but no HOME
+test('readGoogleAccess: without HOME, SeedPage home is in USERPROFILE, and the one beside SeedPage is the one to move', () => {
+  const { readGoogleAccess, readServiceSettings } = require('./config');
+  const google = readGoogleAccess({ USERPROFILE: 'C:\\Users\\ana' });
+  assert.strictEqual(google.home, path.join('C:\\Users\\ana', '.seedpage'));
+  assert.strictEqual(google.formerHome, '.seedpage');
+  assert.strictEqual(readGoogleAccess({ HOME: '/home/ana', USERPROFILE: 'C:\\Users\\ana' }).formerHome, undefined);
+  assert.strictEqual(readGoogleAccess({ USERPROFILE: 'C:\\Users\\ana', SEEDPAGE_HOME: 'D:\\sp' }).formerHome, undefined);
+  assert.strictEqual(readGoogleAccess({}).home, '.seedpage');
+  assert.strictEqual(readGoogleAccess({}).formerHome, undefined);
+  assert.strictEqual(readServiceSettings({ USERPROFILE: 'C:\\Users\\ana', SEEDPAGE_SITES_FILE: 's.json', SEEDPAGE_DEPLOY_TOKEN: 't' }).workspace, path.join('C:\\Users\\ana', '.seedpage-workspace'));
+});
+
 test('readGitHubClient: SeedPage\'s own GitHub app, or another from the environment', () => {
   const { readGitHubClient } = require('./config');
   assert.strictEqual(readGitHubClient({ SEEDPAGE_GITHUB_CLIENT_ID: 'Iv1.x' }), 'Iv1.x');

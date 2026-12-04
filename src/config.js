@@ -8,6 +8,9 @@ const GOOGLE_ACCESS = ['service-account', 'user'];
 // a setting by its name (SEEDPAGE_HOME), or by its name from before SeedPage (CMS_HOME)
 const setting = (env, name) => env[`SEEDPAGE_${name}`] ?? env[`CMS_${name}`];
 
+// the person's folder: HOME, or USERPROFILE in cmd.exe (start.bat), which has no HOME
+const userFolder = (env) => env.HOME || env.USERPROFILE || '.';
+
 /**
  * How SeedPage reads Google Drive (feature 023): the person's own sign-in or the
  * builder service account; and where the person's sign-in is kept.
@@ -15,8 +18,10 @@ const setting = (env, name) => env[`SEEDPAGE_${name}`] ?? env[`CMS_${name}`];
 function readGoogleAccess(env = process.env) {
   const access = setting(env, 'GOOGLE_ACCESS') || 'user';
   if (!GOOGLE_ACCESS.includes(access)) throw new ConfigError('cli.google', 'invalid_access', { value: access });
-  const home = setting(env, 'HOME') || path.join(env.HOME || '.', '.seedpage');
-  return { access, home, clientFile: setting(env, 'GOOGLE_CLIENT') || path.join(home, 'google-client.json') };
+  const home = setting(env, 'HOME') || path.join(userFolder(env), '.seedpage');
+  // before USERPROFILE was read there, home was this folder beside SeedPage (home-move.js moves it)
+  const formerHome = !setting(env, 'HOME') && !env.HOME && env.USERPROFILE ? '.seedpage' : undefined;
+  return { access, home, clientFile: setting(env, 'GOOGLE_CLIENT') || path.join(home, 'google-client.json'), ...(formerHome ? { formerHome } : {}) };
 }
 
 // SeedPage's own GitHub OAuth App (owned by concriz-group, device flow on): a client id is public, not a secret
@@ -66,7 +71,7 @@ function readServiceSettings(env = process.env) {
     sitesFile: required('SITES_FILE'),
     deployToken: required('DEPLOY_TOKEN'),
     history: { backend, location: setting(env, 'HISTORY_LOCATION') || '.seedpage-history' },
-    workspace: setting(env, 'WORKSPACE') || path.join(env.HOME || '.', '.seedpage-workspace'),
+    workspace: setting(env, 'WORKSPACE') || path.join(userFolder(env), '.seedpage-workspace'),
     previewUrl: previewUrlOf(setting(env, 'PREVIEW_URL') || `http://{site}.localhost:${port}`),
     watchSeconds,
     gitEnv: { PATH: env.PATH || '', HOME: env.HOME || '' },

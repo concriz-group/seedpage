@@ -440,6 +440,8 @@
     "cli.start.running": "SeedPage is running. Open it at {url} (this link lets this browser in). Keep this window open; Ctrl+C here or \"Shut down\" in the list of sites stops it.",
     "cli.start.stopping": "Shutting SeedPage down…",
     "cli.start.failed": "SeedPage stopped: {error}",
+    "cli.home.moved": "SeedPage's files (your sign-ins and sites) moved from {from} to {to}.",
+    "cli.home.left": "SeedPage now keeps its files in {to}. Those in {from} were left where they are, as {to} already exists: move what you need from there by hand.",
     "editor.warning.invalid_language": "In the site settings, \"{value}\" is not a language tag (use tags such as en, pt-BR, es).",
     "editor.warning.duplicate_language": "In the site settings, the language \"{value}\" is listed twice or repeats the default language; it is ignored.",
     "site.languages.label": "Language",

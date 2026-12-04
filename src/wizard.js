@@ -14,6 +14,7 @@ const { readGoogleAccess, readGitHubClient, readCloudflareApi, readEnvironment }
 const { parseWizardArgs, cliTranslator, describeError } = require('./cli');
 const { startWizard } = require('./wizard-server');
 const { openUrl } = require('./open-url');
+const { settleHome } = require('./home-move');
 
 const args = parseWizardArgs(process.argv.slice(2));
 const t = cliTranslator({ locale: args.locale, env: readEnvironment() });
@@ -23,7 +24,7 @@ async function main() {
     console.error(t('cli.wizard.failed', { error: 'usage: wizard.js [--port <n>] [--locale <tag>]' }));
     process.exit(2);
   }
-  const { url } = await startWizard({ port: args.port, t, google: readGoogleAccess(), openUrl, githubClient: readGitHubClient(), cloudflareApi: readCloudflareApi() });
+  const { url } = await startWizard({ port: args.port, t, google: settleHome(readGoogleAccess(), (key, params) => console.log(t(key, params))), openUrl, githubClient: readGitHubClient(), cloudflareApi: readCloudflareApi() });
   console.log(t('cli.wizard.open', { url }));
   openUrl(url);
 }

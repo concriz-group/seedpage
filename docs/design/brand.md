@@ -22,7 +22,14 @@ texts that named the product). The technical names followed (2026-11-25):
   interface;
 - the launchers are `start.sh`, `start.command` (macOS opens only a `.command` in Terminal
   on a double-click) and `start.bat`, and the settings file beside them is `seedpage.env`;
-- settings are `SEEDPAGE_*` (`SEEDPAGE_HOME`, …), the default home `~/.seedpage`. The
+- settings are `SEEDPAGE_*` (`SEEDPAGE_HOME`, …), the default home `~/.seedpage`
+  (`%USERPROFILE%\.seedpage` where there is no `HOME`, as in the cmd.exe `start.bat` runs in;
+  decided 2026-12-04). Before that, such a computer made its home in a `.seedpage` folder
+  beside SeedPage, with its sites' paths relative to it: SeedPage moves that folder to the
+  new home once and makes those paths absolute (`home-move.js`). Rejected: keeping the home
+  beside SeedPage (it went with that copy of SeedPage: another copy started without its sites
+  and sign-ins), and merging into a home already in the person's folder (it
+  could overwrite a sign-in; that folder is left as it is and SeedPage says so). The
   `CMS_*` names and `cms.env` are still read, so an installation from before keeps its
   sign-in and sites;
 - the MCP server, the npm package and the author of the service's commits are `seedpage`

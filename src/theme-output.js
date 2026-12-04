@@ -10,7 +10,7 @@
 const crypto = require('crypto');
 const path = require('path');
 const { ThemeError, safeRelative } = require('./theme-manifest');
-const { fallbackFaces } = require('./font-fallbacks');
+const { fallbackFaces, headingWeight } = require('./font-fallbacks');
 
 const LAYER_OF_SCOPE = { global: 'base', optional: 'base', templates: 'templates', blocks: 'blocks' };
 const URL_RE = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
@@ -68,6 +68,7 @@ function publishTheme(theme) {
     byEntry[`fonts:${font.id}`] = publisher.add(`/assets/theme/${font.theme}`, font.src, bytesOf(font.theme, font.src));
   }
   const fontFamilies = [];
+  const heading = headingWeight(theme.styles.map((s) => bytesOf(s.theme, s.src).toString('utf8')).join('\n'));
   for (const style of theme.styles) {
     const sheetDir = path.posix.dirname(`/assets/theme/${style.theme}/${style.src}`);
     const source = bytesOf(style.theme, style.src).toString('utf8');
@@ -75,7 +76,7 @@ function publishTheme(theme) {
       path.posix.relative(sheetDir, publishRaw(style.theme, rel))
     );
     // each font declared here gets a local fallback sized like it (font-fallbacks.js)
-    const fallbacks = fallbackFaces(source, (src) => theme.files.get(`${style.theme}/${safeRelative(src, style.src, style.theme)}`), theme.tokens);
+    const fallbacks = fallbackFaces(source, (src) => theme.files.get(`${style.theme}/${safeRelative(src, style.src, style.theme)}`), theme.tokens, { heading });
     fontFamilies.push(...fallbacks.families.filter((f) => !fontFamilies.includes(f)));
     const layered = Buffer.from(`@layer theme.${LAYER_OF_SCOPE[style.scope]} {\n${[css, fallbacks.css].filter(Boolean).join('\n')}\n}\n`);
     byEntry[`styles:${style.id}`] = publisher.add(`/assets/theme/${style.theme}`, style.src, layered);

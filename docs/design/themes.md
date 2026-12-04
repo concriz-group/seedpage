@@ -133,9 +133,14 @@ select, so each page ships only what it uses.
   fallback face, `"<family> Fallback"`: a local Arial (Times New Roman when the theme's
   stack for it ends in `serif`) with `size-adjust` and the ascent, descent and line-gap
   overrides measured from the font file itself (`src/font-metrics.js`,
-  `src/font-fallbacks.js`). The font tokens get it right after the family. A variable
-  font is measured at its default instance, so one whose text is set far from it
-  (Fraunces) is matched less closely.
+  `src/font-fallbacks.js`). The font tokens get it right after the family. Each style the
+  theme declares (upright, italic) gets a regular face (weights up to 549, the local
+  regular) and a bold one (550 and up, the local bold), so the browser never thickens the
+  regular itself. A variable font is measured where its text is, not at its default
+  instance (Fraunces' is black at 9px): a body font at 400 (700 for bold) and an optical
+  size of 16px; a heading font (named only by a heading token) at the weight the theme
+  gives `h1` (else 700) and 40px. Text set in capitals (the menu starter's headings) is
+  matched less closely: the average is of lower-case letters.
 
 ## 6. Build output
 

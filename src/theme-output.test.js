@@ -121,6 +121,6 @@ test('publishTheme: a stylesheet declaring a font gets its sized fallback face, 
   });
   const out = publishTheme(withFont);
   assert.deepStrictEqual(out.fontFamilies, ['Inter']);
-  assert.match(text(byPath(out, /fonts-/)), /src: url\("\.\.\/fonts\/inter-[0-9a-f]{10}\.woff2"\)[^]*@font-face \{ font-family: "Inter Fallback"; src: local\("Arial"\)[^]*\n\}\n$/);
+  assert.match(text(byPath(out, /fonts-/)), /src: url\("\.\.\/fonts\/inter-[0-9a-f]{10}\.woff2"\)[^]*@font-face \{ font-family: "Inter Fallback"; font-weight: 1 549; src: local\("Arial"\)[^]*\n\}\n$/);
   assert.deepStrictEqual(publishTheme(theme()).fontFamilies, [], 'a font file it cannot read: no fallback');
 });

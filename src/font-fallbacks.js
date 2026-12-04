@@ -11,9 +11,37 @@ const { fontMetrics } = require('./font-metrics');
 
 // the local fonts' own metrics (fontMetrics of their files): the scale is measured against them
 const LOCAL = {
-  sans: { names: ['Arial', 'ArialMT'], unitsPerEm: 2048, xWidthAvg: 904 },
-  serif: { names: ['Times New Roman', 'TimesNewRomanPSMT'], unitsPerEm: 2048, xWidthAvg: 819 },
+  sans: {
+    normal: {
+      regular: { names: ['Arial', 'ArialMT'], unitsPerEm: 2048, xWidthAvg: 904 },
+      bold: { names: ['Arial Bold', 'Arial-BoldMT'], unitsPerEm: 2048, xWidthAvg: 977 },
+    },
+    italic: {
+      regular: { names: ['Arial Italic', 'Arial-ItalicMT'], unitsPerEm: 2048, xWidthAvg: 904 },
+      bold: { names: ['Arial Bold Italic', 'Arial-BoldItalicMT'], unitsPerEm: 2048, xWidthAvg: 977 },
+    },
+  },
+  serif: {
+    normal: {
+      regular: { names: ['Times New Roman', 'TimesNewRomanPSMT'], unitsPerEm: 2048, xWidthAvg: 819 },
+      bold: { names: ['Times New Roman Bold', 'TimesNewRomanPS-BoldMT'], unitsPerEm: 2048, xWidthAvg: 871 },
+    },
+    italic: {
+      regular: { names: ['Times New Roman Italic', 'TimesNewRomanPS-ItalicMT'], unitsPerEm: 2048, xWidthAvg: 822 },
+      bold: { names: ['Times New Roman Bold Italic', 'TimesNewRomanPS-BoldItalicMT'], unitsPerEm: 2048, xWidthAvg: 842 },
+    },
+  },
 };
+
+// each fallback face covers a range of weights with the local regular or bold, so the browser never
+// thickens the regular itself, which would widen it on top of its size
+const WEIGHTS = { regular: { range: '1 549', at: 400 }, bold: { range: '550 1000', at: 700 } };
+const BOLD_FROM = 550;
+// a variable font is measured where its text mostly is: by the token the family is the font of, body
+// text at 16px, headings at 40px and at their weight (the theme's for h1, else bold)
+const OPTICAL_SIZE = { body: 16, heading: 40 };
+const HEADING_WEIGHT = 700;
+const RULE_RE = /([^{}]+)\{([^{}]*)\}/g;
 
 const FACE_RE = /@font-face\s*\{([^}]*)\}/g;
 const URL_RE = /url\(\s*(['"]?)([^'")]+)\1\s*\)/;
@@ -23,58 +51,100 @@ const descriptor = (body, name) => body.match(new RegExp(`(?:^|;)\\s*${name}\\s*
 const fallbackName = (family) => `${family} Fallback`;
 const percent = (n) => `${(n * 100).toFixed(2)}%`;
 
-/** fontFaces(css) -> [{ family, style, src }]: the faces a stylesheet declares, src its first url() */
-function fontFaces(css) {
-  return [...css.matchAll(FACE_RE)].map(([, body]) => ({
-    family: unquote(descriptor(body, 'font-family') || ''),
-    style: (descriptor(body, 'font-style') || 'normal').toLowerCase(),
-    src: (descriptor(body, 'src') || '').match(URL_RE)?.[2] || null,
-  })).filter((f) => f.family && f.src);
-}
-
-/** fallbackFace(family, metrics, { serif }) -> the @font-face of "<family> Fallback" */
-function fallbackFace(family, metrics, { serif = metrics.serif } = {}) {
-  const local = serif ? LOCAL.serif : LOCAL.sans;
-  const scale = (metrics.xWidthAvg / metrics.unitsPerEm) / (local.xWidthAvg / local.unitsPerEm);
-  const em = (value) => percent(Math.abs(value) / metrics.unitsPerEm / scale);
-  return `@font-face { font-family: "${fallbackName(family)}"; src: ${local.names.map((n) => `local("${n}")`).join(', ')}; `
-    + `size-adjust: ${percent(scale)}; ascent-override: ${em(metrics.ascent)}; descent-override: ${em(metrics.descent)}; line-gap-override: ${em(metrics.lineGap)}; }`;
-}
-
-/** serifFamilies(tokens) -> family names (lower case) whose font stacks end in the generic serif */
-function serifFamilies(tokens = {}) {
-  const out = new Set();
-  for (const [key, value] of Object.entries(tokens)) {
-    if (!key.startsWith('font-')) continue;
-    const stack = String(value).split(',').map(unquote);
-    if (stack.at(-1)?.toLowerCase() === 'serif') stack.forEach((f) => out.add(f.toLowerCase()));
+/** headingWeight(css) -> the font weight the stylesheets give h1 (their last rule saying one), else bold */
+function headingWeight(css) {
+  let weight = HEADING_WEIGHT;
+  for (const [, selectors, body] of css.matchAll(RULE_RE)) {
+    const value = Number(descriptor(body, 'font-weight'));
+    if (value && selectors.split(',').some((s) => s.trim() === 'h1')) weight = value;
   }
-  return out;
+  return weight;
+}
+
+/** fontFaces(css) -> [{ family, style, weights: [min, max], src }]: the faces a stylesheet declares, src its first url() */
+function fontFaces(css) {
+  return [...css.matchAll(FACE_RE)].map(([, body]) => {
+    const weights = (descriptor(body, 'font-weight') || '').split(/\s+/).map((w) => ({ normal: 400, bold: 700 })[w] || Number(w)).filter((n) => n > 0);
+    return {
+      family: unquote(descriptor(body, 'font-family') || ''),
+      style: /^(italic|oblique)/i.test(descriptor(body, 'font-style') || '') ? 'italic' : 'normal',
+      weights: weights.length ? [weights[0], weights.at(-1)] : [WEIGHTS.regular.at, WEIGHTS.regular.at],
+      src: (descriptor(body, 'src') || '').match(URL_RE)?.[2] || null,
+    };
+  }).filter((f) => f.family && f.src);
 }
 
 /**
- * fallbackFaces(css, bytesOf, tokens) -> { css, families }: a fallback face for each family the
- * stylesheet declares with an upright face (its first), and those families' names.
- * bytesOf(src) -> the font file's bytes, or null; a file it cannot read gets no fallback.
+ * fallbackFace(family, metrics, { serif, style, weight }) -> the @font-face of "<family> Fallback" for one
+ * style (normal, italic) and weight (regular, bold), its metrics measured at that style and weight
  */
-function fallbackFaces(css, bytesOf, tokens = {}) {
-  const serifs = serifFamilies(tokens);
-  const faces = [];
-  const families = [];
-  for (const face of fontFaces(css)) {
-    if (face.style !== 'normal' || families.includes(face.family)) continue;
-    let metrics;
-    try {
-      const bytes = bytesOf(face.src);
-      metrics = bytes && fontMetrics(bytes);
-    } catch {
-      metrics = null;
+function fallbackFace(family, metrics, { serif = metrics.serif, style = 'normal', weight = 'regular' } = {}) {
+  const local = (serif ? LOCAL.serif : LOCAL.sans)[style][weight];
+  const scale = (metrics.xWidthAvg / metrics.unitsPerEm) / (local.xWidthAvg / local.unitsPerEm);
+  const em = (value) => percent(Math.abs(value) / metrics.unitsPerEm / scale);
+  return `@font-face { font-family: "${fallbackName(family)}"; ${style === 'italic' ? 'font-style: italic; ' : ''}font-weight: ${WEIGHTS[weight].range}; src: ${local.names.map((n) => `local("${n}")`).join(', ')}; `
+    + `size-adjust: ${percent(scale)}; ascent-override: ${em(metrics.ascent)}; descent-override: ${em(metrics.descent)}; line-gap-override: ${em(metrics.lineGap)}; }`;
+}
+
+/** stacks(tokens) -> [{ key, families }]: each font token's family names, lower case */
+const stacks = (tokens = {}) => Object.entries(tokens).filter(([key]) => key.startsWith('font-'))
+  .map(([key, value]) => ({ key, families: String(value).split(',').map((f) => unquote(f).toLowerCase()) }));
+
+/** role(family, tokens) -> how a family is used: { serif, heading } (heading: in no body token, in a heading one) */
+function role(family, tokens) {
+  const name = family.toLowerCase();
+  const mine = stacks(tokens).filter((s) => s.families.includes(name));
+  return {
+    serif: mine.some((s) => s.families.at(-1) === 'serif'),
+    heading: !mine.some((s) => /body|text/.test(s.key)) && mine.some((s) => /heading|display|title/.test(s.key)),
+  };
+}
+
+// how far a face's weights are from a weight (0 inside them)
+const distance = (face, weight) => Math.max(face.weights[0] - weight, weight - face.weights[1], 0);
+
+/**
+ * fallbackFaces(css, bytesOf, tokens, { heading }) -> { css, families }: for each family the stylesheet
+ * declares, its fallback faces: upright and italic (when it has an italic face), each regular and bold,
+ * measured from its face nearest that weight. bytesOf(src) -> the font file's bytes, or null; a file it
+ * cannot read gets no fallback. heading: the weight of the theme's headings (headingWeight of its stylesheets).
+ */
+function fallbackFaces(css, bytesOf, tokens = {}, { heading = HEADING_WEIGHT } = {}) {
+  const declared = fontFaces(css);
+  const read = new Map();
+  const metricsOf = (face, axes) => {
+    if (!read.has(face.src)) {
+      try {
+        read.set(face.src, bytesOf(face.src) || null);
+      } catch {
+        read.set(face.src, null);
+      }
     }
-    if (!metrics) continue;
-    families.push(face.family);
-    faces.push(fallbackFace(face.family, metrics, { serif: serifs.has(face.family.toLowerCase()) || metrics.serif }));
+    try {
+      return read.get(face.src) && fontMetrics(read.get(face.src), axes);
+    } catch {
+      return null;
+    }
+  };
+  const out = [];
+  for (const family of [...new Set(declared.map((f) => f.family))]) {
+    const used = role(family, tokens);
+    let serif = null;
+    for (const style of ['normal', 'italic']) {
+      const faces = declared.filter((f) => f.family === family && f.style === style);
+      for (const weight of faces.length ? ['regular', 'bold'] : []) {
+        // headings are measured at their own weight, when it is on this side of bold
+        const wanted = used.heading && (heading >= BOLD_FROM) === (weight === 'bold') ? heading : WEIGHTS[weight].at;
+        const face = faces.reduce((best, f) => (distance(f, wanted) < distance(best, wanted) ? f : best));
+        const metrics = metricsOf(face, { wght: Math.min(face.weights[1], Math.max(face.weights[0], wanted)), opsz: used.heading ? OPTICAL_SIZE.heading : OPTICAL_SIZE.body });
+        if (!metrics) continue;
+        // every face of a family falls back to the same local family
+        if (serif === null) serif = used.serif || metrics.serif;
+        out.push({ family, css: fallbackFace(family, metrics, { serif, style, weight }) });
+      }
+    }
   }
-  return { css: faces.join('\n'), families };
+  return { css: out.map((f) => f.css).join('\n'), families: [...new Set(out.map((f) => f.family))] };
 }
 
 /** withFallbacks(stack, families) -> the font stack with "<family> Fallback" right after each family that has one */
@@ -96,4 +166,4 @@ function fontTokensWithFallbacks(tokens = {}, families = []) {
   return Object.fromEntries(Object.entries(tokens).map(([k, v]) => [k, k.startsWith('font-') ? withFallbacks(v, families) : v]));
 }
 
-module.exports = { fontFaces, fallbackFace, fallbackFaces, withFallbacks, fontTokensWithFallbacks };
+module.exports = { fontFaces, fallbackFace, fallbackFaces, headingWeight, withFallbacks, fontTokensWithFallbacks };

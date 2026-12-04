@@ -643,6 +643,8 @@ body[aria-busy="true"]::before { content: ''; position: fixed; top: 0; left: 0; 
 .rich-text__address { flex: 1 1 220px; font: inherit; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: var(--radius); }
 .rich-text__problem { flex-basis: 100%; color: #b42318; font-size: 12px; }
 .rich-text__problem:empty { display: none; }
+/* sized by the toolbar and the link's row, not stretched like a field's own select and input */
+.rich-text .rich-text__kind, .rich-text .rich-text__address { width: auto; }
 .rich-text__area .ProseMirror { min-height: 96px; max-height: 50vh; overflow: auto; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: #fff; line-height: 1.5; }
 .rich-text__area .ProseMirror:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .rich-text__area .ProseMirror > :first-child { margin-top: 0; }

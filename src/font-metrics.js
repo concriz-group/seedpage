@@ -108,17 +108,104 @@ function isSerif(os2) {
   return familyClass >= 1 && familyClass <= 7;
 }
 
-/** fontMetrics(bytes) -> { unitsPerEm, ascent, descent, lineGap, xWidthAvg, serif } */
-function fontMetrics(bytes) {
+/** tablesOf(bytes) -> { tag: { data, transformed } }: a WOFF2 or TrueType/OpenType file's tables */
+function tablesOf(bytes) {
   const buf = Buffer.from(bytes);
-  const signature = buf.toString('latin1', 0, 4);
-  const tables = signature === 'wOF2' ? woff2Tables(buf) : sfntTables(buf);
+  return buf.toString('latin1', 0, 4) === 'wOF2' ? woff2Tables(buf) : sfntTables(buf);
+}
+
+const f2dot14 = (buf, at) => buf.readInt16BE(at) / 16384;
+
+/** axesOf(fvar) -> [{ tag, min, value, max }]: a variable font's axes, value its default */
+function axesOf(fvar) {
+  const at = fvar.readUInt16BE(4);
+  const size = fvar.readUInt16BE(10);
+  return Array.from({ length: fvar.readUInt16BE(8) }, (_, i) => {
+    const a = at + i * size;
+    return { tag: fvar.toString('latin1', a, a + 4), min: fvar.readInt32BE(a + 4) / 65536, value: fvar.readInt32BE(a + 8) / 65536, max: fvar.readInt32BE(a + 12) / 65536 };
+  });
+}
+
+/** normalized(axes, wanted, avar) -> each axis's coordinate from -1 to 1 at the wanted values (others at their default) */
+function normalized(axes, wanted, avar) {
+  const coords = axes.map(({ tag, min, value, max }) => {
+    const v = Math.min(max, Math.max(min, wanted[tag] ?? value));
+    return v < value ? (v - value) / (value - min) : v > value ? (v - value) / (max - value) : 0;
+  });
+  if (!avar) return coords;
+  let at = 8;
+  return coords.map((c) => {
+    const pairs = Array.from({ length: avar.readUInt16BE(at) }, (_, i) => [f2dot14(avar, at + 2 + i * 4), f2dot14(avar, at + 4 + i * 4)]);
+    at += 2 + pairs.length * 4;
+    const upper = pairs.findIndex(([from]) => from >= c);
+    if (upper <= 0) return upper === 0 ? pairs[0][1] : c;
+    const [[x0, y0], [x1, y1]] = [pairs[upper - 1], pairs[upper]];
+    return y0 + ((c - x0) / (x1 - x0)) * (y1 - y0);
+  });
+}
+
+// how much one region of the variation space applies at the coordinates
+function regionScalar(axes) {
+  return axes.reduce((scalar, { start, peak, end, coord }) => {
+    if (!scalar || peak === 0 || coord === peak || start > peak || peak > end || (start < 0 && end > 0)) return scalar;
+    if (coord <= start || coord >= end) return 0;
+    return scalar * (coord < peak ? (coord - start) / (peak - start) : (end - coord) / (end - peak));
+  }, 1);
+}
+
+/** advanceDelta(hvar, coords) -> (glyph) -> how much its advance width changes at those coordinates */
+function advanceDelta(hvar, coords) {
+  const store = hvar.readUInt32BE(4);
+  const mapAt = hvar.readUInt32BE(8);
+  const regionsAt = store + hvar.readUInt32BE(store + 2);
+  const axisCount = hvar.readUInt16BE(regionsAt);
+  const scalars = Array.from({ length: hvar.readUInt16BE(regionsAt + 2) }, (_, r) => regionScalar(coords.map((coord, a) => {
+    const at = regionsAt + 4 + (r * axisCount + a) * 6;
+    return { start: f2dot14(hvar, at), peak: f2dot14(hvar, at + 2), end: f2dot14(hvar, at + 4), coord };
+  })));
+  const indexOf = (glyph) => {
+    if (!mapAt) return [0, glyph];
+    const format = hvar[mapAt];
+    const entry = hvar[mapAt + 1];
+    const count = format === 1 ? hvar.readUInt32BE(mapAt + 2) : hvar.readUInt16BE(mapAt + 2);
+    const size = ((entry >> 4) & 3) + 1;
+    const at = mapAt + (format === 1 ? 6 : 4) + Math.min(glyph, count - 1) * size;
+    const value = hvar.readUIntBE(at, size);
+    const innerBits = (entry & 0xf) + 1;
+    return [value >> innerBits, value & ((1 << innerBits) - 1)];
+  };
+  return (glyph) => {
+    const [outer, inner] = indexOf(glyph);
+    const data = store + hvar.readUInt32BE(store + 8 + outer * 4);
+    const words = hvar.readUInt16BE(data + 2);
+    const long = words & 0x8000;
+    const wordCount = words & 0x7fff;
+    const regions = Array.from({ length: hvar.readUInt16BE(data + 4) }, (_, i) => hvar.readUInt16BE(data + 6 + i * 2));
+    const [big, small] = long ? [4, 2] : [2, 1];
+    let at = data + 6 + regions.length * 2 + inner * (wordCount * big + (regions.length - wordCount) * small);
+    return regions.reduce((sum, region, i) => {
+      const size = i < wordCount ? big : small;
+      const delta = hvar.readIntBE(at, size);
+      at += size;
+      return sum + delta * scalars[region];
+    }, 0);
+  };
+}
+
+/**
+ * fontMetrics(bytes, axes) -> { unitsPerEm, ascent, descent, lineGap, xWidthAvg, serif }; a variable
+ * font's letter widths at the given axis values ({ wght: 400 }), its default for any other axis
+ */
+function fontMetrics(bytes, wanted = {}) {
+  const tables = tablesOf(bytes);
   const { head, hhea, hmtx, cmap } = Object.fromEntries(['head', 'hhea', 'hmtx', 'cmap'].map((t) => [t, tables[t]?.data]));
   if (!head || !hhea || !hmtx || !cmap) throw new Error('font: missing tables');
   const metricsCount = hhea.readUInt16BE(34);
   // a transformed hmtx starts with a flags byte, its advance widths follow as in the plain table
   const widthAt = tables.hmtx.transformed ? (i) => hmtx.readUInt16BE(1 + i * 2) : (i) => hmtx.readUInt16BE(i * 4);
-  const advance = (glyph) => widthAt(Math.min(glyph, metricsCount - 1));
+  const fvar = tables.fvar?.data;
+  const delta = fvar && tables.HVAR ? advanceDelta(tables.HVAR.data, normalized(axesOf(fvar), wanted, tables.avar?.data)) : () => 0;
+  const advance = (glyph) => widthAt(Math.min(glyph, metricsCount - 1)) + delta(glyph);
   const glyphOf = glyphLookup(cmap);
   const xWidthAvg = Object.entries(FREQUENCIES).reduce((sum, [ch, weight]) => sum + advance(glyphOf(ch.codePointAt(0))) * weight, 0);
   return {
@@ -131,4 +218,4 @@ function fontMetrics(bytes) {
   };
 }
 
-module.exports = { fontMetrics };
+module.exports = { fontMetrics, tablesOf, axesOf };

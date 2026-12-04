@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 
-const { fontMetrics } = require('./font-metrics');
+const { fontMetrics, axesOf } = require('./font-metrics');
 
 const themeFont = (rel) => fs.readFileSync(path.join(__dirname, '..', 'themes', rel));
 
@@ -64,4 +64,21 @@ test('fontMetrics: a TrueType file; a serif known from its classification', () =
 
 test('fontMetrics: a file without the tables it needs is refused', () => {
   assert.throws(() => fontMetrics(Buffer.alloc(12)), /missing tables/);
+});
+
+test('fontMetrics: a variable font\'s letter widths at the axis values asked, its default for the others', () => {
+  const inter = themeFont('launch/fonts/inter-latin-variable.woff2');
+  const fraunces = themeFont('serene/fonts/fraunces-latin-variable-normal.woff2');
+  assert.strictEqual(fontMetrics(inter).xWidthAvg, fontMetrics(inter, { wght: 400 }).xWidthAvg);
+  assert.ok(fontMetrics(inter, { wght: 700 }).xWidthAvg > fontMetrics(inter).xWidthAvg);
+  assert.ok(fontMetrics(inter, { wght: 100 }).xWidthAvg < fontMetrics(inter).xWidthAvg);
+  // Fraunces' default is its black weight at the smallest optical size, far wider than its text
+  assert.deepStrictEqual([fontMetrics(fraunces).xWidthAvg, fontMetrics(fraunces, { wght: 400, opsz: 40 }).xWidthAvg], [1020, 901]);
+  assert.strictEqual(fontMetrics(fraunces, { wght: 9999, opsz: 1 }).xWidthAvg, fontMetrics(fraunces, { wght: 900, opsz: 9 }).xWidthAvg);
+});
+
+test('axesOf: a variable font\'s axes with their ranges and defaults', () => {
+  const fraunces = themeFont('serene/fonts/fraunces-latin-variable-normal.woff2');
+  const { fvar } = require('./font-metrics').tablesOf(fraunces);
+  assert.deepStrictEqual(axesOf(fvar.data), [{ tag: 'opsz', min: 9, value: 9, max: 144 }, { tag: 'wght', min: 100, value: 900, max: 900 }]);
 });

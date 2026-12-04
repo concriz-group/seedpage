@@ -815,4 +815,9 @@ Each round of the work adds a line here (newest last).
   form component yet (forms.md is a proposal); no approval step before publishing. Next:
   glossary.
   Part 57 (2026-12-04): `docs/help/glossary`: 37 terms, alphabetical, each with the page
-  that explains it, linked from the help index. Next: release notes.
+  that explains it, linked from the help index. Next: known limits.
+  Part 58 (2026-12-04): `docs/help/known-limits`: what SeedPage does not do yet, grouped
+  (published site, editing, AI, publishing, where a site lives), each with what to do
+  instead, from the gaps noted in earlier parts; linked from the help index. Next: getting
+  help and reporting a vulnerability, then release notes (needs the owner: no public
+  release yet).

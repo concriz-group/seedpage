@@ -755,3 +755,9 @@ Each round of the work adds a line here (newest last).
   consent scope of themes.md §4 is not built, so the page leaves both out; a theme's
   `contrast` pairs are checked only by SeedPage's tests on its own themes, not at build.
   Next: themes.
+  Part 47 (2026-12-04): `docs/developers/themes`: the theme folder, every `theme.json` key,
+  what each key does along `extends`, where one's own theme lives (the sites file's
+  `themes`, a folder or a pinned Git repository), fonts as files with `@font-face`, theme
+  texts, the library, and the 14 themes with their starters. For the owner: a site made
+  with `npm start` can name theme sources only by editing SeedPage home's `sites.json` by
+  hand; no screen offers it. Next: scripts.

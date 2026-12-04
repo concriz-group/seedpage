@@ -744,3 +744,14 @@ Each round of the work adds a line here (newest last).
   defaults), so "a new field in the dialog" means a new component. The generated component
   pages still say "a theme or a site" changes a part: only a theme can now (docs generator,
   `build-docs.js`). Next: styling.
+  Part 46 (2026-12-04): `docs/developers/styling`: where a rule goes (tokens, the site's
+  `theme` tab, theme stylesheets with `templates`/`blocks`/`media`, a component's CSS,
+  variants, `conf/resources`), palettes, load order and the cascade layers, contrast
+  checks, "add a CSS rule" for each place. Differs from the plan: a component's CSS is in
+  the theme's `components/<name>/`, not `conf/components/`. For the owner: theme
+  stylesheets load outside the cascade layers, so a colour written in one beats the site's
+  `theme` tab (the page says to keep colours in tokens); `"optional": true` styles can be
+  declared but nothing turns them on (`site-theme.js` passes an empty list), and the
+  consent scope of themes.md §4 is not built, so the page leaves both out; a theme's
+  `contrast` pairs are checked only by SeedPage's tests on its own themes, not at build.
+  Next: themes.

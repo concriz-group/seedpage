@@ -825,3 +825,6 @@ Each round of the work adds a line here (newest last).
   editor-text-dialog) retaken: the toolbar's Paragraph menu had stretched across the field.
   A content item's rich text fields now use the same editor; the Content section's page
   should show it when it is written.
+  Part 59 (2026-12-04): `docs/help/getting-help` (Discussions, Issues, what a bug report
+  includes and leaves out) and `docs/help/security` (private advisory, from SECURITY.md),
+  both linked from the help index. Next: release notes, which needs the owner (§7).

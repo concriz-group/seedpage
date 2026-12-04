@@ -23,19 +23,29 @@ test('fontFaces: each face with its family, style, weights and first file', () =
   assert.strictEqual(fontFaces('@font-face { font-family: X; font-style: oblique 10deg; src: url(x.woff2); }')[0].style, 'italic');
 });
 
-test('fallbackFace: a local Arial scaled to the font\'s letter width, its line metrics in that scale', () => {
-  const arialLike = { unitsPerEm: 2048, ascent: 1854, descent: -434, lineGap: 67, xWidthAvg: 904 };
+test('fallbackFace: a local Arial scaled to the font\'s letter width, its line metrics in that scale; capitals in a face of their own', () => {
+  const arialLike = { unitsPerEm: 2048, ascent: 1854, descent: -434, lineGap: 67, xWidthAvg: 904, capWidthAvg: 1364 };
   assert.strictEqual(fallbackFace('Like Arial', arialLike),
-    '@font-face { font-family: "Like Arial Fallback"; font-weight: 1 549; src: local("Arial"), local("ArialMT"); size-adjust: 100.00%; ascent-override: 90.53%; descent-override: 21.19%; line-gap-override: 3.27%; }');
-  const wide = fallbackFace('Wide', { ...arialLike, xWidthAvg: 1808 });
-  assert.match(wide, /size-adjust: 200\.00%; ascent-override: 45\.26%/);
-  assert.match(fallbackFace('Old Style', { unitsPerEm: 2048, ascent: 1825, descent: -443, lineGap: 87, xWidthAvg: 819 }, { serif: true }), /local\("Times New Roman"\), local\("TimesNewRomanPSMT"\); size-adjust: 100\.00%/);
+    '@font-face { font-family: "Like Arial Fallback"; font-weight: 1 549; src: local("Arial"), local("ArialMT"); unicode-range: U+0-40, U+5B-10FFFF; size-adjust: 100.00%; ascent-override: 90.53%; descent-override: 21.19%; line-gap-override: 3.27%; }\n'
+    + '@font-face { font-family: "Like Arial Fallback"; font-weight: 1 549; src: local("Arial"), local("ArialMT"); unicode-range: U+41-5A; size-adjust: 100.00%; ascent-override: 90.53%; descent-override: 21.19%; line-gap-override: 3.27%; }');
+  const wide = fallbackFace('Wide', { ...arialLike, xWidthAvg: 1808, capWidthAvg: 2728 }).split('\n');
+  assert.match(wide[0], /size-adjust: 200\.00%; ascent-override: 45\.26%/);
+  assert.match(wide[1], /size-adjust: 200\.00%; ascent-override: 45\.26%/);
+  assert.match(fallbackFace('Old Style', { unitsPerEm: 2048, ascent: 1825, descent: -443, lineGap: 87, xWidthAvg: 819, capWidthAvg: 1335 }, { serif: true }), /local\("Times New Roman"\), local\("TimesNewRomanPSMT"\); unicode-range: [^;]+; size-adjust: 100\.00%/);
+});
+
+test('fallbackFace: capitals sized to the font\'s capitals, never much smaller than its small letters', () => {
+  const sizes = (metrics) => [...fallbackFace('C', { unitsPerEm: 2048, ascent: 1854, descent: -434, lineGap: 67, ...metrics }).matchAll(/size-adjust: ([\d.]+)%/g)].map((m) => Number(m[1]));
+  assert.deepStrictEqual(sizes({ xWidthAvg: 904, capWidthAvg: 1500 }), [100, 109.97]);
+  assert.deepStrictEqual(sizes({ xWidthAvg: 904, capWidthAvg: 1300 }), [100, 95.31]);
+  // a capital no smaller than 92% of the small letters' scale, so it still reads as one in mixed text
+  assert.deepStrictEqual(sizes({ xWidthAvg: 904, capWidthAvg: 1000 }), [100, 92]);
 });
 
 test('fallbackFace: the bold weights from the local bold, the italic from the local italic', () => {
-  const boldLike = { unitsPerEm: 2048, ascent: 1854, descent: -434, lineGap: 67, xWidthAvg: 977 };
-  assert.match(fallbackFace('B', boldLike, { weight: 'bold' }), /"B Fallback"; font-weight: 550 1000; src: local\("Arial Bold"\), local\("Arial-BoldMT"\); size-adjust: 100\.00%/);
-  assert.match(fallbackFace('B', { ...boldLike, xWidthAvg: 842 }, { serif: true, style: 'italic', weight: 'bold' }), /font-style: italic; font-weight: 550 1000; src: local\("Times New Roman Bold Italic"\)[^;]*; size-adjust: 100\.00%/);
+  const boldLike = { unitsPerEm: 2048, ascent: 1854, descent: -434, lineGap: 67, xWidthAvg: 977, capWidthAvg: 1380 };
+  assert.match(fallbackFace('B', boldLike, { weight: 'bold' }), /"B Fallback"; font-weight: 550 1000; src: local\("Arial Bold"\), local\("Arial-BoldMT"\); unicode-range: [^;]+; size-adjust: 100\.00%[^\n]*\n[^\n]*size-adjust: 100\.00%/);
+  assert.match(fallbackFace('B', { ...boldLike, xWidthAvg: 842, capWidthAvg: 1354 }, { serif: true, style: 'italic', weight: 'bold' }), /font-style: italic; font-weight: 550 1000; src: local\("Times New Roman Bold Italic"\)[^;]*; unicode-range: [^;]+; size-adjust: 100\.00%[^\n]*\n[^\n]*size-adjust: 100\.00%/);
 });
 
 test('fallbackFaces: per family and style, a regular and a bold face; a file it cannot read gets none, and is read once', () => {
@@ -46,7 +56,7 @@ test('fallbackFaces: per family and style, a regular and a bold face; a file it 
   });
   assert.deepStrictEqual(families, ['Inter']);
   assert.deepStrictEqual(read, ['../fonts/inter.woff2', '../fonts/inter-italic.woff2', '../fonts/broken.woff2']);
-  const faces = css.split('\n');
+  const faces = css.split('\n').filter((f) => !f.includes('U+41-5A'));
   assert.deepStrictEqual(faces.map((f) => f.match(/src: local\("([^"]+)"\)/)[1]), ['Arial', 'Arial Bold', 'Arial Italic', 'Arial Bold Italic']);
   assert.match(faces[0], /size-adjust: 107\.30%;/);
   // Inter measured at its bold, against Arial Bold
@@ -63,7 +73,7 @@ test('fallbackFaces: a bold face is measured from the face nearest bold', () => 
 test('fallbackFaces: a variable font measured at the weight and optical size of its text, a heading\'s its own', () => {
   const fraunces = fs.readFileSync(path.join(__dirname, '..', 'themes', 'serene', 'fonts', 'fraunces-latin-variable-normal.woff2'));
   const face = '@font-face { font-family: Fraunces; font-weight: 300 600; src: url(f.woff2); }';
-  const sizes = (tokens, heading) => [...fallbackFaces(face, () => fraunces, tokens, { heading }).css.matchAll(/size-adjust: ([\d.]+)%/g)].map((m) => Number(m[1]));
+  const sizes = (tokens, heading) => [...fallbackFaces(face, () => fraunces, tokens, { heading }).css.matchAll(/U\+0-40[^;]*; size-adjust: ([\d.]+)%/g)].map((m) => Number(m[1]));
   // body text: 400 at 16px, bold at 600 (its heaviest); headings at 40px, a light h1 at its weight
   assert.deepStrictEqual(sizes({ 'font-body': 'Fraunces, serif', 'font-heading': 'Fraunces, serif' }), [115.78, 112.28]);
   assert.deepStrictEqual(sizes({ 'font-heading': 'Fraunces, Georgia, serif' }, 350), [110.78, 109.34]);

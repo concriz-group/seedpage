@@ -13,22 +13,22 @@ const { fontMetrics } = require('./font-metrics');
 const LOCAL = {
   sans: {
     normal: {
-      regular: { names: ['Arial', 'ArialMT'], unitsPerEm: 2048, xWidthAvg: 904 },
-      bold: { names: ['Arial Bold', 'Arial-BoldMT'], unitsPerEm: 2048, xWidthAvg: 977 },
+      regular: { names: ['Arial', 'ArialMT'], unitsPerEm: 2048, xWidthAvg: 904, capWidthAvg: 1364 },
+      bold: { names: ['Arial Bold', 'Arial-BoldMT'], unitsPerEm: 2048, xWidthAvg: 977, capWidthAvg: 1380 },
     },
     italic: {
-      regular: { names: ['Arial Italic', 'Arial-ItalicMT'], unitsPerEm: 2048, xWidthAvg: 904 },
-      bold: { names: ['Arial Bold Italic', 'Arial-BoldItalicMT'], unitsPerEm: 2048, xWidthAvg: 977 },
+      regular: { names: ['Arial Italic', 'Arial-ItalicMT'], unitsPerEm: 2048, xWidthAvg: 904, capWidthAvg: 1364 },
+      bold: { names: ['Arial Bold Italic', 'Arial-BoldItalicMT'], unitsPerEm: 2048, xWidthAvg: 977, capWidthAvg: 1380 },
     },
   },
   serif: {
     normal: {
-      regular: { names: ['Times New Roman', 'TimesNewRomanPSMT'], unitsPerEm: 2048, xWidthAvg: 819 },
-      bold: { names: ['Times New Roman Bold', 'TimesNewRomanPS-BoldMT'], unitsPerEm: 2048, xWidthAvg: 871 },
+      regular: { names: ['Times New Roman', 'TimesNewRomanPSMT'], unitsPerEm: 2048, xWidthAvg: 819, capWidthAvg: 1335 },
+      bold: { names: ['Times New Roman Bold', 'TimesNewRomanPS-BoldMT'], unitsPerEm: 2048, xWidthAvg: 871, capWidthAvg: 1412 },
     },
     italic: {
-      regular: { names: ['Times New Roman Italic', 'TimesNewRomanPS-ItalicMT'], unitsPerEm: 2048, xWidthAvg: 822 },
-      bold: { names: ['Times New Roman Bold Italic', 'TimesNewRomanPS-BoldItalicMT'], unitsPerEm: 2048, xWidthAvg: 842 },
+      regular: { names: ['Times New Roman Italic', 'TimesNewRomanPS-ItalicMT'], unitsPerEm: 2048, xWidthAvg: 822, capWidthAvg: 1265 },
+      bold: { names: ['Times New Roman Bold Italic', 'TimesNewRomanPS-BoldItalicMT'], unitsPerEm: 2048, xWidthAvg: 842, capWidthAvg: 1354 },
     },
   },
 };
@@ -74,16 +74,30 @@ function fontFaces(css) {
   }).filter((f) => f.family && f.src);
 }
 
+// capital letters get a face of their own, sized to the font's capitals: a font's capitals and small letters are
+// not in the same proportion as Arial's, and headings or buttons are often set all in capitals. A capital at most
+// this much smaller than the small letters' scale still reads as a capital next to them in mixed text.
+const CAPITALS_LEAST = 0.92;
+const LETTERS = [
+  { width: 'xWidthAvg', range: 'U+0-40, U+5B-10FFFF' },
+  { width: 'capWidthAvg', range: 'U+41-5A' },
+];
+
 /**
- * fallbackFace(family, metrics, { serif, style, weight }) -> the @font-face of "<family> Fallback" for one
- * style (normal, italic) and weight (regular, bold), its metrics measured at that style and weight
+ * fallbackFace(family, metrics, { serif, style, weight }) -> the @font-face rules of "<family> Fallback" for one
+ * style (normal, italic) and weight (regular, bold), its metrics measured at that style and weight: one for the
+ * capital letters A to Z, one for every other character
  */
 function fallbackFace(family, metrics, { serif = metrics.serif, style = 'normal', weight = 'regular' } = {}) {
   const local = (serif ? LOCAL.serif : LOCAL.sans)[style][weight];
-  const scale = (metrics.xWidthAvg / metrics.unitsPerEm) / (local.xWidthAvg / local.unitsPerEm);
-  const em = (value) => percent(Math.abs(value) / metrics.unitsPerEm / scale);
-  return `@font-face { font-family: "${fallbackName(family)}"; ${style === 'italic' ? 'font-style: italic; ' : ''}font-weight: ${WEIGHTS[weight].range}; src: ${local.names.map((n) => `local("${n}")`).join(', ')}; `
-    + `size-adjust: ${percent(scale)}; ascent-override: ${em(metrics.ascent)}; descent-override: ${em(metrics.descent)}; line-gap-override: ${em(metrics.lineGap)}; }`;
+  const ratio = (width) => (metrics[width] / metrics.unitsPerEm) / (local[width] / local.unitsPerEm);
+  return LETTERS.map(({ width, range }) => {
+    const scale = Math.max(ratio(width), ratio('xWidthAvg') * CAPITALS_LEAST);
+    // the line metrics in the scaled font's em, so both faces give the line the font's own height
+    const em = (value) => percent(Math.abs(value) / metrics.unitsPerEm / scale);
+    return `@font-face { font-family: "${fallbackName(family)}"; ${style === 'italic' ? 'font-style: italic; ' : ''}font-weight: ${WEIGHTS[weight].range}; src: ${local.names.map((n) => `local("${n}")`).join(', ')}; `
+      + `unicode-range: ${range}; size-adjust: ${percent(scale)}; ascent-override: ${em(metrics.ascent)}; descent-override: ${em(metrics.descent)}; line-gap-override: ${em(metrics.lineGap)}; }`;
+  }).join('\n');
 }
 
 /** stacks(tokens) -> [{ key, families }]: each font token's family names, lower case */

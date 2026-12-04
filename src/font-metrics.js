@@ -12,6 +12,8 @@ const KNOWN_TAGS = ['cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'pos
 
 // how often each character comes up in running text: the average width is weighted by them
 const FREQUENCIES = { a: 0.0668, b: 0.0122, c: 0.0228, d: 0.0348, e: 0.1039, f: 0.0182, g: 0.0165, h: 0.0499, i: 0.057, j: 0.0013, k: 0.0063, l: 0.0329, m: 0.0197, n: 0.0552, o: 0.0614, p: 0.0158, q: 0.0008, r: 0.049, s: 0.0518, t: 0.0741, u: 0.0226, v: 0.008, w: 0.0193, x: 0.0012, y: 0.0162, z: 0.0006, ' ': 0.1818 };
+// the capital letters, as often as their small letters come up among letters
+const CAPITALS = Object.fromEntries(Object.entries(FREQUENCIES).filter(([ch]) => ch !== ' ').map(([ch, weight]) => [ch.toUpperCase(), weight / (1 - FREQUENCIES[' '])]));
 
 function base128(buf, at) {
   let value = 0;
@@ -193,7 +195,8 @@ function advanceDelta(hvar, coords) {
 }
 
 /**
- * fontMetrics(bytes, axes) -> { unitsPerEm, ascent, descent, lineGap, xWidthAvg, serif }; a variable
+ * fontMetrics(bytes, axes) -> { unitsPerEm, ascent, descent, lineGap, xWidthAvg, capWidthAvg, serif }: average
+ * widths of running text (small letters and spaces) and of capital letters; a variable
  * font's letter widths at the given axis values ({ wght: 400 }), its default for any other axis
  */
 function fontMetrics(bytes, wanted = {}) {
@@ -207,13 +210,14 @@ function fontMetrics(bytes, wanted = {}) {
   const delta = fvar && tables.HVAR ? advanceDelta(tables.HVAR.data, normalized(axesOf(fvar), wanted, tables.avar?.data)) : () => 0;
   const advance = (glyph) => widthAt(Math.min(glyph, metricsCount - 1)) + delta(glyph);
   const glyphOf = glyphLookup(cmap);
-  const xWidthAvg = Object.entries(FREQUENCIES).reduce((sum, [ch, weight]) => sum + advance(glyphOf(ch.codePointAt(0))) * weight, 0);
+  const average = (frequencies) => Math.round(Object.entries(frequencies).reduce((sum, [ch, weight]) => sum + advance(glyphOf(ch.codePointAt(0))) * weight, 0));
   return {
     unitsPerEm: head.readUInt16BE(18),
     ascent: hhea.readInt16BE(4),
     descent: hhea.readInt16BE(6),
     lineGap: hhea.readInt16BE(8),
-    xWidthAvg: Math.round(xWidthAvg),
+    xWidthAvg: average(FREQUENCIES),
+    capWidthAvg: average(CAPITALS),
     serif: isSerif(tables['OS/2']?.data),
   };
 }

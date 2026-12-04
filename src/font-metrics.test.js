@@ -48,12 +48,12 @@ function sfnt({ unitsPerEm = 1000, ascent = 900, descent = -300, lineGap = 50, o
 }
 
 test('fontMetrics: a WOFF2 theme font, its line metrics and its average letter width', () => {
-  assert.deepStrictEqual(fontMetrics(themeFont('launch/fonts/inter-latin-variable.woff2')), { unitsPerEm: 2048, ascent: 1984, descent: -494, lineGap: 0, xWidthAvg: 970, serif: false });
+  assert.deepStrictEqual(fontMetrics(themeFont('launch/fonts/inter-latin-variable.woff2')), { unitsPerEm: 2048, ascent: 1984, descent: -494, lineGap: 0, xWidthAvg: 970, capWidthAvg: 1353, serif: false });
   assert.strictEqual(fontMetrics(themeFont('journal/fonts/source-serif-4-latin-variable-normal.woff2')).serif, true);
 });
 
 test('fontMetrics: a TrueType file; a serif known from its classification', () => {
-  assert.deepStrictEqual(fontMetrics(sfnt()), { unitsPerEm: 1000, ascent: 900, descent: -300, lineGap: 50, xWidthAvg: 500, serif: false });
+  assert.deepStrictEqual(fontMetrics(sfnt()), { unitsPerEm: 1000, ascent: 900, descent: -300, lineGap: 50, xWidthAvg: 500, capWidthAvg: 500, serif: false });
   const os2 = Buffer.alloc(78);
   os2.writeInt16BE(1 << 8, 30);
   assert.strictEqual(fontMetrics(sfnt({ os2 })).serif, true, 'IBM class 1, old-style serif');

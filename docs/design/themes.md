@@ -139,8 +139,12 @@ select, so each page ships only what it uses.
   regular itself. A variable font is measured where its text is, not at its default
   instance (Fraunces' is black at 9px): a body font at 400 (700 for bold) and an optical
   size of 16px; a heading font (named only by a heading token) at the weight the theme
-  gives `h1` (else 700) and 40px. Text set in capitals (the menu starter's headings) is
-  matched less closely: the average is of lower-case letters.
+  gives `h1` (else 700) and 40px. A font's capitals and small letters are not in Arial's
+  proportion, so the capitals A to Z get faces of their own (`unicode-range`), sized to
+  the font's capitals: text set in capitals takes the font's room too. A capital is never
+  sized below 92% of the small letters' scale, so it still reads as one in mixed text.
+  What stays off: very large headings of a font with an optical size axis (the menu
+  starter's poster title, measured at 40px, drawn at up to 96).
 
 ## 6. Build output
 

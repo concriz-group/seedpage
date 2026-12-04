@@ -725,3 +725,7 @@ Each round of the work adds a line here (newest last).
   content types with the `fields` column, what a change does) and `docs/developers/layout`
   (the layout tab's columns, who sets what, widths, nested containers, Bootstrap and
   Tailwind classes, breakpoints; no grid of one's own). Next: understanding a component.
+  Part 43 (2026-12-04): `docs/developers/understanding-components`: parse, prepare,
+  resolve, render; the folder of a component with its AEM and EDS equivalents; quote read
+  field by field with its real Liquid; the library page as the spec. Next: creating a
+  component, step by step.

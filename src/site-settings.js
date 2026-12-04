@@ -9,7 +9,7 @@ const { keyValues, list, text } = require('./sheet-tabs');
 const { canonicalizeTag } = require('./i18n');
 const { domainOf } = require('./link-rules');
 
-const KEYS = ['name', 'domain', 'default_language', 'other_languages', 'theme', 'logo', 'title_template', 'default_og_image', 'container_mode', 'home_page', 'item_sources', 'generator', 'nofollow_links', 'sponsored_links'];
+const KEYS = ['name', 'domain', 'default_language', 'other_languages', 'theme', 'logo', 'title_template', 'default_og_image', 'container_mode', 'home_page', 'item_sources', 'generator', 'llms_txt', 'nofollow_links', 'sponsored_links'];
 const NO = ['no', 'off', 'false', '0'];
 const YES_NO = ['yes', ...NO];
 const MODES = ['simple', 'nested'];
@@ -76,6 +76,8 @@ function siteSettings(tabs = {}, { folderName = '' } = {}) {
     itemSources: text(values.item_sources).split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
     // the generator tag that names SeedPage in each page, for the tools that count what makes websites
     generator: !NO.includes(text(values.generator).toLowerCase()),
+    // llms.txt and llms-full.txt, the files AI answer engines read
+    llmsTxt: !NO.includes(text(values.llms_txt).toLowerCase()),
     nofollowLinks: isExternal(values.nofollow_links) ? { external: true, domains: [] } : { external: false, domains: ruleDomains('nofollow_links', values.nofollow_links, warnings) },
     sponsoredLinks: ruleDomains('sponsored_links', values.sponsored_links, warnings),
   };
@@ -90,7 +92,7 @@ function validSetting(key, value) {
   if (key === 'default_language') return Boolean(canonicalizeTag(raw));
   if (key === 'other_languages') return list(raw).every((tag) => canonicalizeTag(tag));
   if (key === 'container_mode') return MODES.includes(raw.toLowerCase());
-  if (key === 'generator') return YES_NO.includes(raw.toLowerCase());
+  if (key === 'generator' || key === 'llms_txt') return YES_NO.includes(raw.toLowerCase());
   if (key === 'nofollow_links' && isExternal(raw)) return true;
   if (key === 'nofollow_links' || key === 'sponsored_links') return list(raw).every((entry) => domainOf(entry));
   return true;

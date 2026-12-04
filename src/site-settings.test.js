@@ -21,6 +21,7 @@ test('an empty Sheet gives every default; the folder names the site', () => {
     homePage: '/',
     itemSources: [],
     generator: true,
+    llmsTxt: true,
     nofollowLinks: { external: false, domains: [] },
     sponsoredLinks: [],
   });
@@ -91,4 +92,10 @@ test('link rules: nofollow for every outgoing link or for domains, sponsored for
     [['nofollow_links', 'external'], ['nofollow_links', 'a.com, b.org'], ['nofollow_links', 'a.com, ??'], ['sponsored_links', 'external'], ['sponsored_links', 'pay.example'], ['sponsored_links', '']].map(([k, v]) => validSetting(k, v)),
     [true, true, false, false, true, true],
   );
+});
+
+test('llms_txt: the AI files on unless the site says no; validSetting takes only yes or no', () => {
+  const llms = (value) => siteSettings({ site: [['key', 'value'], ['llms_txt', value]] }).settings.llmsTxt;
+  assert.deepStrictEqual(['no', 'Off', 'yes', ''].map(llms), [false, false, true, true]);
+  assert.deepStrictEqual(['yes', 'no', '', 'maybe'].map((v) => validSetting('llms_txt', v)), [true, true, true, false]);
 });

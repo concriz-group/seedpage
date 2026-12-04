@@ -114,18 +114,20 @@
         return o;
       }));
       // empty is the default, yes: an unchanged form changes nothing
-      var said = ['no', 'off', 'false', '0'].indexOf((site.settings.values.generator || '').toLowerCase()) >= 0 ? 'no' : '';
-      var generator = node('select', {}, ['', 'no'].map(function (v) {
-        var o = node('option', { value: v, text: t('author.settings.generator.' + (v || 'yes')) });
-        o.selected = v === said;
-        return o;
-      }));
+      function yesNo(key) {
+        var said = ['no', 'off', 'false', '0'].indexOf((site.settings.values[key] || '').toLowerCase()) >= 0 ? 'no' : '';
+        return node('select', {}, ['', 'no'].map(function (v) {
+          var o = node('option', { value: v, text: t('author.settings.yesNo.' + (v || 'yes')) });
+          o.selected = v === said;
+          return o;
+        }));
+      }
       box.textContent = '';
       box.appendChild(node('form', { className: 'settings' }, [
         group(t('author.settings.general'), [text('name'), text('domain', 'url', t('author.settings.domainHint')), text('title_template', 'text', t('author.settings.titleTemplateHint'))]),
         opts.publishing ? publishingGroup() : null,
         group(t('author.settings.languages'), [text('default_language', 'text', t('author.settings.defaultLanguageHint')), languageRows(), text('home_page', 'text', t('author.settings.homePageHint'))]),
-        group(t('author.settings.searchEngines'), [field('generator', generator, t('author.settings.generatorHint')), text('nofollow_links', 'text', t('author.settings.nofollowLinksHint')), text('sponsored_links', 'text', t('author.settings.sponsoredLinksHint'))]),
+        group(t('author.settings.searchEngines'), [field('generator', yesNo('generator'), t('author.settings.generatorHint')), field('llms_txt', yesNo('llms_txt'), t('author.settings.llmsTxtHint')), text('nofollow_links', 'text', t('author.settings.nofollowLinksHint')), text('sponsored_links', 'text', t('author.settings.sponsoredLinksHint'))]),
         group(t('author.settings.look'), [text('theme'), text('logo', 'text', t('author.settings.logoHint')), text('default_og_image', 'text', t('author.settings.ogImageHint'))]),
         advancedOnly(group(t('author.settings.advanced'), [field('container_mode', mode, t('author.settings.containerModeHint'))])),
       ]));

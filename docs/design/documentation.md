@@ -761,3 +761,11 @@ Each round of the work adds a line here (newest last).
   texts, the library, and the 14 themes with their starters. For the owner: a site made
   with `npm start` can name theme sources only by editing SeedPage home's `sites.json` by
   hand; no screen offers it. Next: scripts.
+  Part 48 (2026-12-04): `docs/developers/scripts`: component scripts (`decorate(block)`),
+  theme scripts (`load`, `position`, scopes), external scripts in `conf/resources`, the
+  policy directive by directive, the other headers, what a script may not do, why, and how
+  to check one. For the owner: `connect-src` stays `'self'` even for hosts in
+  `conf/resources`, so an analytics or booking widget that calls its own server is refused
+  (the page says so); a component script is published alone, so its imports of other theme
+  files break; `docs/design/security.md` "Code from conf/" still describes code in `conf/`,
+  which the build no longer reads. Next: build and output.

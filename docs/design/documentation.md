@@ -720,3 +720,8 @@ Each round of the work adds a line here (newest last).
   and EDS term, content and configuration, where a site lives) and
   `docs/developers/site-files` (the folder file by file, settings files as tabs, the page
   file's entries and cells, collections), linked from `docs/developers`. Next: templates.
+  Part 42 (2026-12-04): `docs/developers/templates` ("Writing templates": an article
+  template file, locked and editable, fragments, policies, HTML elements, templates of
+  content types with the `fields` column, what a change does) and `docs/developers/layout`
+  (the layout tab's columns, who sets what, widths, nested containers, Bootstrap and
+  Tailwind classes, breakpoints; no grid of one's own). Next: understanding a component.

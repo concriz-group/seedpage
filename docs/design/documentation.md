@@ -769,3 +769,10 @@ Each round of the work adds a line here (newest last).
   (the page says so); a component script is published alone, so its imports of other theme
   files break; `docs/design/security.md` "Code from conf/" still describes code in `conf/`,
   which the build no longer reads. Next: build and output.
+  Part 49 (2026-12-04): `docs/developers/build`: the pipeline in five steps, incremental
+  builds (`build-state.json`, what a change rebuilds, summaries), images (WebP at
+  400/800/1600, hashes, share image), head tags, SEO warnings, structured data, site
+  files, `_headers` and where it is read, link rules, the output folder. For the owner:
+  `security.md` lists link schemes (`javascript:`, `data:`) as "to add"; only a theme
+  component's rendered markup is checked (`component-templates.js`, `unsafe_component_template`),
+  not core components' links. Next: storage.

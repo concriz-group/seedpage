@@ -814,3 +814,5 @@ Each round of the work adds a line here (newest last).
   possible (a host's injected beacon is blocked too, by `script-src`/`connect-src`); no
   form component yet (forms.md is a proposal); no approval step before publishing. Next:
   glossary.
+  Part 57 (2026-12-04): `docs/help/glossary`: 37 terms, alphabetical, each with the page
+  that explains it, linked from the help index. Next: release notes.

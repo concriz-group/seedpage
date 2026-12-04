@@ -821,3 +821,7 @@ Each round of the work adds a line here (newest last).
   instead, from the gaps noted in earlier parts; linked from the help index. Next: getting
   help and reporting a vulnerability, then release notes (needs the owner: no public
   release yet).
+- 2026-12-04: the rich text screenshots (editor-field-richtext, editor-richtext-link,
+  editor-text-dialog) retaken: the toolbar's Paragraph menu had stretched across the field.
+  A content item's rich text fields now use the same editor; the Content section's page
+  should show it when it is written.

@@ -62,8 +62,8 @@ folder.
    `demo.seedpage.uk` (product Pages, workflow `starters.yml`). CNAMEs, deploy keys and
    SYNC_STARTER_REPOS are in place; HTTPS enforced on all but `restaurant.demo` (its
    certificate was still pending at 19:30 on 2026-12-02).
-   Docs components done (069: `code`, `note`, `pager`, `nav (side)`); still missing:
-   steps and a comparison table.
+   Docs components done (069: `code`, `note`, `pager`, `nav (side)`; `steps`; the
+   `table (compare)` variant, feature 074).
 4. **056 build from pieces**: Phase 1 (measurement, `npm run bench:build`), Phase 2 (the
    build-equivalence test, 2026-12-02, starters as folder sites) and the kept copies of Docs
    and Sheets are done; Phase 3 (the header the same on every page: the menu's current page
@@ -91,7 +91,7 @@ folder.
    `/404/` of the main language, or a plain default; in every starter and on seedpage.uk
    (en, pt-BR, es; live at its next Publish).
 10. **`llms.txt` and GEO**: `llms.txt` done 2026-12-02 (feature 078), beside the sitemap.
-   Left (`specs/078-llms-txt/spec.md`, Later): a setting to leave it out, `llms-full.txt`,
+   `llms-full.txt` and the `llms_txt` setting done 2026-12-04 (feature 082). Left:
    answer-shaped text on seedpage.uk's docs (a question as heading, the answer first).
 
 ## 3. Checks still open

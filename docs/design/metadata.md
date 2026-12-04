@@ -98,7 +98,11 @@ at its domain's root; previews keep their closed one (`docs/design/delivery.md`)
 `/llms.txt` (llmstxt.org, feature 078) is written beside the sitemap by a full live build
 of a site with a domain: its name, the main home page's description as summary, and the
 sitemap's pages as links with their descriptions, a section per language. It is what AI
-answer engines read first; robots.txt already lets their crawlers in.
+answer engines read first; robots.txt already lets their crawlers in. Beside it,
+`/llms-full.txt` (feature 082) holds the same pages with their text: each page's main
+content as a reader sees it, a line per block, menus and scripts left out, kept in the
+build state so an incremental build writes it whole. The site setting `llms_txt` (yes or
+no, Search engines group) leaves both out.
 
 ## 4. Integrations
 

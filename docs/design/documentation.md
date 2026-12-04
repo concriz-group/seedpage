@@ -804,3 +804,7 @@ Each round of the work adds a line here (newest last).
   `src/docs-warning-fixes.js` (English, one line per code, a test fails when a code has
   none), on the warnings page and in each component page's warnings. "Where it shows" stays
   the page's opening paragraph (the editor and the build report). Next: 2.12 Help.
+  Part 55 (2026-12-04): 2.12 Help started: `docs/help/index` (linked as a card from the
+  documentation home) and `docs/help/troubleshooting`, by symptom: start, opening a page
+  (the key), the preview, sign-in, publishing, domain and HTTPS, sync, Google, still stuck.
+  Next: FAQ.

@@ -729,3 +729,10 @@ Each round of the work adds a line here (newest last).
   resolve, render; the folder of a component with its AEM and EDS equivalents; quote read
   field by field with its real Liquid; the library page as the spec. Next: creating a
   component, step by step.
+  Part 44 (2026-12-04): `docs/developers/creating-components`, built on Senda's real
+  `departures` (component.json, Liquid, CSS), with what Liquid gets and refuses, scripts
+  (`export default decorate`), theme texts, the library check, and the core route. Differs
+  from the plan: a site's `conf/components/` is no longer read (core-model §10, "components
+  live in git"), so a component is made in a theme; a theme component.json takes `fields`,
+  `items`, `variants`, `description` only (no example, group or form: those are core
+  `editor` keys). Next: extending a component.

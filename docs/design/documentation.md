@@ -696,3 +696,6 @@ Each round of the work adds a line here (newest last).
   providers, the key and its test, model and cost, plans with Apply and Cancel, where keys
   and conversations are kept. `docs/ai` stays the section's overview and links it. Next:
   the plans page of 2.9.
+  Part 37 (2026-12-04): `docs/ai/plans`: reading a plan, Deletes, Apply and each step's
+  result (a failed step does not stop the others), the report, undoing, conversations per
+  site. New screen `ai-plan-applied`. Next: the per-provider key pages of 2.9.

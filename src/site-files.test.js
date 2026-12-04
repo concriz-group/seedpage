@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
-const { robotsTxt, llmsTxt, sitemapXml, mergeSitemaps } = require('./site-files');
+const { robotsTxt, llmsTxt, llmsFullTxt, sitemapXml, mergeSitemaps } = require('./site-files');
 
 test('robotsTxt: every crawler allowed, the sitemap at its absolute address', () => {
   assert.strictEqual(robotsTxt('https://senda.com'), 'User-agent: *\nAllow: /\n\nSitemap: https://senda.com/sitemap.xml\n');
@@ -35,4 +35,31 @@ test('mergeSitemaps: the pages of a site served under another are added to its s
   assert.deepStrictEqual(merged.match(/<loc>[^<]*<\/loc>/g), ['<loc>https://demo.example/</loc>', '<loc>https://demo.example/library/</loc>', '<loc>https://demo.example/library/button/</loc>']);
   assert.match(merged, /^<\?xml[^]*<\/urlset>$/);
   assert.strictEqual(merged.match(/<urlset/g).length, 1);
+});
+
+test('llmsFullTxt: each page with its address, description and text', () => {
+  const txt = llmsFullTxt({
+    name: 'Senda',
+    summary: 'Walks in the hills.',
+    address: 'https://senda.example/',
+    sections: [{ title: null, pages: [{ path: '/', title: 'Home', description: 'Start\nhere', text: 'Welcome. Three trails.' }, { path: '/trails/', title: 'Trails', text: '' }] }],
+  });
+  assert.strictEqual(txt, [
+    '# Senda', '', '> Walks in the hills.', '',
+    '## Home', '', 'Source: https://senda.example/', '', 'Start here', '', 'Welcome. Three trails.', '',
+    '## Trails', '', 'Source: https://senda.example/trails/', '',
+  ].join('\n'));
+});
+
+test('llmsFullTxt: a section per language, its pages one level down', () => {
+  const txt = llmsFullTxt({
+    name: 'Senda',
+    address: 'https://senda.example',
+    sections: [{ title: 'English', pages: [{ path: '/en/', title: 'Home', text: 'Hello' }] }, { title: 'Português', pages: [{ path: '/pt-br/', title: 'Início', text: 'Olá' }] }],
+  });
+  assert.strictEqual(txt, [
+    '# Senda', '',
+    '## English', '', '### Home', '', 'Source: https://senda.example/en/', '', 'Hello', '',
+    '## Português', '', '### Início', '', 'Source: https://senda.example/pt-br/', '', 'Olá', '',
+  ].join('\n'));
 });

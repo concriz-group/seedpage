@@ -29,7 +29,8 @@ const { createTranslator } = require('./i18n');
 const { CATALOGS } = require('./locales');
 const { pageAssets, publishClientScripts } = require('./site-theme');
 const { CLIENT_SCRIPTS } = require('./client-scripts');
-const { sitemapXml, rootRedirect, robotsTxt, llmsTxt } = require('./site-files');
+const { readableText } = require('./html');
+const { sitemapXml, rootRedirect, robotsTxt, llmsTxt, llmsFullTxt } = require('./site-files');
 const { isNotFound, notFoundSettings, defaultNotFound } = require('./not-found');
 const { createLimiter } = require('./map-limit');
 const { collectionFromRows, collectionFromJson } = require('./data-sources');
@@ -424,6 +425,8 @@ async function build({
   const builtWatches = {};
   const blocksUsed = new Set();
   const builtSearch = {};
+  // each page's text as a reader sees it, for llms-full.txt
+  const builtTexts = {};
   const builtBlocks = {};
   const titles = [];
   for (const page of pages) {
@@ -456,6 +459,7 @@ async function build({
         // a page published before goes off the site
         if (!plan.full && !report.removed.includes(page.address)) report.removed.push(page.address);
         builtSearch[page.fileId] = null;
+        builtTexts[page.fileId] = null;
         builtBlocks[page.fileId] = [];
         builtWatches[page.fileId] = [];
         continue;
@@ -534,6 +538,7 @@ async function build({
       if (!bundlesWritten.has(file.path)) files.push(file);
       bundlesWritten.add(file.path);
     }
+    builtTexts[page.fileId] = own.properties.noindex || annotate ? null : readableText(html);
     builtSearch[page.fileId] = own.properties.noindex ? null : { language: page.language, entry: pageEntry({ ...tree, metadata: { title: parsed.title || page.slug, description: own.properties.description, tags: own.properties.tags.map((written) => tagLabel(context.tags, resolveTag(context.tags, written), page.language) || written) } }, { path: page.address, slug: page.slug }) };
     titles.push({ path: page.address, title: parsed.title, language: page.language });
     builtDeps[page.fileId] = [...new Set([...(own.entry ? [own.entry.fileId] : []), ...(page.item ? [page.fileId] : []), ...built.deps, ...shownAssets, ...built.deps.map((id) => fragmentSettingsIds.get(id)).filter(Boolean)])];
@@ -578,15 +583,18 @@ async function build({
       }),
     });
   }
-  // the map AI answer engines read: the sitemap's pages with their descriptions, by language
-  const llmsOf = (listed) => {
+  // the files AI answer engines read: the sitemap's pages with their descriptions, by language, and
+  // the same with each page's text (the search index's, kept in the state for the pages not rebuilt)
+  const llmsFiles = (listed) => {
     const [main] = languages.languages;
     const home = pages.find((p) => p.address === main.prefix);
+    const texts = plan.full ? builtTexts : { ...previousState?.texts, ...builtTexts };
     const sections = languages.languages.map((l) => ({
       title: languages.multilingual ? l.name : null,
-      pages: listed.filter((p) => p.language === l.tag).sort((a, b) => a.address.localeCompare(b.address)).map((p) => ({ path: p.address, ...summaries.get(p.fileId) })),
+      pages: listed.filter((p) => p.language === l.tag).sort((a, b) => a.address.localeCompare(b.address)).map((p) => ({ path: p.address, ...summaries.get(p.fileId), text: texts[p.fileId] })),
     })).filter((s) => s.pages.length);
-    return llmsTxt({ name: settings.name, summary: home && summaries.get(home.fileId)?.description, address, sections });
+    const site = { name: settings.name, summary: home && summaries.get(home.fileId)?.description, address, sections };
+    return [{ path: '/llms.txt', content: llmsTxt(site) }, { path: '/llms-full.txt', content: llmsFullTxt(site) }];
   };
   if (plan.full) {
     files.push(...platformFiles(hosts));
@@ -604,7 +612,7 @@ async function build({
     files.push({ path: '/sitemap.xml', content: sitemapXml(listed, address, languages.multilingual ? languages.alternates : null) });
     // crawlers read robots.txt only at a host's root: under a folder it would go unread
     if (address && !basePath) files.push({ path: '/robots.txt', content: robotsTxt(address) });
-    if (address) files.push({ path: '/llms.txt', content: llmsOf(listed) });
+    if (address && settings.llmsTxt) files.push(...llmsFiles(listed));
   }
 
   if (only || preview) return { files, siteMap, state: previousState, report, context, basePath };
@@ -631,6 +639,7 @@ async function build({
     summaries: hashesOf(summaries),
     summaryData: Object.fromEntries(summaries),
     search: builtSearch,
+    texts: builtTexts,
     blocks: builtBlocks,
   });
   report.editorLocale = createTranslator({ catalogs, locale: settings.defaultLanguage }).locale;

@@ -5,7 +5,7 @@
  *
  *   { version, builtAt, files: { fileId: stamp }, deps: { pageId: [fileId] },
  *     summaryDeps: { pageId: [fileId] }, summaries: { fileId: hash },
- *     search: { pageId: { language, entry } | null }, blocks: { pageId: [type] },
+ *     search: { pageId: { language, entry } | null }, texts: { pageId: text | null }, blocks: { pageId: [type] },
  *     pathOf: { pageId: address }, localOf: { pageId: local }, watches: { pageId: [watch] } }
  *
  * `deps` are files a page includes (settings, fragments, images, collections): any
@@ -167,7 +167,7 @@ function byIdIndex(siteMap) {
  * State after a build. `deps` maps page -> files it consumes (fragments,
  * template). Only rebuilt entries are overwritten; the rest is preserved.
  */
-function nextState(siteMap, previousState, builtDeps, now = new Date(), { externals = {}, summaryDeps = {}, summaries = {}, summaryData = {}, search = {}, blocks = {}, watches: built = {} } = {}) {
+function nextState(siteMap, previousState, builtDeps, now = new Date(), { externals = {}, summaryDeps = {}, summaries = {}, summaryData = {}, search = {}, texts = {}, blocks = {}, watches: built = {} } = {}) {
   const prev = previousState && previousState.version === STATE_VERSION
     ? previousState
     : emptyState();
@@ -201,6 +201,8 @@ function nextState(siteMap, previousState, builtDeps, now = new Date(), { extern
     // what each page shows of itself in lists and teasers, reused while it is unchanged
     summaryData: ofPages({ ...prev.summaryData, ...summaryData }),
     search: ofPages({ ...prev.search, ...search }),
+    // each page's readable text, for llms-full.txt
+    texts: ofPages({ ...prev.texts, ...texts }),
     blocks: ofPages({ ...prev.blocks, ...blocks }),
   };
 }

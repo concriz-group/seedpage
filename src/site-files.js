@@ -54,15 +54,23 @@ const oneLine = (value) => String(value || '').replace(/\s+/g, ' ').trim();
  * -> /llms.txt (llmstxt.org): the map of the site AI answer engines read; a section per
  * language on a site in several (title null on a site in one).
  */
+const domainOf = (address) => String(address || '').replace(/\/$/, '');
+
+/** The two AI files begin alike: the site's name and its summary. */
+function llmsHead(name, summary) {
+  const parts = [`# ${oneLine(name)}`];
+  if (oneLine(summary)) parts.push(`> ${oneLine(summary)}`);
+  return parts;
+}
+
 function llmsTxt({ name, summary, address, sections }) {
-  const domain = String(address || '').replace(/\/$/, '');
+  const domain = domainOf(address);
   const link = (p) => {
     const title = oneLine(p.title).replace(/\[/g, '(').replace(/\]/g, ')');
     const description = oneLine(p.description);
     return `- [${title}](${domain}${p.path})${description ? `: ${description}` : ''}`;
   };
-  const parts = [`# ${oneLine(name)}`];
-  if (oneLine(summary)) parts.push(`> ${oneLine(summary)}`);
+  const parts = llmsHead(name, summary);
   for (const section of sections) {
     if (section.title) parts.push(`## ${oneLine(section.title)}`);
     parts.push(section.pages.map(link).join('\n'));
@@ -70,4 +78,19 @@ function llmsTxt({ name, summary, address, sections }) {
   return `${parts.join('\n\n')}\n`;
 }
 
-module.exports = { sitemapXml, mergeSitemaps, rootRedirect, robotsTxt, llmsTxt };
+/**
+ * llmsFullTxt({ name, summary, address, sections: [{ title, pages: [{ path, title, description, text }] }] })
+ * -> /llms-full.txt: the pages of llms.txt with their text, for an engine that reads the site in one file.
+ */
+function llmsFullTxt({ name, summary, address, sections }) {
+  const domain = domainOf(address);
+  const parts = llmsHead(name, summary);
+  for (const section of sections) {
+    if (section.title) parts.push(`## ${oneLine(section.title)}`);
+    const level = section.title ? '###' : '##';
+    for (const p of section.pages) parts.push(`${level} ${oneLine(p.title)}`, `Source: ${domain}${p.path}`, oneLine(p.description), String(p.text || '').trim());
+  }
+  return `${parts.filter(Boolean).join('\n\n')}\n`;
+}
+
+module.exports = { sitemapXml, mergeSitemaps, rootRedirect, robotsTxt, llmsTxt, llmsFullTxt };

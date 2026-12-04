@@ -781,3 +781,9 @@ Each round of the work adds a line here (newest last).
   folder, Git and GitHub (commits, 5 s push, 5 min pull, two repositories), the outbox,
   merging by component and conflicts, Drive (stamps, kept Docs, 30-minute image addresses,
   slowing down), moving a site. Next: the service.
+  Part 51 (2026-12-04): `docs/developers/service`: the port (8787 or a free one, kept in
+  `workspace/service.json`), the three localhost addresses and why the preview and editor
+  are apart, keys and `/seedpage/enter`, the paths under `/seedpage/` by address, the MCP
+  server's guards, previews that follow changes (Drive every 3 s, GitHub every 5 min),
+  stopping. The page says the editor's API may change and points programs to MCP. Next:
+  CLI.
